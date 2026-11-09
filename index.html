@@ -13,7 +13,7 @@
    ========================================================================== */
 :root {
   --bg: #05060a;
-  --panel: rgba(9, 10, 16, 0.86);
+  --panel: rgba(9, 10, 16, 0.92);
   --panel-solid: #090a10;
   --line: #1d1f2c;
   --line-strong: #2b2e40;
@@ -139,6 +139,7 @@ input[type=range] { width: 100%; accent-color: var(--struct); }
 
 /* -- menus / overlays ---------------------------------------------------------------- */
 .menu { position: fixed; z-index: 30; display: none; padding: 8px; }
+.menu:focus { outline: none; }
 .menu.open { display: block; }
 #settings { top: calc(var(--bar-h) + 8px); right: 56px; width: 248px; }
 .toggle-row { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 8px; font-size: 13px; color: var(--text-2);

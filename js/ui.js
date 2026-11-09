@@ -127,7 +127,7 @@ NF.ui = (function () {
       for (const m of menus) $(m).classList.toggle('open', m === name && !$(m).classList.contains('open'));
       const any = menus.some(m => $(m).classList.contains('open'));
       $('scrim').classList.toggle('open', any && name !== 'settings');
-      if (any) { const f = $(name).querySelector('button'); f && f.focus(); }
+      if (any) { const el = $(name); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
     };
     ui.closeMenus = function () { for (const m of menus) $(m).classList.remove('open'); $('scrim').classList.remove('open'); };
     $('btnSettings').addEventListener('click', (e) => { e.stopPropagation(); ui.openMenu('settings'); });
@@ -178,7 +178,9 @@ NF.ui = (function () {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key;
       if (k === ' ' || k === 'Spacebar') {
-        if (e.target && e.target.tagName === 'BUTTON' && e.target !== document.body) { /* let buttons click */ return; }
+        // Space is play/pause everywhere except inside the menus (where it
+        // activates the focused item, as usual). Enter still activates buttons.
+        if (e.target && e.target.closest && e.target.closest('#settings, #explore, #help, #scenarioControls')) return;
         e.preventDefault(); h.togglePlay();
       }
       else if (k === 'ArrowRight') { e.preventDefault(); h.next(); }

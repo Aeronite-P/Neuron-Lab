@@ -238,8 +238,8 @@ NF.membrane = (function () {
       for (const ch of channels) {
         const f = api.cur[ch.type];
         const b = (0.22 + 0.78 * f) * api.fade;
-        ch.mat.uniforms.uBright.value = (0.22 + 0.78 * f) * (1 + 0.9 * ch.highlight);
-        ch.mat.uniforms.uSat.value = 0.4 + 0.6 * f;
+        ch.mat.uniforms.uBright.value = (0.12 + 0.88 * f) * (1 + 0.9 * ch.highlight);
+        ch.mat.uniforms.uSat.value = 0.3 + 0.7 * f;
         ch.mat.uniforms.uFade.value = api.fade;
         if (ch.plugMat) { ch.plugMat.uniforms.uBright.value = ch.mat.uniforms.uBright.value * (1 + 0.6 * ch.plug); ch.plugMat.uniforms.uSat.value = ch.mat.uniforms.uSat.value; ch.plugMat.uniforms.uFade.value = api.fade; }
         ch.ring.material.opacity = (0.35 + 0.5 * ch.conduct) * b;

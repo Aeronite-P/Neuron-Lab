@@ -99,7 +99,7 @@ NF.ions = (function () {
         m4.makeTranslation(pos[o], pos[o + 1], pos[o + 2]);
         mesh.setMatrixAt(i, m4);
         const t = typeNames[typeIdx[i]];
-        tmpC.copy(baseCol[typeIdx[i]]).multiplyScalar(alpha[i] * api.fade * (0.12 + 0.78 * api.typeDimCur[t]) * (mode[i] === 1 ? 1.3 : 1));
+        tmpC.copy(baseCol[typeIdx[i]]).multiplyScalar(alpha[i] * api.fade * (0.07 + 0.83 * api.typeDimCur[t]) * (mode[i] === 1 ? 1.3 : 1));
         mesh.setColorAt(i, tmpC);
       }
       mesh.instanceMatrix.needsUpdate = true;

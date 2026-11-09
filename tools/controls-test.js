@@ -1,0 +1,61 @@
+// Drives the UI with real clicks and keys and checks the resulting state.
+// Usage: node tools/controls-test.js
+const path = require('path');
+const PW = process.env.PW || '/private/tmp/claude-501/-Users-aeronite/80f8cbcb-790a-4cbf-aa3b-7b5785ad0d24/scratchpad/pw/node_modules/playwright-core';
+const { chromium } = require(PW);
+(async () => {
+  const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--use-angle=metal', '--ignore-gpu-blocklist'] });
+  const page = await browser.newPage({ viewport: { width: +(process.env.W || 1440), height: +(process.env.H || 900) } });
+  const errs = [];
+  page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.text()); });
+  page.on('pageerror', e => errs.push('pageerror: ' + e.message));
+  await page.goto('file://' + path.join(__dirname, '..', 'index.html'));
+  await page.waitForFunction(() => window.NF && NF.appInstance && NF.appInstance.T);
+  await page.waitForTimeout(600);
+  const S = () => page.evaluate(() => { const a = NF.appInstance; return { stage: a.T.i, playing: a.playing, speed: a.speed, labels: NF.settings.labels, presenter: document.body.classList.contains('presenter'), math: document.getElementById('math').classList.contains('open'), help: document.getElementById('help').classList.contains('open'), explore: document.getElementById('explore').classList.contains('open'), mode: a.mode, collapsed: document.getElementById('narr').classList.contains('collapsed') }; });
+  let fails = 0;
+  const ok = (name, cond, st) => { console.log((cond ? 'PASS ' : 'FAIL ') + name + (cond ? '' : '  ' + JSON.stringify(st))); if (!cond) fails++; };
+  let s;
+  await page.keyboard.press('ArrowRight'); s = await S(); ok('→ goes to stage 2', s.stage === 1, s);
+  await page.keyboard.press('ArrowRight'); s = await S(); ok('→ goes to stage 3', s.stage === 2, s);
+  await page.keyboard.press('ArrowLeft'); s = await S(); ok('← back to stage 2', s.stage === 1, s);
+  await page.keyboard.press(' '); s = await S(); ok('Space pauses', s.playing === false, s);
+  await page.keyboard.press(' '); s = await S(); ok('Space plays', s.playing === true, s);
+  await page.click('#cPlay'); s = await S(); ok('play button pauses', s.playing === false, s);
+  await page.click('#cPlay'); s = await S(); ok('play button plays', s.playing === true, s);
+  await page.click('#cNext'); s = await S(); ok('next button', s.stage === 2, s);
+  await page.click('#cPrev'); s = await S(); ok('prev button', s.stage === 1, s);
+  await page.click('.step[data-i="6"]'); s = await S(); ok('click step 7 jumps', s.stage === 6, s);
+  await page.click('.seg button[data-speed="0.25"]'); s = await S(); ok('speed 0.25', s.speed === 0.25, s);
+  await page.click('.seg button[data-speed="0.5"]'); s = await S(); ok('speed 0.5', s.speed === 0.5, s);
+  await page.click('.seg button[data-speed="1"]'); s = await S(); ok('speed 1', s.speed === 1, s);
+  await page.keyboard.press('l'); s = await S(); ok('L toggles labels off', s.labels === false, s);
+  await page.click('#cLabels'); s = await S(); ok('Labels button toggles on', s.labels === true, s);
+  await page.keyboard.press('m'); s = await S(); ok('M opens math', s.math === true, s);
+  await page.click('#btnMath'); s = await S(); ok('Math button closes', s.math === false, s);
+  await page.keyboard.press('?'); s = await S(); ok('? opens help', s.help === true, s);
+  await page.keyboard.press('Escape'); s = await S(); ok('Esc closes help', s.help === false, s);
+  await page.keyboard.press('p'); s = await S(); ok('P presenter on', s.presenter === true, s);
+  await page.click('#pNext'); s = await S(); ok('presenter next works', s.stage === 7, s);
+  await page.keyboard.press('p'); s = await S(); ok('P presenter off', s.presenter === false, s);
+  await page.keyboard.press('r'); s = await S(); ok('R restarts to stage 1', s.stage === 0 && s.playing, s);
+  await page.click('#cFire'); s = await S(); ok('Fire again goes to the input stage', s.stage === 1, s);
+  await page.click('#narrCollapse'); s = await S(); ok('narration collapses', s.collapsed === true, s);
+  await page.click('#narrTab'); s = await S(); ok('narration expands', s.collapsed === false, s);
+  await page.click('#btnExplore'); s = await S(); ok('Explore menu opens', s.explore === true, s);
+  await page.keyboard.press('Escape'); s = await S(); ok('Esc closes Explore', s.explore === false, s);
+  // rapid clicking / jumping mid-animation
+  for (let i = 0; i < 30; i++) { await page.click(`.step[data-i="${i % 10}"]`); }
+  await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowLeft');
+  await page.waitForTimeout(500);
+  s = await S(); ok('survives rapid jumping', s.stage >= 0, s);
+  // let it auto-advance through everything at full speed
+  await page.evaluate(() => { const a = NF.appInstance; a.enterStage(0, { jump: true }); for (let k = 0; k < 10; k++) a.fastForward(30); });
+  s = await S(); ok('auto-advance reaches the last stage', s.stage === 9, s);
+  const nan = await page.evaluate(() => { const a = NF.appInstance; return [a.MS.V, a.ctx.camera.position.x, a.ctx.camera.position.y].some(v => !isFinite(v)); });
+  ok('no NaN in model/camera after a full run', !nan);
+  console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
+  console.log(fails ? fails + ' FAILED' : 'all controls passed');
+  await browser.close();
+  process.exit(fails ? 1 : 0);
+})();
