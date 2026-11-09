@@ -281,7 +281,7 @@ NF.app = (function () {
       if (P.phase === 0) {          // open to the inside: bind 3 Na⁺ that wander close
         membrane.setPumpPose(0);
         if (P.bound.length < 3 && P.t > 1) {
-          const idx = ions.findNear('na', -1, pump.group.position.clone().add(pump.mouthIn), 3.8);
+          const idx = ions.findNear('na', -1, pump.group.position.clone().add(pump.mouthIn), 6.0);
           if (idx >= 0) { ions.hold(idx, sitePos(P.bound.length).add(V3(0, -1.0, 0))); P.bound.push(idx); }
         }
         // bound ions settle into the sites
@@ -293,7 +293,7 @@ NF.app = (function () {
         if (P.t > 2.4) { for (const idx of P.bound) ions.release(idx, 1); P.bound = []; P.phase = 2; P.t = 0; }
       } else if (P.phase === 2) {   // bind 2 K⁺ from outside
         if (P.bound.length < 2 && P.t > 1.2) {
-          const idx = ions.findNear('k', 1, pump.group.position.clone().add(pump.mouthOut), 4.5);
+          const idx = ions.findNear('k', 1, pump.group.position.clone().add(pump.mouthOut), 6.5);
           if (idx >= 0) { ions.hold(idx, sitePos(3 + P.bound.length).add(V3(0, 1.0, 0))); P.bound.push(idx); }
         }
         P.bound.forEach((idx, k) => ions.setHoldPoint(idx, sitePos(3 + k).add(V3(0, 0.9, 0))));
