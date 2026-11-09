@@ -4,7 +4,7 @@
 //   mode "file": just load via file:// and report console errors
 // playwright-core lives in the session scratchpad; set PW to its node_modules path.
 const path = require('path');
-const PW = process.env.PW || '/private/tmp/claude-501/-Users-aeronite/80f8cbcb-790a-4cbf-aa3b-7b5785ad0d24/scratchpad/pw/node_modules/playwright-core';
+const PW = process.env.PW || require('path').join(__dirname, 'node_modules', 'playwright-core');
 const { chromium } = require(PW);
 const out = process.argv[2] || path.join(__dirname, '..', 'screenshots', 'wip');
 const mode = process.argv[3] || 'tour';

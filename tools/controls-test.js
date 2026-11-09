@@ -1,7 +1,7 @@
 // Drives the UI with real clicks and keys and checks the resulting state.
 // Usage: node tools/controls-test.js
 const path = require('path');
-const PW = process.env.PW || '/private/tmp/claude-501/-Users-aeronite/80f8cbcb-790a-4cbf-aa3b-7b5785ad0d24/scratchpad/pw/node_modules/playwright-core';
+const PW = process.env.PW || require('path').join(__dirname, 'node_modules', 'playwright-core');
 const { chromium } = require(PW);
 (async () => {
   const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--use-angle=metal', '--ignore-gpu-blocklist'] });

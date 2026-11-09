@@ -2,8 +2,9 @@
 
 ## How to resume
 - Project: `~/Personal Projects/neuron-firing/`. Run `git log --oneline` to see the checkpoints.
-- Model tests: `node tests/model.test.js` (29 checks)
-- Screenshots and console check: `node tools/shoot.js screenshots/wip tour` (Playwright core from the scratchpad plus the system Chrome; PLAN env = [[stageIndex, seconds], ...])
+- Model tests: `node tests/model.test.js` (45 checks)
+- Screenshots and console check: `node tools/shoot.js screenshots/wip tour` (playwright-core in tools/node_modules plus the system Chrome; PLAN env = [[stageIndex, seconds], ...])
+- Explore smoke test: `node tools/explore-test.js`
 - UI and controls test: `node tools/controls-test.js` (31 checks: keys, buttons, presenter, rapid jumping, a full auto-advance run)
 - Live preview: built-in browser, server "neuron-firing" on port 8771 (~/.claude/launch.json). Never use 8765.
 
@@ -17,9 +18,9 @@
 - [x] 6 Stages 1 and 3–8 driven by the HH trace
 - [x] 7 Stages 2, 9, 10 (dendritic pulses, myelinated cable playback showing the depolarizing front, synapse with binomial release)
 - [x] 8 Camera choreography (log-distance zoom dives into the AIS and the bouton)
-- [ ] Phase 2 quality passes (9–14)
-- [ ] Phase 3 Explore scenarios (15–23)
-- [ ] Phase 4 handoff
+- [x] Phase 2 quality passes (9–14): calmness (ion counts and brightness, focus dimming), beauty (bloom, line weights, fit-to-view framing), clarity (narration and Math panel rechecked against the model), science (stochastic flicker, coupled inactivation, K⁺ back-flux, constant gradients), robustness (rapid jumps, resize, hidden tab, Retina canvas fix), accessibility (keyboard order, focus rings, contrast, reduced motion)
+- [x] Phase 3 Explore scenarios (15–23): all nine, with model tests (45 total)
+- [x] Phase 4 handoff: screenshots/, README.md, MORNING_REPORT.md
 
 ## Verified
 - 120 fps at 1440×900 @2x (2880×1800 canvas) in the membrane stages (built-in browser, M5 Pro, ProMotion)
@@ -30,4 +31,4 @@
 (none)
 
 ## Known issues / ideas
-- The membrane close-up is still busy; the dimming of non-focal parts is being strengthened in the calmness pass
+- Not tested in Safari or Firefox, or on slower GPUs (see MORNING_REPORT.md)
