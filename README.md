@@ -101,6 +101,18 @@ node tools/explore-test.js
 This one runs every scenario, checks the outcome text and saves screenshots.
 
 ```bash
+node tools/walkthrough.js
+```
+
+This one plays the whole tour the way a viewer sees it, screenshots every 2.5 s into `screenshots/wip/walk/` (plus contact sheets), and automatically checks for console errors, NaN, and ion labels that leave the screen or cover a panel. Set `W=1280 H=800` to check a 13" laptop.
+
+```bash
+node tools/crossing-probe.js
+```
+
+This one prints, every 0.25 s through stages 3–7, how many channels are open and how many ions are crossing, to check that crossings follow the channels.
+
+```bash
 node tools/shoot.js screenshots/wip tour
 ```
 

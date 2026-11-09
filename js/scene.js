@@ -175,6 +175,15 @@ NF.scene = (function () {
             const lin = (Math.log(d) - Math.log(f.fromD)) / (Math.log(f.toD) - Math.log(f.fromD));
             const linD = (d - f.fromD) / (f.toD - f.fromD);
             s = Math.max(0, Math.min(1, 0.35 * lin + 0.65 * linD));
+            // keep the target close to where the camera is looking from, so the
+            // camera never sweeps sideways through the cell while it is still
+            // close in: zooming out, the target only moves once the camera has
+            // pulled back; zooming in, it arrives before the camera gets close
+            const travel = f.fromT.distanceTo(f.toT);
+            if (travel > 1e-3) {
+              if (f.toD > f.fromD) s = Math.min(s, Math.max(0.6, travel / f.toD) * d / travel);
+              else s = Math.max(s, 1 - Math.max(0.6, travel / f.fromD) * d / travel);
+            }
           }
           const tgt = f.fromT.clone().lerp(f.toT, s);
           const dir = slerpDir(f.fromDir, f.toDir, e);

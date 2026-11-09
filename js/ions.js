@@ -115,7 +115,7 @@ NF.ions = (function () {
         mesh.setMatrixAt(i, m4);
         const t = typeNames[typeIdx[i]];
         const dimT = 0.06 + 0.68 * api.typeDimCur[t];
-        tmpC.copy(baseCol[typeIdx[i]]).multiplyScalar(alpha[i] * api.fade * dimT * (1 + 1.1 * g));
+        tmpC.copy(baseCol[typeIdx[i]]).multiplyScalar(alpha[i] * api.fade * dimT * (1 + 0.45 * g));   // brighter, but keeps its color
         mesh.setColorAt(i, tmpC);
       }
       mesh.instanceMatrix.needsUpdate = true;
@@ -250,12 +250,16 @@ NF.ions = (function () {
       // keep clear of the UI panels
       const rects = cfg.panelRects ? cfg.panelRects() : [];
       for (const r of rects) if (scr.x > r.left - 260 && scr.x < r.right + 60 && scr.y > r.top - 40 && scr.y < r.bottom + 90) return false;
-      // pick the label direction away from the other live tag
+      // pick the label direction away from the other live tag, and only a
+      // direction where the whole label fits on screen and clear of panels
       let dirX = scr.x > window.innerWidth * 0.55 ? -1 : 1;
       for (const t of live) {
         if (Math.hypot(t.scr.x - scr.x, t.scr.y - scr.y) < 220) return false;
         if (Math.abs(t.scr.y - scr.y) < 60) dirX = t.dirX * -1;
       }
+      // leave room for the ion to move a little while the label is up
+      const fits = (d) => !labelHitsPanel({ dirX: d, el: null, w: 230 }, { x: scr.x, y: scr.y }, 30);
+      if (!fits(dirX)) { dirX = -dirX; if (!fits(dirX)) return false; }
       const t = makeTag(i, dirX, text);
       t.scr = scr;
       api.tags.push(t); api.lastTag = api.time;
@@ -283,15 +287,20 @@ NF.ions = (function () {
         const p = t.obj.getWorldPosition(new THREE.Vector3()); const s = toScreen(p); if (s) t.scr = s;
         // the ion keeps moving: if its label runs into a panel, let it go early
         const hitsPanel = s && labelHitsPanel(t, s);
-        if ((t.t > 2.4 || !s || hitsPanel || !api.labelsOn || api.fade < 0.5) && !t.fading) { t.fading = true; t.el.style.opacity = '0'; t.fadeAt = t.t; }
+        if ((t.t > 2.4 || !s || hitsPanel || !api.labelsOn || api.fade < 0.5) && !t.fading) {
+          t.fading = true; t.fadeAt = t.t;
+          if (hitsPanel) t.el.style.transition = 'opacity .15s';   // get out of the way quickly
+          t.el.style.opacity = '0';
+        }
         if (t.fading && t.t - t.fadeAt > 0.6) t.dead = true;
       }
       for (const t of api.tags) if (t.dead && t.obj.parent) { t.obj.parent.remove(t.obj); t.el.remove(); }
       api.tags = api.tags.filter(t => t.obj.parent);
     }
-    function labelHitsPanel(t, s) {
-      const lb = t.el.querySelector('.lbl'), w = lb ? lb.offsetWidth : 200;
-      const x0 = t.dirX > 0 ? s.x : s.x - 58 - w, x1 = t.dirX > 0 ? s.x + 58 + w : s.x, y0 = s.y - 62, y1 = s.y + 6;
+    function labelHitsPanel(t, s, margin) {
+      const m = margin || 0;
+      const lb = t.el && t.el.querySelector('.lbl'), w = t.w || (lb ? lb.offsetWidth : 200);
+      const x0 = (t.dirX > 0 ? s.x : s.x - 58 - w) - m, x1 = (t.dirX > 0 ? s.x + 58 + w : s.x) + m, y0 = s.y - 62 - m, y1 = s.y + 6 + m;
       if (x0 < 0 || x1 > window.innerWidth || y0 < 0) return true;
       const rects = cfg.panelRects ? cfg.panelRects() : [];
       for (const r of rects) if (x1 > r.left && x0 < r.right && y1 > r.top && y0 < r.bottom) return true;

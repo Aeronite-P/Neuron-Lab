@@ -65,6 +65,7 @@ There are nine scenarios, in the order of the brief:
 | Reduce motion | The OS preference is respected: camera flights are capped at 0.8 s and ion jitter is reduced. There is also a manual toggle. |
 | Keyboard | Tab order is: steps, top buttons, narration, controls. Focus rings are visible, and Space works everywhere except inside the menus. |
 | Layouts | Screenshots at 1280×800, 1440×900 and 1920×1080 are in `screenshots/ui/`. |
+| Full walkthrough (`node tools/walkthrough.js`, added after review) | The whole tour played as a viewer sees it at 1440×900 and 1280×800: no label off screen or over a panel, no NaN, console clean. Every frame and every Explore scenario reviewed by eye. |
 
 ### My scores
 

@@ -73,11 +73,14 @@ NF.ui = (function () {
     const pct = (v) => (v - VMIN) / (VMAX - VMIN) * 100;
     $('meterRest').style.left = pct(-65) + '%';
     $('meterZero').style.left = pct(0) + '%';
-    let lastWord = '', holdWord = null, holdUntil = 0;
+    let lastWord = '', holdWord = null, holdLeft = 0;
     // show a word on the meter for a few seconds (e.g. "past the tipping point")
-    ui.meterWord = function (w, sec) { holdWord = w; holdUntil = performance.now() + sec * 1000; $('meterWord').textContent = w; lastWord = w; };
-    ui.setMeter = function (V, restV) {
-      if (holdWord && performance.now() < holdUntil) { $('meterDot').style.left = Math.max(0, Math.min(100, pct(V))) + '%'; return; }
+    // a special word held for a while (in tour time, so pausing keeps it);
+    // meterWord(null) clears it
+    ui.meterWord = function (w, sec) { holdWord = w; holdLeft = w ? sec : 0; if (w) { $('meterWord').textContent = w; lastWord = w; } };
+    ui.setMeter = function (V, restV, dt) {
+      if (holdWord) holdLeft -= dt || 0;
+      if (holdWord && holdLeft > 0) { $('meterDot').style.left = Math.max(0, Math.min(100, pct(V))) + '%'; return; }
       holdWord = null;
       $('meterDot').style.left = Math.max(0, Math.min(100, pct(V))) + '%';
       const r = restV != null ? restV : -65;

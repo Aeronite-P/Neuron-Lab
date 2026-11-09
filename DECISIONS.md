@@ -35,3 +35,12 @@ These are choices made overnight without the user, each with a one-line reason.
 - **Labels:** "Sodium (Na⁺) entering the cell" and "Potassium (K⁺) leaving the cell", attached as the ion enters the pore, one per ion type, max 2; a label that drifts into a panel fades early.
 - **Drug caps block crossings** (TEA-capped K⁺ channels no longer pass ions in Explore).
 - Checked with `tools/crossing-probe.js` (prints open channels vs ions crossing every 0.25 s for stages 3–7).
+
+## 2026-11-09 (thorough check): fixes from a full walkthrough
+Found by `tools/walkthrough.js` (plays the whole tour as a viewer sees it, screenshots every 2.5 s, auto-checks labels/NaN/console) plus a review of every frame and every Explore scenario:
+- **Synapse (science):** transmitter rebound to receptors forever, because its age reset on every binding, so receptors stayed open for 20+ s. Real transmitter unbinds within ms and is cleared. Now each molecule's clock runs from release and never resets: it binds only early, stays bound ~1.2 s (slowed), and is cleared a few seconds after release, so the receptor channels close again. Narration: "...briefly opens channels on the next neuron, and is then cleared away."
+- **Camera:** flying out of a close-up could sweep the camera through the soma (the target moved before the camera had pulled back). The target now stays within reach of the camera's distance while zooming out (and arrives early when zooming in).
+- **Meter word:** "past the tipping point" was held for 4 s of wall-clock time, so it could outlive its stage when paused or under load. Now held in tour time and cleared on every stage change and on entering Explore.
+- **Ion labels:** a label is only placed where the whole label fits on screen and clear of panels, and leaves quickly if the ion drifts toward a panel.
+- **Crossing glow** capped so a glowing ion keeps its Na⁺/K⁺ color (it was overexposing to white).
+- **Stage hold:** reading time now counts from the start of the stage (including the camera dive), so stage 3 no longer sits ~20 s on a still scene.

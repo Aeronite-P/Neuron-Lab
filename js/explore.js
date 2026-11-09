@@ -666,7 +666,7 @@ NF.explore = (function () {
       ui.enterExplore(T.title);
       ui.setNarration(T.title, T.body);
       setMath(id, '—');
-      ui.showEnd(false); ui.setHold(0);
+      ui.showEnd(false); ui.setHold(0); ui.meterWord(null);
       ui.setEyebrow('Explore');
       el = ui.scenarioControls; el.innerHTML = '';
       app.ions.resetAll(); app.ions.clearTags(); app.resetPump(); app.clearCrossings();

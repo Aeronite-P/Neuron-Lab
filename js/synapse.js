@@ -53,7 +53,7 @@ NF.synapse = (function () {
     // transmitter molecules (structure color: the cell's own packaged chemical)
     const NT_PER = 10;
     const NT = vesicles.length * NT_PER;
-    const ntPos = new Float32Array(NT * 3), ntVel = new Float32Array(NT * 3), ntState = new Uint8Array(NT), ntAlpha = new Float32Array(NT), ntOwner = new Int16Array(NT), ntT = new Float32Array(NT), ntRec = new Int16Array(NT).fill(-1);
+    const ntPos = new Float32Array(NT * 3), ntVel = new Float32Array(NT * 3), ntState = new Uint8Array(NT), ntAlpha = new Float32Array(NT), ntOwner = new Int16Array(NT), ntT = new Float32Array(NT), ntB = new Float32Array(NT), ntRec = new Int16Array(NT).fill(-1);
     const ntOff = [];
     const ntMesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.13, 1), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), NT);
     ntMesh.frustumCulled = false;
@@ -199,19 +199,21 @@ NF.synapse = (function () {
           // bind a free receptor if we bump into its site
           for (let r = 0; r < receptors.length; r++) {
             const rc = receptors[r];
-            if (rc.bound >= 2) continue;
+            if (rc.bound >= 2 || ntT[i] > 3.0 || ntAlpha[i] < 1) continue;   // late transmitter is being cleared
             const dx = ntPos[o] - rc.site.x, dy = ntPos[o + 1] - rc.site.y;
-            if (dx * dx + dy * dy < 0.5) { ntState[i] = 2; ntRec[i] = r; rc.bound++; rc.timer = 0; ntT[i] = 0; break; }
+            if (dx * dx + dy * dy < 0.5) { ntState[i] = 2; ntRec[i] = r; rc.bound++; rc.timer = 0; ntB[i] = 0; break; }
           }
-          // cleared by transporters / diffusion out of the cleft
-          if (ntT[i] > 4.5 || Math.abs(x) > 10.5) ntAlpha[i] = Math.max(0, ntAlpha[i] - dt / 1.2);
+          // cleared by transporters / diffusion out of the cleft: every
+          // transmitter is gone a few (slowed) seconds after release, so the
+          // receptors close again (ntT counts from release and never resets)
+          if (ntT[i] > 4.0 || Math.abs(x) > 10.5) ntAlpha[i] = Math.max(0, ntAlpha[i] - dt / 1.2);
           if (ntAlpha[i] <= 0) ntState[i] = 3;
-        } else if (ntState[i] === 2) {  // bound to a receptor
-          ntT[i] += dt;
+        } else if (ntState[i] === 2) {  // bound to a receptor (briefly: it lets go again)
+          ntT[i] += dt; ntB[i] += dt;
           const rc = receptors[ntRec[i]];
           ntPos[o] += (rc.site.x + (i % 2 ? 0.15 : -0.15) - ntPos[o]) * Math.min(1, dt * 4);
           ntPos[o + 1] += (rc.site.y - ntPos[o + 1]) * Math.min(1, dt * 4);
-          if (ntT[i] > 1.8) { ntState[i] = 1; ntT[i] = 3.5; rc.bound = Math.max(0, rc.bound - 1); }
+          if (ntB[i] > 1.2) { ntState[i] = 1; rc.bound = Math.max(0, rc.bound - 1); ntVel[o + 1] = 0.5; }
         }
         m4.makeTranslation(ntPos[o], ntPos[o + 1], ntPos[o + 2]);
         ntMesh.setMatrixAt(i, m4);

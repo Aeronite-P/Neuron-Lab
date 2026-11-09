@@ -152,7 +152,7 @@ NF.TEXT = {
       label: 'Synapse',
       title: 'Passing the message on',
       body: `<p>At the axon terminal (the output tip), the spike opens calcium channels and <b class="ca">calcium (Ca²⁺)</b> wanders in.</p>
-             <p>Calcium triggers vesicles (tiny bubbles of chemical messenger) to merge with the membrane; how many is down to chance. The messenger, a neurotransmitter, drifts across the synapse (a narrow gap) and nudges the next neuron.</p>`,
+             <p>Calcium triggers vesicles (tiny bubbles of chemical messenger) to merge with the membrane; how many is down to chance. The messenger, a neurotransmitter, drifts across the synapse (a narrow gap), briefly opens channels on the next neuron, and is then cleared away.</p>`,
       bodyNone: `<p>At the axon terminal (the output tip), the spike opens calcium channels and <b class="ca">calcium (Ca²⁺)</b> wanders in.</p>
              <p>This time, by chance, no vesicle (bubble of chemical messenger) was released. Real synapses often fail like this; reliability comes from having many of them. Press Fire again to try once more.</p>`,
       math: {

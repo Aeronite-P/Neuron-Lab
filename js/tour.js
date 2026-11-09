@@ -201,6 +201,7 @@ NF.app = (function () {
       app.ui.setMath(NF.TEXT.stages[i].math);
       app.ui.showEnd(false);
       app.ui.showMeter(st.view === 'membrane');
+      app.ui.meterWord(null);
     }
     app.enterStage = enterStage;
 
@@ -396,7 +397,7 @@ NF.app = (function () {
       if (prog >= 1) {
         if (!T.done) { T.done = true; }
         const words = (NF.TEXT.stages[T.i].body.replace(/<[^>]+>/g, '').split(/\s+/).length);
-        const holdNeed = Math.max(4, words * 0.24 - st.dur * 0.6);
+        const holdNeed = Math.max(4, words * 0.24 - (st.dur + T.animDelay) * 0.6);   // reading starts when the stage does
         T.hold += dt;
         app.ui.setHold(NF.settings.autoAdvance ? T.hold / holdNeed : 0);
         if (T.i === STAGES.length - 1) app.ui.showEnd(true);
@@ -410,7 +411,7 @@ NF.app = (function () {
       for (const m of neuron.parts.terminal) m.uniforms.uGlow.value = termGlow;
       if (st.mem) { for (const k in st.mem) memGoal[k] = st.mem[k]; }
       if (st.ion) { ions.typeDim.na = st.ion.na; ions.typeDim.k = st.ion.k; }
-      app.ui.setMeter(MS.V, trace.rest.V);
+      app.ui.setMeter(MS.V, trace.rest.V, dt);
     }
     let aisGlow = 0, termGlow = 0;
     const memGoal = { nav: 1, kv: 1, kleak: 1, pump: 1, bilayer: 1, charge: 1 };
