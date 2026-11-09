@@ -65,7 +65,7 @@ NF.TEXT = {
     {
       label: 'Rising',
       title: 'Depolarization',
-      body: `<p>Now most sodium channels are open. Na⁺, crowded outside and drawn toward the negative inside, wanders in far more often than it wanders out.</p>
+      body: `<p>Now most sodium channels are open. Na⁺ is crowded outside and the inside is negative, so its random steps carry it in through the open channels far more often than out.</p>
              <p>That positive charge flips the inside to positive: depolarization (the inside turning positive). Only a tiny number of ions cross, so the amounts on each side barely change. What changes is the voltage.</p>`,
       math: {
         title: 'Rising phase',
