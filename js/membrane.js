@@ -106,7 +106,8 @@ NF.membrane = (function () {
     const plugGeo = new THREE.SphereGeometry(0.24, 20, 14);
     const poreGeo = new THREE.CapsuleGeometry(0.08, 1.8, 3, 8);
     const channels = [];
-    const thresholds = { nav: [0.07, 0.2, 0.36, 0.52, 0.7], plug: [0.12, 0.28, 0.44, 0.6, 0.76], kv: [0.035, 0.07, 0.12, 0.2] };
+    // inactivation thresholds (on 1 − h/h_rest), one per Na⁺ channel
+    const thresholds = { plug: [0.1, 0.22, 0.34, 0.46, 0.58] };
     const counters = { nav: 0, kv: 0, kleak: 0 };
     const plugOrder = [2, 0, 4, 1, 3];  // so neighbours don't plug in lockstep
 
@@ -139,7 +140,7 @@ NF.membrane = (function () {
       ch.pore = new THREE.Mesh(poreGeo, new THREE.MeshBasicMaterial({ color: new THREE.Color(ionCol), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
       ch.group.add(ch.pore);
       if (p.type === 'nav') {
-        ch.u = thresholds.nav[counters.nav]; ch.v = thresholds.plug[plugOrder[counters.nav]]; counters.nav++;
+        ch.v = thresholds.plug[plugOrder[counters.nav]]; counters.nav++;
         ch.plugMat = ctx.fresnelSolid({ color: col.struct, rim: 1.1, power: 2.4, fill: 0.015 }); solids.push(ch.plugMat);
         ch.plugMesh = new THREE.Mesh(plugGeo, ch.plugMat);
         ch.group.add(ch.plugMesh);
@@ -149,7 +150,7 @@ NF.membrane = (function () {
         ch.dangle = new THREE.Vector3(0.9, -1.85, 0.3);
         ch.jig = new THREE.Vector3(); ch.jigV = new THREE.Vector3();
       } else if (p.type === 'kv') {
-        ch.u = thresholds.kv[counters.kv++];
+        counters.kv++;
       }
       // pore mouths (where ions enter / leave), in local channel coords
       ch.mouthOut = new THREE.Vector3(0, thin ? 1.35 : 1.45, 0);
@@ -191,19 +192,40 @@ NF.membrane = (function () {
     api.update = function (dt, st, focusGoal, rm) {
       const k = Math.min(1, dt * 6), kf = Math.min(1, dt * 2.5);
       for (const f in api.cur) api.cur[f] += ((focusGoal[f] != null ? focusGoal[f] : 1) - api.cur[f]) * kf;
-      const m3 = st.m * st.m * st.m;
+      // Open probabilities from the model, relative to their peak during a
+      // spike (so the change is visible with only a handful of channels):
+      //   Na⁺ activation  P = m³ / 0.75     K⁺ activation  P = n⁴ / 0.3
+      // Each drawn channel flickers open and shut at random with that
+      // probability (real channels are stochastic, spec §13), so near
+      // threshold a few gates flick open now and then, and more as V rises.
+      // Na⁺: the square root lifts very small probabilities so the first
+      // openings near threshold can actually be seen (documented in the
+      // Math panel and DECISIONS.md)
+      const pNa = Math.sqrt(Math.min(1, st.m * st.m * st.m / 0.75));
+      const pK = Math.min(1, Math.pow(st.n, 4) / 0.3);
       const inact = Math.max(0, 1 - st.h / st.rest.h);
-      const n4 = Math.pow(st.n, 4);
+      const TAU = 0.45;                         // mean flicker time (s, slowed)
       for (const ch of channels) {
-        let goalOpen = ch.open, goalPlug = 0;
-        if (ch.type === 'nav') { goalOpen = m3 > ch.u ? 1 : 0; goalPlug = inact > ch.v ? 1 : 0; }
-        else if (ch.type === 'kv') goalOpen = n4 > ch.u ? 1 : 0;
-        else goalOpen = 1;
+        const P = ch.type === 'nav' ? pNa : ch.type === 'kv' ? pK : 1;
+        if (ch.type !== 'kleak' && dt > 0) {
+          if (st.frozen) ch.gate = Math.random() < P ? 1 : 0;  // snap (used when jumping)
+          else if (!ch.gate && Math.random() < dt * P / TAU) ch.gate = 1;
+          else if (ch.gate && Math.random() < dt * (1 - P) / TAU) ch.gate = 0;
+        }
+        let goalOpen = ch.type === 'kleak' ? 1 : (ch.gate || 0), goalPlug = ch.plugGoal || 0;
+        if (ch.type === 'nav') {
+          // inactivation is coupled to opening (the plug needs the gate to
+          // have opened, as in real Na⁺ channels); it leaves on recovery
+          if (goalOpen) ch.wasOpen = true;
+          if (!goalPlug && ch.wasOpen && inact > ch.v) goalPlug = 1;
+          if (goalPlug && inact < ch.v - 0.04) { goalPlug = 0; ch.wasOpen = false; }
+          if (goalPlug) goalOpen = goalOpen;          // gate may still be open while plugged
+          ch.plugGoal = goalPlug;
+        }
         const prevOpen = ch.open, prevPlug = ch.plug;
         ch.open += (goalOpen - ch.open) * k;
         ch.plug += (goalPlug - ch.plug) * Math.min(1, dt * 4.5);
         // brief neon accent when a gate changes state
-        if ((goalOpen > 0.5) !== (prevOpen > 0.5) || (goalPlug > 0.5) !== (prevPlug > 0.5)) ch.highlight = 1;
         if (ch.goalOpenLast !== goalOpen || ch.goalPlugLast !== goalPlug) { ch.highlight = 1; ch.goalOpenLast = goalOpen; ch.goalPlugLast = goalPlug; }
         ch.highlight = Math.max(0, ch.highlight - dt * 0.9);
         ch.conduct = ch.type === 'kleak' ? 1 : ch.open * (1 - ch.plug);

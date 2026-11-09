@@ -42,7 +42,7 @@ NF.app = (function () {
     app.membrane = membrane;
     const ions = NF.ions.create(ctx, membrane.group, {
       bounds: { x: [-11.4, 11.4], z: [-2.9, 2.9], out: [1.5, 5.6], in: [-5.6, -1.5] },
-      pops: [{ type: 'na', side: 1, n: 34 }, { type: 'na', side: -1, n: 6 }, { type: 'k', side: -1, n: 30 }, { type: 'k', side: 1, n: 4 }],
+      pops: [{ type: 'na', side: 1, n: 26 }, { type: 'na', side: -1, n: 4 }, { type: 'k', side: -1, n: 24 }, { type: 'k', side: 1, n: 4 }],
       panelRects: () => app.ui ? app.ui.panelRects() : []
     });
     app.ions = ions;
@@ -112,9 +112,9 @@ NF.app = (function () {
         mem: { nav: 0.45, kv: 0.45, kleak: 1, pump: 0.55, bilayer: 1, charge: 1 }, ion: { na: 1, k: 1 }, tagType: 'k' },
       { key: 'input', view: 'overview', cam: [['dendrites', 0, 3.6]], win: null, dur: 9,
         nrn: { soma: 1, ais: 0.75, axon: 0.25, myelin: 0.25, terminal: 0.25, partner: 0.15, dendrite: 1, inputs: 1 } },
-      { key: 'threshold', view: 'membrane', cam: [['aisNear', 0, 2.0], ['membrane', 2.0, 3.6]], win: [0.9, ev.threshold + 0.12], dur: 7, animDelay: 5.4,
+      { key: 'threshold', view: 'membrane', cam: [['aisNear', 0, 2.0], ['membrane', 2.0, 3.6]], win: [0.9, ev.threshold + 0.3], dur: 7, animDelay: 5.4,
         mem: { nav: 1, kv: 0.35, kleak: 0.35, pump: 0.3, bilayer: 0.8, charge: 1 }, ion: { na: 1, k: 0.4 }, tagType: 'na' },
-      { key: 'rising', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.threshold + 0.12, ev.rise20], dur: 6,
+      { key: 'rising', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.threshold + 0.3, ev.rise20], dur: 6,
         mem: { nav: 1, kv: 0.3, kleak: 0.3, pump: 0.25, bilayer: 0.8, charge: 1 }, ion: { na: 1, k: 0.35 }, tagType: 'na' },
       { key: 'peak', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.rise20, ev.fall10], dur: 7,
         mem: { nav: 1, kv: 0.95, kleak: 0.3, pump: 0.25, bilayer: 0.8, charge: 1 }, ion: { na: 0.7, k: 0.6 }, tagType: null },
@@ -130,6 +130,30 @@ NF.app = (function () {
         nrn: { soma: 0.3, ais: 0.3, axon: 0.5, myelin: 0.5, terminal: 1, partner: 1, dendrite: 0.3, inputs: 0.2 } }
     ];
     app.STAGES = STAGES;
+    // Time warp: inside each stage, play model time so that the amount of
+    // CHANGE per second is roughly even (60%), blended with plain time (40%).
+    // The upstroke takes a fraction of a millisecond; without this it would
+    // flash past while the slow parts drag.
+    function makeWarp(t0, t1) {
+      const N = 400, mix = new Float32Array(N + 1), ts = new Float32Array(N + 1);
+      let s = 0, prev = null;
+      const arc = new Float32Array(N + 1);
+      for (let i = 0; i <= N; i++) {
+        const t = t0 + (t1 - t0) * i / N; ts[i] = t;
+        const x = [NF.model.sample(trace, 'V', t) / 40, NF.model.sample(trace, 'm', t) * 1.5, NF.model.sample(trace, 'h', t) * 2, NF.model.sample(trace, 'n', t) * 2];
+        if (prev) s += Math.hypot(x[0] - prev[0], x[1] - prev[1], x[2] - prev[2], x[3] - prev[3]);
+        arc[i] = s; prev = x;
+      }
+      for (let i = 0; i <= N; i++) mix[i] = 0.6 * (s > 0 ? arc[i] / s : i / N) + 0.4 * i / N;
+      return function (p) {
+        if (p <= 0) return t0; if (p >= 1) return t1;
+        let lo = 0, hi = N;
+        while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (mix[mid] < p) lo = mid; else hi = mid; }
+        const u = (p - mix[lo]) / Math.max(1e-9, mix[hi] - mix[lo]);
+        return ts[lo] + (ts[hi] - ts[lo]) * u;
+      };
+    }
+    for (const st of STAGES) if (st.win && st.win[1] > st.win[0]) st.warp = makeWarp(st.win[0], st.win[1]);
 
     // ---------------------------------------------------------------- tour state
     const T = { i: 0, t: 0, hold: 0, camQueue: [], modelT: 0, budgetNa: 0, budgetK: 0, budgetKin: 0, inputsFired: 0, pumpT: 0, done: false };
@@ -211,9 +235,11 @@ NF.app = (function () {
       // K⁺: gross outward and inward events (Ussing flux ratio), net = outward current
       const ratio = Math.exp(-(MS.V - (-77)) / RTF);           // influx / efflux
       const kNet = K_FLUX * Math.max(0, MS.IK) * dModel;
-      const r = Math.min(0.85, Math.max(0, ratio));
-      T.budgetK += kNet / (1 - r);
-      T.budgetKin += kNet / (1 - r) * r;
+      // most K⁺ crossings go outward; now and then one wanders back in
+      // (more often near E_K, where the two directions nearly balance)
+      const r = Math.min(0.8, Math.max(0, ratio));
+      T.budgetK += kNet * (1 + 0.3 * r);
+      T.budgetKin += kNet * 0.3 * r;
       if (T.budgetNa >= 1) { if (tryCross('na', true, st)) T.budgetNa -= 1; else T.budgetNa = Math.min(T.budgetNa, 2); }
       if (T.budgetK >= 1) { if (tryCross('k', false, st)) T.budgetK -= 1; else T.budgetK = Math.min(T.budgetK, 2); }
       if (T.budgetKin >= 1) { if (tryCross('k', true, st)) T.budgetKin -= 1; else T.budgetKin = Math.min(T.budgetKin, 2); }
@@ -275,7 +301,7 @@ NF.app = (function () {
       // membrane model time
       if (st.win) {
         const prevT = T.modelT;
-        T.modelT = st.win[0] + (st.win[1] - st.win[0]) * prog;
+        T.modelT = st.warp ? st.warp(prog) : st.win[0];
         sampleModel(T.modelT);
         let dModel = T.modelT - prevT;
         if (st.key === 'rest' || prog >= 1) dModel = (st.restRate || 0.35) * dt;   // steady state: time passes, state does not
@@ -403,10 +429,10 @@ NF.app = (function () {
       // close-up fades by camera distance: one continuous zoom
       const cam = ctx.camera.position;
       const dMem = cam.distanceTo(POSE.membrane.target), dSyn = cam.distanceTo(POSE.synapse.target);
-      const mFade = app.mode === 'tour' || app.explore.usesMembrane ? smooth(4.2 * POSE.membrane.dist, 1.5 * POSE.membrane.dist, dMem) : 0;
+      const mFade = app.mode === 'tour' || app.explore.usesMembrane ? smooth(6 * POSE.membrane.dist, 1.8 * POSE.membrane.dist, dMem) : 0;
       const sFade = app.mode === 'tour' ? smooth(4.2 * POSE.synapse.dist, 1.5 * POSE.synapse.dist, dSyn) : 0;
       membrane.fade = mFade; ions.fade = mFade; synapse.fade = sFade;
-      if (app.mode === 'tour' || app.explore.usesNeuron) neuron.fade = 1 - Math.max(smooth(6.5 * POSE.membrane.dist, 2.6 * POSE.membrane.dist, dMem), smooth(6.5 * POSE.synapse.dist, 2.6 * POSE.synapse.dist, dSyn));
+      if (app.mode === 'tour' || app.explore.usesNeuron) neuron.fade = 1 - Math.max(smooth(16 * POSE.membrane.dist, 3.2 * POSE.membrane.dist, dMem), smooth(9 * POSE.synapse.dist, 2.6 * POSE.synapse.dist, dSyn));
       else neuron.fade = 0;
       if (app.mode === 'tour' && mFade > 0.01) updatePump(dt);
       membrane.update(dtw * (app.playing ? app.speed : 0), app.mode === 'tour' ? MS : app.explore.MS || MS, memGoal, NF.settings.reduceMotion);

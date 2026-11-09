@@ -86,7 +86,7 @@ NF.ions = (function () {
         // drifts back in on its home side
         if (mode[i] === 2) {
           age[i] += dt;
-          if (age[i] > 1.4) alpha[i] = Math.max(0, alpha[i] - dt / 1.1);
+          if (age[i] > 0.9) alpha[i] = Math.max(0, alpha[i] - dt / 0.9);
           if (alpha[i] <= 0) { side[i] = list[i].home; randomPlace(i, side[i], true); mode[i] = 4; age[i] = 0; }
         } else if (mode[i] === 4) {           // fading back in
           alpha[i] = Math.min(1, alpha[i] + dt / 1.4);
@@ -99,7 +99,7 @@ NF.ions = (function () {
         m4.makeTranslation(pos[o], pos[o + 1], pos[o + 2]);
         mesh.setMatrixAt(i, m4);
         const t = typeNames[typeIdx[i]];
-        tmpC.copy(baseCol[typeIdx[i]]).multiplyScalar(alpha[i] * api.fade * (0.07 + 0.83 * api.typeDimCur[t]) * (mode[i] === 1 ? 1.3 : 1));
+        tmpC.copy(baseCol[typeIdx[i]]).multiplyScalar(alpha[i] * api.fade * (0.06 + 0.68 * api.typeDimCur[t]) * (mode[i] === 1 ? 1.3 : 1));
         mesh.setColorAt(i, tmpC);
       }
       mesh.instanceMatrix.needsUpdate = true;

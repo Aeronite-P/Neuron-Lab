@@ -135,7 +135,7 @@ NF.TEXT = {
       label: 'Travel',
       title: 'Jumping down the axon',
       body: `<p>The spike now travels down the axon (the long output cable). Most of it is wrapped in myelin (a fatty sleeve made by helper cells), with small gaps called nodes.</p>
-             <p>Under the myelin, the charge spreads ahead almost instantly. The spike is rebuilt only at each node, so it seems to jump from node to node, always the same size.</p>`,
+             <p>The wrapped stretches need very little charge, so they charge up almost instantly. The spike only has to be rebuilt at each node, so it seems to jump from node to node, always the same size.</p>`,
       math: {
         title: 'Saltatory conduction',
         sections: [
