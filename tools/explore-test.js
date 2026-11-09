@@ -19,7 +19,7 @@ const out = process.argv[2] || path.join(__dirname, '..', 'screenshots', 'wip', 
     ['refract', [['click', 'Short'], ['click', 'Push twice'], ['ff', 4], ['shot', 'a'], ['ff', 25], ['shot', 'b'], ['click', 'Medium'], ['click', 'Stronger'], ['click', 'Push twice'], ['ff', 30], ['shot', 'c'], ['click', 'Long'], ['click', 'Same'], ['click', 'Push twice'], ['ff', 30], ['shot', 'd']]],
     ['rate', [['ff', 10], ['shot', 'a'], ['slider', 0.95], ['ff', 12], ['shot', 'b']]],
     ['drugs', [['click', 'TTX'], ['click', 'Push once'], ['ff', 14], ['shot', 'ttx'], ['click', 'TEA'], ['click', 'Push once'], ['ff', 16], ['shot', 'tea'], ['click', 'Lidocaine'], ['click', '6 fast pushes'], ['ff', 45], ['shot', 'lidofast'], ['click', 'Lidocaine'], ['click', '6 slow pushes'], ['ff', 90], ['shot', 'lidoslow']]],
-    ['ms', [['click', 'Send a signal'], ['ff', 10], ['shot', 'moderate37'], ['slider', 38.5], ['ff', 1], ['click', 'Send a signal'], ['ff', 10], ['shot', 'moderate38.5'], ['clickNth', 'On', 0], ['ff', 1], ['click', 'Send a signal'], ['ff', 10], ['shot', '4ap']]],
+    ['ms', [['click', 'Send a signal'], ['ff', 10], ['shot', 'moderate37'], ['slider', 38.5], ['wait', 500], ['click', 'Send a signal'], ['ff', 10], ['shot', 'moderate38.5'], ['clickExact', 'On'], ['wait', 300], ['click', 'Send a signal'], ['ff', 10], ['shot', '4ap']]],
     ['dendrite', [['click', 'One input'], ['ff', 13], ['shot', 'one'], ['click', 'Two inputs, together'], ['ff', 3], ['shot', 'together_mid'], ['ff', 10], ['shot', 'together'], ['click', 'Two inputs, far apart'], ['ff', 13], ['shot', 'apart'], ['click', 'Two together + inhibition'], ['ff', 13], ['shot', 'inhib'], ['click', 'Inhibition alone'], ['ff', 13], ['shot', 'inhibOnly']]],
     ['kplus', [['click', 'Push'], ['ff', 12], ['shot', 'normal'], ['click', '1.5×'], ['ff', 15], ['shot', '1.5'], ['click', '3×'], ['ff', 4], ['click', 'Push'], ['ff', 12], ['shot', '3x']]],
     ['energy', [['click', 'Send one spike down each'], ['ff', 15], ['shot', 'done']]],
@@ -32,6 +32,8 @@ const out = process.argv[2] || path.join(__dirname, '..', 'screenshots', 'wip', 
       if (op === 'ff') await page.evaluate((s) => NF.appInstance.fastForward(s), arg);
       else if (op === 'fire') await page.evaluate(() => NF.appInstance.explore.fire());
       else if (op === 'click') await page.locator('#scenarioControls button', { hasText: arg }).first().click();
+      else if (op === 'wait') await page.waitForTimeout(arg);
+      else if (op === 'clickExact') await page.locator('#scenarioControls button', { hasText: new RegExp('^' + arg + '$') }).first().click();
       else if (op === 'clickNth') await page.locator('#scenarioControls button', { hasText: arg }).nth(n || 0).click();
       else if (op === 'slider') await page.evaluate((v) => { const s = document.querySelector('#scenarioControls input[type=range]'); s.value = v; s.dispatchEvent(new Event('input')); }, arg);
       else if (op === 'shot') {

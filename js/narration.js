@@ -58,7 +58,8 @@ NF.TEXT = {
           { h: 'In this run', p: 'The net ionic current I<sub>Na</sub> + I<sub>K</sub> + I<sub>L</sub> turns inward at about −57 mV. After recent firing (some Na⁺ channels still inactivated) it would be higher.' },
           { h: 'Positive feedback', p: 'Depolarization → more Na⁺ channels open → more Na⁺ enters → more depolarization.' },
           { h: 'Why the AIS', p: 'Na⁺ channel density in the axon initial segment is roughly 30–50× that of the soma, so the spike starts there, not in the cell body.' }
-        ]
+        ],
+        note: 'Each drawn channel flickers open at random. Near threshold the model’s open fraction (m³) is only about 0.5%, so on screen small probabilities are lifted (square root) to make the first openings visible.'
       }
     },
     {
@@ -126,7 +127,7 @@ NF.TEXT = {
         sections: [
           { h: 'Absolute refractory period', p: 'About 1 ms at 37 °C. h is near zero, so no stimulus of any strength can produce a spike.' },
           { h: 'Relative refractory period', p: 'Several ms. h is partly recovered and n is still raised, so a spike needs a stronger push and is slightly smaller.' },
-          { h: 'Recovery time', p: 'In this run h returns to 90% of its resting value about 10 ms after the stimulus (τ<sub>h</sub> at rest ≈ 5–8 ms at 6.3 °C; about 30× faster at body temperature).' },
+          { h: 'Recovery time', p: 'In this run h returns to 90% of its resting value about 12 ms after the input began (τ<sub>h</sub> at rest ≈ 5–8 ms at 6.3 °C; about 30× faster at body temperature).' },
           { h: 'One-way travel', p: 'The membrane just behind the spike is refractory, so the spreading current can excite only the patch ahead.' }
         ]
       }

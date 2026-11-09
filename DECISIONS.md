@@ -24,3 +24,6 @@ These are choices made overnight without the user, each with a one-line reason.
 - **Adding up inputs:** a 24-compartment passive dendrite, an HH soma and an AIS. One burst is 6 nS AMPA-like; inhibition is 40 nS GABA_A-like with E = rest, so it shunts.
 - **Random channels:** the Markov model with 30,000 Na⁺ and 9,000 K⁺ channels (few: 3,000 and 900). A 7 µA/cm² 1 ms push fires about half the time. With few channels the noise from single channels is big enough to fire spontaneously (real, Chow & White 1996).
 - **Drug markers are drawn in the structure color** (solid caps on pore mouths), so no new color is needed.
+- **Bloom is selective by brightness:** a luminance threshold of 0.36, strength 0.5 and radius 0.22. Only neon edges, ions and signal glows clear the threshold; dark fills never do. It costs one pass instead of a layer-masked second render, and gives the same restrained result.
+- **Ion counts on screen are symbolic,** and the Math panel says so. Outside: 26 Na⁺ and 4 K⁺. Inside: 24 K⁺ and 4 Na⁺. That is enough to read the gradient without a swarm.
+- **Explore panel text uses only plain words** ("about 10 times later", "two of six fired"). Values in mV, ms and m/s live in the Math panel.

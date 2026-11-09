@@ -153,7 +153,7 @@ NF.explore = (function () {
     // Steps a single compartment in model time. Playback speed adapts: slow
     // while things change fast (spikes), faster through quiet stretches.
     function LiveCell() {
-      const L = { c: null, t: 0, pulses: [], bias: 0, spikes: [], up: false, peak: -100, dvdt: 0, quiet: 14, slow: 0.9, onSpike: null, stoch: null };
+      const L = { c: null, t: 0, pulses: [], bias: 0, spikes: [], up: false, peak: -100, dvdt: 0, quiet: 14, slow: 1.3, onSpike: null, stoch: null };
       L.reset = function (params, setup) {
         L.c = M.single(params); if (setup) setup(L.c);
         L.t = 0; L.pulses = []; L.spikes = []; L.up = false; L.peak = -100; L.dvdt = 0;
@@ -438,7 +438,7 @@ NF.explore = (function () {
         if (done) {
           const slow = !isNaN(b.arrive) ? b.arrive / b.arriveHealthy : 0;
           const msg = isNaN(b.arrive) ? '<b>Blocked.</b> The signal died at the damaged stretch: the next node never reached threshold.' :
-            (b.damage === 'none' ? '<b>Arrived</b> at full speed.' : slow > 1.25 ? `<b>Arrived, but slower</b> (${fmtX(slow)} slower over this stretch).` : '<b>Arrived</b>, only slightly late.');
+            (b.damage === 'none' ? '<b>Arrived</b> at full speed.' : slow > 1.25 ? `<b>Arrived, but late</b>: ${fmtX(slow)} later than a healthy fiber.` : '<b>Arrived</b>, only slightly late.');
           if (this.out.innerHTML !== msg) this.out.innerHTML = msg;
         }
       },
