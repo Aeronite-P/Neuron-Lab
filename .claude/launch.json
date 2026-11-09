@@ -1,0 +1,2 @@
+{ "version": "0.0.1", "configurations": [ { "name": "neuron-firing", "runtimeExecutable": "python3",
+  "runtimeArgs": ["-m", "http.server", "8771", "--directory", "/Users/aeronite/Personal Projects/neuron-firing"], "port": 8771 } ] }

@@ -1,0 +1,235 @@
+/* =============================================================================
+   IONS: random thermal motion, channel crossings, ion tags
+   -----------------------------------------------------------------------------
+   Science rules enforced here:
+   - Ions never "know where to go". Every ion does a random walk (a smoothed
+     Brownian motion). Net flow through a channel emerges only from random
+     moves with a slight bias in the pore, and from how often an ion happens
+     to wander near an open pore mouth.
+   - Concentrations barely change. An ion that crosses joins the other side
+     as a visitor, wanders away, and leaves the view (it joins the huge bulk
+     solution), while an ion of the same kind drifts back into view on its
+     home side. So each side's density stays the same: what changes is
+     voltage and channel state, not the gradient.
+   ========================================================================== */
+window.NF = window.NF || {};
+NF.ions = (function () {
+  const TYPES = {
+    na: { color: '#ffb44a', label: 'Sodium (Na⁺)' },
+    k: { color: '#38e1ff', label: 'Potassium (K⁺)' },
+    ca: { color: '#8df5b4', label: 'Calcium (Ca²⁺)' }
+  };
+  function gauss() { let u = 0; while (u === 0) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()); }
+
+  function create(ctx, parent, cfg) {
+    const B = cfg.bounds;
+    const list = [];
+    for (const p of cfg.pops) for (let i = 0; i < p.n; i++) list.push({ type: p.type, home: p.side });
+    const N = list.length;
+    const pos = new Float32Array(N * 3), vel = new Float32Array(N * 3);
+    const side = new Int8Array(N), mode = new Uint8Array(N), alpha = new Float32Array(N), age = new Float32Array(N);
+    const typeIdx = new Uint8Array(N);
+    const typeNames = Object.keys(TYPES);
+    const transit = new Array(N).fill(null);
+    const rad = cfg.radius || 0.14;
+    const geo = new THREE.IcosahedronGeometry(rad, 2);
+    const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+    const mesh = new THREE.InstancedMesh(geo, mat, N);
+    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    mesh.frustumCulled = false;
+    parent.add(mesh);
+    const baseCol = typeNames.map(t => new THREE.Color(TYPES[t].color));
+    const tmpC = new THREE.Color(), m4 = new THREE.Matrix4();
+    const yRange = (s) => s > 0 ? B.out : B.in;
+    function randomPlace(i, s, edge) {
+      const yr = yRange(s);
+      pos[i * 3] = B.x[0] + Math.random() * (B.x[1] - B.x[0]);
+      pos[i * 3 + 2] = B.z[0] + Math.random() * (B.z[1] - B.z[0]);
+      // "edge" = enter from the far side of the bulk (away from the membrane)
+      const far = s > 0 ? yr[1] : yr[0], near = s > 0 ? yr[0] : yr[1];
+      pos[i * 3 + 1] = edge ? far - (far - near) * 0.25 * Math.random() * Math.sign(far - near) * Math.sign(far - near) : yr[0] + Math.random() * (yr[1] - yr[0]);
+      if (edge) pos[i * 3 + 1] = s > 0 ? yr[1] - Math.random() * 0.8 : yr[0] + Math.random() * 0.8;
+      vel[i * 3] = vel[i * 3 + 1] = vel[i * 3 + 2] = 0;
+    }
+    for (let i = 0; i < N; i++) {
+      typeIdx[i] = typeNames.indexOf(list[i].type);
+      side[i] = list[i].home; mode[i] = 0; alpha[i] = 1;
+      randomPlace(i, side[i], false);
+    }
+    const api = { mesh, N, pos, side, mode, list, fade: 1, typeDim: { na: 1, k: 1, ca: 1 }, typeDimCur: { na: 1, k: 1, ca: 1 }, tags: [], labelsOn: true, lastTag: -10, time: 0 };
+    const TAU = 0.35, SIG = cfg.sigma || 1.1;   // velocity relaxation time, noise strength
+
+    // --- per-frame update -------------------------------------------------------------
+    api.update = function (dt, rm) {
+      api.time += dt;
+      const sig = SIG * (rm ? 0.45 : 1);
+      const kd = Math.min(1, dt * 2.5);
+      for (const t in api.typeDim) api.typeDimCur[t] += (api.typeDim[t] - api.typeDimCur[t]) * kd;
+      const decay = Math.exp(-dt / TAU), noise = sig * Math.sqrt(dt) / TAU * 0.6;
+      for (let i = 0; i < N; i++) {
+        const o = i * 3;
+        if (mode[i] === 1) { stepTransit(i, dt, rm); continue; }
+        if (mode[i] === 3) { // held by the pump: small jitter around the binding site
+          const h = transit[i];
+          pos[o] += (h.x - pos[o]) * Math.min(1, dt * 3) + gauss() * 0.01;
+          pos[o + 1] += (h.y - pos[o + 1]) * Math.min(1, dt * 3) + gauss() * 0.01;
+          pos[o + 2] += (h.z - pos[o + 2]) * Math.min(1, dt * 3) + gauss() * 0.01;
+          continue;
+        }
+        // smoothed Brownian motion (Ornstein–Uhlenbeck velocity)
+        for (let a = 0; a < 3; a++) { vel[o + a] = vel[o + a] * decay + noise * gauss(); pos[o + a] += vel[o + a] * dt; }
+        // reflect at the walls of this side's box
+        reflect(o, 0, B.x); reflect(o, 2, B.z);
+        reflect(o, 1, yRange(side[i]));
+        if (cfg.avoid) cfg.avoid(pos, o, side[i]);
+        // visitors wander for a while, then leave the view; then the slot
+        // drifts back in on its home side
+        if (mode[i] === 2) {
+          age[i] += dt;
+          if (age[i] > 1.4) alpha[i] = Math.max(0, alpha[i] - dt / 1.1);
+          if (alpha[i] <= 0) { side[i] = list[i].home; randomPlace(i, side[i], true); mode[i] = 4; age[i] = 0; }
+        } else if (mode[i] === 4) {           // fading back in
+          alpha[i] = Math.min(1, alpha[i] + dt / 1.4);
+          if (alpha[i] >= 1) mode[i] = 0;
+        }
+      }
+      // write instances
+      for (let i = 0; i < N; i++) {
+        const o = i * 3;
+        m4.makeTranslation(pos[o], pos[o + 1], pos[o + 2]);
+        mesh.setMatrixAt(i, m4);
+        const t = typeNames[typeIdx[i]];
+        tmpC.copy(baseCol[typeIdx[i]]).multiplyScalar(alpha[i] * api.fade * (0.12 + 0.78 * api.typeDimCur[t]) * (mode[i] === 1 ? 1.3 : 1));
+        mesh.setColorAt(i, tmpC);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      mesh.visible = api.fade > 0.003;
+      updateTags(dt);
+    };
+    function reflect(o, a, r) {
+      if (pos[o + a] < r[0]) { pos[o + a] = 2 * r[0] - pos[o + a]; vel[o + a] = Math.abs(vel[o + a]); }
+      if (pos[o + a] > r[1]) { pos[o + a] = 2 * r[1] - pos[o + a]; vel[o + a] = -Math.abs(vel[o + a]); }
+    }
+
+    // --- finding and moving ions -------------------------------------------------------
+    // nearest free ion of a type on a side, within radius of point p
+    api.findNear = function (type, s, p, radius) {
+      const ti = typeNames.indexOf(type);
+      let best = -1, bd = radius * radius;
+      for (let i = 0; i < N; i++) {
+        if (typeIdx[i] !== ti || side[i] !== s || (mode[i] !== 0 && mode[i] !== 2) || alpha[i] < 0.9) continue;
+        const dx = pos[i * 3] - p.x, dy = pos[i * 3 + 1] - p.y, dz = pos[i * 3 + 2] - p.z;
+        const d = dx * dx + dy * dy + dz * dz;
+        if (d < bd) { bd = d; best = i; }
+      }
+      return best;
+    };
+    // Move an ion through a pore. path = [entry mouth, pore centre, exit mouth].
+    // The motion is a 1D random walk along the pore with a slight bias, so it
+    // can hesitate and even step back, like a real ion.
+    api.startTransit = function (i, path, toSide, opts) {
+      opts = opts || {};
+      mode[i] = 1;
+      transit[i] = { path, s: 0, toSide, bias: opts.bias || 0.55, onDone: opts.onDone, start: new THREE.Vector3(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]), approach: 0 };
+      return i;
+    };
+    const tv = new THREE.Vector3();
+    function stepTransit(i, dt, rm) {
+      const tr = transit[i], o = i * 3;
+      // first drift the last short way into the mouth (it was already close)
+      if (tr.approach < 1) {
+        tr.approach = Math.min(1, tr.approach + dt * 1.6);
+        tv.copy(tr.start).lerp(tr.path[0], tr.approach);
+        pos[o] = tv.x + gauss() * 0.02; pos[o + 1] = tv.y + gauss() * 0.02; pos[o + 2] = tv.z + gauss() * 0.02;
+        return;
+      }
+      tr.s += tr.bias * dt + 0.55 * Math.sqrt(dt) * gauss() * (rm ? 0.5 : 1);
+      if (tr.s < 0) tr.s = -tr.s * 0.5;
+      const s = Math.min(1, tr.s);
+      const seg = s < 0.5 ? 0 : 1, u = s < 0.5 ? s * 2 : (s - 0.5) * 2;
+      tv.copy(tr.path[seg]).lerp(tr.path[seg + 1], u);
+      pos[o] = tv.x + gauss() * 0.015; pos[o + 1] = tv.y; pos[o + 2] = tv.z + gauss() * 0.015;
+      if (tr.s >= 1) {
+        transit[i] = null;
+        if (tr.onDone) tr.onDone(i);
+        if (mode[i] === 1) api.becomeVisitor(i, tr.toSide);
+      }
+    }
+    api.becomeVisitor = function (i, s) {
+      side[i] = s; mode[i] = s === list[i].home ? 0 : 2; age[i] = 0;
+      // a small push away from the membrane, then pure random motion
+      vel[i * 3 + 1] = 0.6 * s;
+    };
+    api.hold = function (i, p) { mode[i] = 3; transit[i] = p.clone(); };
+    api.setHoldPoint = function (i, p) { if (mode[i] === 3) transit[i] = p.clone(); };
+    api.release = function (i, s) { transit[i] = null; api.becomeVisitor(i, s); };
+    api.position = function (i, out) { return (out || new THREE.Vector3()).set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]); };
+    api.typeOf = (i) => typeNames[typeIdx[i]];
+    api.inTransit = function () { let k = 0; for (let i = 0; i < N; i++) if (mode[i] === 1) k++; return k; };
+    // snap everything back to calm home positions (used when jumping between stages)
+    api.resetAll = function () {
+      for (let i = 0; i < N; i++) { transit[i] = null; side[i] = list[i].home; mode[i] = 0; alpha[i] = 1; age[i] = 0; randomPlace(i, side[i], false); }
+      for (const t of api.tags) t.dead = true;
+    };
+
+    // --- ion tags --------------------------------------------------------------------
+    // At most 2 at once, a few seconds apart, only on ions crossing a channel.
+    // A thin leader line connects the ion to a compact label in its color.
+    api.tag = function (i) {
+      if (!api.labelsOn || api.fade < 0.6) return false;
+      const live = api.tags.filter(t => !t.dead);
+      if (live.length >= 2 || api.time - api.lastTag < 2.6) return false;
+      const p = api.position(i).applyMatrix4(parent.matrixWorld);
+      const scr = toScreen(p);
+      if (!scr) return false;
+      // keep clear of the UI panels
+      const rects = cfg.panelRects ? cfg.panelRects() : [];
+      for (const r of rects) if (scr.x > r.left - 200 && scr.x < r.right + 40 && scr.y > r.top - 60 && scr.y < r.bottom + 60) return false;
+      // pick the label direction away from the other live tag
+      let dirX = scr.x > window.innerWidth * 0.55 ? -1 : 1;
+      for (const t of live) {
+        if (Math.hypot(t.scr.x - scr.x, t.scr.y - scr.y) < 220) return false;
+        if (Math.abs(t.scr.y - scr.y) < 60) dirX = t.dirX * -1;
+      }
+      const t = makeTag(i, dirX);
+      t.scr = scr;
+      api.tags.push(t); api.lastTag = api.time;
+      return true;
+    };
+    function makeTag(i, dirX) {
+      const ty = TYPES[api.typeOf(i)];
+      const el = document.createElement('div');
+      el.className = 'iontag'; el.style.color = ty.color; el.style.opacity = '0';
+      const dx = 54 * dirX, dy = -46;
+      el.innerHTML = `<svg width="1" height="1"><line x1="0" y1="0" x2="${dx}" y2="${dy}" stroke="${ty.color}" stroke-width="1" stroke-opacity="0.85"/><circle cx="0" cy="0" r="2" fill="none" stroke="${ty.color}" stroke-opacity="0.9"/></svg><span class="lbl">${ty.label}</span>`;
+      const lbl = el.querySelector('.lbl');
+      lbl.style.top = (dy - 11) + 'px';
+      if (dirX > 0) lbl.style.left = (dx + 4) + 'px'; else lbl.style.right = (-dx + 4) + 'px';
+      const obj = new NF.addons.CSS2DObject(el);
+      obj.center.set(0, 0);
+      parent.add(obj);
+      requestAnimationFrame(() => { el.style.opacity = '1'; });
+      return { i, el, obj, t: 0, dirX, dead: false };
+    }
+    function updateTags(dt) {
+      for (const t of api.tags) {
+        t.t += dt;
+        t.obj.position.set(pos[t.i * 3], pos[t.i * 3 + 1], pos[t.i * 3 + 2]);
+        const p = t.obj.getWorldPosition(new THREE.Vector3()); const s = toScreen(p); if (s) t.scr = s;
+        if ((t.t > 2.0 || !api.labelsOn || api.fade < 0.5) && !t.fading) { t.fading = true; t.el.style.opacity = '0'; t.fadeAt = t.t; }
+        if (t.fading && t.t - t.fadeAt > 0.6) t.dead = true;
+      }
+      for (const t of api.tags) if (t.dead && t.obj.parent) { t.obj.parent.remove(t.obj); t.el.remove(); }
+      api.tags = api.tags.filter(t => t.obj.parent);
+    }
+    function toScreen(p) {
+      const v = p.clone().project(ctx.camera);
+      if (v.z > 1 || v.z < -1) return null;
+      return { x: (v.x + 1) / 2 * window.innerWidth, y: (1 - v.y) / 2 * window.innerHeight };
+    }
+    api.clearTags = function () { for (const t of api.tags) { t.dead = true; if (t.obj.parent) t.obj.parent.remove(t.obj); t.el.remove(); } api.tags = []; };
+    return api;
+  }
+  return { create, TYPES };
+})();

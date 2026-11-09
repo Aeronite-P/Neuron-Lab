@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuron Firing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =============================================================================
+   DESIGN TOKENS. One meaning per color, shared by the scene and the UI.
+   ========================================================================== */
+:root {
+  --bg: #05060a;
+  --panel: rgba(9, 10, 16, 0.86);
+  --panel-solid: #090a10;
+  --line: #1d1f2c;
+  --line-strong: #2b2e40;
+  --text: #e9e8f2;
+  --text-2: #a3a2b8;
+  --text-3: #6f6e85;
+  --na: #ffb44a;      /* sodium Na+  */
+  --k: #38e1ff;       /* potassium K+ */
+  --struct: #b9b2ff;  /* cell structure */
+  --signal: #ffffff;  /* voltage / signal */
+  --ca: #8df5b4;      /* calcium Ca2+ (synapse + Explore only) */
+  --focus: #b9b2ff;
+  --u: 8px;           /* spacing grid */
+  --r: 6px;
+  --bar-h: 56px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden; }
+body { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5;
+       -webkit-font-smoothing: antialiased; font-feature-settings: "tnum" 1, "cv11" 1; }
+button { font: inherit; color: inherit; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#labels { position: fixed; inset: 0; pointer-events: none; }
+
+/* -- shared panel look ----------------------------------------------------- */
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); }
+.btn { height: 32px; padding: 0 12px; border-radius: var(--r); border: 1px solid transparent; background: transparent;
+       color: var(--text-2); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+       transition: color .15s, border-color .15s, background-color .15s; }
+.btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+.btn.outline { border-color: var(--line-strong); }
+.btn.on { color: var(--text); border-color: var(--line-strong); background: rgba(185,178,255,0.08); }
+.btn.icon { width: 32px; padding: 0; justify-content: center; }
+.btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.btn.primary { color: var(--text); border-color: var(--line-strong); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sep { width: 1px; height: 24px; background: var(--line); margin: 0 4px; }
+.kbd { display: inline-block; min-width: 24px; height: 24px; padding: 0 6px; border: 1px solid var(--line-strong); border-radius: 4px;
+       font-size: 12px; line-height: 22px; text-align: center; color: var(--text); }
+
+/* -- top bar ----------------------------------------------------------------- */
+#topbar { position: fixed; top: 0; left: 0; right: 0; height: var(--bar-h); display: flex; align-items: center;
+          padding: 0 16px; gap: 16px; border-bottom: 1px solid var(--line); background: rgba(5,6,10,0.72); z-index: 20; }
+#brand { font-weight: 500; font-size: 13px; color: var(--text); white-space: nowrap; letter-spacing: 0.01em; }
+#brand span { color: var(--text-3); font-weight: 400; margin-left: 8px; }
+#steps { flex: 1; display: flex; justify-content: center; gap: 4px; min-width: 0; }
+.step { height: 32px; padding: 0 10px; border: 1px solid transparent; border-radius: var(--r); background: none; cursor: pointer;
+        color: var(--text-3); font-size: 12px; display: flex; align-items: center; gap: 6px; white-space: nowrap; transition: color .2s, border-color .2s; }
+.step .num { font-size: 11px; color: var(--text-3); opacity: 0.8; }
+.step.past { color: #575668; }
+.step.past .num { opacity: 0.6; }
+.step:hover { color: var(--text); }
+.step.current { color: var(--text); border-color: var(--line-strong); background: rgba(185,178,255,0.07); }
+.step.current .num { color: var(--struct); opacity: 1; }
+#scenarioTitle { display: none; flex: 1; justify-content: center; align-items: center; gap: 12px; font-size: 13px; color: var(--text); }
+#scenarioTitle .tag { color: var(--text-3); font-size: 12px; }
+body.explore #steps { display: none; }
+body.explore #scenarioTitle { display: flex; }
+#topright { display: flex; align-items: center; gap: 4px; }
+
+/* -- narration panel (left) ---------------------------------------------------- */
+#narr { position: fixed; top: calc(var(--bar-h) + 16px); left: 16px; width: 344px; max-height: calc(100% - var(--bar-h) - 104px);
+        padding: 24px; z-index: 10; display: flex; flex-direction: column; gap: 16px; overflow: auto; transition: opacity .3s, transform .3s; }
+#narr.collapsed { opacity: 0; pointer-events: none; transform: translateX(-8px); }
+#narrEyebrow { font-size: 12px; color: var(--text-3); display: flex; justify-content: space-between; align-items: center; }
+#narrTitle { font-size: 22px; line-height: 1.25; font-weight: 500; margin: 0; letter-spacing: -0.01em; }
+#narrBody { font-size: 15px; line-height: 1.65; color: var(--text-2); margin: 0; }
+#narrBody p { margin: 0 0 12px; } #narrBody p:last-child { margin: 0; }
+#narrBody b { color: var(--text); font-weight: 500; }
+.fade-swap { transition: opacity .35s ease; }
+.fade-swap.out { opacity: 0; }
+.na { color: var(--na); } .k { color: var(--k); } .ca { color: var(--ca); } .st { color: var(--struct); } .sig { color: var(--signal); }
+#narrCollapse { margin: -8px -8px 0 0; }
+#narrTab { position: fixed; top: calc(var(--bar-h) + 16px); left: 16px; width: 32px; height: 120px; display: none; z-index: 10;
+           writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12px; color: var(--text-2); cursor: pointer; padding: 0; }
+#narrTab:hover { color: var(--text); }
+body.narr-collapsed #narrTab { display: block; }
+
+/* inside-charge meter (no numbers: just where the inside sits) */
+#meter { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+#meterLabel { font-size: 12px; color: var(--text-3); display: flex; justify-content: space-between; }
+#meterTrack { position: relative; height: 16px; }
+#meterTrack::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--line-strong); }
+#meterRest { position: absolute; top: 3px; width: 1px; height: 9px; background: var(--text-3); }
+#meterZero { position: absolute; top: 3px; width: 1px; height: 9px; background: var(--line-strong); }
+#meterDot { position: absolute; top: 3px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--signal);
+            box-shadow: 0 0 8px rgba(255,255,255,0.55); }
+#meterEnds { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-3); }
+#holdBar { height: 1px; background: var(--line); position: relative; overflow: hidden; }
+#holdFill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--text-3); }
+#scenarioControls { display: none; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+body.explore #scenarioControls { display: flex; }
+.ctl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ctl-label { font-size: 12px; color: var(--text-3); width: 100%; display: flex; justify-content: space-between; }
+.ctl-label b { color: var(--text-2); font-weight: 500; }
+input[type=range] { width: 100%; accent-color: var(--struct); }
+.readout { font-size: 13px; color: var(--text-2); min-height: 20px; }
+.readout b { color: var(--text); font-weight: 500; }
+#endPrompt { display: none; gap: 8px; }
+#endPrompt.show { display: flex; }
+
+/* -- bottom controls -------------------------------------------------------------- */
+#controls { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 4px;
+            padding: 8px; z-index: 10; }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--r); overflow: hidden; }
+.seg button { height: 30px; padding: 0 10px; border: 0; background: none; color: var(--text-3); cursor: pointer; font-size: 12px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button.on { color: var(--text); background: rgba(185,178,255,0.1); }
+.seg button:hover { color: var(--text); }
+
+/* -- math panel (top right) ---------------------------------------------------------- */
+#math { position: fixed; top: calc(var(--bar-h) + 16px); right: 16px; width: 368px; max-height: calc(100% - var(--bar-h) - 104px);
+        overflow: auto; padding: 20px 24px; z-index: 12; display: none; }
+#math.open { display: block; }
+#math h3 { margin: 0 0 4px; font-size: 12px; font-weight: 500; color: var(--text-3); text-transform: none; }
+#math .m-title { font-size: 15px; color: var(--text); margin: 0 0 16px; font-weight: 500; }
+#math section { padding: 12px 0; border-top: 1px solid var(--line); }
+#math section:first-of-type { border-top: 0; padding-top: 0; }
+#math p { margin: 0; color: var(--text-2); font-size: 13px; line-height: 1.6; }
+#math .eq { display: block; margin: 8px 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; color: var(--text);
+            font-size: 13px; letter-spacing: 0.01em; white-space: nowrap; overflow-x: auto; }
+#math .note { color: var(--text-3); font-size: 12px; margin-top: 12px; }
+
+/* -- menus / overlays ---------------------------------------------------------------- */
+.menu { position: fixed; z-index: 30; display: none; padding: 8px; }
+.menu.open { display: block; }
+#settings { top: calc(var(--bar-h) + 8px); right: 56px; width: 248px; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 8px; font-size: 13px; color: var(--text-2);
+              border-radius: 4px; cursor: pointer; width: 100%; background: none; border: 0; text-align: left; }
+.toggle-row:hover { background: rgba(255,255,255,0.03); color: var(--text); }
+.switch { width: 28px; height: 16px; border-radius: 8px; border: 1px solid var(--line-strong); position: relative; flex: none; }
+.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--text-3); transition: left .2s, background .2s; }
+.toggle-row[aria-checked=true] .switch::after { left: 14px; background: var(--struct); }
+#explore { top: calc(var(--bar-h) + 8px); left: 50%; transform: translateX(-50%); width: 560px; max-height: calc(100% - 120px); overflow: auto; padding: 16px; }
+#explore h2 { font-size: 15px; font-weight: 500; margin: 4px 8px 4px; }
+#explore .sub { font-size: 13px; color: var(--text-3); margin: 0 8px 12px; }
+.scn { display: grid; grid-template-columns: 24px 1fr; gap: 0 12px; width: 100%; text-align: left; padding: 12px 8px; border: 0; border-top: 1px solid var(--line);
+       background: none; cursor: pointer; color: var(--text); border-radius: 0; }
+.scn:hover { background: rgba(255,255,255,0.03); }
+.scn .n { color: var(--text-3); font-size: 12px; padding-top: 1px; }
+.scn .t { font-size: 14px; }
+.scn .d { grid-column: 2; font-size: 12.5px; color: var(--text-3); }
+#help { top: 50%; left: 50%; transform: translate(-50%, -50%); width: 420px; padding: 24px; }
+#help h2 { margin: 0 0 16px; font-size: 15px; font-weight: 500; }
+#help table { width: 100%; border-collapse: collapse; }
+#help td { padding: 6px 0; font-size: 13px; color: var(--text-2); }
+#help td:first-child { width: 120px; }
+#scrim { position: fixed; inset: 0; background: rgba(5,6,10,0.5); z-index: 25; display: none; }
+#scrim.open { display: block; }
+
+/* -- presenter mode ------------------------------------------------------------------- */
+#pTitle, #pStrip { display: none; }
+body.presenter #topbar, body.presenter #narr, body.presenter #narrTab, body.presenter #controls, body.presenter #math { display: none !important; }
+body.presenter #pTitle { display: block; position: fixed; top: 24px; left: 32px; z-index: 10; font-size: 18px; font-weight: 500; color: var(--text); }
+body.presenter #pTitle span { display: block; font-size: 12px; color: var(--text-3); font-weight: 400; margin-bottom: 4px; }
+body.presenter #pStrip { display: flex; position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 10; padding: 4px; gap: 2px; opacity: 0.5; transition: opacity .2s; }
+body.presenter #pStrip:hover, body.presenter #pStrip:focus-within { opacity: 1; }
+
+/* -- ion tags (CSS2D) ------------------------------------------------------------------ */
+.iontag { position: relative; width: 0; height: 0; transition: opacity .5s; }
+.iontag svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.iontag .lbl { position: absolute; white-space: nowrap; font-size: 12px; padding: 2px 8px; border: 1px solid currentColor; border-radius: 4px;
+               background: rgba(5,6,10,0.85); letter-spacing: 0.01em; }
+
+/* -- loading / error -------------------------------------------------------------------- */
+#loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--text-3); font-size: 13px; z-index: 40; background: var(--bg); transition: opacity .6s; }
+#loading.done { opacity: 0; pointer-events: none; }
+
+/* -- small screens ------------------------------------------------------------------------ */
+@media (max-width: 1360px) { .step .lbl { display: none; } .step.current .lbl { display: inline; } #narr { width: 312px; } }
+@media (max-width: 1100px) { #brand span { display: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01s !important; } }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="scene" aria-label="3D view of a neuron"></canvas>
+<div id="labels"></div>
+<div id="loading">Loading the neuron…</div>
+
+<!-- TOP BAR: brand, stage steps, Explore / Math / settings / help -->
+<header id="topbar">
+  <div id="brand">Neuron Firing<span>one action potential, step by step</span></div>
+  <nav id="steps" aria-label="Stages"></nav>
+  <div id="scenarioTitle"><span class="tag">Explore</span><span id="scnName"></span>
+    <button class="btn outline" id="backToTour">Back to the tour</button></div>
+  <div id="topright">
+    <button class="btn outline" id="btnExplore" aria-haspopup="dialog">Explore</button>
+    <button class="btn" id="btnMath" aria-expanded="false" title="Math specifics (M)">Math specifics</button>
+    <button class="btn icon" id="btnSettings" aria-haspopup="menu" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg></button>
+    <button class="btn icon" id="btnHelp" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
+  </div>
+</header>
+
+<!-- LEFT: narration -->
+<aside id="narr" class="panel" aria-live="polite">
+  <div id="narrEyebrow"><span id="narrStep">Stage 1 of 10</span>
+    <button class="btn icon" id="narrCollapse" aria-label="Collapse narration" title="Collapse">
+      <svg viewBox="0 0 16 16"><path d="M10 4 6 8l4 4"/></svg></button></div>
+  <div id="narrText" class="fade-swap">
+    <h1 id="narrTitle"></h1>
+    <div id="narrBody"></div>
+  </div>
+  <div id="scenarioControls"></div>
+  <div id="meter" aria-hidden="true">
+    <div id="meterLabel"><span>Inside of the cell</span><span id="meterWord">at rest</span></div>
+    <div id="meterTrack"><div id="meterZero"></div><div id="meterRest"></div><div id="meterDot"></div></div>
+    <div id="meterEnds"><span>more negative</span><span>more positive</span></div>
+  </div>
+  <div id="endPrompt"><button class="btn outline primary" id="endFire">Fire again</button><button class="btn outline" id="endExplore">Explore</button></div>
+  <div id="holdBar"><div id="holdFill"></div></div>
+</aside>
+<button id="narrTab" class="panel" aria-label="Show narration">Narration</button>
+
+<!-- TOP RIGHT: math specifics (closed by default) -->
+<aside id="math" class="panel" aria-label="Math specifics"></aside>
+
+<!-- BOTTOM: playback -->
+<div id="controls" class="panel" role="toolbar" aria-label="Playback">
+  <button class="btn icon" id="cRestart" aria-label="Restart (R)" title="Restart (R)"><svg viewBox="0 0 16 16"><path d="M3 8a5 5 0 1 0 1.5-3.6"/><path d="M3 2.5v2.6h2.6"/></svg></button>
+  <button class="btn icon" id="cPrev" aria-label="Previous stage (Left arrow)" title="Previous (←)"><svg viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+  <button class="btn icon" id="cPlay" aria-label="Pause (Space)" title="Play / pause (Space)"><svg viewBox="0 0 16 16" id="playIcon"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg></button>
+  <button class="btn icon" id="cNext" aria-label="Next stage (Right arrow)" title="Next (→)"><svg viewBox="0 0 16 16"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></button>
+  <div class="sep"></div>
+  <div class="seg" role="group" aria-label="Speed"><button data-speed="0.25">0.25×</button><button data-speed="0.5">0.5×</button><button data-speed="1" class="on">1×</button></div>
+  <div class="sep"></div>
+  <button class="btn" id="cFire" title="Fire again">Fire again</button>
+  <button class="btn icon" id="cCam" aria-label="Reset camera" title="Reset camera"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5"/><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3"/></svg></button>
+  <button class="btn on" id="cLabels" aria-pressed="true" title="Ion labels (L)">Labels</button>
+</div>
+
+<!-- menus -->
+<div id="scrim"></div>
+<div id="settings" class="menu panel" role="menu" aria-label="Settings">
+  <button class="toggle-row" role="menuitemcheckbox" id="tAuto" aria-checked="true">Auto-advance stages<span class="switch"></span></button>
+  <button class="toggle-row" role="menuitemcheckbox" id="tMotion" aria-checked="false">Reduce motion<span class="switch"></span></button>
+</div>
+<div id="explore" class="menu panel" role="dialog" aria-label="Explore scenarios">
+  <h2>Explore</h2><p class="sub">“What if” experiments using the same neuron and the same model.</p>
+  <div id="scnList"></div>
+</div>
+<div id="help" class="menu panel" role="dialog" aria-label="Keyboard shortcuts">
+  <h2>Keyboard shortcuts</h2>
+  <table>
+    <tr><td><span class="kbd">Space</span></td><td>Play or pause</td></tr>
+    <tr><td><span class="kbd">←</span> <span class="kbd">→</span></td><td>Previous or next stage</td></tr>
+    <tr><td><span class="kbd">R</span></td><td>Restart the tour</td></tr>
+    <tr><td><span class="kbd">L</span></td><td>Ion labels on or off</td></tr>
+    <tr><td><span class="kbd">M</span></td><td>Math specifics</td></tr>
+    <tr><td><span class="kbd">P</span></td><td>Presenter mode</td></tr>
+    <tr><td><span class="kbd">?</span></td><td>This list</td></tr>
+    <tr><td><span class="kbd">Esc</span></td><td>Close menus</td></tr>
+    <tr><td>Drag / scroll</td><td>Orbit and zoom the view</td></tr>
+  </table>
+</div>
+
+<!-- presenter mode -->
+<div id="pTitle"><span id="pStage"></span><div id="pName"></div></div>
+<div id="pStrip" class="panel">
+  <button class="btn icon" id="pPrev" aria-label="Previous stage"><svg viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+  <button class="btn icon" id="pPlay" aria-label="Play or pause"><svg viewBox="0 0 16 16"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg></button>
+  <button class="btn icon" id="pNext" aria-label="Next stage"><svg viewBox="0 0 16 16"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></button>
+  <button class="btn" id="pExit">Exit (P)</button>
+</div>
+
+<!-- Plain scripts: they only define things on window.NF; nothing runs until boot. -->
+<script src="js/model.js"></script>
+<script src="js/narration.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/neuron.js"></script>
+<script src="js/membrane.js"></script>
+<script src="js/ions.js"></script>
+<script src="js/synapse.js"></script>
+<script src="js/tour.js"></script>
+<script src="js/explore.js"></script>
+<script src="js/ui.js"></script>
+
+<!-- Boot: load three.js from the CDN (import map above), then start. -->
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { Line2 } from 'three/addons/lines/Line2.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+window.THREE = THREE;
+NF.addons = { OrbitControls, EffectComposer, RenderPass, UnrealBloomPass, OutputPass, Line2, LineMaterial, LineGeometry, CSS2DRenderer, CSS2DObject };
+try { NF.app.start(); }
+catch (e) { console.error(e); document.getElementById('loading').textContent = 'Something went wrong while starting: ' + e.message; }
+</script>
+</body>
+</html>

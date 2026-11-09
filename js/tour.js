@@ -1,0 +1,423 @@
+/* =============================================================================
+   STAGE CONTROLLER + APP: wires the scene, the model and the UI together
+   -----------------------------------------------------------------------------
+   The guided tour is a list of stages. Each stage says:
+     - which view (camera pose) to show, and whether to dive into a close-up
+     - which window of the background model it plays, and how slowly
+     - what to dim (one focal event per stage)
+   The membrane close-up is driven by a single-compartment Hodgkin–Huxley run
+   (precomputed when the page loads). The travel stage is driven by a
+   myelinated cable run. Nothing on screen moves without a model value behind
+   it, apart from thermal jiggle, which is real too.
+   ========================================================================== */
+window.NF = window.NF || {};
+NF.app = (function () {
+  const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  const smooth = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+  const S_MEM = 0.005, S_SYN = 0.012;       // scale of the close-up groups inside the neuron
+
+  function start() {
+    const ctx = NF.scene.create(document.getElementById('scene'), document.getElementById('labels'));
+    const app = { ctx, speed: 1, playing: true, stage: 0, mode: 'tour' };
+    NF.appInstance = app;
+
+    // ---------------------------------------------------------------- build the world
+    const neuron = NF.neuron.build(ctx);
+    ctx.scene.add(neuron.group);
+    app.neuron = neuron;
+
+    // membrane close-up lives ON the axon initial segment, at a tiny scale, so
+    // the camera can dive into it in one continuous move
+    const memHolder = new THREE.Group();
+    {
+      const X = neuron.anchors.aisAxis.clone(), Y = neuron.anchors.aisUp.clone(), Z = new THREE.Vector3().crossVectors(X, Y).normalize();
+      memHolder.matrix.makeBasis(X, Y, Z); memHolder.matrix.decompose(memHolder.position, memHolder.quaternion, memHolder.scale);
+      memHolder.position.copy(neuron.anchors.patch).addScaledVector(Y, 1.6 * S_MEM);
+      memHolder.scale.setScalar(S_MEM);
+      app.memBasis = { X, Y, Z };
+    }
+    ctx.scene.add(memHolder);
+    const membrane = NF.membrane.build(ctx);
+    memHolder.add(membrane.group);
+    app.membrane = membrane;
+    const ions = NF.ions.create(ctx, membrane.group, {
+      bounds: { x: [-11.4, 11.4], z: [-2.9, 2.9], out: [1.5, 5.6], in: [-5.6, -1.5] },
+      pops: [{ type: 'na', side: 1, n: 34 }, { type: 'na', side: -1, n: 6 }, { type: 'k', side: -1, n: 30 }, { type: 'k', side: 1, n: 4 }],
+      panelRects: () => app.ui ? app.ui.panelRects() : []
+    });
+    app.ions = ions;
+
+    // synapse close-up at the chosen bouton
+    const synHolder = new THREE.Group();
+    {
+      // local frame = world axes (presynaptic side up), see neuron.js
+      const Y = V3(0, 1, 0), X = V3(1, 0, 0), Z = V3(0, 0, 1);
+      synHolder.matrix.makeBasis(X, Y, Z); synHolder.matrix.decompose(synHolder.position, synHolder.quaternion, synHolder.scale);
+      synHolder.position.copy(neuron.anchors.syn);
+      synHolder.scale.setScalar(S_SYN);
+      app.synBasis = { X, Y, Z };
+    }
+    ctx.scene.add(synHolder);
+    const synapse = NF.synapse.build(ctx, app);
+    synHolder.add(synapse.group);
+    app.synapse = synapse;
+
+    // ---------------------------------------------------------------- background model
+    const trace = NF.model.tourTrace({ amp: 8 });
+    app.trace = trace;
+    const ev = trace.events;
+    // myelinated axon run for the travel stage (10 internodes ↔ 11 drawn nodes)
+    const cable = NF.model.myelinated({ nInternodes: 10, T: 18.5 });
+    const crun = NF.model.runCable(cable, { dt: 0.002, tEnd: 1.4, rec: 0.004, injDur: 0.05, injAmp: 0.02, injAt: 0.05 });
+    app.cable = cable; app.crun = crun;
+    // texel → compartment map
+    const nodeU = neuron.nodes.map(n => n.u);
+    const texComp = new Float32Array(neuron.VT);
+    for (let i = 0; i < neuron.VT; i++) {
+      const u = i / (neuron.VT - 1);
+      let c = 0;
+      if (u <= nodeU[0]) c = 0;
+      else if (u >= nodeU[nodeU.length - 1]) c = cable.n - 1;
+      else for (let k = 0; k < nodeU.length - 1; k++) if (u >= nodeU[k] && u <= nodeU[k + 1]) { c = cable.nodeIdx[k] + (u - nodeU[k]) / (nodeU[k + 1] - nodeU[k]) * (cable.nodeIdx[k + 1] - cable.nodeIdx[k]); break; }
+      texComp[i] = c;
+    }
+    const axonVals = new Float32Array(neuron.VT), nodeVals = new Float32Array(neuron.nodes.length);
+    const nodeFired = new Float32Array(neuron.nodes.length);
+    const arrive = crun.tSpike[cable.nodeIdx[cable.nodeIdx.length - 1]];
+    app.cableArrive = arrive;
+
+    // ---------------------------------------------------------------- camera poses
+    const A = neuron.anchors;
+    const memT = memHolder.position.clone().addScaledVector(app.memBasis.Y, -0.15 * S_MEM);
+    const memDir = app.memBasis.Z.clone().addScaledVector(app.memBasis.Y, 0.14).normalize();
+    const synT = synHolder.position.clone().add(V3(0, 1.2 * S_SYN, 0));
+    const synDir = app.synBasis.Z.clone().addScaledVector(app.synBasis.Y, 0.12).normalize();
+    const POSE = {
+      overview: { target: V3(10.8, 0.3, 0), dir: V3(-0.1, 0.18, 1).normalize(), dist: 56, minD: 24, maxD: 70 },
+      dendrites: { target: V3(-0.4, 0.1, 0), dir: V3(0.12, 0.18, 1).normalize(), dist: 21, minD: 9, maxD: 34 },
+      aisNear: { target: A.ais.clone(), dir: V3(0, 0.15, 1).normalize(), dist: 5, minD: 2, maxD: 12 },
+      membrane: { target: memT, dir: memDir, dist: 19.5 * S_MEM, minD: 11 * S_MEM, maxD: 34 * S_MEM },
+      axon: { target: V3(14.2, 0.2, 0), dir: V3(-0.16, 0.3, 1).normalize(), dist: 31, minD: 12, maxD: 48 },
+      terminal: { target: A.synBouton.clone(), dir: V3(0.05, 0.12, 1).normalize(), dist: 5.5, minD: 2, maxD: 12 },
+      synapse: { target: synT, dir: synDir, dist: 30 * S_SYN, minD: 15 * S_SYN, maxD: 42 * S_SYN }
+    };
+    app.POSE = POSE;
+    ctx.rig.set(POSE.overview);
+
+    // ---------------------------------------------------------------- stages
+    // win: model-time window [t0, t1] in ms; dur: seconds to play it at 1×
+    const NEUTRAL_N = { soma: 1, ais: 1, axon: 1, myelin: 1, terminal: 1, partner: 0.6, dendrite: 1, inputs: 1 };
+    const STAGES = [
+      { key: 'rest', view: 'membrane', cam: [['overview', 0, 0.0], ['membrane', 2.4, 4.6]], win: [0, 0], restRate: 0.55, dur: 9,
+        mem: { nav: 0.45, kv: 0.45, kleak: 1, pump: 0.55, bilayer: 1, charge: 1 }, ion: { na: 1, k: 1 }, tagType: 'k' },
+      { key: 'input', view: 'overview', cam: [['dendrites', 0, 3.6]], win: null, dur: 9,
+        nrn: { soma: 1, ais: 0.75, axon: 0.25, myelin: 0.25, terminal: 0.25, partner: 0.15, dendrite: 1, inputs: 1 } },
+      { key: 'threshold', view: 'membrane', cam: [['aisNear', 0, 2.0], ['membrane', 2.0, 3.6]], win: [0.9, ev.threshold + 0.12], dur: 7, animDelay: 5.4,
+        mem: { nav: 1, kv: 0.35, kleak: 0.35, pump: 0.3, bilayer: 0.8, charge: 1 }, ion: { na: 1, k: 0.4 }, tagType: 'na' },
+      { key: 'rising', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.threshold + 0.12, ev.rise20], dur: 6,
+        mem: { nav: 1, kv: 0.3, kleak: 0.3, pump: 0.25, bilayer: 0.8, charge: 1 }, ion: { na: 1, k: 0.35 }, tagType: 'na' },
+      { key: 'peak', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.rise20, ev.fall10], dur: 7,
+        mem: { nav: 1, kv: 0.95, kleak: 0.3, pump: 0.25, bilayer: 0.8, charge: 1 }, ion: { na: 0.7, k: 0.6 }, tagType: null },
+      { key: 'falling', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.fall10, ev.crossRest], dur: 6,
+        mem: { nav: 0.5, kv: 1, kleak: 0.4, pump: 0.25, bilayer: 0.8, charge: 1 }, ion: { na: 0.4, k: 1 }, tagType: 'k' },
+      { key: 'undershoot', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.crossRest, ev.trough + 2.5], dur: 6,
+        mem: { nav: 0.4, kv: 1, kleak: 0.45, pump: 0.25, bilayer: 0.8, charge: 1 }, ion: { na: 0.4, k: 1 }, tagType: 'k' },
+      { key: 'reset', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.trough + 2.5, ev.hRecovered + 1.2], dur: 8,
+        mem: { nav: 1, kv: 0.45, kleak: 0.45, pump: 1, bilayer: 0.8, charge: 1 }, ion: { na: 0.7, k: 0.7 }, tagType: null },
+      { key: 'travel', view: 'axon', cam: [['axon', 0, 4.2]], win: null, dur: 8, animDelay: 3.6,
+        nrn: { soma: 0.45, ais: 0.6, axon: 1, myelin: 1, terminal: 0.75, partner: 0.3, dendrite: 0.3, inputs: 0.2 } },
+      { key: 'synapse', view: 'synapse', cam: [['terminal', 0, 2.6], ['synapse', 2.6, 3.4]], win: null, dur: 11, animDelay: 6.0,
+        nrn: { soma: 0.3, ais: 0.3, axon: 0.5, myelin: 0.5, terminal: 1, partner: 1, dendrite: 0.3, inputs: 0.2 } }
+    ];
+    app.STAGES = STAGES;
+
+    // ---------------------------------------------------------------- tour state
+    const T = { i: 0, t: 0, hold: 0, camQueue: [], modelT: 0, budgetNa: 0, budgetK: 0, budgetKin: 0, inputsFired: 0, pumpT: 0, done: false };
+    app.T = T;
+    function stageText(i) {
+      const s = NF.TEXT.stages[i];
+      if (STAGES[i].key === 'synapse' && synapse.result === 0 && T.i === i && T.t > STAGES[i].animDelay + 3) return s.bodyNone;
+      return s.body;
+    }
+    function enterStage(i, opts) {
+      opts = opts || {};
+      i = Math.max(0, Math.min(STAGES.length - 1, i));
+      const prev = T.i;
+      T.i = i; T.t = 0; T.hold = 0; T.done = false; T.inputsFired = 0; T.noneShown = false;
+      const st = STAGES[i];
+      // camera sequence (skip the "approach" leg if we are already in the close-up)
+      T.camQueue = st.cam.map(c => ({ pose: POSE[c[0]], at: c[1], dur: c[2], done: false }));
+      const inMem = prev >= 2 && prev <= 7 && st.view === 'membrane' && !opts.fromAfar;
+      if (i === 0 && opts.continuing) T.camQueue = [{ pose: POSE.membrane, at: 0, dur: 3, done: false }];
+      if (st.view === 'membrane' && inMem) T.camQueue = [{ pose: POSE.membrane, at: 0, dur: 0.9, done: false }];
+      T.animDelay = (st.animDelay != null && !inMem) ? st.animDelay : 0;
+      if (st.key === 'rest' && i === 0) T.animDelay = 0;
+      // model clock
+      T.modelT = st.win ? st.win[0] : 0;
+      // non-sequential jumps: settle the ions (no half-finished crossings)
+      if (opts.jump) { ions.resetAll(); ions.clearTags(); }
+      if (st.key === 'input') { neuron.clearPulses(); }
+      if (st.key === 'travel') { nodeFired.fill(0); }
+      if (st.key === 'synapse') synapse.reset();
+      app.ui.setStage(i);
+      app.ui.setNarration(NF.TEXT.stages[i].title, stageText(i), opts.instant);
+      app.ui.setMath(NF.TEXT.stages[i].math);
+      app.ui.showEnd(false);
+      app.ui.showMeter(st.view === 'membrane');
+    }
+    app.enterStage = enterStage;
+
+    // model state used by the membrane (sampled from the trace at modelT)
+    const MS = { V: -65, m: 0, h: 0, n: 0, INa: 0, IK: 0, rest: trace.rest };
+    function sampleModel(t) {
+      MS.V = NF.model.sample(trace, 'V', t); MS.m = NF.model.sample(trace, 'm', t); MS.h = NF.model.sample(trace, 'h', t);
+      MS.n = NF.model.sample(trace, 'n', t); MS.INa = NF.model.sample(trace, 'INa', t); MS.IK = NF.model.sample(trace, 'IK', t);
+    }
+    sampleModel(0);
+    app.MS = MS;
+
+    // ---------------------------------------------------------------- crossings (net flux from random events)
+    const RTF = NF.model.rtf(6.3);
+    const K_FLUX = 0.042;   // visual crossings per (µA/cm² · ms): symbolic, each crossing = many ions
+    function pickChannel(types, weightFn) {
+      const cands = membrane.channels.filter(c => types.includes(c.type) && c.conduct > 0.5);
+      if (!cands.length) return null;
+      let tot = 0; for (const c of cands) tot += weightFn(c);
+      let r = Math.random() * tot;
+      for (const c of cands) { r -= weightFn(c); if (r <= 0) return c; }
+      return cands[cands.length - 1];
+    }
+    function tryCross(type, inward, st) {
+      const types = type === 'na' ? ['nav'] : ['kv', 'kleak'];
+      const w = (c) => c.type === 'kleak' ? 0.5 : 1;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const ch = pickChannel(types, w);
+        if (!ch) return false;
+        const srcSide = inward ? 1 : -1;
+        const mouthA = membrane.worldMouth(ch, srcSide), mouthB = membrane.worldMouth(ch, -srcSide);
+        const idx = ions.findNear(type, srcSide, mouthA, 3.4);
+        if (idx < 0) continue;
+        const mid = ch.group.position.clone();
+        ions.startTransit(idx, [mouthA, mid, mouthB], -srcSide, { bias: 0.6 });
+        ch.flow = Math.min(1, ch.flow + 0.8);
+        if (st.tagType === type && NF.settings.labels) ions.tag(idx);
+        return true;
+      }
+      return false;
+    }
+    function updateCrossings(dModel, st) {
+      // inward Na⁺: proportional to the inward Na current
+      T.budgetNa += K_FLUX * Math.max(0, -MS.INa) * dModel;
+      // K⁺: gross outward and inward events (Ussing flux ratio), net = outward current
+      const ratio = Math.exp(-(MS.V - (-77)) / RTF);           // influx / efflux
+      const kNet = K_FLUX * Math.max(0, MS.IK) * dModel;
+      const r = Math.min(0.85, Math.max(0, ratio));
+      T.budgetK += kNet / (1 - r);
+      T.budgetKin += kNet / (1 - r) * r;
+      if (T.budgetNa >= 1) { if (tryCross('na', true, st)) T.budgetNa -= 1; else T.budgetNa = Math.min(T.budgetNa, 2); }
+      if (T.budgetK >= 1) { if (tryCross('k', false, st)) T.budgetK -= 1; else T.budgetK = Math.min(T.budgetK, 2); }
+      if (T.budgetKin >= 1) { if (tryCross('k', true, st)) T.budgetKin -= 1; else T.budgetKin = Math.min(T.budgetKin, 2); }
+      for (const ch of membrane.channels) ch.flow = Math.max(0, ch.flow - 0.9 * (1 / 60));
+    }
+
+    // ---------------------------------------------------------------- the pump (slow, background)
+    const pump = membrane.pump;
+    const PS = { phase: 0, t: 0, bound: [] };
+    function sitePos(k, outward) {   // binding sites in membrane-group coords
+      const sites = [V3(-0.28, 0.3, 0.62), V3(0, 0.42, 0.62), V3(0.28, 0.3, 0.62), V3(-0.16, -0.32, 0.62), V3(0.16, -0.32, 0.62)];
+      return sites[k].clone().add(pump.group.position);
+    }
+    function updatePump(dt) {
+      PS.t += dt;
+      const P = PS;
+      if (P.phase === 0) {          // open to the inside: bind 3 Na⁺ that wander close
+        membrane.setPumpPose(0);
+        if (P.bound.length < 3 && P.t > 1) {
+          const idx = ions.findNear('na', -1, pump.group.position.clone().add(pump.mouthIn), 3.8);
+          if (idx >= 0) { ions.hold(idx, sitePos(P.bound.length).add(V3(0, -1.0, 0))); P.bound.push(idx); }
+        }
+        // bound ions settle into the sites
+        P.bound.forEach((idx, k) => ions.setHoldPoint(idx, sitePos(k).add(V3(0, -0.7 + Math.min(0.7, P.t * 0.2), 0))));
+        if (P.bound.length === 3 && P.t > 4) { P.phase = 1; P.t = 0; pump.highlight = 0.6; }
+      } else if (P.phase === 1) {   // flip (uses one ATP): opens to the outside
+        const e = smooth(0, 2.2, P.t); membrane.setPumpPose(e);
+        P.bound.forEach((idx, k) => ions.setHoldPoint(idx, sitePos(k).add(V3(0, 0.7 * e, 0))));
+        if (P.t > 2.4) { for (const idx of P.bound) ions.release(idx, 1); P.bound = []; P.phase = 2; P.t = 0; }
+      } else if (P.phase === 2) {   // bind 2 K⁺ from outside
+        if (P.bound.length < 2 && P.t > 1.2) {
+          const idx = ions.findNear('k', 1, pump.group.position.clone().add(pump.mouthOut), 4.5);
+          if (idx >= 0) { ions.hold(idx, sitePos(3 + P.bound.length).add(V3(0, 1.0, 0))); P.bound.push(idx); }
+        }
+        P.bound.forEach((idx, k) => ions.setHoldPoint(idx, sitePos(3 + k).add(V3(0, 0.9, 0))));
+        if (P.bound.length === 2 && P.t > 3) { P.phase = 3; P.t = 0; pump.highlight = 0.6; }
+      } else if (P.phase === 3) {   // flip back, release K⁺ inside
+        const e = 1 - smooth(0, 2.2, P.t); membrane.setPumpPose(e);
+        P.bound.forEach((idx, k) => ions.setHoldPoint(idx, sitePos(3 + k).add(V3(0, 0.9 * e - 0.6 * (1 - e), 0))));
+        if (P.t > 2.4) { for (const idx of P.bound) ions.release(idx, -1); P.bound = []; P.phase = 0; P.t = 0; }
+      }
+      pump.highlight = Math.max(0, pump.highlight - dt * 0.5);
+    }
+    function resetPump() { for (const idx of PS.bound) ions.release(idx, ions.list[idx].home); PS.bound = []; PS.phase = 0; PS.t = 0; membrane.setPumpPose(0); }
+    app.resetPump = resetPump;
+
+    // ---------------------------------------------------------------- per-frame tour update
+    function updateTour(dt) {
+      const st = STAGES[T.i];
+      T.t += dt;
+      // camera legs
+      for (const c of T.camQueue) if (!c.done && T.t >= c.at) {
+        c.done = true;
+        const d = NF.settings.reduceMotion ? Math.min(c.dur, 0.8) : c.dur;
+        ctx.rig.flyTo(c.pose, d / app.speed);
+      }
+      const ta = Math.max(0, T.t - T.animDelay);
+      const prog = Math.min(1, ta / st.dur);
+      // membrane model time
+      if (st.win) {
+        const prevT = T.modelT;
+        T.modelT = st.win[0] + (st.win[1] - st.win[0]) * prog;
+        sampleModel(T.modelT);
+        let dModel = T.modelT - prevT;
+        if (st.key === 'rest' || prog >= 1) dModel = (st.restRate || 0.35) * dt;   // steady state: time passes, state does not
+        if (st.key === 'rest') sampleModel(0);
+        if (membrane.fade > 0.6) updateCrossings(dModel, st);
+      } else if (st.key === 'input') {
+        // four inputs arrive close together on different dendrites
+        const times = [0.6, 1.3, 1.7, 2.4].map(x => x + T.animDelay + 2.4);
+        while (T.inputsFired < 4 && T.t > times[T.inputsFired]) { neuron.fireInput(T.inputsFired, 1); T.inputsFired++; }
+        sampleModel(0.9 + Math.min(1, neuron.somaInput * 0.25) * 0.6);
+      }
+      // stage-specific visuals
+      if (st.key === 'travel') {
+        const tc = Math.min(arrive + 0.35, ta / st.dur * (arrive + 0.35));
+        const fi = Math.min(crun.frames.length - 2, Math.round(tc / 0.004));
+        const f = crun.frames[fi], f0 = crun.frames[Math.max(0, fi - 3)];
+        for (let i = 0; i < neuron.VT; i++) {
+          const c = texComp[i], j = Math.floor(c), u = c - j, j1 = Math.min(cable.n - 1, j + 1);
+          const v = f[j] * (1 - u) + f[j1] * u, v0 = f0[j] * (1 - u) + f0[j1] * u;
+          // glow = how fast this spot is depolarizing right now (the front),
+          // plus a faint trail for membrane that is still depolarized (the spike)
+          const rise = Math.sqrt(Math.max(0, (v - v0) / 0.012) / 4000);
+          const b = Math.max(0, (v + 62) / 105);
+          axonVals[i] = Math.min(1.2, rise) + 0.12 * b * b;
+        }
+        for (let k = 0; k < neuron.nodes.length; k++) {
+          // a node ring lights while it is regenerating the spike (fast rise)
+          const j = cable.nodeIdx[k], rate = (f[j] - f0[j]) / 0.012;
+          nodeVals[k] = Math.min(1, Math.sqrt(Math.max(0, rate) / 3000));
+        }
+        neuron.setAxonGlow(axonVals);
+        neuron.setNodeGlow(nodeVals);
+        const arrived = tc >= arrive;
+        termGlow += ((arrived ? 0.9 : 0) - termGlow) * Math.min(1, dt * 3);
+        aisGlow += (0 - aisGlow) * Math.min(1, dt * 1.5);
+      } else if (st.key === 'synapse') {
+        if (ta > 0 && !synapse.started) synapse.start();
+        termGlow += ((ta > 0 && ta < 2.5 ? 0.9 : 0) - termGlow) * Math.min(1, dt * 3);
+        if (synapse.result === 0 && ta > 3 && !T.noneShown) { T.noneShown = true; app.ui.setNarration(NF.TEXT.stages[T.i].title, NF.TEXT.stages[T.i].bodyNone); }
+      } else {
+        axonVals.fill(0); neuron.setAxonGlow(axonVals); neuron.setNodeGlow(nodeVals.fill(0));
+        termGlow += (0 - termGlow) * Math.min(1, dt * 2);
+      }
+      // AIS / soma glow from the membrane voltage (or the summed input)
+      if (st.key === 'input') aisGlow += (Math.min(0.75, neuron.somaInput * 0.25) - aisGlow) * Math.min(1, dt * 2);
+      else if (st.win) aisGlow = Math.max(0, (MS.V + 65) / 105);
+      // hold + auto-advance
+      if (prog >= 1) {
+        if (!T.done) { T.done = true; }
+        const words = (NF.TEXT.stages[T.i].body.replace(/<[^>]+>/g, '').split(/\s+/).length);
+        const holdNeed = Math.max(4, words * 0.24 - st.dur * 0.6);
+        T.hold += dt;
+        app.ui.setHold(NF.settings.autoAdvance ? T.hold / holdNeed : 0);
+        if (T.i === STAGES.length - 1) app.ui.showEnd(true);
+        else if (NF.settings.autoAdvance && T.hold > holdNeed) enterStage(T.i + 1);
+      } else app.ui.setHold(0);
+      // looks
+      const nGoal = st.nrn || NEUTRAL_N;
+      neuron.applyLook(dt, nGoal);
+      for (const m of neuron.parts.ais) m.uniforms.uGlow.value = aisGlow * 0.9;
+      for (const m of neuron.parts.soma) m.uniforms.uGlow.value = (st.key === 'input' ? Math.min(0.7, neuron.somaInput * 0.22) : aisGlow * 0.4);
+      for (const m of neuron.parts.terminal) m.uniforms.uGlow.value = termGlow;
+      if (st.mem) { for (const k in st.mem) memGoal[k] = st.mem[k]; }
+      if (st.ion) { ions.typeDim.na = st.ion.na; ions.typeDim.k = st.ion.k; }
+      app.ui.setMeter(MS.V, trace.rest.V);
+    }
+    let aisGlow = 0, termGlow = 0;
+    const memGoal = { nav: 1, kv: 1, kleak: 1, pump: 1, bilayer: 1, charge: 1 };
+    app.memGoal = memGoal;
+
+    // ---------------------------------------------------------------- UI handlers
+    const ui = NF.ui.init({
+      jump: (i) => { if (app.mode !== 'tour') app.exitScenario(true); enterStage(i, { jump: true, fromAfar: true }); },
+      next: () => { if (app.mode !== 'tour') return; if (T.i < STAGES.length - 1) enterStage(T.i + 1, { jump: !T.done }); },
+      prev: () => { if (app.mode !== 'tour') return; enterStage(T.i - 1, { jump: true, fromAfar: true }); },
+      restart: () => { if (app.mode !== 'tour') app.exitScenario(true); resetPump(); enterStage(0, { jump: true }); ctx.rig.set(POSE.overview); app.setPlaying(true); },
+      togglePlay: () => app.setPlaying(!app.playing),
+      setSpeed: (s) => { app.speed = s; ui.setSpeed(s); },
+      fire: () => { if (app.mode !== 'tour') { app.explore.fire && app.explore.fire(); return; } enterStage(1, { jump: true }); app.setPlaying(true); },
+      resetCamera: () => ctx.rig.reset(1.2),
+      toggleLabels: () => { NF.settings.labels = !NF.settings.labels; NF.ui.store.set('labels', NF.settings.labels); ions.labelsOn = NF.settings.labels; if (!NF.settings.labels) ions.clearTags(); ui.setLabels(NF.settings.labels); },
+      enterScenario: (id) => app.enterScenario(id),
+      exitScenario: () => app.exitScenario(),
+      layoutChanged: () => { },
+      reduceMotionChanged: () => { }
+    });
+    app.ui = ui;
+    ui.setLabels(NF.settings.labels); ions.labelsOn = NF.settings.labels;
+    app.setPlaying = function (p) { app.playing = p; ui.setPlaying(p); };
+
+    // ---------------------------------------------------------------- explore
+    app.explore = NF.explore.create(app);
+    app.enterScenario = function (id) {
+      app.mode = 'explore';
+      app.explore.enter(id);
+    };
+    app.exitScenario = function (silent) {
+      app.explore.exit();
+      app.mode = 'tour';
+      ui.exitExplore();
+      if (!silent) enterStage(T.i, { jump: true, fromAfar: true });
+    };
+
+    // ---------------------------------------------------------------- main loop
+    let last = performance.now();
+    const fps = { frames: 0, t: 0, value: 0 };
+    app.fps = fps;
+    function frame(now) {
+      requestAnimationFrame(frame);
+      let dtw = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
+      if (document.hidden) dtw = 0;
+      tick(dtw);
+      ctx.render();
+      fps.frames++; fps.t += dtw;
+      if (fps.t > 1) { fps.value = fps.frames / fps.t; fps.frames = 0; fps.t = 0; }
+    }
+    // test hook: advance the whole app by `sec` seconds without waiting
+    app.fastForward = function (sec) { const n = Math.round(sec * 60); for (let i = 0; i < n; i++) tick(1 / 60); ctx.render(); };
+    function tick(dtw) {
+      const dt = app.playing ? dtw * app.speed : 0;
+      ctx.rig.viewOffsetGoal = ui.sceneOffset();
+      ctx.rig.update(app.playing ? dtw * app.speed : dtw);
+      if (app.mode === 'tour') updateTour(dt);
+      else app.explore.update(dt, dtw);
+      // close-up fades by camera distance: one continuous zoom
+      const cam = ctx.camera.position;
+      const dMem = cam.distanceTo(POSE.membrane.target), dSyn = cam.distanceTo(POSE.synapse.target);
+      const mFade = app.mode === 'tour' || app.explore.usesMembrane ? smooth(4.2 * POSE.membrane.dist, 1.5 * POSE.membrane.dist, dMem) : 0;
+      const sFade = app.mode === 'tour' ? smooth(4.2 * POSE.synapse.dist, 1.5 * POSE.synapse.dist, dSyn) : 0;
+      membrane.fade = mFade; ions.fade = mFade; synapse.fade = sFade;
+      if (app.mode === 'tour' || app.explore.usesNeuron) neuron.fade = 1 - Math.max(smooth(6.5 * POSE.membrane.dist, 2.6 * POSE.membrane.dist, dMem), smooth(6.5 * POSE.synapse.dist, 2.6 * POSE.synapse.dist, dSyn));
+      else neuron.fade = 0;
+      if (app.mode === 'tour' && mFade > 0.01) updatePump(dt);
+      membrane.update(dtw * (app.playing ? app.speed : 0), app.mode === 'tour' ? MS : app.explore.MS || MS, memGoal, NF.settings.reduceMotion);
+      ions.update(dt, NF.settings.reduceMotion);
+      synapse.update(dt, NF.settings.reduceMotion);
+      neuron.tick(dt);
+    }
+    enterStage(0, { instant: true });
+    ui.doneLoading();
+    requestAnimationFrame(frame);
+    return app;
+  }
+  return { start, S_MEM, S_SYN };
+})();

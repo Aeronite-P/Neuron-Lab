@@ -1,0 +1,223 @@
+/* =============================================================================
+   UI: panels, controls, menus, keyboard shortcuts, presenter mode
+   -----------------------------------------------------------------------------
+   The UI only shows things and forwards clicks. The tour controller (tour.js)
+   decides what happens.
+   ========================================================================== */
+window.NF = window.NF || {};
+NF.ui = (function () {
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('nf.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('nf.' + k, JSON.stringify(v)); } catch (e) { /* private mode: fine */ } }
+  };
+
+  function init(h) {
+    const ui = { h };
+    const stages = NF.TEXT.stages;
+
+    // --- stage steps ---------------------------------------------------------------
+    const steps = $('steps');
+    stages.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.className = 'step'; b.dataset.i = i;
+      b.innerHTML = `<span class="num">${i + 1}</span><span class="lbl">${s.label}</span>`;
+      b.setAttribute('aria-label', `Stage ${i + 1}: ${s.title}`);
+      b.addEventListener('click', () => h.jump(i));
+      steps.appendChild(b);
+    });
+    ui.setStage = function (i) {
+      [...steps.children].forEach((b, k) => {
+        b.classList.toggle('current', k === i); b.classList.toggle('past', k < i);
+        if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      });
+      $('narrStep').textContent = `Stage ${i + 1} of ${stages.length}`;
+      $('pStage').textContent = `Stage ${i + 1} of ${stages.length}`;
+    };
+
+    // --- narration (soft fade between stages) -----------------------------------------
+    let swapTimer = null;
+    ui.setNarration = function (title, html, instant) {
+      const box = $('narrText');
+      const apply = () => { $('narrTitle').textContent = title; $('narrBody').innerHTML = html; $('pName').textContent = title; box.classList.remove('out'); };
+      clearTimeout(swapTimer);
+      if (instant || NF.settings.reduceMotion) { apply(); return; }
+      box.classList.add('out');
+      swapTimer = setTimeout(apply, 300);
+    };
+    ui.setEyebrow = function (t) { $('narrStep').textContent = t; };
+
+    // --- math panel (closed by default; the only place numbers appear) ------------------
+    let mathContent = null;
+    ui.setMath = function (c) {
+      mathContent = c;
+      const el = $('math');
+      if (!c) { el.innerHTML = '<p>No details for this view.</p>'; return; }
+      let html = `<h3>Math specifics</h3><p class="m-title">${c.title}</p>`;
+      for (const s of c.sections) {
+        html += `<section><h3>${s.h}</h3>${s.eq ? `<span class="eq">${s.eq}</span>` : ''}<p>${s.p || ''}</p></section>`;
+      }
+      if (c.note) html += `<p class="note">${c.note}</p>`;
+      el.innerHTML = html;
+    };
+    ui.toggleMath = function (force) {
+      const el = $('math'); const open = force != null ? force : !el.classList.contains('open');
+      el.classList.toggle('open', open); $('btnMath').classList.toggle('on', open); $('btnMath').setAttribute('aria-expanded', open);
+      h.layoutChanged && h.layoutChanged();
+    };
+    $('btnMath').addEventListener('click', () => ui.toggleMath());
+
+    // --- inside-charge meter (no numbers) -------------------------------------------------
+    // maps V in mV onto the track; the words are plain-language states
+    const VMIN = -85, VMAX = 50;
+    const pct = (v) => (v - VMIN) / (VMAX - VMIN) * 100;
+    $('meterRest').style.left = pct(-65) + '%';
+    $('meterZero').style.left = pct(0) + '%';
+    let lastWord = '';
+    ui.setMeter = function (V, restV) {
+      $('meterDot').style.left = Math.max(0, Math.min(100, pct(V))) + '%';
+      const r = restV != null ? restV : -65;
+      let w = 'at rest';
+      if (V > 0) w = 'positive';
+      else if (V > r + 4) w = 'less negative';
+      else if (V < r - 4) w = 'extra negative';
+      if (w !== lastWord) { $('meterWord').textContent = w; lastWord = w; }
+    };
+    ui.showMeter = function (on) { $('meter').style.display = on ? '' : 'none'; };
+    ui.setHold = function (f) { $('holdFill').style.width = (Math.max(0, Math.min(1, f)) * 100) + '%'; };
+    ui.showEnd = function (on) { $('endPrompt').classList.toggle('show', !!on); };
+    $('endFire').addEventListener('click', () => h.fire());
+    $('endExplore').addEventListener('click', () => ui.openMenu('explore'));
+
+    // --- playback controls -------------------------------------------------------------------
+    $('cRestart').addEventListener('click', () => h.restart());
+    $('cPrev').addEventListener('click', () => h.prev());
+    $('cNext').addEventListener('click', () => h.next());
+    $('cPlay').addEventListener('click', () => h.togglePlay());
+    $('cFire').addEventListener('click', () => h.fire());
+    $('cCam').addEventListener('click', () => h.resetCamera());
+    $('cLabels').addEventListener('click', () => h.toggleLabels());
+    $('pPrev').addEventListener('click', () => h.prev());
+    $('pNext').addEventListener('click', () => h.next());
+    $('pPlay').addEventListener('click', () => h.togglePlay());
+    $('pExit').addEventListener('click', () => ui.togglePresenter(false));
+    document.querySelectorAll('.seg button[data-speed]').forEach(b => b.addEventListener('click', () => h.setSpeed(+b.dataset.speed)));
+    const PAUSE = '<path d="M5.5 3.5v9M10.5 3.5v9"/>', PLAY = '<path d="M5 3.2v9.6L12.5 8z"/>';
+    ui.setPlaying = function (p) {
+      $('playIcon').innerHTML = p ? PAUSE : PLAY;
+      $('pPlay').querySelector('svg').innerHTML = p ? PAUSE : PLAY;
+      $('cPlay').setAttribute('aria-label', p ? 'Pause (Space)' : 'Play (Space)');
+    };
+    ui.setSpeed = function (s) { document.querySelectorAll('.seg button[data-speed]').forEach(b => b.classList.toggle('on', +b.dataset.speed === s)); };
+    ui.setLabels = function (on) { $('cLabels').classList.toggle('on', on); $('cLabels').setAttribute('aria-pressed', on); };
+    ui.setFireEnabled = function (on) { $('cFire').disabled = !on; $('cFire').style.opacity = on ? '' : '0.4'; };
+
+    // --- narration collapse ----------------------------------------------------------------------
+    ui.setCollapsed = function (c) {
+      $('narr').classList.toggle('collapsed', c); document.body.classList.toggle('narr-collapsed', c);
+      store.set('collapsed', c); h.layoutChanged && h.layoutChanged();
+    };
+    $('narrCollapse').addEventListener('click', () => ui.setCollapsed(true));
+    $('narrTab').addEventListener('click', () => ui.setCollapsed(false));
+    ui.isCollapsed = () => $('narr').classList.contains('collapsed');
+
+    // --- menus ---------------------------------------------------------------------------------------
+    const menus = ['settings', 'explore', 'help'];
+    ui.openMenu = function (name) {
+      for (const m of menus) $(m).classList.toggle('open', m === name && !$(m).classList.contains('open'));
+      const any = menus.some(m => $(m).classList.contains('open'));
+      $('scrim').classList.toggle('open', any && name !== 'settings');
+      if (any) { const f = $(name).querySelector('button'); f && f.focus(); }
+    };
+    ui.closeMenus = function () { for (const m of menus) $(m).classList.remove('open'); $('scrim').classList.remove('open'); };
+    $('btnSettings').addEventListener('click', (e) => { e.stopPropagation(); ui.openMenu('settings'); });
+    $('btnExplore').addEventListener('click', () => ui.openMenu('explore'));
+    $('btnHelp').addEventListener('click', () => ui.openMenu('help'));
+    $('scrim').addEventListener('click', () => ui.closeMenus());
+    document.addEventListener('click', (e) => { if (!$('settings').contains(e.target) && e.target !== $('btnSettings')) $('settings').classList.remove('open'); });
+
+    // settings toggles
+    function bindToggle(id, key, onChange) {
+      const el = $(id);
+      const set = (v) => { el.setAttribute('aria-checked', v); NF.settings[key] = v; store.set(key, v); onChange && onChange(v); };
+      el.addEventListener('click', () => set(el.getAttribute('aria-checked') !== 'true'));
+      set(NF.settings[key]);
+    }
+    bindToggle('tAuto', 'autoAdvance');
+    bindToggle('tMotion', 'reduceMotion', (v) => h.reduceMotionChanged && h.reduceMotionChanged(v));
+
+    // explore list
+    const list = $('scnList');
+    NF.TEXT.scenarios.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.className = 'scn';
+      b.innerHTML = `<span class="n">${String(i + 1).padStart(2, '0')}</span><span class="t">${s.t}</span><span class="d">${s.d}</span>`;
+      b.addEventListener('click', () => { ui.closeMenus(); h.enterScenario(s.id); });
+      list.appendChild(b);
+    });
+    $('backToTour').addEventListener('click', () => h.exitScenario());
+    ui.enterExplore = function (name) { document.body.classList.add('explore'); $('scnName').textContent = name; $('pStage').textContent = 'Explore'; };
+    ui.exitExplore = function () { document.body.classList.remove('explore'); $('scenarioControls').innerHTML = ''; };
+    ui.scenarioControls = $('scenarioControls');
+
+    // --- presenter mode ----------------------------------------------------------------------------
+    ui.togglePresenter = function (force) {
+      const on = force != null ? force : !document.body.classList.contains('presenter');
+      document.body.classList.toggle('presenter', on);
+      ui.closeMenus();
+      h.layoutChanged && h.layoutChanged();
+    };
+    ui.isPresenter = () => document.body.classList.contains('presenter');
+
+    // --- keyboard shortcuts -------------------------------------------------------------------------
+    document.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) {
+        if (e.key === 'Escape') e.target.blur();
+        return;
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const k = e.key;
+      if (k === ' ' || k === 'Spacebar') {
+        if (e.target && e.target.tagName === 'BUTTON' && e.target !== document.body) { /* let buttons click */ return; }
+        e.preventDefault(); h.togglePlay();
+      }
+      else if (k === 'ArrowRight') { e.preventDefault(); h.next(); }
+      else if (k === 'ArrowLeft') { e.preventDefault(); h.prev(); }
+      else if (k === 'r' || k === 'R') h.restart();
+      else if (k === 'l' || k === 'L') h.toggleLabels();
+      else if (k === 'p' || k === 'P') ui.togglePresenter();
+      else if (k === 'm' || k === 'M') ui.toggleMath();
+      else if (k === '?' || k === '/') ui.openMenu('help');
+      else if (k === 'Escape') { ui.closeMenus(); if (ui.isPresenter()) ui.togglePresenter(false); }
+    });
+
+    // rectangles the ion tags must avoid (in screen pixels)
+    ui.panelRects = function () {
+      const out = [];
+      for (const id of ['topbar', 'narr', 'controls', 'math', 'pTitle', 'pStrip', 'narrTab']) {
+        const el = $(id); if (!el) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0 && getComputedStyle(el).display !== 'none' && !el.classList.contains('collapsed')) out.push(r);
+      }
+      return out;
+    };
+    // how far the visible scene centre should shift right (narration panel width)
+    ui.sceneOffset = function () {
+      if (ui.isPresenter() || ui.isCollapsed()) return 0;
+      const r = $('narr').getBoundingClientRect();
+      const m = $('math').classList.contains('open') ? $('math').getBoundingClientRect().width : 0;
+      return (r.right - m) / 2;
+    };
+    ui.doneLoading = function () { $('loading').classList.add('done'); };
+    ui.setCollapsed(store.get('collapsed', false));
+    return ui;
+  }
+
+  // global settings (persisted per viewer)
+  NF.settings = {
+    autoAdvance: store.get('autoAdvance', true),
+    reduceMotion: store.get('reduceMotion', (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || false),
+    labels: store.get('labels', true)
+  };
+  return { init, store };
+})();
