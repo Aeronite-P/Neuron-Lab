@@ -42,7 +42,7 @@ NF.app = (function () {
     app.membrane = membrane;
     const ions = NF.ions.create(ctx, membrane.group, {
       bounds: { x: [-11.4, 11.4], z: [-2.9, 2.9], out: [1.5, 5.6], in: [-5.6, -1.5] },
-      pops: [{ type: 'na', side: 1, n: 26 }, { type: 'na', side: -1, n: 4 }, { type: 'k', side: -1, n: 24 }, { type: 'k', side: 1, n: 4 }],
+      pops: [{ type: 'na', side: 1, n: 26 }, { type: 'na', side: -1, n: 4 }, { type: 'k', side: -1, n: 24 }, { type: 'k', side: 1, n: 4 }, { type: 'k', side: 1, n: 12, hidden: true }],
       panelRects: () => app.ui ? app.ui.panelRects() : []
     });
     app.ions = ions;
@@ -259,6 +259,15 @@ NF.app = (function () {
       for (const ch of membrane.channels) ch.flow = Math.max(0, ch.flow - 0.9 * (1 / 60));
     }
 
+    // Explore scenarios reuse the same crossing logic with their own model state
+    app.driveMembrane = function (dModel, ms, tagType) {
+      const saved = { V: MS.V, INa: MS.INa, IK: MS.IK };
+      MS.V = ms.V; MS.INa = ms.INa; MS.IK = ms.IK;
+      updateCrossings(dModel, { tagType });
+      MS.V = saved.V; MS.INa = saved.INa; MS.IK = saved.IK;
+    };
+    app.clearCrossings = function () { T.budgetNa = 0; T.budgetK = 0; T.budgetKin = 0; };
+
     // ---------------------------------------------------------------- the pump (slow, background)
     const pump = membrane.pump;
     const PS = { phase: 0, t: 0, bound: [] };
@@ -298,6 +307,7 @@ NF.app = (function () {
     }
     function resetPump() { for (const idx of PS.bound) ions.release(idx, ions.list[idx].home); PS.bound = []; PS.phase = 0; PS.t = 0; membrane.setPumpPose(0); }
     app.resetPump = resetPump;
+    app.updatePump = updatePump;
 
     // ---------------------------------------------------------------- per-frame tour update
     function updateTour(dt) {

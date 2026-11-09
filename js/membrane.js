@@ -201,8 +201,8 @@ NF.membrane = (function () {
       // Na⁺: the square root lifts very small probabilities so the first
       // openings near threshold can actually be seen (documented in the
       // Math panel and DECISIONS.md)
-      const pNa = Math.sqrt(Math.min(1, st.m * st.m * st.m / 0.75));
-      const pK = Math.min(1, Math.pow(st.n, 4) / 0.3);
+      const pNa = st.pNa != null ? st.pNa : Math.sqrt(Math.min(1, st.m * st.m * st.m / 0.75));
+      const pK = st.pK != null ? st.pK : Math.min(1, Math.pow(st.n, 4) / 0.3);
       const inact = Math.max(0, 1 - st.h / st.rest.h);
       const TAU = 0.45;                         // mean flicker time (s, slowed)
       for (const ch of channels) {

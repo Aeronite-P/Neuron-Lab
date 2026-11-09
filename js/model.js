@@ -81,8 +81,8 @@
       // drugs (fractions blocked, 0..1)
       this.fTTX = 0; this.fTEA = 0; this.f4AP = 0;
       this.lido = 0;              // lidocaine "concentration" 0..1 (relative)
-      this.lidoKon = 1.2;         // per ms per unit drug, when channels are open/inactivated
-      this.lidoKoff = 0.004;      // per ms (slow unbinding, gives use-dependence)
+      this.lidoKon = 0.5;         // per ms per unit drug, when channels are open/inactivated
+      this.lidoKoff = 0.006;      // per ms (slow unbinding, gives use-dependence)
       this.T = 6.3; this.phi = 1;
       // bookkeeping
       this.t = 0;
@@ -134,8 +134,10 @@
         nk1[j] = ninf + (nk1[j] - ninf) * Math.exp(-dt * phi * s * 1.6); // Kv1: a bit faster
         // lidocaine: binds open + inactivated channels, unbinds slowly
         if (this.lido > 0) {
+          // binds open channels and channels inactivated BEYOND rest, so
+          // block builds up with use (spec §10.3: use-dependent block)
           const m3 = m[j] * m[j] * m[j];
-          const openOrInact = Math.min(1, m3 * h[j] + (1 - h[j]) * 0.9);
+          const openOrInact = Math.min(1, m3 * h[j] + Math.max(0, 0.596 - h[j]));
           const kon = this.lidoKon * this.lido * openOrInact * phi, koff = this.lidoKoff * phi;
           const Dinf = kon / (kon + koff + 1e-12);
           this.D[j] = Dinf + (this.D[j] - Dinf) * Math.exp(-dt * (kon + koff));
@@ -282,6 +284,25 @@
     }
     c.setTemperature(o.T); balanceRest(c, -65); c.rest(-65); c.relax(20, 0.01);
     c.kind = 'myelinated'; c.opt = o;
+    return c;
+  }
+
+  // Dendrite → soma → AIS chain for the "adding up inputs" scenario.
+  // A passive dendrite (24 × 15 µm, 2 µm wide), an HH soma, and an AIS with
+  // 5× the Na⁺ conductance. Excitatory synapses: AMPA-like (E = 0 mV, τ = 2 ms).
+  // Inhibitory: GABA_A-like (E = −65 mV = rest, τ = 8 ms), so it SHUNTS.
+  function dendriteChain(o) {
+    o = Object.assign({ Nd: 24, dx: 15e-4, dd: 2e-4, T: 20 }, o || {});
+    const Nd = o.Nd, n = Nd + 2, c = new Cable(n);
+    for (let j = 0; j < Nd; j++) { c.area[j] = Math.PI * o.dd * o.dx; c.cm[j] = 1; c.gNa[j] = 0; c.gK[j] = 0; c.gL[j] = 0.1; c.ENa[j] = 50; c.EK[j] = -77; c.EL[j] = -65; }
+    const s = Nd; c.area[s] = 4 * Math.PI * Math.pow(8e-4, 2); c.cm[s] = 1; c.gNa[s] = 30; c.gK[s] = 20; c.gL[s] = 0.1; c.ENa[s] = 50; c.EK[s] = -77; c.EL[s] = -65;
+    const a = Nd + 1, aisL = 30e-4, aisD = 1.2e-4; c.area[a] = Math.PI * aisD * aisL; c.cm[a] = 1; c.gNa[a] = 600; c.gK[a] = 100; c.gL[a] = 0.3; c.ENa[a] = 50; c.EK[a] = -77; c.EL[a] = -65;
+    for (let j = 0; j < Nd - 1; j++) c.gax[j] = axial(o.dd, o.dx, 150);
+    c.gax[Nd - 1] = axial(o.dd, o.dx / 2 + 8e-4, 150); c.gax[Nd] = axial(aisD, aisL / 2 + 5e-4, 150);
+    c.setTemperature(o.T); balanceRest(c, -65); c.rest(-65); c.relax(50, 0.01);
+    c.EE = 0; c.EI = -65; c.tauE = 2; c.tauI = 8;
+    c.somaIdx = s; c.aisIdx = a; c.kind = 'dendrite';
+    c.gEunit = 6e-6; c.gIunit = 4e-5;      // one excitatory volley / one inhibitory volley (mS)
     return c;
   }
 
@@ -459,5 +480,5 @@
   }
 
   return { rates, steady, phiOf, rtf, nernst, HH, Cable, single, unmyelinated, myelinated, axial,
-           runCable, velocity, balanceRest, tourTrace, traceEvents, sample, enableStochastic, binom, mulberry32 };
+           runCable, velocity, balanceRest, dendriteChain, tourTrace, traceEvents, sample, enableStochastic, binom, mulberry32 };
 });

@@ -381,7 +381,8 @@ NF.neuron = (function () {
         if (p.s <= 0.1 && !p.delivered) { p.delivered = true; api.somaInput += p.amp * Math.exp(-(p.s0) / LAMBDA); }
       }
       api.pulses = api.pulses.filter(p => p.s > -0.8);
-      // reset branch uniforms
+      // reset branch uniforms (unless a scenario is drawing them itself)
+      if (api.manualPulses) { for (const inp of inputs) { inp.flash = Math.max(0, (inp.flash || 0) - dt * 1.2); inp.mat.uniforms.uGlow.value = inp.flash * 1.6; } return; }
       for (const b of branches) for (const v of b.mat.uniforms.uPulse.value) v.set(0, 0, 1, 0);
       const slot = new Map();
       for (const p of api.pulses) {

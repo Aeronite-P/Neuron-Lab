@@ -105,5 +105,70 @@ let vMy, vUn;
   check('a healthy fiber conducts across the whole temperature range', healthyOk);
 }
 
+// 10. Explore scenario physics
+function pulseRun(c, pulses, tEnd, hold) {
+  const I = new Float64Array(1); const peaks = []; let up = false, pk = -100, wTot = 0;
+  for (let t = 0; t < tEnd; t += 0.01) {
+    I[0] = (hold || 0); for (const p of pulses) if (t >= p[0] && t < p[0] + p[1]) I[0] += p[2];
+    c.step(0.01, I);
+    if (c.V[0] > 0 && !up) { up = true; pk = c.V[0]; }
+    if (up) { pk = Math.max(pk, c.V[0]); if (c.V[0] < -30) { peaks.push(pk); up = false; } }
+    if (c.V[0] > -20) wTot += 0.01;
+  }
+  return { peaks, wTot };
+}
+{
+  const short = pulseRun(M.single(), [[0.5, 0.5, 20], [5.5, 0.5, 80]], 30).peaks.length;
+  const med = pulseRun(M.single(), [[0.5, 0.5, 20], [10.5, 0.5, 20]], 35).peaks.length;
+  const medStrong = pulseRun(M.single(), [[0.5, 0.5, 20], [10.5, 0.5, 80]], 35);
+  const long = pulseRun(M.single(), [[0.5, 0.5, 20], [20.5, 0.5, 20]], 45).peaks.length;
+  check('refractory: 5 ms gap, even a strong second push fails', short === 1);
+  check('refractory: 10 ms gap, normal second push fails', med === 1);
+  check('refractory: 10 ms gap, strong second push gives a smaller spike', medStrong.peaks.length === 2 && medStrong.peaks[1] < medStrong.peaks[0], medStrong.peaks.map(x => x.toFixed(0)).join(','));
+  check('refractory: 20 ms gap, second spike works', long === 2);
+}
+{
+  const c = M.single(); c.fTTX = 1;
+  check('TTX: no spike', pulseRun(c, [[1, 0.5, 20]], 30).peaks.length === 0);
+  const base = pulseRun(M.single(), [[1, 0.5, 20]], 30).wTot;
+  const t = M.single(); t.fTEA = 0.9; const hold = -4.4 * 0.9; { const I = new Float64Array([hold]); for (let k = 0; k < 4000; k++) t.step(0.02, I); }
+  const r = pulseRun(t, [[1, 0.5, 20]], 60, hold);
+  check('TEA: one spike, about twice as wide', r.peaks.length === 1 && r.wTot > 1.8 * base, r.wTot.toFixed(2) + ' vs ' + base.toFixed(2) + ' ms');
+  const fast = M.single(); fast.lido = 0.3; const slow = M.single(); slow.lido = 0.3;
+  const pf = [], ps = []; for (let k = 0; k < 6; k++) { pf.push([1 + k * 25, 0.5, 20]); ps.push([1 + k * 150, 0.5, 20]); }
+  const nf = pulseRun(fast, pf, 170).peaks.length, ns = pulseRun(slow, ps, 920).peaks.length;
+  check('lidocaine is use-dependent: fast trains are blocked more than slow ones', nf < ns && ns >= 5, 'fast ' + nf + '/6, slow ' + ns + '/6');
+}
+{
+  function kRun(mult) { const EK = -77 + M.rtf(6.3) * Math.log(mult); const EL = -54.387 + 0.3 * (EK + 77); const c = M.single({ EK, EL }); return { rest: c.V[0], r: pulseRun(c, [[1, 0.5, 20]], 30) }; }
+  const n = kRun(1), h3 = kRun(3);
+  check('hyperkalemia: 3x outside K+ depolarizes rest', h3.rest > n.rest + 10, h3.rest.toFixed(1) + ' mV');
+  check('hyperkalemia: 3x outside K+ cannot fire', h3.r.peaks.length === 0);
+}
+{
+  function trial(events) { const c = M.dendriteChain(); const I = new Float64Array(c.n); let fired = false, maxS = -100;
+    for (let t = 0; t < 45; t += 0.01) { for (const e of events) if (Math.abs(t - e[0]) < 0.005) { if (e[1] === 'E') c.gE[e[2]] += c.gEunit; else c.gI[e[2]] += c.gIunit; }
+      c.step(0.01, I); if (c.V[c.aisIdx] > 0) fired = true; maxS = Math.max(maxS, c.V[c.somaIdx]); }
+    return { fired, maxS }; }
+  check('dendrite: one input does not fire', !trial([[2, 'E', 2]]).fired);
+  check('dendrite: two inputs 1 ms apart fire', trial([[2, 'E', 2], [3, 'E', 3]]).fired);
+  check('dendrite: two inputs 15 ms apart do not fire', !trial([[2, 'E', 2], [17, 'E', 3]]).fired);
+  check('dendrite: inhibition on the path stops the pair', !trial([[1.5, 'I', 16], [2, 'E', 2], [3, 'E', 3]]).fired);
+  const io = trial([[2, 'I', 16]]);
+  check('dendrite: inhibition alone barely moves the soma voltage (shunting)', Math.abs(io.maxS + 65) < 0.5, (io.maxS + 65).toFixed(2) + ' mV');
+}
+{
+  const my = M.myelinated({}); const rm = M.runCable(my, { dt: 0.002, tEnd: 1.2, rec: 0.01, injDur: 0.05, injAmp: 0.02, injAt: 0.05 });
+  const un = M.unmyelinated({ diam_um: 10, length_um: my.x_um[my.n - 1] + 0.5, dx_um: 50 }); M.runCable(un, { dt: 0.01, tEnd: 6, rec: 0.05, injDur: 0.3, injAmp: 40 * un.area[0] * 1000, injAt: 0.05 });
+  const a = my.atp(1), b = un.atp(1);
+  check('energy: unmyelinated costs far more ATP for the same distance', b > 10 * a, (b / a).toFixed(0) + 'x');
+}
+{
+  const rnd = M.mulberry32(7); let fired = 0;
+  for (let k = 0; k < 24; k++) { const c = M.single(); M.enableStochastic(c, 30000, 9000, rnd); const I = new Float64Array(1); let f = false;
+    for (let t = 0; t < 20; t += 0.01) { I[0] = (t >= 1 && t < 2) ? 7.0 : 0; c.step(0.01, I); if (c.V[0] > 0) f = true; } if (f) fired++; }
+  check('random channels: the same near-threshold push sometimes fires, sometimes not', fired > 3 && fired < 21, fired + '/24');
+}
+
 console.log('\n' + passes + ' passed, ' + fails + ' failed');
 process.exit(fails ? 1 : 0);

@@ -24,7 +24,7 @@ NF.ions = (function () {
   function create(ctx, parent, cfg) {
     const B = cfg.bounds;
     const list = [];
-    for (const p of cfg.pops) for (let i = 0; i < p.n; i++) list.push({ type: p.type, home: p.side });
+    for (const p of cfg.pops) for (let i = 0; i < p.n; i++) list.push({ type: p.type, home: p.side, spare: !!p.hidden });
     const N = list.length;
     const pos = new Float32Array(N * 3), vel = new Float32Array(N * 3);
     const side = new Int8Array(N), mode = new Uint8Array(N), alpha = new Float32Array(N), age = new Float32Array(N);
@@ -53,7 +53,7 @@ NF.ions = (function () {
     }
     for (let i = 0; i < N; i++) {
       typeIdx[i] = typeNames.indexOf(list[i].type);
-      side[i] = list[i].home; mode[i] = 0; alpha[i] = 1;
+      side[i] = list[i].home; mode[i] = list[i].spare ? 5 : 0; alpha[i] = list[i].spare ? 0 : 1;
       randomPlace(i, side[i], false);
     }
     const api = { mesh, N, pos, side, mode, list, fade: 1, typeDim: { na: 1, k: 1, ca: 1 }, typeDimCur: { na: 1, k: 1, ca: 1 }, tags: [], labelsOn: true, lastTag: -10, time: 0 };
@@ -69,6 +69,8 @@ NF.ions = (function () {
       for (let i = 0; i < N; i++) {
         const o = i * 3;
         if (mode[i] === 1) { stepTransit(i, dt, rm); continue; }
+        if (mode[i] === 5) { alpha[i] = Math.max(0, alpha[i] - dt / 0.8); }   // spare ion leaving the view
+        if (mode[i] === 6) { alpha[i] = Math.min(1, alpha[i] + dt / 1.2); if (alpha[i] >= 1) mode[i] = 0; } // spare joining
         if (mode[i] === 3) { // held by the pump: small jitter around the binding site
           const h = transit[i];
           pos[o] += (h.x - pos[o]) * Math.min(1, dt * 3) + gauss() * 0.01;
@@ -168,8 +170,18 @@ NF.ions = (function () {
     api.typeOf = (i) => typeNames[typeIdx[i]];
     api.inTransit = function () { let k = 0; for (let i = 0; i < N; i++) if (mode[i] === 1) k++; return k; };
     // snap everything back to calm home positions (used when jumping between stages)
+    // Make n "spare" ions of a type/side part of the population (used when a
+    // scenario really changes a concentration, e.g. high outside K⁺)
+    api.setSpares = function (type, s, n) {
+      const ti = typeNames.indexOf(type); let k = 0;
+      for (let i = 0; i < N; i++) if (list[i].spare && typeIdx[i] === ti && list[i].home === s) {
+        const want = k < n; k++;
+        if (want && mode[i] === 5) { mode[i] = 6; randomPlace(i, s, false); alpha[i] = 0; }
+        if (!want && mode[i] !== 5) { mode[i] = 5; }
+      }
+    };
     api.resetAll = function () {
-      for (let i = 0; i < N; i++) { transit[i] = null; side[i] = list[i].home; mode[i] = 0; alpha[i] = 1; age[i] = 0; randomPlace(i, side[i], false); }
+      for (let i = 0; i < N; i++) { transit[i] = null; side[i] = list[i].home; mode[i] = list[i].spare ? 5 : 0; alpha[i] = list[i].spare ? 0 : 1; age[i] = 0; randomPlace(i, side[i], false); }
       for (const t of api.tags) t.dead = true;
     };
 
