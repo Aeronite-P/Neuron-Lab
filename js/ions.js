@@ -28,6 +28,7 @@ NF.ions = (function () {
     const N = list.length;
     const pos = new Float32Array(N * 3), vel = new Float32Array(N * 3);
     const side = new Int8Array(N), mode = new Uint8Array(N), alpha = new Float32Array(N), age = new Float32Array(N);
+    const glow = new Float32Array(N);    // 1 while crossing, fades after the ion leaves the pore
     const typeIdx = new Uint8Array(N);
     const typeNames = Object.keys(TYPES);
     const transit = new Array(N).fill(null);
@@ -38,6 +39,15 @@ NF.ions = (function () {
     mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     mesh.frustumCulled = false;
     parent.add(mesh);
+    // short fading trail behind ions that are crossing (or just crossed), so
+    // each crossing reads as one clear path through the pore
+    const TRAIL = 10, TRAIL_N = 16 * TRAIL;
+    const trailMesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(rad * 0.62, 1), mat.clone(), TRAIL_N);
+    trailMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    trailMesh.frustumCulled = false;
+    trailMesh.setColorAt(0, new THREE.Color(0, 0, 0)); trailMesh.count = 0;
+    parent.add(trailMesh);
+    const trails = new Map();          // ion index -> { pts: [x,y,z,...], t, life }
     const baseCol = typeNames.map(t => new THREE.Color(TYPES[t].color));
     const tmpC = new THREE.Color(), m4 = new THREE.Matrix4();
     const yRange = (s) => s > 0 ? B.out : B.in;
@@ -66,6 +76,7 @@ NF.ions = (function () {
       const kd = Math.min(1, dt * 2.5);
       for (const t in api.typeDim) api.typeDimCur[t] += (api.typeDim[t] - api.typeDimCur[t]) * kd;
       const decay = Math.exp(-dt / TAU), noise = sig * Math.sqrt(dt) / TAU * 0.6;
+      const glowDecay = Math.max(0, 1 - dt / 1.1);
       for (let i = 0; i < N; i++) {
         const o = i * 3;
         if (mode[i] === 1) { stepTransit(i, dt, rm); continue; }
@@ -86,6 +97,7 @@ NF.ions = (function () {
         if (cfg.avoid) cfg.avoid(pos, o, side[i]);
         // visitors wander for a while, then leave the view; then the slot
         // drifts back in on its home side
+        glow[i] *= glowDecay;
         if (mode[i] === 2) {
           age[i] += dt;
           if (age[i] > 0.9) alpha[i] = Math.max(0, alpha[i] - dt / 0.9);
@@ -98,17 +110,45 @@ NF.ions = (function () {
       // write instances
       for (let i = 0; i < N; i++) {
         const o = i * 3;
-        m4.makeTranslation(pos[o], pos[o + 1], pos[o + 2]);
+        const g = glow[i], sc = 1 + 0.45 * g;
+        m4.makeScale(sc, sc, sc).setPosition(pos[o], pos[o + 1], pos[o + 2]);
         mesh.setMatrixAt(i, m4);
         const t = typeNames[typeIdx[i]];
-        tmpC.copy(baseCol[typeIdx[i]]).multiplyScalar(alpha[i] * api.fade * (0.06 + 0.68 * api.typeDimCur[t]) * (mode[i] === 1 ? 1.3 : 1));
+        const dimT = 0.06 + 0.68 * api.typeDimCur[t];
+        tmpC.copy(baseCol[typeIdx[i]]).multiplyScalar(alpha[i] * api.fade * dimT * (1 + 1.1 * g));
         mesh.setColorAt(i, tmpC);
       }
       mesh.instanceMatrix.needsUpdate = true;
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
       mesh.visible = api.fade > 0.003;
+      updateTrails(dt);
       updateTags(dt);
     };
+    function updateTrails(dt) {
+      let k = 0;
+      for (const [i, tr] of trails) {
+        if (mode[i] !== 1) tr.life -= dt / 0.9;            // trail fades after the crossing
+        if (tr.life <= 0 || alpha[i] <= 0) { trails.delete(i); continue; }
+        tr.acc += dt;
+        if (tr.acc > 0.035 && mode[i] !== 3) {
+          tr.acc = 0;
+          tr.pts.push(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]);
+          if (tr.pts.length > TRAIL * 3) tr.pts.splice(0, 3);
+        }
+        const n = tr.pts.length / 3, col = baseCol[typeIdx[i]];
+        for (let j = 0; j < n && k < TRAIL_N; j++, k++) {
+          const f = (j + 1) / n, sc = 0.45 + 0.55 * f;
+          m4.makeScale(sc, sc, sc).setPosition(tr.pts[j * 3], tr.pts[j * 3 + 1], tr.pts[j * 3 + 2]);
+          trailMesh.setMatrixAt(k, m4);
+          tmpC.copy(col).multiplyScalar(0.55 * f * f * Math.max(0, tr.life) * api.fade * api.typeDimCur[typeNames[typeIdx[i]]]);
+          trailMesh.setColorAt(k, tmpC);
+        }
+      }
+      trailMesh.count = k;
+      trailMesh.visible = k > 0 && api.fade > 0.003;
+      trailMesh.instanceMatrix.needsUpdate = true;
+      if (trailMesh.instanceColor) trailMesh.instanceColor.needsUpdate = true;
+    }
     function reflect(o, a, r) {
       if (pos[o + a] < r[0]) { pos[o + a] = 2 * r[0] - pos[o + a]; vel[o + a] = Math.abs(vel[o + a]); }
       if (pos[o + a] > r[1]) { pos[o + a] = 2 * r[1] - pos[o + a]; vel[o + a] = -Math.abs(vel[o + a]); }
@@ -133,20 +173,30 @@ NF.ions = (function () {
     api.startTransit = function (i, path, toSide, opts) {
       opts = opts || {};
       mode[i] = 1;
-      transit[i] = { path, s: 0, toSide, bias: opts.bias || 0.55, onDone: opts.onDone, start: new THREE.Vector3(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]), approach: 0 };
+      const start = new THREE.Vector3(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]);
+      // the ion was already wandering near the mouth: it covers the last short
+      // way quickly (about 0.2–0.6 s), then steps through the pore
+      const appDur = 0.18 + 0.09 * start.distanceTo(path[0]);
+      transit[i] = { path, s: 0, toSide, bias: opts.bias || 2.1, onDone: opts.onDone, onPore: opts.onPore, start, approach: 0, appRate: 1 / appDur, inPore: false };
+      glow[i] = 1;
+      trails.set(i, { pts: [], acc: 0, life: 1 });
       return i;
     };
     const tv = new THREE.Vector3();
     function stepTransit(i, dt, rm) {
       const tr = transit[i], o = i * 3;
       // first drift the last short way into the mouth (it was already close)
+      glow[i] = 1;
       if (tr.approach < 1) {
-        tr.approach = Math.min(1, tr.approach + dt * 1.6);
-        tv.copy(tr.start).lerp(tr.path[0], tr.approach);
+        tr.approach = Math.min(1, tr.approach + dt * tr.appRate);
+        const e = tr.approach * tr.approach * (3 - 2 * tr.approach);
+        tv.copy(tr.start).lerp(tr.path[0], e);
         pos[o] = tv.x + gauss() * 0.02; pos[o + 1] = tv.y + gauss() * 0.02; pos[o + 2] = tv.z + gauss() * 0.02;
         return;
       }
-      tr.s += tr.bias * dt + 0.55 * Math.sqrt(dt) * gauss() * (rm ? 0.5 : 1);
+      // 1D random walk along the pore with a bias (it can hesitate or step back)
+      if (!tr.inPore) { tr.inPore = true; if (tr.onPore) tr.onPore(); }
+      tr.s += tr.bias * dt + 0.32 * Math.sqrt(dt) * gauss() * (rm ? 0.5 : 1);
       if (tr.s < 0) tr.s = -tr.s * 0.5;
       const s = Math.min(1, tr.s);
       const seg = s < 0.5 ? 0 : 1, u = s < 0.5 ? s * 2 : (s - 0.5) * 2;
@@ -160,8 +210,8 @@ NF.ions = (function () {
     }
     api.becomeVisitor = function (i, s) {
       side[i] = s; mode[i] = s === list[i].home ? 0 : 2; age[i] = 0;
-      // a small push away from the membrane, then pure random motion
-      vel[i * 3 + 1] = 0.6 * s;
+      // a push away from the membrane, then pure random motion
+      vel[i * 3 + 1] = 1.3 * s;
     };
     api.hold = function (i, p) { mode[i] = 3; transit[i] = p.clone(); };
     api.setHoldPoint = function (i, p) { if (mode[i] === 3) transit[i] = p.clone(); };
@@ -181,6 +231,7 @@ NF.ions = (function () {
       }
     };
     api.resetAll = function () {
+      trails.clear(); glow.fill(0);
       for (let i = 0; i < N; i++) { transit[i] = null; side[i] = list[i].home; mode[i] = list[i].spare ? 5 : 0; alpha[i] = list[i].spare ? 0 : 1; age[i] = 0; randomPlace(i, side[i], false); }
       for (const t of api.tags) t.dead = true;
     };
@@ -188,33 +239,34 @@ NF.ions = (function () {
     // --- ion tags --------------------------------------------------------------------
     // At most 2 at once, a few seconds apart, only on ions crossing a channel.
     // A thin leader line connects the ion to a compact label in its color.
-    api.tag = function (i) {
+    api.tag = function (i, text) {
       if (!api.labelsOn || api.fade < 0.6) return false;
       const live = api.tags.filter(t => !t.dead);
-      if (live.length >= 2 || api.time - api.lastTag < 2.6) return false;
+      if (live.length >= 2 || api.time - api.lastTag < 1.6) return false;
+      if (live.some(t => api.typeOf(t.i) === api.typeOf(i))) return false;   // one label per ion type
       const p = api.position(i).applyMatrix4(parent.matrixWorld);
       const scr = toScreen(p);
       if (!scr) return false;
       // keep clear of the UI panels
       const rects = cfg.panelRects ? cfg.panelRects() : [];
-      for (const r of rects) if (scr.x > r.left - 200 && scr.x < r.right + 40 && scr.y > r.top - 60 && scr.y < r.bottom + 60) return false;
+      for (const r of rects) if (scr.x > r.left - 260 && scr.x < r.right + 60 && scr.y > r.top - 40 && scr.y < r.bottom + 90) return false;
       // pick the label direction away from the other live tag
       let dirX = scr.x > window.innerWidth * 0.55 ? -1 : 1;
       for (const t of live) {
         if (Math.hypot(t.scr.x - scr.x, t.scr.y - scr.y) < 220) return false;
         if (Math.abs(t.scr.y - scr.y) < 60) dirX = t.dirX * -1;
       }
-      const t = makeTag(i, dirX);
+      const t = makeTag(i, dirX, text);
       t.scr = scr;
       api.tags.push(t); api.lastTag = api.time;
       return true;
     };
-    function makeTag(i, dirX) {
+    function makeTag(i, dirX, text) {
       const ty = TYPES[api.typeOf(i)];
       const el = document.createElement('div');
       el.className = 'iontag'; el.style.color = ty.color; el.style.opacity = '0';
       const dx = 54 * dirX, dy = -46;
-      el.innerHTML = `<svg width="1" height="1"><line x1="0" y1="0" x2="${dx}" y2="${dy}" stroke="${ty.color}" stroke-width="1" stroke-opacity="0.85"/><circle cx="0" cy="0" r="2" fill="none" stroke="${ty.color}" stroke-opacity="0.9"/></svg><span class="lbl">${ty.label}</span>`;
+      el.innerHTML = `<svg width="1" height="1"><line x1="0" y1="0" x2="${dx}" y2="${dy}" stroke="${ty.color}" stroke-width="1" stroke-opacity="0.85"/><circle cx="0" cy="0" r="2" fill="none" stroke="${ty.color}" stroke-opacity="0.9"/></svg><span class="lbl">${text || ty.label}</span>`;
       const lbl = el.querySelector('.lbl');
       lbl.style.top = (dy - 11) + 'px';
       if (dirX > 0) lbl.style.left = (dx + 4) + 'px'; else lbl.style.right = (-dx + 4) + 'px';
@@ -229,11 +281,21 @@ NF.ions = (function () {
         t.t += dt;
         t.obj.position.set(pos[t.i * 3], pos[t.i * 3 + 1], pos[t.i * 3 + 2]);
         const p = t.obj.getWorldPosition(new THREE.Vector3()); const s = toScreen(p); if (s) t.scr = s;
-        if ((t.t > 2.0 || !api.labelsOn || api.fade < 0.5) && !t.fading) { t.fading = true; t.el.style.opacity = '0'; t.fadeAt = t.t; }
+        // the ion keeps moving: if its label runs into a panel, let it go early
+        const hitsPanel = s && labelHitsPanel(t, s);
+        if ((t.t > 2.4 || !s || hitsPanel || !api.labelsOn || api.fade < 0.5) && !t.fading) { t.fading = true; t.el.style.opacity = '0'; t.fadeAt = t.t; }
         if (t.fading && t.t - t.fadeAt > 0.6) t.dead = true;
       }
       for (const t of api.tags) if (t.dead && t.obj.parent) { t.obj.parent.remove(t.obj); t.el.remove(); }
       api.tags = api.tags.filter(t => t.obj.parent);
+    }
+    function labelHitsPanel(t, s) {
+      const lb = t.el.querySelector('.lbl'), w = lb ? lb.offsetWidth : 200;
+      const x0 = t.dirX > 0 ? s.x : s.x - 58 - w, x1 = t.dirX > 0 ? s.x + 58 + w : s.x, y0 = s.y - 62, y1 = s.y + 6;
+      if (x0 < 0 || x1 > window.innerWidth || y0 < 0) return true;
+      const rects = cfg.panelRects ? cfg.panelRects() : [];
+      for (const r of rects) if (x1 > r.left && x0 < r.right && y1 > r.top && y0 < r.bottom) return true;
+      return false;
     }
     function toScreen(p) {
       const v = p.clone().project(ctx.camera);

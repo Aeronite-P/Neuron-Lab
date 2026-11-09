@@ -32,3 +32,7 @@
 
 ## Known issues / ideas
 - Not tested in Safari or Firefox, or on slower GPUs (see MORNING_REPORT.md)
+
+
+## 2026-11-09 review fixes
+- Ion crossings rewritten: real-time rate from the model current, fast approach and crossing, glow + trail, in/out labels, no crossings through drug-capped pores. Verified: crossing probe, screenshots (rising, falling), model 45/45, controls 31/31, Explore all 9, console clean, 60 fps at 2× DPR headless.

@@ -214,59 +214,77 @@ NF.app = (function () {
     app.MS = MS;
 
     // ---------------------------------------------------------------- crossings (net flux from random events)
+    // Each visible crossing stands for many ions. How often crossings happen
+    // follows the model's current right now (in real seconds, not model ms),
+    // so ions start moving the moment channels open, not seconds later:
+    //   rate = RMAX · |I| / (|I| + I50)   (saturates so the upstroke stays calm)
+    // A crossing can only happen through a channel that is drawn open, and an
+    // ion only goes through if one has wandered close to that pore's mouth.
     const RTF = NF.model.rtf(6.3);
-    const K_FLUX = 0.042;   // visual crossings per (µA/cm² · ms): symbolic, each crossing = many ions
-    function pickChannel(types, weightFn) {
-      const cands = membrane.channels.filter(c => types.includes(c.type) && c.conduct > 0.5);
+    const RMAX = 8.0, I50 = 300;            // crossings/s at most; µA/cm² for half rate
+    const crossRate = (I) => { const a = Math.abs(I); return RMAX * a / (a + I50); };
+    function pickChannel(types) {
+      // prefer open pores that are not already carrying an ion: crossings
+      // spread over the open channels instead of piling into one
+      const cands = membrane.channels.filter(c => types.includes(c.type) && c.conduct > 0.5 && !c.blocked);
       if (!cands.length) return null;
-      let tot = 0; for (const c of cands) tot += weightFn(c);
+      const w = (c) => (c.type === 'kleak' ? 0.5 : 1) * (c.busy > 0 ? 0.15 : 1);
+      let tot = 0; for (const c of cands) tot += w(c);
       let r = Math.random() * tot;
-      for (const c of cands) { r -= weightFn(c); if (r <= 0) return c; }
+      for (const c of cands) { r -= w(c); if (r <= 0) return c; }
       return cands[cands.length - 1];
     }
-    function tryCross(type, inward, st) {
+    const LABEL = { na: { in: 'Sodium (Na⁺) entering the cell' }, k: { out: 'Potassium (K⁺) leaving the cell' } };
+    function tryCross(type, inward) {
       const types = type === 'na' ? ['nav'] : ['kv', 'kleak'];
-      const w = (c) => c.type === 'kleak' ? 0.5 : 1;
       for (let attempt = 0; attempt < 3; attempt++) {
-        const ch = pickChannel(types, w);
+        const ch = pickChannel(types);
         if (!ch) return false;
         const srcSide = inward ? 1 : -1;
         const mouthA = membrane.worldMouth(ch, srcSide), mouthB = membrane.worldMouth(ch, -srcSide);
-        const idx = ions.findNear(type, srcSide, mouthA, 3.4);
+        const idx = ions.findNear(type, srcSide, mouthA, 4.6);
         if (idx < 0) continue;
         const mid = ch.group.position.clone();
-        ions.startTransit(idx, [mouthA, mid, mouthB], -srcSide, { bias: 0.6 });
-        ch.flow = Math.min(1, ch.flow + 0.8);
-        if (st.tagType === type && NF.settings.labels) ions.tag(idx);
+        ch.busy = (ch.busy || 0) + 1;
+        // label ions that follow their gradient (Na⁺ in, K⁺ out), if that ion type
+        // is in focus; the tag attaches as the ion enters the pore
+        const text = LABEL[type][inward ? 'in' : 'out'];
+        ions.startTransit(idx, [mouthA, mid, mouthB], -srcSide, {
+          onDone: () => { ch.busy = Math.max(0, ch.busy - 1); },
+          onPore: () => {
+            ch.flow = Math.min(1, ch.flow + 0.5);
+            if (text && NF.settings.labels && ions.typeDim[type] >= 0.6) ions.tag(idx, text);
+          }
+        });
+        ch.flow = Math.min(1, ch.flow + 0.6);
         return true;
       }
       return false;
     }
-    function updateCrossings(dModel, st) {
-      // inward Na⁺: proportional to the inward Na current
-      T.budgetNa += K_FLUX * Math.max(0, -MS.INa) * dModel;
+    function updateCrossings(dt, ms) {
+      if (!(dt > 0)) return;
+      // inward Na⁺: follows the inward Na⁺ current
+      T.budgetNa += crossRate(Math.min(0, ms.INa)) * dt;
       // K⁺: gross outward and inward events (Ussing flux ratio), net = outward current
-      const ratio = Math.exp(-(MS.V - (-77)) / RTF);           // influx / efflux
-      const kNet = K_FLUX * Math.max(0, MS.IK) * dModel;
+      const ratio = Math.exp(-(ms.V - (-77)) / RTF);           // influx / efflux
+      const kNet = crossRate(Math.max(0, ms.IK)) * dt;
       // most K⁺ crossings go outward; now and then one wanders back in
       // (more often near E_K, where the two directions nearly balance)
       const r = Math.min(0.8, Math.max(0, ratio));
       T.budgetK += kNet * (1 + 0.3 * r);
       T.budgetKin += kNet * 0.3 * r;
-      if (T.budgetNa >= 1) { if (tryCross('na', true, st)) T.budgetNa -= 1; else T.budgetNa = Math.min(T.budgetNa, 2); }
-      if (T.budgetK >= 1) { if (tryCross('k', false, st)) T.budgetK -= 1; else T.budgetK = Math.min(T.budgetK, 2); }
-      if (T.budgetKin >= 1) { if (tryCross('k', true, st)) T.budgetKin -= 1; else T.budgetKin = Math.min(T.budgetKin, 2); }
-      for (const ch of membrane.channels) ch.flow = Math.max(0, ch.flow - 0.9 * (1 / 60));
+      // if no pore is open (or no ion is near one) the event waits a little:
+      // the moment a gate opens, a waiting ion goes through
+      if (T.budgetNa >= 1) { if (tryCross('na', true)) T.budgetNa -= 1; else T.budgetNa = Math.min(T.budgetNa, 1.5); }
+      if (T.budgetK >= 1) { if (tryCross('k', false)) T.budgetK -= 1; else T.budgetK = Math.min(T.budgetK, 1.5); }
+      if (T.budgetKin >= 1) { if (tryCross('k', true)) T.budgetKin -= 1; else T.budgetKin = Math.min(T.budgetKin, 1.5); }
     }
+    function decayFlow(dt) { for (const ch of membrane.channels) ch.flow = Math.max(0, ch.flow - 1.4 * dt); }
 
     // Explore scenarios reuse the same crossing logic with their own model state
-    app.driveMembrane = function (dModel, ms, tagType) {
-      const saved = { V: MS.V, INa: MS.INa, IK: MS.IK };
-      MS.V = ms.V; MS.INa = ms.INa; MS.IK = ms.IK;
-      updateCrossings(dModel, { tagType });
-      MS.V = saved.V; MS.INa = saved.INa; MS.IK = saved.IK;
-    };
-    app.clearCrossings = function () { T.budgetNa = 0; T.budgetK = 0; T.budgetKin = 0; };
+    // (dt = real seconds of playback)
+    app.driveMembrane = function (dt, ms) { updateCrossings(dt, ms); };
+    app.clearCrossings = function () { T.budgetNa = 0; T.budgetK = 0; T.budgetKin = 0; for (const ch of membrane.channels) ch.busy = 0; };
 
     // ---------------------------------------------------------------- the pump (slow, background)
     const pump = membrane.pump;
@@ -326,10 +344,8 @@ NF.app = (function () {
         const prevT = T.modelT;
         T.modelT = st.warp ? st.warp(prog) : st.win[0];
         sampleModel(T.modelT);
-        let dModel = T.modelT - prevT;
-        if (st.key === 'rest' || prog >= 1) dModel = (st.restRate || 0.35) * dt;   // steady state: time passes, state does not
         if (st.key === 'rest') sampleModel(0);
-        if (membrane.fade > 0.6) updateCrossings(dModel, st);
+        if (membrane.fade > 0.6) updateCrossings(dt, MS);
         // the tipping point: the moment net ionic current turns inward
         if (st.key === 'threshold' && prevT < ev.threshold && T.modelT >= ev.threshold) {
           for (const ch of membrane.channels) if (ch.type === 'nav') ch.highlight = 1;
@@ -465,6 +481,7 @@ NF.app = (function () {
       else neuron.fade = 0;
       if (app.mode === 'tour' && mFade > 0.01) updatePump(dt);
       membrane.update(dtw * (app.playing ? app.speed : 0), app.mode === 'tour' ? MS : app.explore.MS || MS, memGoal, NF.settings.reduceMotion);
+      decayFlow(dt);
       ions.update(dt, NF.settings.reduceMotion);
       synapse.update(dt, NF.settings.reduceMotion);
       neuron.tick(dt);

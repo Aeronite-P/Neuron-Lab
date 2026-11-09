@@ -255,7 +255,7 @@ NF.explore = (function () {
         const b = built.refract, L = b.cell;
         const dModel = L.step(dt);
         mgr.MS = L.ms();
-        app.driveMembrane(dModel, mgr.MS, this.tagType);
+        app.driveMembrane(dt, mgr.MS);
         if (b.second != null) {
           if (b.inactAt2 == null && L.t >= b.second) b.inactAt2 = 1 - mgr.MS.h / 0.596;
           if (!b.reported && L.t > b.second + 6) {
@@ -360,7 +360,7 @@ NF.explore = (function () {
         const b = built.drugs, L = b.cell;
         const dModel = L.step(dt);
         mgr.MS = L.ms();
-        app.driveMembrane(dModel, mgr.MS, b.drug === 'tea' ? 'k' : 'na');
+        app.driveMembrane(dt, mgr.MS);
         // one mark per push, sized by the spike it produced (or a dot if none)
         if (b.pushT) while (b.marked < b.pushT.length && L.t > b.pushT[b.marked] + 8) {
           const s = L.spikes.find(s => s.t >= b.pushT[b.marked] && s.t < b.pushT[b.marked] + 8);
@@ -378,6 +378,7 @@ NF.explore = (function () {
           if (c.ch.type === 'kv' && b.drug === 'tea') go = 1;
           c.so += (go - c.so) * Math.min(1, dt * 3); c.si += (gi - c.si) * Math.min(1, dt * 3);
           c.out.scale.setScalar(Math.max(0.001, c.so)); c.inn.scale.setScalar(Math.max(0.001, c.si));
+          c.ch.blocked = go || gi;          // a capped pore lets nothing through
         }
         b.mat.uniforms.uFade.value = app.membrane.fade;
       },
@@ -392,7 +393,7 @@ NF.explore = (function () {
         }
         return sp.length ? 'A normal spike.' : 'No spike.';
       },
-      exit() { const b = built.drugs; for (const c of b.caps) { c.ch.group.remove(c.out); c.ch.group.remove(c.inn); } delete built.drugs; }
+      exit() { const b = built.drugs; for (const c of b.caps) { c.ch.group.remove(c.out); c.ch.group.remove(c.inn); c.ch.blocked = 0; } delete built.drugs; }
     };
 
     // ---------------------------------------------------------------- 19 multiple sclerosis
@@ -552,7 +553,7 @@ NF.explore = (function () {
         const b = built.kplus, L = b.cell;
         const dModel = L.step(dt);
         mgr.MS = L.ms();
-        app.driveMembrane(dModel, mgr.MS, this.tagType);
+        app.driveMembrane(dt, mgr.MS);
         if (b.pushAt != null && !b.reported && L.t > b.pushAt + 8) {
           b.reported = true;
           const got = L.spikes.filter(s => s.t >= b.pushAt - 0.2 && s.t < b.pushAt + 8);
@@ -629,7 +630,7 @@ NF.explore = (function () {
         const b = built.noise, L = b.cell;
         const dModel = L.step(dt);
         mgr.MS = L.ms();
-        app.driveMembrane(dModel, mgr.MS, this.tagType);
+        app.driveMembrane(dt, mgr.MS);
         if (b.pushAt != null && !b.judged && L.t > b.pushAt + 6) {
           b.judged = true; b.tries++;
           const ok = L.spikes.some(s => s.t > b.pushAt - 0.2 && s.t < b.pushAt + 6);

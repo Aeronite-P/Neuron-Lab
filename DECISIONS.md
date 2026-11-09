@@ -27,3 +27,11 @@ These are choices made overnight without the user, each with a one-line reason.
 - **Bloom is selective by brightness:** a luminance threshold of 0.36, strength 0.5 and radius 0.22. Only neon edges, ions and signal glows clear the threshold; dark fills never do. It costs one pass instead of a layer-masked second render, and gives the same restrained result.
 - **Ion counts on screen are symbolic,** and the Math panel says so. Outside: 26 Na⁺ and 4 K⁺. Inside: 24 K⁺ and 4 Na⁺. That is enough to read the gradient without a swarm.
 - **Explore panel text uses only plain words** ("about 10 times later", "two of six fired"). Values in mV, ms and m/s live in the Math panel.
+
+## 2026-11-09 (review fix): ion crossings follow the channels in real time
+- **Problem (user review):** Na⁺/K⁺ crossings lagged seconds behind channel opening and looked disorganized. Cause: crossings were budgeted in *model* ms, but the time warp packs the upstroke's large current into a short span, and each crossing then took ~0.6 s to reach the mouth plus ~1.7 s to cross.
+- **Now:** crossing rate = 8·|I|/(|I|+300) per *real* second, from the model current at this moment (saturating so the upstroke stays calm; preserves Na⁺ ≫ K⁺ on the upstroke and K⁺ ≫ Na⁺ on the fall). The ion reaches the mouth in ~0.2–0.6 s and crosses in ~0.5 s (still a biased 1D random walk that can hesitate). A crossing waits for an open pore, so it happens the moment a gate opens. Crossings spread over open pores instead of piling into one.
+- **Emphasis:** crossing ions glow brighter and 45% larger, leave a short fading trail through the pore, and are pushed clearly away on exit.
+- **Labels:** "Sodium (Na⁺) entering the cell" and "Potassium (K⁺) leaving the cell", attached as the ion enters the pore, one per ion type, max 2; a label that drifts into a panel fades early.
+- **Drug caps block crossings** (TEA-capped K⁺ channels no longer pass ions in Explore).
+- Checked with `tools/crossing-probe.js` (prints open channels vs ions crossing every 0.25 s for stages 3–7).
