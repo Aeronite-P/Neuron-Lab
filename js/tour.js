@@ -102,6 +102,19 @@ NF.app = (function () {
       synapse: { target: synT, dir: synDir, dist: 30 * S_SYN, minD: 15 * S_SYN, maxD: 42 * S_SYN }
     };
     app.POSE = POSE;
+    // fit the wide views to the visible area (screen minus the narration panel)
+    function fitPoses() {
+      const W = window.innerWidth, H = window.innerHeight;
+      const visW = Math.max(400, W - (app.ui && !app.ui.isCollapsed() && !app.ui.isPresenter() ? 376 : 0));
+      const tv = Math.tan(ctx.camera.fov * Math.PI / 360), th = tv * visW / H;
+      const fit = (halfW, halfH) => Math.max(halfW / th, halfH / tv);
+      POSE.overview.dist = fit(19, 9); POSE.overview.minD = POSE.overview.dist * 0.45; POSE.overview.maxD = POSE.overview.dist * 1.3;
+      POSE.axon.dist = fit(15, 6); POSE.axon.minD = POSE.axon.dist * 0.4; POSE.axon.maxD = POSE.axon.dist * 1.4;
+      POSE.dendrites.dist = fit(9.5, 7.5); POSE.dendrites.minD = POSE.dendrites.dist * 0.45; POSE.dendrites.maxD = POSE.dendrites.dist * 1.5;
+    }
+    app.fitPoses = fitPoses;
+    fitPoses();
+    window.addEventListener('resize', fitPoses);
     ctx.rig.set(POSE.overview);
 
     // ---------------------------------------------------------------- stages
@@ -385,11 +398,12 @@ NF.app = (function () {
       toggleLabels: () => { NF.settings.labels = !NF.settings.labels; NF.ui.store.set('labels', NF.settings.labels); ions.labelsOn = NF.settings.labels; if (!NF.settings.labels) ions.clearTags(); ui.setLabels(NF.settings.labels); },
       enterScenario: (id) => app.enterScenario(id),
       exitScenario: () => app.exitScenario(),
-      layoutChanged: () => { },
+      layoutChanged: () => fitPoses(),
       reduceMotionChanged: () => { }
     });
     app.ui = ui;
     ui.setLabels(NF.settings.labels); ions.labelsOn = NF.settings.labels;
+    fitPoses(); ctx.rig.set(POSE.overview);
     app.setPlaying = function (p) { app.playing = p; ui.setPlaying(p); };
 
     // ---------------------------------------------------------------- explore
