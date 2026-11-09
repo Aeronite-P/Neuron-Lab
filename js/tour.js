@@ -330,6 +330,11 @@ NF.app = (function () {
         if (st.key === 'rest' || prog >= 1) dModel = (st.restRate || 0.35) * dt;   // steady state: time passes, state does not
         if (st.key === 'rest') sampleModel(0);
         if (membrane.fade > 0.6) updateCrossings(dModel, st);
+        // the tipping point: the moment net ionic current turns inward
+        if (st.key === 'threshold' && prevT < ev.threshold && T.modelT >= ev.threshold) {
+          for (const ch of membrane.channels) if (ch.type === 'nav') ch.highlight = 1;
+          app.ui.meterWord('past the tipping point', 4);
+        }
       } else if (st.key === 'input') {
         // four inputs arrive close together on different dendrites
         const times = [0.6, 1.3, 1.7, 2.4].map(x => x + T.animDelay + 2.4);
