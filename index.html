@@ -89,6 +89,15 @@ body.explore #scenarioTitle { display: flex; }
 #narrBody p:first-child { color: var(--text); }
 #narrBody p { margin: 0 0 12px; } #narrBody p:last-child { margin: 0; }
 #narrBody b { color: var(--text); font-weight: 500; }
+/* glossary terms: a quiet dotted underline (no layout change); one shared card on hover / focus / tap */
+.gl { text-decoration: underline dotted; text-decoration-color: var(--text-3); text-decoration-thickness: 1px; text-underline-offset: 3px;
+      cursor: help; border-radius: 2px; transition: color .12s, text-decoration-color .12s; }
+.gl:hover, .gl:focus-visible { color: var(--text); text-decoration-color: var(--text); }
+.gl:focus-visible { outline-offset: 1px; }
+#glCard { position: fixed; z-index: 15; background: var(--panel-solid); max-width: 280px; padding: 8px 12px; font-size: 12px; line-height: 1.5; color: var(--text-2);
+          pointer-events: none; opacity: 0; transition: opacity .12s ease; }
+#glCard.show { opacity: 1; }
+body.reduce-motion #glCard { transition: none; }
 .fade-swap { transition: opacity .28s ease, transform .28s ease; }
 .fade-swap.out { opacity: 0; transform: translateY(4px); transition-duration: .18s; }
 body.reduce-motion .fade-swap, body.reduce-motion .fade-swap.out { transition: none; transform: none; }
@@ -182,11 +191,16 @@ input[type=range] { width: 100%; accent-color: var(--struct); }
 .scn .n { color: var(--text-3); font-size: 12px; padding-top: 1px; }
 .scn .t { font-size: 14px; }
 .scn .d { grid-column: 2; font-size: 12.5px; color: var(--text-3); }
-#help { top: 50%; left: 50%; transform: translate(-50%, -50%); width: 420px; padding: 24px; }
+#help { top: 50%; left: 50%; transform: translate(-50%, -50%); width: 520px; max-width: calc(100% - 32px); padding: 24px; }
 #help h2 { margin: 0 0 16px; font-size: 15px; font-weight: 500; }
 #help table { width: 100%; border-collapse: collapse; }
 #help td { padding: 6px 0; font-size: 13px; color: var(--text-2); }
 #help td:first-child { width: 120px; }
+#help h2.words { margin: 24px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+#helpWords { display: grid; grid-template-columns: 120px 1fr; gap: 4px 0; margin: 0; max-height: clamp(120px, calc(100vh - 606px), 248px); overflow: auto; font-size: 12px; line-height: 1.5;
+             scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+#helpWords dt { color: var(--text); }
+#helpWords dd { margin: 0; color: var(--text-2); }
 #scrim { position: fixed; inset: 0; background: rgba(5,6,10,0.5); z-index: 25; display: none; }
 #scrim.open { display: block; }
 
@@ -299,7 +313,7 @@ body.presenter.explore #pPrev, body.presenter.explore #pNext { display: none; }
   <h2>Explore</h2><p class="sub">“What if” experiments using the same neuron and the same model.</p>
   <div id="scnList"></div>
 </div>
-<div id="help" class="menu panel" role="dialog" aria-label="Keyboard shortcuts">
+<div id="help" class="menu panel" role="dialog" aria-label="Keyboard shortcuts and words">
   <h2>Keyboard shortcuts</h2>
   <table>
     <tr><td><span class="kbd">Space</span></td><td>Play or pause</td></tr>
@@ -312,6 +326,8 @@ body.presenter.explore #pPrev, body.presenter.explore #pNext { display: none; }
     <tr><td><span class="kbd">Esc</span></td><td>Close menus</td></tr>
     <tr><td>Drag / scroll</td><td>Orbit and zoom the view</td></tr>
   </table>
+  <h2 class="words">Words</h2>
+  <dl id="helpWords" tabindex="0" aria-label="Words used in the narration"></dl>
 </div>
 
 <!-- presenter mode -->
@@ -328,6 +344,7 @@ body.presenter.explore #pPrev, body.presenter.explore #pNext { display: none; }
 <!-- Plain scripts: they only define things on window.NF; nothing runs until boot. -->
 <script src="js/model.js"></script>
 <script src="js/narration.js"></script>
+<script src="js/glossary.js"></script>
 <script src="js/scene.js"></script>
 <script src="js/neuron.js"></script>
 <script src="js/membrane.js"></script>

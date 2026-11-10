@@ -48,6 +48,7 @@ NF.ui = (function () {
       if (pend.title != null) {
         $('narrTitle').textContent = pend.title; $('narrBody').innerHTML = pend.html; $('pName').textContent = pend.title;
         pend.title = pend.html = null; $('narr').scrollTop = 0;
+        hideGloss(); NF.glossary && NF.glossary.decorate($('narrBody'));
       }
       for (const el of fadeEls()) el.classList.remove('out');
       updateMore();
@@ -71,6 +72,54 @@ NF.ui = (function () {
     narrEl.addEventListener('scroll', updateMore, { passive: true });
     if (window.ResizeObserver) { const ro = new ResizeObserver(updateMore); ro.observe(narrEl); ro.observe($('narrText')); ro.observe($('scenarioControls')); }
     ui.updateNarrFade = updateMore;
+
+    // --- glossary card (one shared card; terms are wrapped by NF.glossary.decorate) ------------
+    // Shows on hover, keyboard focus or tap; hides on leave, blur, Esc, scrolling the panel or a new body.
+    const card = document.createElement('div');
+    card.id = 'glCard'; card.className = 'panel'; card.setAttribute('role', 'tooltip'); card.hidden = true;
+    document.body.appendChild(card);
+    let glTerm = null;
+    function showGloss(t) {
+      if (glTerm && glTerm !== t) glTerm.removeAttribute('aria-describedby');
+      glTerm = t; card.textContent = t.dataset.def; card.hidden = false; card.classList.remove('show');
+      t.setAttribute('aria-describedby', 'glCard');
+      // under the term, or above it when there is no room; kept inside the viewport and off the top bar
+      const r = t.getBoundingClientRect(), w = card.offsetWidth, ch = card.offsetHeight, M = 16;
+      const bar = $('topbar').getBoundingClientRect().bottom || 0;
+      let top = r.bottom + 8;
+      if (top + ch > innerHeight - M) top = r.top - 8 - ch;
+      top = Math.max(bar + 8, Math.min(top, innerHeight - M - ch));
+      const left = Math.max(M, Math.min(r.left, innerWidth - M - w));
+      card.style.top = top + 'px'; card.style.left = left + 'px';
+      void card.offsetWidth; card.classList.add('show');
+    }
+    function hideGloss() {
+      if (glTerm) glTerm.removeAttribute('aria-describedby');
+      glTerm = null; card.hidden = true; card.classList.remove('show');
+    }
+    ui.hideGlossary = hideGloss;
+    const isTerm = (e) => e.target && e.target.classList && e.target.classList.contains('gl') ? e.target : null;
+    const body = $('narrBody');
+    body.addEventListener('mouseenter', (e) => { const t = isTerm(e); if (t) showGloss(t); }, true);
+    body.addEventListener('mouseleave', (e) => { const t = isTerm(e); if (t && t === glTerm && document.activeElement !== t) hideGloss(); }, true);
+    body.addEventListener('focus', (e) => { const t = isTerm(e); if (t) showGloss(t); }, true);
+    body.addEventListener('blur', (e) => { const t = isTerm(e); if (t && t === glTerm) hideGloss(); }, true);
+    // touch: a tap on a term shows its card, a tap anywhere else hides it
+    document.addEventListener('pointerdown', (e) => {
+      const t = e.target && e.target.closest ? e.target.closest('#narrBody .gl') : null;
+      if (t) { if (e.pointerType !== 'mouse') showGloss(t); } else if (glTerm) hideGloss();
+    }, true);
+    narrEl.addEventListener('scroll', () => { if (glTerm) hideGloss(); }, { passive: true });
+    // the Words list in Help, from the same entries
+    const words = $('helpWords');
+    if (words && NF.GLOSSARY) {
+      words.innerHTML = '';
+      for (const g of NF.GLOSSARY) {
+        const dt = document.createElement('dt'); dt.textContent = g.term;
+        const dd = document.createElement('dd'); dd.textContent = g.def;
+        words.append(dt, dd);
+      }
+    }
     document.body.classList.toggle('reduce-motion', !!NF.settings.reduceMotion);
 
     // --- math panel (closed by default; the only place numbers appear) ------------------
@@ -208,6 +257,7 @@ NF.ui = (function () {
     ui.togglePresenter = function (force) {
       const on = force != null ? force : !document.body.classList.contains('presenter');
       document.body.classList.toggle('presenter', on);
+      hideGloss();
       syncControls();
       ui.closeMenus();
       h.layoutChanged && h.layoutChanged();
@@ -235,7 +285,7 @@ NF.ui = (function () {
       else if (k === 'p' || k === 'P') ui.togglePresenter();
       else if (k === 'm' || k === 'M') ui.toggleMath();
       else if (k === '?' || k === '/') ui.openMenu('help');
-      else if (k === 'Escape') { ui.closeMenus(); if (ui.isPresenter()) ui.togglePresenter(false); }
+      else if (k === 'Escape') { if (glTerm) { hideGloss(); return; } ui.closeMenus(); if (ui.isPresenter()) ui.togglePresenter(false); }
     });
 
     // rectangles the ion tags must avoid (in screen pixels)
