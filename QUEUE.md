@@ -171,7 +171,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 - **T2-07** (done, round 4) Presenter notes: per-stage talking points (drafted in education §4d) shown in presenter mode
   with N; stored in js/narration.js. Files: js/narration.js, js/ui.js, index.html. Done: N toggles a one-line
   note above the strip; never visible outside presenter mode.
-- **T2-08** (open) Prediction moments (off by default; settings toggle "Ask me before key moments"): four
+- **T2-08** (done, round 6) Prediction moments (off by default; settings toggle "Ask me before key moments"): four
   prompts before stages 3, 5, 7, 9 with 2–3 choices (copy in education §4c); answer revealed by continuing; no
   score. Files: js/tour.js, js/ui.js, js/narration.js, index.html. Done: with the toggle off nothing changes;
   with it on, auto-advance pauses at the prompt; controls test covers both.
@@ -287,8 +287,8 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 - Squid / mammalian preset; AIS-initiation + back-propagation close-up; place-your-own synapses.
 
 ## T3 (added after the round-5 reviews; low)
-- **T3-24** (open) Tablet Math sheet: design 5 R3/R4 asked for a 16 px gap above the playback bar and a solid fill with a bottom fade (the lead set bottom 88/96 px and `--panel-solid`; the bottom fade and a re-shoot remain). Files: index.html. Done: 1024×768 and 768×1024 shots with Math open.
-- **T3-25** (open) Gate trace: band labels now read "all"/"none"; a 160 px canvas and a note line were added. Remaining from design 5 R1: start the traces at the axis (done for short buffers), consider a 2 px V line. Files: js/trace.js.
+- **T3-24** (done, round 6) Tablet Math sheet: design 5 R3/R4 asked for a 16 px gap above the playback bar and a solid fill with a bottom fade (the lead set bottom 88/96 px and `--panel-solid`; the bottom fade and a re-shoot remain). Files: index.html. Done: 1024×768 and 768×1024 shots with Math open.
+- **T3-25** (done, round 6) Gate trace: band labels now read "all"/"none"; a 160 px canvas and a note line were added. Remaining from design 5 R1: start the traces at the axis (done for short buffers), consider a 2 px V line. Files: js/trace.js.
 
 ## Later (nits logged, not scheduled)
 - Energy myth truth line tweak (education 5 E4); Help Words list scrolls inside its card without a cue (E5); recap line 8's "plugs" leans on stage 5 (E6).
