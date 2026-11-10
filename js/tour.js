@@ -144,7 +144,7 @@ NF.app = (function () {
       membrane: { target: memT, dir: memDir, dist: 19.5 * S_MEM, minD: 11 * S_MEM, maxD: 34 * S_MEM },
       axon: { target: V3(14.2, 0.2, 0), dir: V3(-0.16, 0.3, 1).normalize(), dist: 31, minD: 12, maxD: 48 },
       terminal: { target: A.synBouton.clone(), dir: V3(0.05, 0.12, 1).normalize(), dist: 5.5, minD: 2, maxD: 12 },
-      synapse: { target: synT, dir: synDir, dist: 30 * S_SYN, minD: 15 * S_SYN, maxD: 42 * S_SYN }
+      synapse: { target: synT, dir: synDir, dist: 30 * S_SYN, minD: 15 * S_SYN, maxD: 42 * S_SYN, maxTilt: 0.6 }   // orbit cone: never edge-on (T0-11)
     };
     app.POSE = POSE;
     // fit the wide views to the visible area (screen minus the narration panel)
