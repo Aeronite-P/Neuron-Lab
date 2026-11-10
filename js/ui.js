@@ -207,6 +207,7 @@ NF.ui = (function () {
     ui.showRecap = function () {
       if (ui.isPresenter() || !NF.TEXT.recap) return false;   // presenter shows nothing extra
       hideGloss();
+      for (const m of menus) $(m).classList.remove('open'); $('scrim').classList.remove('open');   // a menu left open would cover the recap
       const els = [$('recap'), $('recapScrim')];
       for (const el of els) { el.classList.add('open'); el.classList.remove('show'); }
       if (NF.settings.reduceMotion) for (const el of els) el.classList.add('show');
