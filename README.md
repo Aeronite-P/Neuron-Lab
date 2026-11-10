@@ -4,7 +4,7 @@ An interactive 3D walkthrough of one action potential, from rest to the synapse,
 
 ## Opening it
 
-- **Double-click `index.html`.** No build step and no server needed. It does need an internet connection the first time, because three.js and the Inter font come from a CDN.
+- **Double-click `index.html`.** It works offline: no internet, no build step and no server needed. three.js and the Inter font are in `vendor/`, inside the project.
 - **Or serve the folder:**
 
   ```bash
@@ -48,7 +48,9 @@ Color words in the text use classes that match the scene: `<b class="na">` sodiu
 ## Files
 
 ```
-index.html          markup, CSS (design tokens at the top), import map, boot script
+index.html          markup, CSS (design tokens at the top), boot script
+vendor/             three.js r160 + addons bundled into one plain script (three-bundle.js, MIT,
+                    LICENSE-three.txt), its sources (src/), the Inter font (fonts/, OFL)
 js/model.js         Hodgkin–Huxley model: single patch, unmyelinated and myelinated cables,
                     dendrite chain, drugs, temperature, stochastic channels, ATP ledger
 js/narration.js     every word on screen
@@ -60,13 +62,13 @@ js/synapse.js       the synapse close-up (stage 10)
 js/tour.js          the stage controller and the app's main loop
 js/explore.js       the nine Explore scenarios
 js/ui.js            panels, menus, keyboard shortcuts, presenter mode
-tests/model.test.js 55 model checks
-tools/              test and screenshot scripts (see below)
+tests/model.test.js 66 model checks
+tools/              test and screenshot scripts (see below); vendor-three.js rebuilds vendor/
 screenshots/        tour/, explore/ and ui/ screenshots from the final run
 PLAN.md, PROGRESS.md, DECISIONS.md, MORNING_REPORT.md
 ```
 
-The JS files are plain scripts, not modules. That is what lets `index.html` work from a double-click: browsers block local ES modules under `file://`. Only the small boot script in `index.html` is a module, and it loads three.js from the CDN pinned at `three@0.160.0`.
+The JS files are plain scripts, not modules. That is what lets `index.html` work from a double-click: browsers block local ES modules under `file://`. For the same reason three.js (pinned at `three@0.160.0`) is not loaded as modules: `node tools/vendor-three.js` downloads it once and turns it into one plain script, `vendor/three-bundle.js`, which sets `window.THREE` and `NF.addons`. The output is committed, so nothing is fetched at run time.
 
 ## Tests
 
@@ -74,7 +76,7 @@ The JS files are plain scripts, not modules. That is what lets `index.html` work
 node tests/model.test.js
 ```
 
-This runs 55 checks. They cover:
+This runs 66 checks. They cover:
 - the rate functions against the spec's tabulated values
 - rest at −65 mV, a +40 mV peak and a −76 mV undershoot
 - rheobase and all-or-none firing
@@ -117,6 +119,12 @@ node tools/shoot.js screenshots/wip tour
 ```
 
 This one saves screenshots of each stage.
+
+```bash
+node tools/engines-test.js
+```
+
+This one opens the app offline (all network blocked) in Chrome, WebKit (Safari's engine) and Firefox, checks it starts, renders stage 4 and the console stays clean, and saves `screenshots/night2/T4-01/engine_<name>_offline.jpg`. Firefox prints one harmless three.js shader warning ("Output of vertex shader … not read by fragment shader"); the test allows exactly that line. WebKit and Firefox come from `cd tools && npx playwright@1.48.2 install webkit firefox`.
 
 `playwright-core` lives in `tools/node_modules` (not committed). If it is missing:
 

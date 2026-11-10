@@ -4,9 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neuron Firing</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Inter (variable, 400-600), self-hosted so the page works offline; see vendor/fonts/faces.json. -->
+<style>
+@font-face { font-family: Inter; font-style: normal; font-weight: 400 600; font-display: swap; src: url(vendor/fonts/inter-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Inter; font-style: normal; font-weight: 400 600; font-display: swap; src: url(vendor/fonts/inter-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Inter; font-style: normal; font-weight: 400 600; font-display: swap; src: url(vendor/fonts/inter-greek.woff2) format("woff2");
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+</style>
 <style>
 /* =============================================================================
    DESIGN TOKENS. One meaning per color, shared by the scene and the UI.
@@ -238,11 +244,15 @@ body.presenter.explore #pPrev, body.presenter.explore #pNext { display: none; }
 @media (max-width: 1100px) { #brand span { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01s !important; } }
 </style>
-<script type="importmap">
-{ "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-} }
+<script>
+// Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    if ((window.NF && NF.appInstance) || window.__nfBootError) return;   // started, or the boot already showed its error
+    var el = document.getElementById('loading');
+    if (el) { el.classList.remove('done'); el.textContent = 'Could not start the 3D view. Try a different browser or a newer version.'; }
+  }, 8000);
+});
 </script>
 </head>
 <body>
@@ -341,6 +351,9 @@ body.presenter.explore #pPrev, body.presenter.explore #pNext { display: none; }
   <button class="btn" id="pExit">Exit (P)</button>
 </div>
 
+<!-- three.js r160 + the addons, bundled into one classic script (works from file://, no internet).
+     It sets window.THREE and NF.addons. Rebuild with: node tools/vendor-three.js -->
+<script src="vendor/three-bundle.js"></script>
 <!-- Plain scripts: they only define things on window.NF; nothing runs until boot. -->
 <script src="js/model.js"></script>
 <script src="js/narration.js"></script>
@@ -354,22 +367,13 @@ body.presenter.explore #pPrev, body.presenter.explore #pNext { display: none; }
 <script src="js/explore.js"></script>
 <script src="js/ui.js"></script>
 
-<!-- Boot: load three.js from the CDN (import map above), then start. -->
-<script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { Line2 } from 'three/addons/lines/Line2.js';
-import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
-import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
-import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-window.THREE = THREE;
-NF.addons = { OrbitControls, EffectComposer, RenderPass, UnrealBloomPass, OutputPass, Line2, LineMaterial, LineGeometry, CSS2DRenderer, CSS2DObject };
-try { NF.app.start(); }
-catch (e) { console.error(e); document.getElementById('loading').textContent = 'Something went wrong while starting: ' + e.message; }
+<!-- Boot. -->
+<script>
+try {
+  if (!window.THREE || !NF.addons) throw new Error('the 3D library (vendor/three-bundle.js) did not load');
+  NF.app.start();
+}
+catch (e) { console.error(e); window.__nfBootError = true; document.getElementById('loading').textContent = 'Something went wrong while starting: ' + e.message; }
 </script>
 </body>
 </html>
