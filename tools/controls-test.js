@@ -473,6 +473,7 @@ const { chromium } = require(PW);
     ok('recap (T3-22): neon icons, 13 px lines in --text-2, 15 px closing in --text, 18 px title, --panel-solid, 720 px, two rows',
       rc.open && rc.stroke === 'rgb(185, 178, 255)' && rc.sw === '2px' && /drop-shadow/.test(rc.filter) && rc.rt === '13px' && rc.rtc === 'rgb(163, 162, 184)' && rc.cl === '15px' && rc.clc === 'rgb(233, 232, 242)' && rc.h2 === '18px' && rc.bg === 'rgb(9, 10, 16)' && rc.w === 720 && rc.rows === 2, rc);
     await page.evaluate(() => NF.appInstance.ui.closeMenus());
+  }
   // T0-14: tablet touch layouts with Math open and closed, narration expanded and collapsed: the card never reaches the
   // playback bar, every visible step is a 44 x 44 target (a narrow bar shows the current step only), the Math sheet
   // takes at most 45 % of the height and never covers an open card, and closing the sheet brings back a card it collapsed
