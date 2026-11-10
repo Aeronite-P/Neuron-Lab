@@ -122,7 +122,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   88 % after peak, 13×, τh, ARP/RRP, node spike 0.7 ms, EPSP 9 mV, the HH Na⁺ benchmark (4.0–4.7 pmol/cm² at
   18.5 °C), and the noise fraction after T1-01. Files: tests/model.test.js. Done: the suite covers every number
   quoted in js/narration.js Math panels.
-- **T1-17** (open) Stale docs (audit #47): PLAN.md:13/16/18, MORNING_REPORT.md:15, 21–22, 33, 38, 45, 52, 60,
+- **T1-17** (done, round 2) Stale docs (audit #47): PLAN.md:13/16/18, MORNING_REPORT.md:15, 21–22, 33, 38, 45, 52, 60,
   72–83, 102, 105, 116–118, README.md:63/77 ("45 checks") and no mention of the squid model; the spec lines
   (244, 252, 290, 296) go in the morning report for the user. Files: PLAN.md, MORNING_REPORT.md (append a
   correction section; never delete), README.md. Done.
