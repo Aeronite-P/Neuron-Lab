@@ -150,7 +150,12 @@ NF.app = (function () {
     // fit the wide views to the visible area (screen minus the narration panel)
     function fitPoses() {
       const W = window.innerWidth, H = window.innerHeight;
-      const visW = Math.max(400, W - (app.ui && !app.ui.isCollapsed() && !app.ui.isPresenter() ? 376 : 0));
+      // the free width is right of the card as drawn (344 px wide on desktop, 312 px under 1360) plus 16 px of air,
+      // not a fixed 376 px. fit() takes the larger of the width and height distances, so on a portrait screen
+      // the width governs and on a wide one the height does
+      const narr = document.getElementById('narr');
+      const panel = app.ui && !app.ui.isCollapsed() && !app.ui.isPresenter() && narr ? narr.getBoundingClientRect().right + 16 : 0;
+      const visW = Math.max(400, W - panel);
       const tv = Math.tan(ctx.camera.fov * Math.PI / 360), th = tv * visW / H;
       const fit = (halfW, halfH) => Math.max(halfW / th, halfH / tv);
       POSE.overview.dist = fit(19, 9); POSE.overview.minD = POSE.overview.dist * 0.45; POSE.overview.maxD = POSE.overview.dist * 1.3;
