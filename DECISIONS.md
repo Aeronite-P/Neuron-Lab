@@ -100,7 +100,7 @@ Source: `reports/Neuron sim science audit.md` (five research notes in `research_
 - **Panel height follows the text.** Fixer C's 624 px minimum (for a still bottom edge) left stage 2 two-thirds empty; removed. The lingering-hairline fix stays.
 - **Stage 10 tally resets with the tour** (Restart or entering stage 1), and so does the "first visit releases exactly one vesicle" flag, so a presenter who restarts gets the clean first run again.
 
-### Round 3 (fixer E)
+### Round 2 (fixer E)
 - **Myelin race: both axons use Ri 70 Ω·cm** (supersedes the night-1 "about 10× faster" figure; the unmyelinated builder's default was 35.4, the squid axoplasm value, which stays only in the 500 µm squid-axon velocity test). Measured at 18.5 °C, 10 µm, 10 mm: myelinated arrives at 0.37 ms (27 m/s), bare axon at 5.13 ms (1.9 m/s, was 3.63 ms / 2.7 m/s), ratio 13.9× (was 9.8×). Energy ratio barely moves (98 → 99×). The Math panel states the shared Ri, the nodal ḡNa 2500 vs 120 mS/cm², and the real 20–50× range. The race playback cap moved from 4.9 to 5.6 ms model time.
 - **Explore readout ratios are words** ("about fourteen times later", "about a hundred times more fuel"); the readouts had digits via `fmtX`. "Push 1/2" became "First/Second push". The explore test now fails on any digit in a readout (4-AP excepted).
 - **Refractory 5 ms gap is "almost", not "absolutely", refractory.** Second-push threshold at a 5 ms gap (0.5 ms pulse after a 20 µA/cm² first push): ~561 µA/cm² (about 28× the normal 20; peak +0.7 mV at threshold, +8 mV at 640). At a 3 ms gap nothing up to 6,000 fires. Open K⁺ channels named as the second cause in the Math panel and the failed-push readout.

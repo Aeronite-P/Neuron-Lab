@@ -40,7 +40,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   axon). Evidence: design D3, education E4, walk_1440 w060–w066. Files: js/tour.js (travel stage timing),
   js/neuron.js. Done: the travelling wave replays calmly (once per ~12 s, with the model-time clock
   restarting) until the stage ends; no flash faster than 3/s.
-- **T0-07** (open) Stage 6: the event is over by ~5 s (meter "at rest") while the text still describes K⁺
+- **T0-07** (done, round 2) Stage 6: the event is over by ~5 s (meter "at rest") while the text still describes K⁺
   leaving for ~12 s more. Evidence: education E10, walk_1440 w036–w041. Files: js/tour.js (falling window /
   warp, hold), js/narration.js. Done: the falling stage's picture and words overlap: either the window plays
   slower (warp) or the text is shorter, so the meter reaches "at rest" within ~3 s of the end of the stage.
@@ -50,7 +50,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   (out 180 ms, in 280 ms); never an empty panel.
 - **T0-09** (done, round 2) Hold bar fills to 100 % on the last stage though nothing follows. Evidence: bughunter B6.
   Files: js/tour.js (hold block). Done: no hold bar on stage 10.
-- **T0-10** (open) Ion halos drift under the top bar controls (Explore drugs: behind the gear and "Math
+- **T0-10** (done, round 2) Ion halos drift under the top bar controls (Explore drugs: behind the gear and "Math
   specifics"). Evidence: bughunter B8, screenshots/night2/bughunt/ex_drugs.jpg. Files: js/ions.js, js/tour.js
   (membrane view bounds). Done: ions stay out of the top-bar strip (clamp the bath volume to the visible area
   below the bar), or the bar is opaque enough that halos never show.
@@ -81,7 +81,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   drawn inside (like lidocaine), one push → one wide spike, Math line "TEA acts from the inside in squid
   axons"; a test asserts one spike per push under TEA. Files: js/explore.js (345, 384), js/model.js,
   js/narration.js:231, tests. Done: test + explore screenshot.
-- **T1-05** (open) Myelin race (audit #29; S7): the unmyelinated axon uses Ri 35.4 and the myelinated 70
+- **T1-05** (done, round 2) Myelin race (audit #29; S7): the unmyelinated axon uses Ri 35.4 and the myelinated 70
   (undisclosed), nodal gNa 2500 vs 120 not stated, "the ratio is what to compare" misleads (model 9.8×, real
   10 µm fibres ~20–50×). Fix: equal Ri (70) for both, or disclose; Math note with the real ratio range and the
   nodal density. Files: js/model.js (builders), js/narration.js:202, tests (race ratio). Done: note and model
@@ -89,14 +89,14 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 - **T1-06** (done, round 2) "About 30× faster" (S5) in the stage 1 Math note is Q10 arithmetic that contradicts the
   stage 8 note (mammal 1 ms vs 3–4 ms). Fix: "several times faster (real mammalian spikes are 2–5× briefer,
   with different channels)". Files: js/narration.js:34. Done.
-- **T1-07** (open) Refractory Math contradicts itself (audit #18; S10): "no push of any size works (5 ms gap)"
+- **T1-07** (done, round 2) Refractory Math contradicts itself (audit #18; S10): "no push of any size works (5 ms gap)"
   but 640 µA/cm² fires at 5 ms; nothing blames K⁺. Fix: "almost no push works (here the 5 ms gap needs ~30×
   the normal push)"; add the open K⁺ channels as a cause in Math and in the explore readout. Files:
   js/narration.js:210, js/explore.js:264–268. Done.
-- **T1-08** (open) Energy (audit #40; S9): the 97× is a squid-waste number; Math note should say mammalian
+- **T1-08** (done, round 2) Energy (audit #40; S9): the 97× is a squid-waste number; Math note should say mammalian
   axons waste less so real savings are smaller, and that myelin (oligodendrocytes) has its own upkeep cost.
   Files: js/narration.js (energy Math). Done.
-- **T1-09** (open) Two-sided charge layer (audit #34): the inside layer alone, brightness f(V) with rest and
+- **T1-09** (done, round 2) Two-sided charge layer (audit #34): the inside layer alone, brightness f(V) with rest and
   undershoot looking the same. Fix: an outside layer of opposite sign; brightness follows |V| so the undershoot
   reads darker/different from rest. Files: js/membrane.js (100–110, 290–293). Done: before/after at stages 1,
   4, 7.
@@ -106,16 +106,16 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 - **T1-11** (open) Pump occlusion (audit #44): brief occlusion pause and an ATP→ADP mark in the pump cycle (a
   small "ATP" tag consumed at the flip), Post–Albers line in the Math panel. Files: js/tour.js (updatePump),
   js/narration.js. Done: visible in stage 1 and 8; no numbers on screen.
-- **T1-12** (open) Lidocaine (audit #38; S11): drop the 1.6× visual gain (explore.js:383), add a disclosure
+- **T1-12** (done, round 2) Lidocaine (audit #38; S11): drop the 1.6× visual gain (explore.js:383), add a disclosure
   line (unbinding faster here so the effect shows in seconds), body "slips into channels that have opened and
   shut (inactivated)". Files: js/explore.js, js/narration.js. Done.
-- **T1-13** (open) MS (audit #39): partial 4-AP (f ≈ 0.5) plus the "mechanism uncertain" note; keep the
+- **T1-13** (done, round 2) MS (audit #39): partial 4-AP (f ≈ 0.5) plus the "mechanism uncertain" note; keep the
   "node before the damage failed" wording. Files: js/explore.js:417, js/narration.js, tests (4-AP rescue still
   passes at 0.5). Done.
-- **T1-14** (open) EPSPs drawn as a spreading, fading glow in a different style from the spike (audit #32),
+- **T1-14** (done, round 2, with T3-03: the input pulse now spreads and fades instead of travelling as a bright bump) EPSPs drawn as a spreading, fading glow in a different style from the spike (audit #32),
   instead of a travelling bright bump. Files: js/neuron.js (fireInput/tick). Done: stage 2 before/after; still
   disclosed as hand-animated.
-- **T1-15** (open) Dendrite scenario (audit #31, #41): "each burst stands for a group of synapses (roughly
+- **T1-15** (done, round 2) Dendrite scenario (audit #31, #41): "each burst stands for a group of synapses (roughly
   10–40)"; one clause that E_GABA was set at rest on purpose (real E_Cl varies). Files: js/narration.js (248,
   252, 253). Done.
 - **T1-16** (open) Tests pinning narrated numbers (audit #46): threshold −57, m³ 0.1–0.2 %, ≤ ¼ conducting,
@@ -126,10 +126,13 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   72–83, 102, 105, 116–118, README.md:63/77 ("45 checks") and no mention of the squid model; the spec lines
   (244, 252, 290, 296) go in the morning report for the user. Files: PLAN.md, MORNING_REPORT.md (append a
   correction section; never delete), README.md. Done.
-- **T1-18** (part done, round 2: turn-back wording, 0.7 ms, AIS injection note, millivolt, shrink, τ ranges; remaining: none) Small text truths (S8, S12): "does not turn back along the axon" (not "cannot"); node spike
+- **T1-18** (done, round 2) Small text truths (S8, S12): "does not turn back along the axon" (not "cannot"); node spike
   ~0.7 ms; Math note that the push is injected at the distal AIS (600 vs 120 mS/cm²); "about a millivolt or
   less" (stage 10 body vs Math 0.3–1.7); rate body "shrink noticeably"; τh "about 1–8 ms", τn "about 1–5.5 ms".
   Files: js/narration.js. Done.
+
+## T1 (added in round 2)
+- **T1-19** (open) Stage 6: the drawn Na⁺ channels are all plugged after ~5 s (membrane.js plug thresholds on 1 − h/h_rest), so no Na⁺ crossings are drawn for the rest of the 16 s stage while the model's I_Na is still about −700 µA/cm² and the narration says Na⁺ is "still pouring in" (fixer D's note; audit #9 asked for the conducting count to follow m³h). Fix: keep the number of conducting Na⁺ channels tied to m³h·|V − E_Na| (at least one channel conducting while the model's Na⁺ current is large), and let crossings continue. Files: js/membrane.js, js/tour.js (updateCrossings). Done: the crossing probe shows Na⁺ crossings through stage 6; the plug count still follows 1 − h/h_rest for the rest.
 
 ## T2 — Educational upgrades
 
@@ -150,7 +153,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   readout (drafts in education E13, E14, §5), inhibition described both ways (E12), "TTX/TEA" expanded. Files:
   js/narration.js (scenarios, scn), js/explore.js (readout strings). Done: every scenario's final readout ends
   with a plain-English consequence; explore test checks the strings still match.
-- **T2-04** (open) Hover glossary: dotted underline on the first use of a term in the narration; hover (or tap)
+- **T2-04** (done, round 2) Hover glossary: dotted underline on the first use of a term in the narration; hover (or tap)
   shows a one-line card in the panel style; one shared `NF.GLOSSARY` object (20 entries drafted in education
   §4a); also listed under a "Words" section in Help. Files: js/narration.js (data), js/ui.js (hover card),
   index.html (CSS). Done: works with keyboard focus too; nothing visible until hover; no layout shift.
@@ -182,12 +185,12 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   paragraph `--text`, second `--text-2`; stray bottom hairlines removed (hold bar into the panel border; scale
   note border hidden when the meter is hidden); stable panel height across stages 1–8. Files: index.html (CSS),
   js/ui.js. Done: the panel's bottom edge does not move between membrane stages; no double hairline.
-- **T3-02** (open) Ion halos and bloom balance in the membrane scenes (design D4): smaller, dimmer halos on
+- **T3-02** (done, round 2) Ion halos and bloom balance in the membrane scenes (design D4): smaller, dimmer halos on
   ions not crossing (glow radius −40 %, alpha ~0.35, opacity ~0.55), ~25 % fewer idle bath ions, bloom strength
   ~0.35 / threshold ~0.5 in membrane stages (per-stage override), so only ions at a pore are the brightest
   thing. Files: js/ions.js, js/scene.js, js/tour.js. Done: before/after at stage 4 and presenter 1920; the
   channels read with more contrast than the bath; walkthrough label checks still pass.
-- **T3-03** (open) White signal clipping (design D5): the dendrite pulses (stage 2), the myelin race and energy
+- **T3-03** (done, round 2) White signal clipping (design D5): the dendrite pulses (stage 2), the myelin race and energy
   bill top axon, and the stage 9 head blow out to pure white with wide haze. Cap the pulse colour at the
   `--text` white × 0.9, narrower pulse, bare axon in `--struct` at higher opacity. Files: js/neuron.js (pulse
   shader), js/explore.js (bench axons). Done: node rings and internodes stay visible at the peak.
