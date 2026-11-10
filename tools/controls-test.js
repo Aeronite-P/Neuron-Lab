@@ -201,6 +201,22 @@ const { chromium } = require(PW);
   const lOn = await labSt(); await page.click('#cLabels'); await page.mouse.move(5, 450); await page.waitForTimeout(300); const lOff = await labSt(); await page.click('#cLabels');
   ok('labels (T3-17): on is a filled glyph in --text, "Ion labels on (L)"', lOn.on && lOn.title === 'Ion labels on (L)' && lOn.color === 'rgb(233, 232, 242)' && lOn.fill !== 'none' && lOn.slash === 'none', lOn);
   ok('labels (T3-17): off is an outline glyph with a slash in --text-3, "Ion labels off (L)"', !lOff.on && lOff.title === 'Ion labels off (L)' && lOff.color === 'rgb(138, 137, 163)' && lOff.fill === 'none' && lOff.slash !== 'none', lOff);
+  // T3-10: Explore panels fit at 1440x900. Rate and dendrite carry the longest narration (another owner's text), so they
+  // get a looser cap until that text shortens; nothing may clip (the panel shows everything or scrolls)
+  if ((+(process.env.W || 1440)) === 1440 && (+(process.env.H || 900)) === 900) {
+    const dens = [];
+    for (const id of ['race', 'refract', 'rate', 'drugs', 'ms', 'dendrite', 'kplus', 'energy', 'noise']) {
+      await page.evaluate(id => NF.appInstance.enterScenario(id), id); await page.waitForTimeout(250);
+      dens.push(await page.evaluate(id => { const n = document.getElementById('narr'), r = n.getBoundingClientRect(), c = document.getElementById('scenarioControls');
+        const push = c.querySelector('.ctl-joined'); const pr = push ? [...push.children].map(b => Math.round(b.getBoundingClientRect().top)) : [];
+        return { id, bottom: Math.round(r.top + n.scrollHeight), fits: n.scrollHeight <= n.clientHeight + 1, gap: getComputedStyle(c).rowGap, pushOneRow: !push || new Set(pr).size === 1,
+          readout0: [...c.querySelectorAll('.readout')].every(x => getComputedStyle(x).minHeight === '0px') }; }, id));
+    }
+    await page.evaluate(() => NF.appInstance.exitScenario());
+    const cap = (d) => (d.id === 'rate' || d.id === 'dendrite') ? 830 : 780;
+    const bad = dens.filter(d => d.bottom > cap(d) || !d.fits || d.gap !== '8px' || !d.pushOneRow || !d.readout0);
+    ok('explore density (T3-10): every panel ends by 780 px at 1440x900 (rate/dendrite 830), no clipping, 8 px groups, drugs pushes in one row', !bad.length, bad.length ? bad : dens.map(d => d.id + ':' + d.bottom).join(' '));
+  }
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();

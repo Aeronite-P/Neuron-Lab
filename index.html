@@ -269,6 +269,22 @@ body.presenter.explore #pPrev, body.presenter.explore #pNext { display: none; }
 body.reduce-motion .ld-mark * { animation: none; stroke-dashoffset: 0; }
 body.reduce-motion #loading { transition: none; }
 @media (prefers-reduced-motion: reduce) { .ld-mark * { animation: none; stroke-dashoffset: 0; } #loading { transition: none; } }
+/* T3-10: Explore panels are tighter: 8 px between control groups, a segment shares its label's row when both fit,
+   captions sit 4 px above their tally, push buttons of one experiment form one segmented row, readouts take no reserved height */
+#scenarioControls { gap: 8px; }
+#scenarioControls .readout { min-height: 0; }
+#scenarioControls .ctl-seg { row-gap: 4px; }
+#scenarioControls .ctl-seg .ctl-label { width: auto; flex: 1 1 auto; }
+#scenarioControls .ctl-slider { row-gap: 0; }
+#scenarioControls .ctl-slider .ctl-label { gap: 8px; } #scenarioControls .ctl-slider .ctl-label b { white-space: nowrap; }
+#scenarioControls .ctl-slider input[type=range] { margin: 0; height: 16px; }
+#scenarioControls .ctl-compact .btn { padding: 0 8px; font-size: 12px; }
+#scenarioControls .ctl-cap { font-size: 12px; line-height: 16px; margin-bottom: -4px; }
+#scenarioControls .ctl-joined { gap: 0; flex-wrap: nowrap; }
+#scenarioControls .ctl-joined .btn { flex: 1 1 auto; justify-content: center; padding: 0 8px; font-size: 12px; border-radius: 0; min-width: 0; }
+#scenarioControls .ctl-joined .btn + .btn { margin-left: -1px; }
+#scenarioControls .ctl-joined .btn:first-child { border-radius: var(--r) 0 0 var(--r); }
+#scenarioControls .ctl-joined .btn:last-child { border-radius: 0 var(--r) var(--r) 0; }
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).
