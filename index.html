@@ -392,6 +392,27 @@ body.presenter.p-idle #pStrip:hover, body.presenter.p-idle #pStrip:focus-within 
   .btn:active, .seg button:active { background: rgba(185,178,255,0.08); border-color: var(--line-strong); }
 }
 @media (hover: none) { .btn:hover:not(.on):not(:active) { background: transparent; } }
+/* -- round 6: predict -- */
+/* T2-08: a small centred card over a light scrim; the tour holds on the previous stage while it is up */
+#predictScrim { position: fixed; inset: 0; background: rgba(5,6,10,0.28); z-index: 26; display: none; pointer-events: none; opacity: 0; transition: opacity .24s ease; }
+#predict { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 27; width: 440px; max-width: calc(100% - 32px);
+           background: var(--panel-solid); padding: 24px; opacity: 0; transition: opacity .24s ease; }
+#predict[hidden], #predictScrim[hidden] { display: none; }
+#predictScrim.open { display: block; }
+#predictScrim.show, #predict.show { opacity: 1; }
+body.reduce-motion #predictScrim, body.reduce-motion #predict { transition: none; }
+#predict:focus { outline: none; }
+#predictEye { margin: 0 0 8px; font-size: 12px; color: var(--text-3); }
+#predictQ { margin: 0 0 16px; font-size: 16px; line-height: 1.5; color: var(--text); }
+#predictChoices { display: flex; flex-direction: column; gap: 8px; }
+#predictChoices .btn { width: 100%; height: auto; min-height: 40px; padding: 8px 12px; font-size: 14px; line-height: 1.4; white-space: normal; text-align: left; justify-content: flex-start; border-color: var(--line-strong); }
+#predictReveal { display: none; margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+#predict.revealed #predictChoices, #predict.revealed #predictSkip { display: none; }
+#predict.revealed #predictReveal { display: block; }
+#predictSkip { display: block; margin: 16px 0 0 auto; padding: 0; height: 24px; border: 0; background: none; cursor: pointer; font: inherit; font-size: 12px; color: var(--text-3);
+               text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+#predictSkip:hover { color: var(--text); }
+@media (pointer: coarse) { #predictChoices .btn { min-height: 44px; } #predictSkip { height: 44px; } }
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).
@@ -467,6 +488,7 @@ window.addEventListener('load', function () {
   <button class="toggle-row" role="menuitemcheckbox" id="tAuto" aria-checked="true" title="Move to the next stage on its own">Auto-advance stages<span class="switch"></span></button>
   <button class="toggle-row" role="menuitemcheckbox" id="tMotion" aria-checked="false" title="Fewer camera moves and fades">Reduce motion<span class="switch"></span></button>
   <div class="gfx-row" id="gfxRow"><span class="gfx-lbl">Graphics</span><div class="seg" id="segGfx" role="group" aria-label="Graphics"><button type="button" data-v="high" title="Sharpest picture and full glow">High</button><button type="button" data-v="balanced" title="Fewer pixels and a softer glow, for slow screens">Balanced</button></div><div class="gfx-note" id="gfxNote" role="status" hidden></div></div>
+  <button class="toggle-row" role="menuitemcheckbox" id="tPredict" aria-checked="false" title="A short question before four key stages">Ask me before key moments<span class="switch"></span></button>
 </div>
 <div id="explore" class="menu panel" role="dialog" aria-label="Explore scenarios">
   <h2>Explore</h2><p class="sub">“What if” experiments using the same neuron and the same model.</p>
@@ -506,6 +528,16 @@ window.addEventListener('load', function () {
   <ol id="mythList"></ol>
 </div>
 
+<!-- prediction moments (T2-08; off by default): a question before stages 3, 5, 7 and 9 -->
+<div id="predictScrim"></div>
+<div id="predict" class="panel" role="dialog" aria-modal="false" aria-labelledby="predictQ" aria-describedby="predictEye" tabindex="-1" hidden>
+  <p id="predictEye"></p>
+  <p id="predictQ"></p>
+  <div id="predictChoices" role="group" aria-labelledby="predictQ"></div>
+  <p id="predictReveal" role="status"></p>
+  <button type="button" id="predictSkip" title="Skip the question (Esc)">Skip</button>
+</div>
+
 <!-- presenter mode -->
 <div id="pTitle"><span id="pStage"></span><div id="pName"></div><p id="pCaption"></p></div>
 <div id="pControls" class="panel" aria-label="Scenario controls"></div>
@@ -535,6 +567,7 @@ window.addEventListener('load', function () {
 <script src="js/explore.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/trace.js"></script>
+<script src="js/predict.js"></script>
 
 <!-- Boot. -->
 <script>

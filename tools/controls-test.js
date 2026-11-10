@@ -513,6 +513,69 @@ const { chromium } = require(PW);
     ok(`tablet (T0-15) ${W}x${H}: "Push once" after a tap has no fill and no system tap colour`, /, 0\)$/.test(push.bg) && push.tap === 'rgba(0, 0, 0, 0)', push);
     await tctx.close();
   }
+  // T2-08: prediction moments. Off by default: a →-driven run and an auto-advanced run never show #predict.
+  // On: advancing into stage 3 shows the card (3 answers) and holds stage 2 even through fastForward; "2" reveals,
+  // then stage 3 within ~3 s; Esc skips; direct jumps, Restart, Fire again and presenter mode never show it; reload keeps it.
+  {
+    const pctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const pp = await pctx.newPage(); pp.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.text()); }); pp.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    await pp.goto('file://' + path.join(__dirname, '..', 'index.html'));
+    await pp.waitForFunction(() => window.NF && NF.appInstance && NF.appInstance.T); await pp.waitForTimeout(600);
+    const PS = () => pp.evaluate(() => { const c = document.getElementById('predict'); return { stage: NF.appInstance.T.i, shown: !c.hidden, pending: NF.predict.pending, revealed: c.classList.contains('revealed'), n: c.querySelectorAll('#predictChoices .btn').length, on: NF.settings.predict, playing: NF.appInstance.playing }; });
+    let seen = false;
+    for (let k = 0; k < 9; k++) { await pp.keyboard.press('ArrowRight'); const q = await PS(); seen = seen || q.shown || q.pending; }
+    const offArrow = await PS();
+    await pp.evaluate(() => { const a = NF.appInstance; a.enterStage(0, { jump: true }); window.__pSeen = false; for (let k = 0; k < 10; k++) { a.fastForward(30); if (NF.predict.pending || !document.getElementById('predict').hidden) window.__pSeen = true; } });
+    const offAuto = await pp.evaluate(() => ({ stage: NF.appInstance.T.i, seen: window.__pSeen }));
+    ok('predict (T2-08) off by default: a →-run and an auto-advanced run never show the card', !offArrow.on && !seen && offArrow.stage === 9 && offAuto.stage === 9 && !offAuto.seen, { offArrow, offAuto, seen });
+    await pp.evaluate(() => NF.appInstance.ui.closeMenus());   // the full run opened the recap
+    await pp.click('#btnSettings'); await pp.click('#tPredict'); await pp.keyboard.press('Escape');
+    const tog = await pp.evaluate(() => ({ on: NF.settings.predict, aria: document.getElementById('tPredict').getAttribute('aria-checked'), lbl: document.getElementById('tPredict').textContent.trim() }));
+    ok('predict: settings row "Ask me before key moments" turns it on', tog.on === true && tog.aria === 'true' && tog.lbl === 'Ask me before key moments', tog);
+    await pp.click('.step[data-i="1"]'); let q = await PS(); const jumpNo = !q.shown;
+    await pp.keyboard.press('ArrowRight'); q = await PS();
+    const st = await pp.evaluate(() => { const cs = (sel) => getComputedStyle(document.querySelector(sel)); const c = document.getElementById('predict');
+      return { eye: document.getElementById('predictEye').textContent, q: document.getElementById('predictQ').textContent, qf: cs('#predictQ').fontSize, qc: cs('#predictQ').color, bf: cs('#predictChoices .btn').fontSize,
+        focus: c.contains(document.activeElement), digits: /\d/.test(c.innerText), w: Math.round(c.getBoundingClientRect().width) }; });
+    ok('predict: → from stage 2 shows the card with three answers, focus inside, 16 px question, 14 px answers, no digits, stage stays 2', jumpNo && q.shown && q.pending && q.n === 3 && q.stage === 1 && st.focus && st.qf === '16px' && st.qc === 'rgb(233, 232, 242)' && st.bf === '14px' && !st.digits && st.eye === 'What do you think happens next?' && st.q === 'The nudges have added up. What happens next?', { q, st, jumpNo });
+    await pp.evaluate(() => { NF.appInstance.setPlaying(true); NF.appInstance.fastForward(30); }); q = await PS();
+    ok('predict: the stage holds at 2 while pending, even playing through fastForward(30)', q.stage === 1 && q.pending && q.shown, q);
+    await pp.keyboard.press('ArrowRight'); q = await PS();
+    ok('predict: → again keeps the card (no double advance)', q.stage === 1 && q.pending, q);
+    await pp.keyboard.press('2'); q = await PS();
+    const rv = await pp.evaluate(() => ({ t: document.getElementById('predictReveal').textContent, f: getComputedStyle(document.getElementById('predictReveal')).fontSize, c: getComputedStyle(document.getElementById('predictReveal')).color, ch: getComputedStyle(document.getElementById('predictChoices')).display }));
+    ok('predict: "2" shows the one-line reveal (14 px --text-2) in place of the answers, stage still 2', q.revealed && q.stage === 1 && rv.f === '14px' && rv.c === 'rgb(163, 162, 184)' && rv.ch === 'none' && rv.t === 'A few sodium channels open, then more.', { q, rv });
+    const t0 = Date.now();
+    await pp.waitForFunction(() => NF.appInstance.T.i === 2, null, { timeout: 4000 }).catch(() => {});
+    const dtR = Date.now() - t0; q = await PS();
+    const foc = await pp.evaluate(() => document.activeElement && document.activeElement.classList.contains('step') && document.activeElement.classList.contains('current'));
+    ok('predict: then enters stage 3 within ~3 s, card gone, focus back on the step', q.stage === 2 && !q.shown && !q.pending && dtR < 3200 && foc, { q, dtR, foc });
+    await pp.click('.step[data-i="3"]'); await pp.click('#cNext'); q = await PS(); const escUp = q.shown && q.stage === 3;
+    await pp.keyboard.press('Escape'); q = await PS();
+    ok('predict: Esc skips straight into stage 5 with no reveal', escUp && q.stage === 4 && !q.shown && !q.pending, { escUp, q });
+    await pp.evaluate(() => { NF.appInstance.enterStage(5, { jump: true, fromAfar: true }); NF.appInstance.fastForward(45); }); q = await PS();
+    const autoUp = q.shown && q.stage === 5 && q.n === 3;
+    await pp.click('#predictSkip'); q = await PS();
+    ok('predict: auto-advance from stage 6 stops at the card; Skip enters stage 7', autoUp && q.stage === 6 && !q.shown, { autoUp, q });
+    await pp.evaluate(() => { NF.appInstance.enterStage(7, { jump: true, fromAfar: true }); NF.appInstance.fastForward(60); }); q = await PS(); const up9 = q.shown && q.stage === 7 && q.n === 2;
+    await pp.click('.step[data-i="8"]'); q = await PS();
+    ok('predict: stage 9 asks with two answers; a step-bar jump drops the card and lands on stage 9', up9 && q.stage === 8 && !q.shown && !q.pending, { up9, q });
+    let any = false;
+    for (const i of [2, 4, 6, 8]) { await pp.click(`.step[data-i="${i}"]`); any = any || (await PS()).shown; }
+    await pp.keyboard.press('r'); any = any || (await PS()).shown;
+    await pp.click('#cFire'); any = any || (await PS()).shown;
+    await pp.evaluate(() => { NF.appInstance.enterScenario('race'); }); await pp.waitForTimeout(200); await pp.click('#backToTour'); any = any || (await PS()).shown;
+    ok('predict: direct jumps, Restart, Fire again and Back to the tour never show it', !any, await PS());
+    await pp.evaluate(() => NF.appInstance.ui.togglePresenter(true)); await pp.evaluate(() => NF.appInstance.enterStage(1, { jump: true, fromAfar: true }));
+    await pp.keyboard.press('ArrowRight'); q = await PS(); const pres1 = !q.shown && q.stage === 2;
+    await pp.evaluate(() => { NF.appInstance.enterStage(3, { jump: true, fromAfar: true }); NF.appInstance.fastForward(40); }); q = await PS();
+    ok('predict: presenter mode never shows it (→ and auto-advance)', pres1 && !q.shown && q.stage >= 4, { pres1, q });
+    await pp.evaluate(() => NF.appInstance.ui.togglePresenter(false));
+    await pp.reload(); await pp.waitForFunction(() => window.NF && NF.appInstance && NF.appInstance.T); await pp.waitForTimeout(300);
+    const rl = await pp.evaluate(() => ({ on: NF.settings.predict, aria: document.getElementById('tPredict').getAttribute('aria-checked') }));
+    ok('predict: reload keeps the setting', rl.on === true && rl.aria === 'true', rl);
+    await pctx.close();
+  }
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();

@@ -309,6 +309,7 @@ NF.ui = (function () {
       set(NF.settings[key]);
     }
     bindToggle('tAuto', 'autoAdvance');
+    bindToggle('tPredict', 'predict');
     bindToggle('tMotion', 'reduceMotion', (v) => { document.body.classList.toggle('reduce-motion', v); h.reduceMotionChanged && h.reduceMotionChanged(v); });
     // graphics: High / Balanced (the app applies it; a click is a manual choice)
     function bindSegment(id, key, onPick) {
