@@ -194,7 +194,6 @@ const { chromium } = require(PW);
   ok('tooltips (T3-13): Labels is a 32x32 icon toggle with .on / aria-pressed', g.icon && lb === 'false,false|true,true', { g, lb });
   g = await page.evaluate(() => new Promise(res => { NF.appInstance.enterScenario('refract'); setTimeout(() => { const m = [...document.querySelectorAll('#scenarioControls button')].filter(b => !b.title).length; NF.appInstance.exitScenario(); res(m); }, 300); }));
   ok('tooltips (T3-13): scenario buttons get titles too', g === 0, g);
-<<<<<<< HEAD
   // T2-05: end-of-tour recap
   const RS = () => page.evaluate(() => { const a = NF.appInstance, r = document.getElementById('recap'), ep = document.getElementById('endPrompt');
     return { stage: a.T.i, open: r.classList.contains('open') && getComputedStyle(r).display !== 'none', items: r.querySelectorAll('#recapList li').length, icons: r.querySelectorAll('#recapList li svg').length,
@@ -268,7 +267,6 @@ const { chromium } = require(PW);
   await page.keyboard.press('p'); g = await NS();
   ok('notes (T2-07): P off hides it', !g.shown, g);
   ok('notes (T2-07): ten notes, no digits; Help lists N', await page.evaluate(() => NF.TEXT.notes.length === 10 && NF.TEXT.notes.every(n => n && !/\d/.test(n)) && [...document.querySelectorAll('#help td')].some(td => td.textContent === 'Presenter notes (in presenter mode)')));
-=======
   // T4-02: Graphics setting + automatic fallback on a slow screen
   await page.evaluate(() => NF.appInstance.ui.openMenu('settings'));
   g = await page.evaluate(() => { const r = document.getElementById('gfxRow'), on = r.querySelector('.seg button.on'); return { row: !!r && r.getBoundingClientRect().height > 0, on: on && on.dataset.v, level: NF.appInstance.gfx.level, pr: NF.appInstance.ctx.renderer.getPixelRatio(), fps: NF.appInstance.fps.value }; });
@@ -363,7 +361,6 @@ const { chromium } = require(PW);
     return { maxG, starts, quiet, minGap, amp: n.pulses.length ? n.pulses[n.pulses.length - 1].amp : null };
   });
   ok('stage 2 (T3-20): gentle inputs from ~9 s, about every 4 s, one at a time, never pulse-free after 10 s', g.maxG === 1 && g.starts.length >= 2 && g.starts[0] > 8 && g.starts[0] < 10 && g.minGap >= 3.9 && g.quiet === 0, g);
->>>>>>> n2-M
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();
