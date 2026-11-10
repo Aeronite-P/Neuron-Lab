@@ -350,3 +350,24 @@ NF.TEXT.notes = [
   'Compare it to a relay race: the spike is rebuilt at each node, the same size, in one direction.',
   'Close the loop: the next neuron is back at the input stage, and one synapse is rarely enough on its own.'
 ];
+
+// -- round 6: prediction moments (T2-08; education report §4c). Off by default (Settings, "Ask me before key moments").
+// Shown when the tour advances into stage `before` (1-based). No digits; no score: the reveal line shows whatever is picked.
+NF.TEXT.predict = {
+  eyebrow: 'What do you think happens next?',
+  skip: 'Skip',
+  items: [
+    { before: 3, q: 'The nudges have added up. What happens next?',
+      choices: ['The voltage drifts back to rest.', 'A few sodium channels open, then more.', 'Nothing changes.'],
+      reveal: 'A few sodium channels open, then more.' },
+    { before: 5, q: 'The inside is now positive. What stops the rise?',
+      choices: ['The pump pushes Na⁺ out.', 'The sodium channels shut themselves.', 'Sodium runs out.'],
+      reveal: 'The sodium channels shut themselves. The pump is far too slow for this.' },
+    { before: 7, q: 'Potassium channels close slowly. Where will the voltage go?',
+      choices: ['Stop at rest.', 'Dip below rest.', 'Stay positive.'],
+      reveal: 'It dips below rest.' },
+    { before: 9, q: 'As the spike travels, will it shrink?',
+      choices: ['Fade a little each step.', 'Stay the same size.'],
+      reveal: 'It stays the same size.' }
+  ]
+};

@@ -260,6 +260,7 @@ NF.app = (function () {
     function enterStage(i, opts) {
       opts = opts || {};
       i = Math.max(0, Math.min(STAGES.length - 1, i));
+      if (NF.predict && NF.predict.intercept(i, opts)) return;   // T2-08: optional prediction card (off by default)
       const prev = T.i;
       T.i = i; T.t = 0; T.hold = 0; T.done = false; T.inputsFired = 0; T.noneShown = false; T.partsDone = 0;
       clearPartTags();
@@ -749,7 +750,7 @@ NF.app = (function () {
             if (full && app.mode === 'tour' && app.ui.showRecap()) ctx.rig.flyTo(POSE.overview, NF.settings.reduceMotion ? 0 : 2.4);
           }
         }
-        else if (NF.settings.autoAdvance && T.hold > holdNeed) enterStage(T.i + 1);
+        else if (NF.settings.autoAdvance && T.hold > holdNeed && !(NF.predict && NF.predict.pending)) enterStage(T.i + 1);
       } else app.ui.setHold(0);
       // looks
       const nGoal = st.nrn || NEUTRAL_N;
