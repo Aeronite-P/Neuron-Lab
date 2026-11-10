@@ -245,7 +245,7 @@ NF.app = (function () {
     for (const st of STAGES) if (st.win && st.win[1] > st.win[0]) st.warp = makeWarp(st.win[0], st.win[1]);
 
     // ---------------------------------------------------------------- tour state
-    const T = { i: 0, t: 0, hold: 0, camQueue: [], modelT: 0, budgetNa: 0, budgetK: 0, budgetKin: 0, inputsFired: 0, pumpT: 0, done: false };
+    const T = { i: 0, t: 0, hold: 0, camQueue: [], modelT: 0, budgetNa: 0, budgetNaOut: 0, budgetK: 0, budgetKin: 0, inputsFired: 0, pumpT: 0, done: false };
     app.T = T;
     function stageText(i) {
       const s = NF.TEXT.stages[i];
@@ -320,7 +320,7 @@ NF.app = (function () {
       for (const c of cands) { r -= w(c); if (r <= 0) return c; }
       return cands[cands.length - 1];
     }
-    const LABEL = { na: { in: 'Sodium (Na⁺) entering the cell' }, k: { out: 'Potassium (K⁺) leaving the cell' } };
+    const LABEL = { na: { in: 'Sodium (Na⁺) entering the cell', out: 'Sodium (Na⁺) leaving the cell' }, k: { out: 'Potassium (K⁺) leaving the cell' } };
     function tryCross(type, inward) {
       const types = type === 'na' ? ['nav'] : ['kv', 'kleak'];
       for (let attempt = 0; attempt < 3; attempt++) {
@@ -332,14 +332,15 @@ NF.app = (function () {
         if (idx < 0) continue;
         const mid = ch.group.position.clone();
         ch.busy = (ch.busy || 0) + 1;
-        // label ions that follow their gradient (Na⁺ in, K⁺ out), if that ion type
-        // is in focus; the tag attaches as the ion enters the pore
+        // label ions that follow their gradient (Na⁺ in, K⁺ out) and the rare
+        // Na⁺ leaving, if that ion type is in focus; the tag attaches as the
+        // ion enters the pore
         const text = LABEL[type][inward ? 'in' : 'out'];
         ions.startTransit(idx, [mouthA, mid, mouthB], -srcSide, {
           onDone: () => { ch.busy = Math.max(0, ch.busy - 1); },
           // the ion wandered off before reaching the pore: no crossing happened,
           // so the event is still owed
-          onAbort: () => { ch.busy = Math.max(0, ch.busy - 1); if (type === 'na') T.budgetNa += 1; else if (inward) T.budgetKin += 1; else T.budgetK += 1; },
+          onAbort: () => { ch.busy = Math.max(0, ch.busy - 1); if (type === 'na') { if (inward) T.budgetNa += 1; else T.budgetNaOut += 1; } else if (inward) T.budgetKin += 1; else T.budgetK += 1; },
           onPore: () => {
             ch.flow = Math.min(1, ch.flow + 0.5);
             const tagsOn = app.mode !== 'tour' || STAGES[T.i].ionTags !== false;
@@ -354,7 +355,13 @@ NF.app = (function () {
     function updateCrossings(dt, ms) {
       if (!(dt > 0)) return;
       // inward Na⁺: follows the inward Na⁺ current
-      T.budgetNa += crossRate(Math.min(0, ms.INa)) * dt;
+      const naIn = crossRate(Math.min(0, ms.INa)) * dt;
+      T.budgetNa += naIn;
+      // outward Na⁺: now and then a Na⁺ ion inside wanders out through an open
+      // pore. Ussing flux ratio: efflux / influx = exp((V − E_Na)·F/RT), with
+      // E_Na = +50 mV (≈ 0.66 at +40 mV near the peak, < 1% at rest)
+      const naRatio = Math.min(0.8, Math.exp((ms.V - 50) / RTF));
+      T.budgetNaOut = (T.budgetNaOut || 0) + naIn * naRatio;
       // K⁺: gross outward and inward events (Ussing flux ratio), net = outward current
       const ratio = Math.exp(-(ms.V - (-77)) / RTF);           // influx / efflux
       const kNet = crossRate(Math.max(0, ms.IK)) * dt;
@@ -366,6 +373,7 @@ NF.app = (function () {
       // if no pore is open (or no ion is near one) the event waits a little:
       // the moment a gate opens, a waiting ion goes through
       if (T.budgetNa >= 1) { if (tryCross('na', true)) T.budgetNa -= 1; else T.budgetNa = Math.min(T.budgetNa, 1.5); }
+      if (T.budgetNaOut >= 1) { if (tryCross('na', false)) T.budgetNaOut -= 1; else T.budgetNaOut = Math.min(T.budgetNaOut, 1.5); }
       if (T.budgetK >= 1) { if (tryCross('k', false)) T.budgetK -= 1; else T.budgetK = Math.min(T.budgetK, 1.5); }
       if (T.budgetKin >= 1) { if (tryCross('k', true)) T.budgetKin -= 1; else T.budgetKin = Math.min(T.budgetKin, 1.5); }
     }
@@ -374,7 +382,7 @@ NF.app = (function () {
     // Explore scenarios reuse the same crossing logic with their own model state
     // (dt = real seconds of playback)
     app.driveMembrane = function (dt, ms) { updateCrossings(dt, ms); };
-    app.clearCrossings = function () { T.budgetNa = 0; T.budgetK = 0; T.budgetKin = 0; for (const ch of membrane.channels) ch.busy = 0; };
+    app.clearCrossings = function () { T.budgetNa = 0; T.budgetNaOut = 0; T.budgetK = 0; T.budgetKin = 0; for (const ch of membrane.channels) ch.busy = 0; };
 
     // ---------------------------------------------------------------- structure labels (pump, channels)
     // Same look as the ion tags (leader line + label in the part's color),

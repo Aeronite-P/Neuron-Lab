@@ -233,6 +233,13 @@ function pulseRun(c, pulses, tEnd, hold) {
   check('rising: max dV/dt about 300 mV/ms', up > 240 && up < 360, up.toFixed(0));
   check('falling: max fall about 70 mV/ms', -dn > 55 && -dn < 85, (-dn).toFixed(0));
 }
+{
+  // stage 5 Math: Na⁺ efflux/influx (Ussing) = exp((V − E_Na)·F/RT), E_Na +50 mV at 6.3 °C;
+  // tour.js updateCrossings draws outward Na⁺ at this ratio of the inward events
+  const us = (V) => Math.exp((V - M.HH.ENa) / M.rtf(6.3));
+  check('peak: Na⁺ outward flux about two-thirds of inward at +40 mV (narrated)', us(40) > 0.6 && us(40) < 0.72, us(40).toFixed(3));
+  check('peak: Na⁺ outward flux under 1% of inward at rest (narrated)', us(tr.rest.V) < 0.01, us(tr.rest.V).toFixed(4));
+}
 
 console.log('\n' + passes + ' passed, ' + fails + ' failed');
 process.exit(fails ? 1 : 0);

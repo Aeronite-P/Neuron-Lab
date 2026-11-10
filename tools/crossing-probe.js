@@ -1,6 +1,8 @@
 // Measures how quickly ions follow channel openings during stages 3–7.
 // For each 0.25 s of tour time it prints: stage, V, open Na channels,
-// conducting Na/K channels, Na/K ions mid-crossing, crossings started.
+// conducting Na/K channels, Na/K ions mid-crossing, crossings started
+// (naOut = Na⁺ crossings outward, Ussing efflux). Then it counts outward Na⁺
+// over 30 s of stage 1 (rest), which should be essentially zero.
 // Usage: node tools/crossing-probe.js
 const path = require('path');
 const PW = process.env.PW || path.join(__dirname, 'node_modules', 'playwright-core');
@@ -14,9 +16,9 @@ const { chromium } = require(PW);
   await page.waitForFunction(() => window.NF && NF.appInstance && NF.appInstance.T);
   const rows = await page.evaluate(() => {
     const a = NF.appInstance, ions = a.ions, mem = a.membrane;
-    const started = { na: 0, k: 0 };
+    const started = { na: 0, k: 0, naOut: 0 };
     const orig = ions.startTransit;
-    ions.startTransit = function (i, p, s, o) { started[ions.typeOf(i)]++; return orig.call(this, i, p, s, o); };
+    ions.startTransit = function (i, p, s, o) { started[ions.typeOf(i)]++; if (ions.typeOf(i) === 'na' && s > 0) started.naOut++; return orig.call(this, i, p, s, o); };
     a.enterStage(2, { jump: true, instant: true });
     a.fastForward(5.4);
     const out = [];
@@ -30,11 +32,16 @@ const { chromium } = require(PW);
         ch.filter(c => c.type === 'nav' && c.gate).length,
         ch.filter(c => c.type === 'nav' && c.conduct > 0.5).length,
         ch.filter(c => c.type === 'kv' && c.conduct > 0.5).length,
-        tna, tk, started.na, started.k].join('\t'));
+        tna, tk, started.na, started.k, started.naOut].join('\t'));
     }
+    // rest: stage 1 for 30 s
+    a.enterStage(0, { jump: true, instant: true });
+    const base = started.naOut, baseNa = started.na;
+    for (let k = 0; k < 120; k++) { a.fastForward(0.25); if (a.T.i !== 0) a.enterStage(0, { jump: true, instant: true }); }
+    out.push('REST (stage 1, 30 s): Na crossings started ' + (started.na - baseNa) + ', of them outward ' + (started.naOut - base));
     return out;
   });
-  console.log('stg\tt\tV\tINa\tIK\tnaGate\tnaCond\tkvCond\tnaMoving\tkMoving\tnaStarted\tkStarted');
+  console.log('stg\tt\tV\tINa\tIK\tnaGate\tnaCond\tkvCond\tnaMoving\tkMoving\tnaStarted\tkStarted\tnaOut');
   console.log(rows.join('\n'));
   if (errs.length) console.log('ERRORS', errs);
   await browser.close();
