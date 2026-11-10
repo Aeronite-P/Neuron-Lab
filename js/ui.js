@@ -23,6 +23,7 @@ NF.ui = (function () {
       b.className = 'step'; b.dataset.i = i;
       b.innerHTML = `<span class="num">${i + 1}</span><span class="lbl">${s.label}</span>`;
       b.setAttribute('aria-label', `Stage ${i + 1}: ${s.title}`);
+      b.title = s.title;
       b.addEventListener('click', () => h.jump(i));
       steps.appendChild(b);
     });
@@ -83,13 +84,21 @@ NF.ui = (function () {
       if (glTerm && glTerm !== t) glTerm.removeAttribute('aria-describedby');
       glTerm = t; card.textContent = t.dataset.def; card.hidden = false; card.classList.remove('show');
       t.setAttribute('aria-describedby', 'glCard');
-      // under the term, or above it when there is no room; kept inside the viewport and off the top bar
-      const r = t.getBoundingClientRect(), w = card.offsetWidth, ch = card.offsetHeight, M = 16;
+      // Outside the narration panel (panel right + 8 px), level with the term's line, so it never hides the
+      // sentence being read; clamped inside the viewport and below the top bar. If there is no room to the
+      // right (narrow screens), it sits inside the panel just above its bottom edge.
+      const r = t.getBoundingClientRect(), nr = narrEl.getBoundingClientRect(), M = 16;
       const bar = $('topbar').getBoundingClientRect().bottom || 0;
-      let top = r.bottom + 8;
-      if (top + ch > innerHeight - M) top = r.top - 8 - ch;
+      card.style.left = (nr.right + 8) + 'px'; card.style.top = '0px';
+      const w = card.offsetWidth, ch = card.offsetHeight;
+      let left = nr.right + 8, top;
+      if (left + w <= innerWidth - M) {
+        // the card's first text line (8 px padding + half of an 18 px line) centred on the term's line
+        top = r.top + r.height / 2 - 17;
+      } else {
+        left = Math.max(M, nr.left + 8); top = nr.bottom - 8 - ch;
+      }
       top = Math.max(bar + 8, Math.min(top, innerHeight - M - ch));
-      const left = Math.max(M, Math.min(r.left, innerWidth - M - w));
       card.style.top = top + 'px'; card.style.left = left + 'px';
       void card.offsetWidth; card.classList.add('show');
     }
@@ -212,9 +221,10 @@ NF.ui = (function () {
       for (const m of menus) $(m).classList.toggle('open', m === name && !$(m).classList.contains('open'));
       const any = menus.some(m => $(m).classList.contains('open'));
       $('scrim').classList.toggle('open', any && name !== 'settings');
+      const ex = $('explore').classList.contains('open'); $('btnExplore').classList.toggle('on', ex); $('btnExplore').setAttribute('aria-expanded', ex);
       if (any) { const el = $(name); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
     };
-    ui.closeMenus = function () { for (const m of menus) $(m).classList.remove('open'); $('scrim').classList.remove('open'); };
+    ui.closeMenus = function () { for (const m of menus) $(m).classList.remove('open'); $('scrim').classList.remove('open'); $('btnExplore').classList.remove('on'); $('btnExplore').setAttribute('aria-expanded', false); };
     $('btnSettings').addEventListener('click', (e) => { e.stopPropagation(); ui.openMenu('settings'); });
     $('btnExplore').addEventListener('click', () => ui.openMenu('explore'));
     $('btnHelp').addEventListener('click', () => ui.openMenu('help'));
@@ -237,6 +247,7 @@ NF.ui = (function () {
       const b = document.createElement('button');
       b.className = 'scn';
       b.innerHTML = `<span class="n">${String(i + 1).padStart(2, '0')}</span><span class="t">${s.t}</span><span class="d">${s.d}</span>`;
+      b.title = s.t;
       b.addEventListener('click', () => { ui.closeMenus(); h.enterScenario(s.id); });
       list.appendChild(b);
     });
@@ -244,6 +255,10 @@ NF.ui = (function () {
     ui.enterExplore = function (name) { document.body.classList.add('explore'); $('scnName').textContent = name; $('pStage').textContent = 'Explore'; syncControls(); };
     ui.exitExplore = function () { document.body.classList.remove('explore'); $('scenarioControls').innerHTML = ''; syncControls(); };
     ui.scenarioControls = $('scenarioControls');
+    // scenario buttons are built by explore.js; give each a tooltip from its own text
+    if (window.MutationObserver) new MutationObserver(() => {
+      for (const b of $('scenarioControls').querySelectorAll('button:not([title])')) { const t = b.textContent.trim(); if (t) b.title = t; }
+    }).observe($('scenarioControls'), { childList: true, subtree: true });
 
     // --- presenter mode ----------------------------------------------------------------------------
     // In presenter + Explore the scenario controls move next to the presenter strip; otherwise they live in #narr.

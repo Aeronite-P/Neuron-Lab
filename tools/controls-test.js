@@ -80,7 +80,7 @@ const { chromium } = require(PW);
   ok('glossary: stage 1 body has terms (ion, membrane, channel)', g.n >= 3 && ['membrane', 'ions', 'channels'].every(w => g.words.includes(w)) && g.focusable, g);
   await page.hover('#narrBody .gl'); await page.waitForTimeout(200);
   g = await page.evaluate(() => { const t = document.querySelector('#narrBody .gl'), c = document.getElementById('glCard'), r = c.getBoundingClientRect(), tr = t.getBoundingClientRect(), bar = document.getElementById('topbar').getBoundingClientRect();
-    return { shown: !c.hidden && getComputedStyle(c).opacity === '1', text: c.textContent, def: t.dataset.def, entry: NF.GLOSSARY.find(e => e.match.includes(t.textContent.toLowerCase())).def, inView: r.left >= 0 && r.right <= innerWidth && r.top >= bar.bottom && r.bottom <= innerHeight, overlapsTerm: r.top < tr.bottom && r.bottom > tr.top, desc: t.getAttribute('aria-describedby') }; });
+    return { shown: !c.hidden && getComputedStyle(c).opacity === '1', text: c.textContent, def: t.dataset.def, entry: NF.GLOSSARY.find(e => e.match.includes(t.textContent.toLowerCase())).def, inView: r.left >= 0 && r.right <= innerWidth && r.top >= bar.bottom && r.bottom <= innerHeight, overlapsTerm: r.top < tr.bottom && r.bottom > tr.top && r.left < tr.right && r.right > tr.left, desc: t.getAttribute('aria-describedby') }; });
   ok('glossary: hover shows the card with the right text', g.shown && g.text === g.entry && g.text === g.def && g.desc === 'glCard', g);
   ok('glossary: card inside the viewport, off the top bar, not over the term', g.inView && !g.overlapsTerm, g);
   await page.mouse.move(900, 450); await page.waitForTimeout(50);
@@ -91,6 +91,13 @@ const { chromium } = require(PW);
   ok('glossary: Esc hides the card', await page.evaluate(() => document.getElementById('glCard').hidden));
   await page.focus('#narrBody .gl'); await page.evaluate(() => document.activeElement.blur());
   ok('glossary: blur hides the card', await page.evaluate(() => document.getElementById('glCard').hidden));
+  // T0-12: the card sits outside the panel, level with the term, never over #narrBody (every stage-1 term)
+  g = await page.evaluate(() => { const nb = document.getElementById('narrBody').getBoundingClientRect(), nr = document.getElementById('narr').getBoundingClientRect(), c = document.getElementById('glCard'), out = [];
+    for (const t of document.querySelectorAll('#narrBody .gl')) { t.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true })); const r = c.getBoundingClientRect(), tr = t.getBoundingClientRect();
+      out.push({ w: t.textContent, hits: r.left < nb.right && r.right > nb.left && r.top < nb.bottom && r.bottom > nb.top, outside: r.left >= nr.right + 7, dy: Math.round(Math.abs(r.top + 17 - (tr.top + tr.height / 2))), lines: Math.round((r.height - 16) / 18) }); }
+    NF.appInstance.ui.hideGlossary(); return out; });
+  ok('glossary (T0-12): card never intersects #narrBody, sits right of the panel', g.length && g.every(x => !x.hits && x.outside), g);
+  ok('glossary (T0-12): card level with the term line, at most two lines', g.every(x => x.dy <= 2 && x.lines <= 2), g);
   g = await page.evaluate(() => { const nb = document.getElementById('narrBody'); const before = nb.innerHTML; const added = NF.glossary.decorate(nb); NF.glossary.decorate(nb);
     const res = { added, same: nb.innerHTML === before, nested: nb.querySelectorAll('.gl .gl').length, inB: nb.querySelectorAll('b .gl').length, stages: [] };
     const host = document.createElement('div');
@@ -108,6 +115,85 @@ const { chromium } = require(PW);
   g = await page.evaluate(() => { const h = document.getElementById('help').getBoundingClientRect(); return { n: document.querySelectorAll('#helpWords dt').length, fits: h.top >= document.getElementById('topbar').getBoundingClientRect().bottom && h.bottom <= innerHeight }; });
   ok('glossary: Help lists every word and fits', g.n === NF_GLOSSARY_COUNT && g.fits, g);
   await page.keyboard.press('Escape');
+  // T0-13: Help sits between the top bar and the bottom bar at 800 px tall, scrolls inside, strong scrim
+  for (const [w, hh] of [[1440, 800], [1280, 800], [1440, 900]]) {
+    await page.setViewportSize({ width: w, height: hh }); await page.waitForTimeout(100);
+    await page.evaluate(() => NF.appInstance.ui.openMenu('help'));
+    g = await page.evaluate(() => { const el = document.getElementById('help'), h = el.getBoundingClientRect(), bar = document.getElementById('topbar').getBoundingClientRect(), c = document.getElementById('controls').getBoundingClientRect();
+      const lastDd = [...el.querySelectorAll('#helpWords dd')].pop(); el.scrollTop = 1e5; const lr = lastDd.getBoundingClientRect(); el.scrollTop = 0;
+      return { top: h.top, bar: bar.bottom, bottom: h.bottom, ctl: c.top, title: el.querySelector('h2').textContent, heads: [...el.querySelectorAll('h3')].map(x => x.textContent), spike: [...el.querySelectorAll('#helpWords dt')].some(d => d.textContent === 'spike'),
+        lastReachable: lr.bottom <= h.bottom + 1, scrim: getComputedStyle(document.getElementById('scrim')).backgroundColor, blur: getComputedStyle(document.getElementById('scrim')).backdropFilter }; });
+    ok(`help (T0-13) ${w}x${hh}: below the top bar, above the bottom bar, scrolls to the last word`, g.top >= g.bar + 8 && g.bottom <= g.ctl - 8 && g.lastReachable, g);
+    ok(`help (T0-13) ${w}x${hh}: title Help, two section headings, short term "spike", 0.75 scrim without blur`, g.title === 'Help' && g.heads.join('|') === 'Keyboard shortcuts|Words' && g.spike && /0\.75\)$/.test(g.scrim) && (g.blur === 'none' || !g.blur), g);
+    await page.evaluate(() => NF.appInstance.ui.closeMenus());
+  }
+  await page.setViewportSize({ width: +(process.env.W || 1440), height: +(process.env.H || 900) });
+  // T3-04: top bar
+  await page.evaluate(() => { const a = NF.appInstance; a.exitScenario && a.mode === 'explore' && a.exitScenario(); a.enterStage(4, { jump: true, instant: true }); });
+  for (const [w, labels] of [[1440, true], [1280, true], [1181, true], [1180, false], [1100, false]]) {
+    await page.setViewportSize({ width: w, height: 800 }); await page.waitForTimeout(100);
+    g = await page.evaluate(() => { const st = document.getElementById('steps'), b = document.getElementById('topbar'), tr = document.getElementById('topright').getBoundingClientRect(), br = document.getElementById('brand').getBoundingClientRect();
+      const lbl = [...st.querySelectorAll('.step:not(.current) .lbl')].every(x => x.getBoundingClientRect().width > 0);
+      const kids = [...st.children].map(x => x.getBoundingClientRect());
+      return { lbl, fits: kids[0].left >= br.right && kids[kids.length - 1].right <= tr.left && b.scrollWidth <= b.clientWidth, lblSize: getComputedStyle(st.querySelector('.step')).fontSize }; });
+    ok(`top bar (T3-04) ${w}: step labels ${labels ? 'shown' : 'collapsed'}, nothing overlaps`, g.lbl === labels && g.fits && g.lblSize === '12px', g);
+  }
+  await page.setViewportSize({ width: +(process.env.W || 1440), height: +(process.env.H || 900) });
+  g = await page.evaluate(() => { const c = (sel) => getComputedStyle(document.querySelector(sel)).color; const t2 = getComputedStyle(document.body).getPropertyValue('--text-2').trim(), t3 = getComputedStyle(document.body).getPropertyValue('--text-3').trim();
+    const hex = (h) => 'rgb(' + [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(', ') + ')';
+    return { past: c('.step[data-i="1"]') === hex(t2), future: c('.step[data-i="8"]') === hex(t3) }; });
+  ok('top bar (T3-04): visited steps --text-2, future steps --text-3', g.past && g.future, g);
+  const bstyle = (id) => page.evaluate((id) => { const cs = getComputedStyle(document.getElementById(id)); return [cs.borderColor, cs.color, cs.backgroundColor, cs.fontSize, cs.height].join('/'); }, id);
+  ok('top bar (T3-04): Explore and Math buttons share one style', await bstyle('btnExplore') === await bstyle('btnMath'));
+  await page.click('#btnExplore'); g = await page.evaluate(() => document.getElementById('btnExplore').classList.contains('on') && document.getElementById('btnExplore').getAttribute('aria-expanded') === 'true');
+  await page.keyboard.press('Escape'); g = g && await page.evaluate(() => !document.getElementById('btnExplore').classList.contains('on'));
+  await page.keyboard.press('m'); g = g && await page.evaluate(() => document.getElementById('btnMath').classList.contains('on')); await page.keyboard.press('m');
+  ok('top bar (T3-04): Explore and Math get .on while open', g);
+  g = await page.evaluate(() => { NF.appInstance.enterScenario('race'); const t = document.getElementById('scenarioTitle'); const r = { tag: !!t.querySelector('.tag'), text: t.textContent.trim() }; NF.appInstance.exitScenario(); return r; });
+  ok('top bar (T3-04): no duplicate "Explore" tag before the scenario name', !g.tag && !/^Explore/.test(g.text), g);
+  // T3-06: every font size in the stylesheet and on every rendered element is on the scale
+  g = await page.evaluate(() => { const scale = new Set(['12px', '14px', '16px', '22px', '18px']), bad = [];
+    for (const sh of document.styleSheets) { let rules; try { rules = sh.cssRules; } catch (e) { continue; }
+      const walk = (rs) => { for (const r of rs) { if (r.cssRules) walk(r.cssRules); if (r.style && r.style.fontSize && r.style.fontSize !== 'inherit' && !scale.has(r.style.fontSize)) bad.push(r.selectorText + ' ' + r.style.fontSize); } }; walk(rules); }
+    for (const el of document.body.querySelectorAll('*')) { if (el.closest('svg') || el.closest('#labels')) continue; const fs = getComputedStyle(el).fontSize; if (!scale.has(fs) && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden') bad.push(el.id || el.className || el.tagName, fs); }
+    return bad; });
+  ok('type scale (T3-06): only 12/14/16/22 (+18 presenter) px', g.length === 0, g);
+  // T3-12: small nits
+  await page.evaluate(() => { const a = NF.appInstance; a.enterStage(3, { jump: true, instant: true }); });
+  g = await page.evaluate(() => { const R = (id) => document.getElementById(id).getBoundingClientRect(), ey = R('narrStep'), ch = document.querySelector('#narrCollapse svg').getBoundingClientRect(), row = R('narrEyebrow');
+    const mr = [...document.getElementById('meterRow').children].map(e => e.getBoundingClientRect());
+    return { chevDy: Math.abs((ch.top + ch.bottom) / 2 - (ey.top + ey.bottom) / 2), rowH: row.height, glow: getComputedStyle(document.getElementById('meterDot')).boxShadow,
+      meterOneRow: mr.every(r => Math.abs((r.top + r.bottom) / 2 - (mr[1].top + mr[1].bottom) / 2) < 2), track: R('meterTrack').width, wordBesideLabel: R('meterWord').left - document.querySelector('#meterLabel span').getBoundingClientRect().right <= 8,
+      outlineRules: [...document.styleSheets].some(sh => { try { return [...sh.cssRules].some(r => /\.(outline|primary)\b/.test(r.selectorText || '')); } catch (e) { return false; } }),
+      helpRows: [...document.querySelectorAll('#help tr td:first-child')].every(td => td.querySelector('.kbd')) }; });
+  ok('nits (T3-12): collapse chevron centred on the eyebrow line, row not taller', g.chevDy <= 1 && g.rowH <= 20, g);
+  ok('nits (T3-12): meter glow 4 px, end words and track in one row, state word beside the label', /4px/.test(g.glow) && g.meterOneRow && g.track >= 140 && g.wordBesideLabel, g);
+  ok('nits (T3-12): no .outline/.primary styles; every help row starts with a key chip', !g.outlineRules && g.helpRows, g);
+  await page.click('#btnSettings');
+  g = await page.evaluate(() => { const s = document.getElementById('settings').getBoundingClientRect(), b = document.getElementById('btnSettings').getBoundingClientRect(); return { right: innerWidth - s.right, under: s.left <= b.left && s.right >= b.right && s.top >= b.bottom }; });
+  ok('nits (T3-12): settings anchored under the gear (right 16 px)', g.right === 16 && g.under, g);
+  await page.keyboard.press('Escape');
+  await page.evaluate(() => NF.appInstance.ui.closeMenus());
+  await page.click('#narrCollapse');
+  g = await page.evaluate(() => { const t = document.getElementById('narrTab'), r = t.getBoundingClientRect(); return { w: r.width, h: r.height, label: t.getAttribute('aria-label'), svg: !!t.querySelector('svg'), text: t.textContent.trim() }; });
+  ok('nits (T3-12): #narrTab is a 32x32 icon button with an aria-label', g.w === 32 && g.h === 32 && g.label && g.svg && !g.text, g);
+  await page.click('#narrTab');
+  await page.evaluate(() => NF.appInstance.ui.openMenu('explore'));
+  g = await page.evaluate(() => [...document.querySelectorAll('.scn .d')].map(d => Math.round(d.getBoundingClientRect().height)));
+  ok('nits (T3-12): every Explore menu description is one line', g.every(hh => hh <= 18), g);
+  await page.evaluate(() => NF.appInstance.ui.closeMenus());
+  // T3-13: tooltips with shortcuts on every control; Labels is an icon toggle
+  g = await page.evaluate(() => { const want = { cPlay: 'Play or pause (Space)', cPrev: 'Previous stage (←)', cNext: 'Next stage (→)', cRestart: 'Restart (R)', cLabels: 'Ion labels (L)', btnMath: 'Math specifics (M)', btnHelp: 'Help (?)', pExit: 'Presenter mode (P)' };
+    const wrong = Object.entries(want).filter(([id, t]) => document.getElementById(id).title !== t).map(([id]) => id);
+    const missing = [...document.querySelectorAll('#topbar button, #controls button, #narr button, #narrTab, #pStrip button, .menu button')].filter(b => !b.title).map(b => b.id || b.textContent.trim());
+    const l = document.getElementById('cLabels'), r = l.getBoundingClientRect();
+    return { wrong, missing, icon: r.width === 32 && r.height === 32 && !!l.querySelector('svg') && !l.textContent.trim() }; });
+  ok('tooltips (T3-13): every control has a title, shortcuts named', !g.wrong.length && !g.missing.length, g);
+  await page.click('#cLabels'); let lb = await page.evaluate(() => [document.getElementById('cLabels').classList.contains('on'), document.getElementById('cLabels').getAttribute('aria-pressed')].join());
+  await page.click('#cLabels'); lb += '|' + await page.evaluate(() => [document.getElementById('cLabels').classList.contains('on'), document.getElementById('cLabels').getAttribute('aria-pressed')].join());
+  ok('tooltips (T3-13): Labels is a 32x32 icon toggle with .on / aria-pressed', g.icon && lb === 'false,false|true,true', { g, lb });
+  g = await page.evaluate(() => new Promise(res => { NF.appInstance.enterScenario('refract'); setTimeout(() => { const m = [...document.querySelectorAll('#scenarioControls button')].filter(b => !b.title).length; NF.appInstance.exitScenario(); res(m); }, 300); }));
+  ok('tooltips (T3-13): scenario buttons get titles too', g === 0, g);
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();
