@@ -320,7 +320,12 @@ NF.ui = (function () {
       const m = $('math').classList.contains('open') ? $('math').getBoundingClientRect().width : 0;
       return (r.right - m) / 2;
     };
-    ui.doneLoading = function () { $('loading').classList.add('done'); };
+    // the load mark finishes drawing (1.2 s after page start) before the 0.6 s fade; reduce motion hides at once
+    ui.doneLoading = function () {
+      const done = () => $('loading').classList.add('done');
+      const wait = NF.settings.reduceMotion ? 0 : 1200 - performance.now();
+      if (wait > 0) setTimeout(done, wait); else done();
+    };
     ui.setCollapsed(store.get('collapsed', false));
     return ui;
   }
