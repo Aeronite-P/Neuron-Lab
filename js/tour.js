@@ -44,8 +44,12 @@ NF.app = (function () {
     const membrane = NF.membrane.build(ctx);
     memHolder.add(membrane.group);
     app.membrane = membrane;
+    // the outside bath stops at y = 4.5: in the membrane pose an ion above
+    // ~4.65 (front row, 1280×800) is drawn under the 56 px top bar
+    // (4.86 / 4.96 / 5.06 at 1280 / 1440 / 1920 wide, measured; 4.5 leaves
+    // room for the ion's radius and a small margin)
     const ions = NF.ions.create(ctx, membrane.group, {
-      bounds: { x: [-11.4, 11.4], z: [-2.9, 2.9], out: [1.5, 5.6], in: [-5.6, -1.5] },
+      bounds: { x: [-11.4, 11.4], z: [-2.9, 2.9], out: [1.5, 4.5], in: [-5.6, -1.5] },
       pops: [{ type: 'na', side: 1, n: 26 }, { type: 'na', side: -1, n: 4 }, { type: 'k', side: -1, n: 24 }, { type: 'k', side: 1, n: 4 }, { type: 'k', side: 1, n: 12, hidden: true },
         // hidden reserves: they drift into view on the home side whenever an ion crosses away,
         // so each side's density stays the same while the crossed ions linger
