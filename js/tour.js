@@ -389,6 +389,7 @@ NF.app = (function () {
     // one part at a time, each for ~4 s, placed where it fits on screen.
     const PART = {
       pump: { text: 'Sodium–potassium pump', color: NF.COLORS.struct, y: 1.25 },
+      atp: { text: 'ATP (fuel) used', color: NF.COLORS.struct, y: 0 },
       nav: { text: 'Sodium channel (voltage-gated)', color: NF.COLORS.na, y: 1.05 },
       kv: { text: 'Potassium channel (voltage-gated)', color: NF.COLORS.k, y: 1.05 },
       kleak: { text: 'Potassium leak channel (always open)', color: NF.COLORS.k, y: 0.95 }
@@ -407,7 +408,7 @@ NF.app = (function () {
       const spec = PART[kind];
       const w = spec.text.length * 6.7 + 18;
       const others = partTags.filter(t => !t.fading).map(t => t.box);
-      const cands = kind === 'pump' ? [membrane.pump] : membrane.channels.filter(c => c.type === kind);
+      const cands = kind === 'pump' ? [membrane.pump] : kind === 'atp' ? [atpMark] : membrane.channels.filter(c => c.type === kind);
       membrane.group.updateMatrixWorld();
       let best = null;
       for (const c of cands) {
@@ -418,7 +419,7 @@ NF.app = (function () {
           const b = boxFor(s, dirX, w);
           if (!boxFree(b, others)) continue;
           // near the middle of the view, and front-row channels (fully visible) first
-          const d = Math.abs(s.x - innerWidth * 0.58) + Math.abs(s.y - innerHeight * 0.45) + (c.group.position.z < 0 && kind !== 'kleak' && kind !== 'pump' ? 500 : 0);
+          const d = Math.abs(s.x - innerWidth * 0.58) + Math.abs(s.y - innerHeight * 0.45) + (c.group.position.z < 0 && kind !== 'kleak' && kind !== 'pump' && kind !== 'atp' ? 500 : 0);
           if (!best || d < best.d) best = { c, local, dirX, b, d };
         }
       }
@@ -455,9 +456,60 @@ NF.app = (function () {
       const sites = [V3(-0.28, 0.3, 0.62), V3(0, 0.42, 0.62), V3(0.28, 0.3, 0.62), V3(-0.16, -0.32, 0.62), V3(0.16, -0.32, 0.62)];
       return sites[k].clone().add(pump.group.position);
     }
+    // ATP mark (Post–Albers): a small structure-coloured diamond drifts up to
+    // the pump's inner side while it binds Na⁺, docks, and is used at the
+    // first flip (it dims and shrinks: ATP → ADP, then drifts off and fades).
+    // Choreographed, like the pump itself; named once per cycle.
+    const atpMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.19, 0),
+      new THREE.MeshBasicMaterial({ color: NF.COLORS.struct, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+    atpMesh.visible = false;
+    membrane.group.add(atpMesh);
+    const atpMark = { group: atpMesh, highlight: 0, state: 'none', t: 0, a: 0, from: V3(0, 0, 0), labelled: false };
+    const ATP_DOCK = V3(-0.5, -1.6, 0.75);    // pump-local: just below the inner face
+    function updateAtp(dt) {
+      const A = atpMark, base = pump.group.position;
+      A.t += dt;
+      if (A.state === 'none' && PS.phase === 0 && PS.t > 0.5) {
+        A.state = 'docking'; A.t = 0; A.labelled = false;
+        A.from = V3(-1.6 - Math.random(), -3.6 - Math.random() * 0.8, 0.6).add(base);
+      }
+      let goalA = 0, scale = 1;
+      if (A.state === 'docking') {
+        goalA = 1;
+        const e = smooth(0, 2.4, A.t);
+        atpMesh.position.copy(A.from).lerp(ATP_DOCK.clone().add(base), e);
+        atpMesh.position.y += 0.05 * Math.sin(A.t * 2.1) * (1 - e);
+      } else if (A.state === 'used') {
+        // consumed during the closing half of the flip: dims and shrinks (ADP), then drifts off
+        const u = smooth(0, 1.1, A.t);
+        goalA = 1 - 0.65 * u; scale = 1 - 0.3 * u;
+        if (A.t > 1.1) { atpMesh.position.add(V3(-0.25, -0.5, 0).multiplyScalar(dt)); goalA = 0.35 * (1 - smooth(1.1, 3.0, A.t)); }
+        if (A.t > 3.0) { A.state = 'none'; A.t = 0; }
+      }
+      A.a += (goalA - A.a) * Math.min(1, dt * 3);
+      atpMesh.scale.setScalar(scale * (1 + 0.3 * A.highlight));
+      atpMesh.material.opacity = 0.8 * A.a * membrane.fade;
+      atpMesh.visible = A.a * membrane.fade > 0.01;
+      atpMesh.rotation.y += dt * 0.6;
+      A.highlight = Math.max(0, A.highlight - dt * 0.5);
+    }
+    function atpUsed() {
+      const A = atpMark;
+      if (A.state !== 'docking') return;
+      A.state = 'used'; A.t = 0;
+      // name it at most once per cycle, and only when no other part label is up
+      if (!A.labelled && !partTags.some(t => !t.fading)) A.labelled = labelPart('atp');
+    }
+    function hideAtp() { atpMark.state = 'none'; atpMark.t = 0; atpMark.a = 0; atpMesh.visible = false; }
+    // flip with an occluded pause: the lobes close on the bound ions (pose
+    // halfway, both sides shut), hold ~0.6 s, then open to the other side
+    const OCC_IN = 1.1, OCC_HOLD = 0.6, OCC_OUT = 1.1;
+    const FLIP_END = OCC_IN + OCC_HOLD + OCC_OUT;
+    function flipPose(t) { return 0.5 * smooth(0, OCC_IN, t) + 0.5 * smooth(OCC_IN + OCC_HOLD, FLIP_END, t); }
     function updatePump(dt) {
       PS.t += dt;
       const P = PS;
+      updateAtp(dt);
       if (P.phase === 0) {          // open to the inside: bind 3 Na⁺ that wander close
         membrane.setPumpPose(0);
         if (P.bound.length < 3 && P.t > 1) {
@@ -470,10 +522,11 @@ NF.app = (function () {
         // binding is reversible: if the third Na⁺ is slow to wander by, the
         // bound ones let go again (so the pump never sits half-loaded for long)
         else if (P.bound.length && P.bound.length < 3 && P.t > 7) { for (const idx of P.bound) ions.release(idx, -1); P.bound = []; P.t = 0; }
-      } else if (P.phase === 1) {   // flip (uses one ATP): opens to the outside
-        const e = smooth(0, 2.2, P.t); membrane.setPumpPose(e); P.pose = e;
+      } else if (P.phase === 1) {   // flip (uses one ATP): occlude, then open to the outside
+        if (P.t <= dt) atpUsed();
+        const e = flipPose(P.t); membrane.setPumpPose(e); P.pose = e;
         P.bound.forEach((idx, k) => ions.setHoldPoint(idx, sitePos(k).add(V3(0, 0.7 * e, 0))));
-        if (P.t > 2.4) { for (const idx of P.bound) ions.release(idx, 1); P.bound = []; P.phase = 2; P.t = 0; }
+        if (P.t > FLIP_END + 0.2) { for (const idx of P.bound) ions.release(idx, 1); P.bound = []; P.phase = 2; P.t = 0; }
       } else if (P.phase === 2) {   // bind 2 K⁺ from outside
         if (P.bound.length < 2 && P.t > 1.2) {
           const idx = ions.findNear('k', 1, pump.group.position.clone().add(pump.mouthOut), 6.5);
@@ -482,22 +535,23 @@ NF.app = (function () {
         P.bound.forEach((idx, k) => ions.setHoldPoint(idx, sitePos(3 + k).add(V3(0, 0.9, 0))));
         if (P.bound.length === 2 && P.t > 3) { P.phase = 3; P.t = 0; pump.highlight = 0.6; }
         else if (P.bound.length === 1 && P.t > 8) { for (const idx of P.bound) ions.release(idx, 1); P.bound = []; P.t = 1; }
-      } else if (P.phase === 3) {   // flip back, release K⁺ inside
-        const e = 1 - smooth(0, 2.2, P.t); membrane.setPumpPose(e); P.pose = e;
+      } else if (P.phase === 3) {   // flip back (occlude, then open inward), release K⁺ inside
+        const e = 1 - flipPose(P.t); membrane.setPumpPose(e); P.pose = e;
         P.bound.forEach((idx, k) => ions.setHoldPoint(idx, sitePos(3 + k).add(V3(0, 0.9 * e - 0.6 * (1 - e), 0))));
-        if (P.t > 2.4) { for (const idx of P.bound) ions.release(idx, -1); P.bound = []; P.phase = 0; P.t = 0; }
+        if (P.t > FLIP_END + 0.2) { for (const idx of P.bound) ions.release(idx, -1); P.bound = []; P.phase = 0; P.t = 0; }
       }
       pump.highlight = Math.max(0, pump.highlight - dt * 0.5);
     }
     // put back whatever the pump is holding, on the side it was picked up from
     function letGo() { for (const idx of PS.bound) ions.release(idx, ions.typeOf(idx) === 'na' ? -1 : 1); PS.bound = []; }
-    function resetPump() { letGo(); PS.phase = 0; PS.t = 0; PS.pose = 0; membrane.setPumpPose(0); }
+    function resetPump() { letGo(); hideAtp(); PS.phase = 0; PS.t = 0; PS.pose = 0; membrane.setPumpPose(0); }
     // During a spike the pump is effectively still: one pump cycle takes about
     // 10 ms of real time, the whole spike about 2 ms, and the tour slows the
     // spike down enormously. So while the cell is firing, the pump lets go of
     // anything it holds, eases back to its resting pose, and waits.
     function quietPump(dt) {
       if (PS.bound.length) letGo();
+      if (atpMark.state !== 'none' || atpMesh.visible) { if (atpMark.state === 'docking') atpMark.state = 'none'; updateAtp(dt); }
       PS.phase = 0; PS.t = 0;
       PS.pose = (PS.pose || 0) * Math.exp(-dt * 3);
       membrane.setPumpPose(PS.pose);
@@ -505,6 +559,9 @@ NF.app = (function () {
     app.quietPump = quietPump;
     app.resetPump = resetPump;
     app.updatePump = updatePump;
+    // for the tools: where the pump is in its cycle and what the ATP mark is doing
+    app.pumpPose = () => PS.pose || 0;
+    app.pumpState = () => ({ phase: PS.phase, t: PS.t, bound: PS.bound.length, atp: atpMark.state, atpAlpha: atpMark.a, atpLabelled: atpMark.labelled });
 
     // ---------------------------------------------------------------- per-frame tour update
     function updateTour(dt) {

@@ -134,7 +134,8 @@ NF.TEXT = {
           { h: 'Absolute refractory period', p: 'In this model (6.3 °C): about 3–4 ms after the push. h is near zero and extra K⁺ channels are open, so practically no push can produce a spike. In warm mammalian neurons: about 1 ms.' },
           { h: 'Relative refractory period', p: 'In this model until about 15 ms. h is partly recovered and n is still raised, so a spike needs a stronger push and is smaller.' },
           { h: 'Recovery time', p: 'In this run h returns to 90% of its resting value about 12 ms after the input began (τ<sub>h</sub> at rest ≈ 7.5–8.5 ms at 6.3 °C).' },
-          { h: 'One-way travel', p: 'The membrane just behind the spike is refractory, so the spreading current can excite only the patch ahead.' }
+          { h: 'One-way travel', p: 'The membrane just behind the spike is refractory, so the spreading current can excite only the patch ahead.' },
+          { h: 'The pump’s cycle (Post–Albers)', p: 'Bind 3 Na⁺ inside, use one ATP, occlude, open outward and release Na⁺; bind 2 K⁺ outside, occlude, open inward and release K⁺. One cycle takes about 10 ms in a real cell; here it is drawn over several seconds.' }
         ]
       }
     },
