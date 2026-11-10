@@ -184,9 +184,9 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   outside". Files: js/narration.js, js/tour.js (meter words), index.html. Done: top bar, titles and meter agree.
 
 ## T3 (added after the round-2b reviews)
-- **T3-14** (open) Charge layer reads as a ~40 px grey slab that fades downward (design 2b R1): not legible as "positive face white / negative face violet" and looks like a gradient. Fix: each face as a 2 px line (or a row of small dots) along the membrane edge, white on the positive face, violet on the negative face, alpha from |V| with a floor of 0.25; delete the slab quad. Files: js/membrane.js. Done: before/after at rest, zero crossing, peak, undershoot; a non-scientist can say which side is positive.
-- **T3-15** (open) Stage 2 lit dendrite segments read grey-lavender, not neon (design 2b R2). Fix: tone-map toward the signal/structure tint (same hue, +10–15 % saturation), cap the peak at ~0.85 of white. Files: js/neuron.js. Done: stage 2 t=6 before/after.
-- **T3-16** (open) Race / energy bench: the bare-axon pulse is a hard-edged rectangle and the myelinated axon's halo is oversized (design 2b R5, partly). Fix: a soft longitudinal falloff (narrow bright core, trailing fade) on the bare pulse, halo under ~12 px. DECLINED part of R5: lighting only the current node and the one before it, because the model's spike spans all drawn nodes at once (non-negotiable: the spike is a long wave). Files: js/explore.js (bench shader/glow). Done: race mid-run before/after.
+- **T3-14** (done, round 3) Charge layer reads as a ~40 px grey slab that fades downward (design 2b R1): not legible as "positive face white / negative face violet" and looks like a gradient. Fix: each face as a 2 px line (or a row of small dots) along the membrane edge, white on the positive face, violet on the negative face, alpha from |V| with a floor of 0.25; delete the slab quad. Files: js/membrane.js. Done: before/after at rest, zero crossing, peak, undershoot; a non-scientist can say which side is positive.
+- **T3-15** (done, round 3) Stage 2 lit dendrite segments read grey-lavender, not neon (design 2b R2). Fix: tone-map toward the signal/structure tint (same hue, +10–15 % saturation), cap the peak at ~0.85 of white. Files: js/neuron.js. Done: stage 2 t=6 before/after.
+- **T3-16** (done, round 3) Race / energy bench: the bare-axon pulse is a hard-edged rectangle and the myelinated axon's halo is oversized (design 2b R5, partly). Fix: a soft longitudinal falloff (narrow bright core, trailing fade) on the bare pulse, halo under ~12 px. DECLINED part of R5: lighting only the current node and the one before it, because the model's spike spans all drawn nodes at once (non-negotiable: the spike is a long wave). Files: js/explore.js (bench shader/glow). Done: race mid-run before/after.
 
 ## T3 — Prestige polish
 
@@ -241,7 +241,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 ## T4 — Reliability
 (C-numbers refer to `reports/night2/round1_compat.md`; WebKit, Firefox and Chrome all start from file:// today)
 
-- **T4-01** (open) Offline = permanent "Loading the neuron…" with no message (C1, C2, C8, severity 5): the boot
+- **T4-01** (done, round 3) Offline = permanent "Loading the neuron…" with no message (C1, C2, C8, severity 5): the boot
   module's static imports from jsDelivr fail, so nothing runs. Chrome blocks module imports between file://
   files, so a vendored import map will NOT fix double-click. Fix: `tools/vendor-three.js` downloads the pinned
   three@0.160.0 core + the 8 addons (and their dependencies, 18 files, listed in C2) once and writes ONE
@@ -265,7 +265,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   screenshots with every control tappable (Playwright hasTouch), nothing overlapping.
 - **T4-04** (open) Projector legibility is T3-07 (C3). Done when T3-07 is done and the 1920×1080 presenter
   screenshots are in the compare page.
-- **T4-05** (open) Engines test in the verification loop: `tools/engines-test.js` runs Chrome + WebKit +
+- **T4-05** (done, round 3) Engines test in the verification loop: `tools/engines-test.js` runs Chrome + WebKit +
   Firefox (Playwright builds are in `~/Library/Caches/ms-playwright/`), reports console text, and is listed in
   README and PROGRESS. Firefox's harmless three.js varying warning is noted. Files: tools/engines-test.js,
   README.md. Done: one command checks all three engines offline.
