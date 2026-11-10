@@ -220,9 +220,10 @@ NF.ui = (function () {
       for (const m of menus) $(m).classList.toggle('open', m === name && !$(m).classList.contains('open'));
       const any = menus.some(m => $(m).classList.contains('open'));
       $('scrim').classList.toggle('open', any && name !== 'settings');
+      const ex = $('explore').classList.contains('open'); $('btnExplore').classList.toggle('on', ex); $('btnExplore').setAttribute('aria-expanded', ex);
       if (any) { const el = $(name); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
     };
-    ui.closeMenus = function () { for (const m of menus) $(m).classList.remove('open'); $('scrim').classList.remove('open'); };
+    ui.closeMenus = function () { for (const m of menus) $(m).classList.remove('open'); $('scrim').classList.remove('open'); $('btnExplore').classList.remove('on'); $('btnExplore').setAttribute('aria-expanded', false); };
     $('btnSettings').addEventListener('click', (e) => { e.stopPropagation(); ui.openMenu('settings'); });
     $('btnExplore').addEventListener('click', () => ui.openMenu('explore'));
     $('btnHelp').addEventListener('click', () => ui.openMenu('help'));

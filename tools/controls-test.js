@@ -128,6 +128,29 @@ const { chromium } = require(PW);
     await page.evaluate(() => NF.appInstance.ui.closeMenus());
   }
   await page.setViewportSize({ width: +(process.env.W || 1440), height: +(process.env.H || 900) });
+  // T3-04: top bar
+  await page.evaluate(() => { const a = NF.appInstance; a.exitScenario && a.mode === 'explore' && a.exitScenario(); a.enterStage(4, { jump: true, instant: true }); });
+  for (const [w, labels] of [[1440, true], [1280, true], [1181, true], [1180, false], [1100, false]]) {
+    await page.setViewportSize({ width: w, height: 800 }); await page.waitForTimeout(100);
+    g = await page.evaluate(() => { const st = document.getElementById('steps'), b = document.getElementById('topbar'), tr = document.getElementById('topright').getBoundingClientRect(), br = document.getElementById('brand').getBoundingClientRect();
+      const lbl = [...st.querySelectorAll('.step:not(.current) .lbl')].every(x => x.getBoundingClientRect().width > 0);
+      const kids = [...st.children].map(x => x.getBoundingClientRect());
+      return { lbl, fits: kids[0].left >= br.right && kids[kids.length - 1].right <= tr.left && b.scrollWidth <= b.clientWidth, lblSize: getComputedStyle(st.querySelector('.step')).fontSize }; });
+    ok(`top bar (T3-04) ${w}: step labels ${labels ? 'shown' : 'collapsed'}, nothing overlaps`, g.lbl === labels && g.fits && g.lblSize === '12px', g);
+  }
+  await page.setViewportSize({ width: +(process.env.W || 1440), height: +(process.env.H || 900) });
+  g = await page.evaluate(() => { const c = (sel) => getComputedStyle(document.querySelector(sel)).color; const t2 = getComputedStyle(document.body).getPropertyValue('--text-2').trim(), t3 = getComputedStyle(document.body).getPropertyValue('--text-3').trim();
+    const hex = (h) => 'rgb(' + [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(', ') + ')';
+    return { past: c('.step[data-i="1"]') === hex(t2), future: c('.step[data-i="8"]') === hex(t3) }; });
+  ok('top bar (T3-04): visited steps --text-2, future steps --text-3', g.past && g.future, g);
+  const bstyle = (id) => page.evaluate((id) => { const cs = getComputedStyle(document.getElementById(id)); return [cs.borderColor, cs.color, cs.backgroundColor, cs.fontSize, cs.height].join('/'); }, id);
+  ok('top bar (T3-04): Explore and Math buttons share one style', await bstyle('btnExplore') === await bstyle('btnMath'));
+  await page.click('#btnExplore'); g = await page.evaluate(() => document.getElementById('btnExplore').classList.contains('on') && document.getElementById('btnExplore').getAttribute('aria-expanded') === 'true');
+  await page.keyboard.press('Escape'); g = g && await page.evaluate(() => !document.getElementById('btnExplore').classList.contains('on'));
+  await page.keyboard.press('m'); g = g && await page.evaluate(() => document.getElementById('btnMath').classList.contains('on')); await page.keyboard.press('m');
+  ok('top bar (T3-04): Explore and Math get .on while open', g);
+  g = await page.evaluate(() => { NF.appInstance.enterScenario('race'); const t = document.getElementById('scenarioTitle'); const r = { tag: !!t.querySelector('.tag'), text: t.textContent.trim() }; NF.appInstance.exitScenario(); return r; });
+  ok('top bar (T3-04): no duplicate "Explore" tag before the scenario name', !g.tag && !/^Explore/.test(g.text), g);
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();
