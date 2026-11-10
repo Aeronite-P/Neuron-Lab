@@ -161,14 +161,14 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   shows a one-line card in the panel style; one shared `NF.GLOSSARY` object (20 entries drafted in education
   §4a); also listed under a "Words" section in Help. Files: js/narration.js (data), js/ui.js (hover card),
   index.html (CSS). Done: works with keyboard focus too; nothing visible until hover; no layout shift.
-- **T2-05** (open) End-of-tour recap: when stage 10 ends, one calm screen with ten small neon icons + one line
+- **T2-05** (done, round 4) End-of-tour recap: when stage 10 ends, one calm screen with ten small neon icons + one line
   each (copy in education §4b) and "Fire again" / "Explore"; camera pulls back to the whole neuron. Files:
   js/tour.js, js/ui.js, index.html, js/narration.js (recap lines). Done: appears once per run, Esc dismisses,
   replaces the duplicate "Fire again" in the panel (design D7).
-- **T2-06** (open) Common myths: an entry at the bottom of the Explore menu opening a short list (8 myths, copy
+- **T2-06** (done, round 4) Common myths: an entry at the bottom of the Explore menu opening a short list (8 myths, copy
   in education §4e), each with "Show me" jumping to the stage/scenario. Files: js/ui.js, js/narration.js,
   index.html. Done: invisible until opened; "Show me" lands on the right view with the right controls.
-- **T2-07** (open) Presenter notes: per-stage talking points (drafted in education §4d) shown in presenter mode
+- **T2-07** (done, round 4) Presenter notes: per-stage talking points (drafted in education §4d) shown in presenter mode
   with N; stored in js/narration.js. Files: js/narration.js, js/ui.js, index.html. Done: N toggles a one-line
   note above the strip; never visible outside presenter mode.
 - **T2-08** (open) Prediction moments (off by default; settings toggle "Ask me before key moments"): four
@@ -184,10 +184,10 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   outside". Files: js/narration.js, js/tour.js (meter words), index.html. Done: top bar, titles and meter agree.
 
 ## T3 (added after the round-3 reviews; all low)
-- **T3-17** (open) Labels icon toggle: on and off states differ only by a faint border (design 3 R1). Fix: `.on` fills the icon (struct tint) or shows a slash when off; tooltip says the state. Files: index.html, js/ui.js.
-- **T3-18** (open) Charge lines float ~18 px above / ~36 px below the membrane faces and read as dashed bloom at the undershoot; the white line runs through the "Sodium entering" label (design 3 R2–R4). Fix: move the lines to within ~4 px of each face (y = ±(HT + 0.08)), lower their emitted brightness so the bloom does not break into dashes, and let the label placer treat the lines as obstacles (or raise label anchors). Files: js/membrane.js, js/ions.js (tag placement).
-- **T3-19** (open) ATP mark legibility: in stage 1 it is an unlabelled diamond until the label fires; in stage 8 it sits behind a K⁺ ion. Fix: draw the mark slightly larger with a 1 px outline, keep ions out of the pump's inner mouth zone while the mark docks, and show the "ATP (fuel) used" label on its first appearance each stage. Files: js/tour.js.
-- **T3-20** (open) Stage 2 goes nearly pulse-free after ~10 s; keep one gentle input every ~4 s until the stage ends (choreographed, disclosed). Files: js/tour.js, js/neuron.js.
+- **T3-17** (done, round 4) Labels icon toggle: on and off states differ only by a faint border (design 3 R1). Fix: `.on` fills the icon (struct tint) or shows a slash when off; tooltip says the state. Files: index.html, js/ui.js.
+- **T3-18** (done, round 4) Charge lines float ~18 px above / ~36 px below the membrane faces and read as dashed bloom at the undershoot; the white line runs through the "Sodium entering" label (design 3 R2–R4). Fix: move the lines to within ~4 px of each face (y = ±(HT + 0.08)), lower their emitted brightness so the bloom does not break into dashes, and let the label placer treat the lines as obstacles (or raise label anchors). Files: js/membrane.js, js/ions.js (tag placement).
+- **T3-19** (done, round 4) ATP mark legibility: in stage 1 it is an unlabelled diamond until the label fires; in stage 8 it sits behind a K⁺ ion. Fix: draw the mark slightly larger with a 1 px outline, keep ions out of the pump's inner mouth zone while the mark docks, and show the "ATP (fuel) used" label on its first appearance each stage. Files: js/tour.js.
+- **T3-20** (done, round 4) Stage 2 goes nearly pulse-free after ~10 s; keep one gentle input every ~4 s until the stage ends (choreographed, disclosed). Files: js/tour.js, js/neuron.js.
 - **T3-21** (open) Explore button has no `.on` state while a scenario is running (design 3 R5); stage 5 shows inward and outward Na⁺ through one channel at the same moment (three events at once): spread outward events to a different open channel when one is free. Files: js/ui.js; js/tour.js.
 
 ## T3 (added after the round-2b reviews)
@@ -214,7 +214,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   12 px labels kept down to ~1180 px (hide the brand subtitle first), Explore and Math buttons in the same
   style with an `.on` state, scenario tag not duplicated. Files: index.html. Done: at 1280 the labels still
   show; one button style.
-- **T3-05** (open) Bottom bar (design D7, minus the speed removal, which the plan keeps): `#cLabels` as an
+- **T3-05** (part done: the panel's duplicate Fire again is gone (recap), Labels is an icon toggle, tooltips everywhere; remaining: prev/next/Fire hidden in Explore, icon stroke consistency) Bottom bar (design D7, minus the speed removal, which the plan keeps): `#cLabels` as an
   icon toggle with a tooltip, consistent 1.5 px icon strokes, no double outline next to the speed segment,
   prev/next/Fire hidden in Explore (scenarios have their own), the panel's duplicate "Fire again" replaced by
   the recap (T2-05). Files: index.html, js/ui.js. Done: bar has one visual language; nothing duplicated.
@@ -225,13 +225,13 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   one-sentence caption (no numbers) from the stage's first sentence, strip 40 px buttons, 0.7 opacity with
   auto-hide after 3 s idle, subject centred (no panel offset). Files: index.html, js/ui.js, js/tour.js. Done:
   legible at 1920×1080 from the back of a room (screenshot in compare page).
-- **T3-08** (open) First impression (design D10): a 1.2 s line-art neuron mark drawing itself on load, then a
+- **T3-08** (done, round 4) First impression (design D10): a 1.2 s line-art neuron mark drawing itself on load, then a
   0.6 s fade to the overview; the proper page title and a favicon (SVG, neon line neuron). Files: index.html
   (loading, favicon), js/scene.js or js/tour.js (doneLoading timing). Done: no bare first frame; favicon shows.
 - **T3-09** (open) Stage transitions and motion: 250 ms pause after the text swap before the camera dive;
   eased panel/menu open and close; Explore menu / settings / help fade+slide 160 ms; reduced motion respected.
   Files: index.html, js/ui.js, js/scene.js. Done: nothing pops in abruptly (frame-by-frame check).
-- **T3-10** (open) Explore panel density (design nits): refract/drugs/ms controls stacked too densely and
+- **T3-10** (done, round 4: all panels fit at 1440×900 without clipping; rate 810 px and dendrite 823 px still pass the 780 px target only via the longer text, which is the education owner's) Explore panel density (design nits): refract/drugs/ms controls stacked too densely and
   clipping (see T0-03); one row per control group, 8 px grid, readout placeholders never show "-". Files:
   js/explore.js, index.html. Done: nothing clips at 1440×900 and 1280×800.
 - **T3-11** (open) Membrane scene craft: the grey floor slab under the membrane reads muddy (−40 % brightness
@@ -259,13 +259,13 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   ~8 s. Files: index.html, tools/vendor-three.js (new), vendor/ (new), tools/engines-test.js, README.md.
   Done: `node tools/engines-test.js` passes in Chrome, WebKit and Firefox from file:// with ALL network
   blocked; console clean; the walkthrough and all tests still pass; README says "works offline".
-- **T4-02** (open) No quality fallback on a weak GPU (C6): software GL gives 15–26 fps at DPR 1 and 6–8 fps at
+- **T4-02** (done, round 4) No quality fallback on a weak GPU (C6): software GL gives 15–26 fps at DPR 1 and 6–8 fps at
   DPR 2 with throttle; `fps.value` cannot read below ~20 because dt is clamped. Fix: measure fps from
   unclamped elapsed time; a Graphics setting (High / Balanced) in settings; automatic fallback (DPR → 1, then
   bloom off) when fps stays under ~50 for 3 s, with a one-line note in settings saying it happened. Files:
   js/tour.js (frame loop, fps), js/scene.js (renderer DPR, composer), js/ui.js, index.html. Done: forced
   slow-mode test (CPU throttle 20× or SwiftShader) shows the fallback kicking in; normal machines unchanged.
-- **T4-03** (open) Touch/tablet (C4, C5): tap targets are 30–32 px; at 768 px wide the narration and Math
+- **T4-03** (done, round 4) Touch/tablet (C4, C5): tap targets are 30–32 px; at 768 px wide the narration and Math
   panels leave ~72 px of scene. Fix: `@media (pointer: coarse)` raises `.btn`, `.step`, `.seg button` to
   44 px; under ~900 px, opening the Math panel collapses the narration (or the Math panel becomes a bottom
   sheet); touch orbit and pinch already work. Files: index.html, js/ui.js. Done: 1024×768 and 768×1024
