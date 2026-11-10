@@ -240,6 +240,19 @@ NF.ui = (function () {
     }
     bindToggle('tAuto', 'autoAdvance');
     bindToggle('tMotion', 'reduceMotion', (v) => { document.body.classList.toggle('reduce-motion', v); h.reduceMotionChanged && h.reduceMotionChanged(v); });
+    // graphics: High / Balanced (the app applies it; a click is a manual choice)
+    function bindSegment(id, key, onPick) {
+      const seg = $(id), btns = [...seg.querySelectorAll('button')];
+      const show = (v) => btns.forEach(b => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      btns.forEach(b => b.addEventListener('click', () => { NF.settings[key] = b.dataset.v; show(b.dataset.v); onPick && onPick(b.dataset.v); }));
+      show(NF.settings[key]);
+      return show;
+    }
+    const showGfx = bindSegment('segGfx', 'graphics', (v) => { NF.appInstance && NF.appInstance.setGraphics && NF.appInstance.setGraphics(v, { manual: true }); });
+    ui.setGraphics = function (level, note) {
+      showGfx(level);
+      const n = $('gfxNote'); n.textContent = note || ''; n.hidden = !note;
+    };
 
     // explore list
     const list = $('scnList');
@@ -329,7 +342,8 @@ NF.ui = (function () {
   NF.settings = {
     autoAdvance: store.get('autoAdvance', true),
     reduceMotion: store.get('reduceMotion', (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || false),
-    labels: store.get('labels', true)
+    labels: store.get('labels', true),
+    graphics: store.get('graphics', 'high') === 'balanced' ? 'balanced' : 'high'
   };
   return { init, store };
 })();

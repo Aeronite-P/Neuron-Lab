@@ -736,19 +736,51 @@ NF.app = (function () {
 
     // ---------------------------------------------------------------- main loop
     let last = performance.now();
-    const fps = { frames: 0, t: 0, value: 0 };
+    // fps from raw wall-clock time over ~1 s windows (the simulation step is
+    // clamped to 0.05 s, so it cannot be used to measure a slow screen)
+    const fps = { frames: 0, t: 0, value: 0, slowFor: 0, since: 0 };
     app.fps = fps;
+    // Graphics level (settings): 'high' or 'balanced'. While it is High, a
+    // screen that stays under 50 fps for 3 s of real time switches to
+    // Balanced once, with a note in the settings menu. Choosing High by hand
+    // afterwards turns the automatic switch off for the session.
+    const gfx = { level: NF.settings.graphics === 'balanced' ? 'balanced' : 'high', auto: true, note: '', switchedAt: null };
+    app.gfx = gfx;
+    app.setGraphics = function (level, opts) {
+      const manual = !!(opts && opts.manual);
+      gfx.level = level === 'balanced' ? 'balanced' : 'high';
+      if (manual && gfx.level === 'high') gfx.auto = false;
+      ctx.setGraphics(gfx.level);
+      NF.settings.graphics = gfx.level;
+      if (manual) NF.ui.store.set('graphics', gfx.level);   // the automatic switch is for this session only
+      ui.setGraphics && ui.setGraphics(gfx.level, gfx.note);
+      fps.slowFor = 0;
+    };
+    app.setGraphics(gfx.level);
+    let ffBusy = false, bootAt = performance.now();
     function frame(now) {
       requestAnimationFrame(frame);
-      let dtw = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
+      const raw = Math.max(0, (now - last) / 1000); last = now;
+      let dtw = Math.min(0.05, raw);
       if (document.hidden) dtw = 0;
       tick(dtw);
       ctx.render();
-      fps.frames++; fps.t += dtw;
-      if (fps.t > 1) { fps.value = fps.frames / fps.t; fps.frames = 0; fps.t = 0; }
+      if (document.hidden || raw > 1) { fps.frames = 0; fps.t = 0; fps.slowFor = 0; return; }   // a hidden tab or a stall is not a measurement
+      fps.frames++; fps.t += raw;
+      if (fps.t >= 1) {
+        fps.value = fps.frames / fps.t;
+        const settled = now - fps.t * 1000 - bootAt >= 3000 && !ffBusy;   // the whole window after the first 3 s
+        fps.slowFor = settled && gfx.level === 'high' && gfx.auto && fps.value < 50 ? fps.slowFor + fps.t : 0;
+        fps.frames = 0; fps.t = 0;
+        if (fps.slowFor >= 3) {
+          gfx.auto = false; gfx.switchedAt = (now - bootAt) / 1000;
+          gfx.note = 'Switched to Balanced: this screen was slow';
+          app.setGraphics('balanced');
+        }
+      }
     }
     // test hook: advance the whole app by `sec` seconds without waiting
-    app.fastForward = function (sec) { const n = Math.round(sec * 60); for (let i = 0; i < n; i++) tick(1 / 60); ctx.render(); };
+    app.fastForward = function (sec) { ffBusy = true; const n = Math.round(sec * 60); for (let i = 0; i < n; i++) tick(1 / 60); ctx.render(); fps.frames = 0; fps.t = 0; fps.slowFor = 0; last = performance.now(); ffBusy = false; };
     function tick(dtw) {
       const dt = app.playing ? dtw * app.speed : 0;
       ctx.rig.viewOffsetGoal = ui.sceneOffset();

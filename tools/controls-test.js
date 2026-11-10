@@ -194,6 +194,49 @@ const { chromium } = require(PW);
   ok('tooltips (T3-13): Labels is a 32x32 icon toggle with .on / aria-pressed', g.icon && lb === 'false,false|true,true', { g, lb });
   g = await page.evaluate(() => new Promise(res => { NF.appInstance.enterScenario('refract'); setTimeout(() => { const m = [...document.querySelectorAll('#scenarioControls button')].filter(b => !b.title).length; NF.appInstance.exitScenario(); res(m); }, 300); }));
   ok('tooltips (T3-13): scenario buttons get titles too', g === 0, g);
+  // T4-02: Graphics setting + automatic fallback on a slow screen
+  await page.evaluate(() => NF.appInstance.ui.openMenu('settings'));
+  g = await page.evaluate(() => { const r = document.getElementById('gfxRow'), on = r.querySelector('.seg button.on'); return { row: !!r && r.getBoundingClientRect().height > 0, on: on && on.dataset.v, level: NF.appInstance.gfx.level, pr: NF.appInstance.ctx.renderer.getPixelRatio(), fps: NF.appInstance.fps.value }; });
+  ok('graphics (T4-02): settings row shows High by default, fps measured', g.row && g.on === 'high' && g.level === 'high' && g.fps > 50, g);
+  await page.click('#segGfx button[data-v="balanced"]');
+  g = await page.evaluate(() => ({ level: NF.appInstance.gfx.level, q: NF.appInstance.ctx.quality, stored: localStorage.getItem('nf.graphics') }));
+  ok('graphics (T4-02): Balanced = pixel ratio 1, bloom halved, stored', g.level === 'balanced' && g.q.pixelRatio === 1 && g.q.bloomScale === 0.5 && g.stored === '"balanced"', g);
+  await page.click('#segGfx button[data-v="high"]');
+  await page.evaluate(() => { NF.appInstance.gfx.auto = true; localStorage.removeItem('nf.graphics'); });   // back to a fresh session's state
+  const slowRun = async (pg) => pg.evaluate(() => new Promise(res => {
+    const raf0 = window.requestAnimationFrame, a = NF.appInstance, t0 = performance.now(); let sw = null, minFps = 1e9;
+    window.requestAnimationFrame = (cb) => raf0((t) => { const e = performance.now() + 40; while (performance.now() < e) { /* busy */ } cb(t); });
+    const iv = setInterval(() => {
+      if (a.fps.value) minFps = Math.min(minFps, a.fps.value);
+      if (sw == null && a.gfx.level === 'balanced') sw = (performance.now() - t0) / 1000;
+      if (performance.now() - t0 > 4500 || sw != null) { clearInterval(iv); window.requestAnimationFrame = raf0; setTimeout(() => res({ sw, minFps: Math.round(minFps * 10) / 10, level: a.gfx.level, pr: a.ctx.renderer.getPixelRatio(), note: document.getElementById('gfxNote').textContent, noteShown: !document.getElementById('gfxNote').hidden && document.getElementById('gfxNote').getBoundingClientRect().height > 0, stored: localStorage.getItem('nf.graphics') }), 300); }
+    }, 50);
+  }));
+  g = await slowRun(page);
+  console.log('  slow loop: measured fps ' + g.minFps + ', switched after ' + g.sw + ' s');
+  ok('graphics (T4-02): a slow loop (~40 ms frames) switches to Balanced within 4.5 s, note visible, not stored', g.sw != null && g.level === 'balanced' && g.minFps < 30 && g.noteShown && /Switched to Balanced/.test(g.note) && g.stored == null, g);
+  await page.waitForTimeout(1500);
+  g = await page.evaluate(() => ({ fps: NF.appInstance.fps.value }));
+  ok('graphics (T4-02): fps recovers after the slow loop ends (raw-time measurement)', g.fps > 50, g);
+  await page.click('#segGfx button[data-v="high"]');
+  g = await page.evaluate(() => ({ level: NF.appInstance.gfx.level, auto: NF.appInstance.gfx.auto, note: !document.getElementById('gfxNote').hidden }));
+  ok('graphics (T4-02): choosing High by hand restores it and turns the automatic switch off; the note stays for the session', g.level === 'high' && g.auto === false && g.note, g);
+  await page.evaluate(() => NF.appInstance.ui.closeMenus());
+  {
+    // DPR 2 screen: High = pixel ratio 2; the fallback drops it to 1; setGraphics('high') restores 2
+    const p2 = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+    p2.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.text()); });
+    p2.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    await p2.goto('file://' + path.join(__dirname, '..', 'index.html'));
+    await p2.waitForFunction(() => window.NF && NF.appInstance && NF.appInstance.T);
+    await p2.waitForTimeout(3200);
+    const pr0 = await p2.evaluate(() => NF.appInstance.ctx.renderer.getPixelRatio());
+    const r2 = await slowRun(p2);
+    console.log('  DPR 2 slow loop: measured fps ' + r2.minFps + ', switched after ' + r2.sw + ' s');
+    const pr2 = await p2.evaluate(() => { NF.appInstance.setGraphics('high'); window.dispatchEvent(new Event('resize')); return NF.appInstance.ctx.renderer.getPixelRatio(); });
+    ok('graphics (T4-02): DPR 2 context: 2 at High, 1 after the fallback, 2 again after setGraphics("high") and a resize', pr0 === 2 && r2.pr === 1 && pr2 === 2, { pr0, r2, pr2 });
+    await p2.close();
+  }
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();
