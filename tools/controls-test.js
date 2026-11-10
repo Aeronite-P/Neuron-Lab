@@ -546,11 +546,34 @@ const { chromium } = require(PW);
     await pp.keyboard.press('2'); q = await PS();
     const rv = await pp.evaluate(() => ({ want: NF.TEXT.predict.items[0].reveal, t: document.getElementById('predictReveal').textContent, f: getComputedStyle(document.getElementById('predictReveal')).fontSize, c: getComputedStyle(document.getElementById('predictReveal')).color, ch: getComputedStyle(document.getElementById('predictChoices')).display }));
     ok('predict: "2" shows the one-line reveal (14 px --text-2) in place of the answers, stage still 2', q.revealed && q.stage === 1 && rv.f === '14px' && rv.c === 'rgb(163, 162, 184)' && rv.ch === 'none' && rv.t === rv.want, { q, rv });
+    // T3-26: placement, dimmed narration, no ring on open (focus on the card itself), top edge recorded before the reveal
+    const t26 = await pp.evaluate(() => { const c = document.getElementById('predict'), r = c.getBoundingClientRect();
+      return { left: r.left, top: r.top, w: innerWidth, h: innerHeight, cy: (r.top + r.bottom) / 2, narr: +getComputedStyle(document.getElementById('narrBody')).opacity,
+        active: document.activeElement === c, fv: !!document.querySelector(':focus-visible') && getComputedStyle(document.querySelector(':focus-visible')).outlineStyle !== 'none' }; });
+    await pp.waitForTimeout(250);
+    const narrDim = +(await pp.evaluate(() => getComputedStyle(document.getElementById('narrBody')).opacity));
+    ok('predict (T3-26): card right of centre (left >= 50 % at 1440), centre near 40 % of the height', t26.left >= t26.w / 2 && Math.abs(t26.cy - 0.4 * t26.h) <= 2, t26);
+    ok('predict (T3-26): narration body dimmed below 0.3 while the question is open', narrDim < 0.3, { narrDim });
+    ok('predict (T3-26): focus on the card container on open, no focus ring shown', t26.active && !t26.fv, t26);
+    await pp.keyboard.press('Tab');
+    const tab = await pp.evaluate(() => { const e = document.activeElement; return { first: e === document.querySelector('#predictChoices .btn'), ring: e.matches(':focus-visible') && getComputedStyle(e).outlineStyle !== 'none' }; });
+    await pp.keyboard.press('Shift+Tab'); await pp.keyboard.press('Shift+Tab');
+    const back = await pp.evaluate(() => document.activeElement === document.querySelector('#predictChoices .btn:nth-child(3)'));   // first -> Skip -> third answer
+    ok('predict (T3-26): Tab reaches the first answer with a focus-visible ring; Shift+Tab wraps inside the card', tab.first && tab.ring && back, { tab, back });
+    await pp.keyboard.press('2');
+    await pp.waitForTimeout(220); q = await PS();   // the rows cross-fade out over 160 ms before .revealed
+    const t26r = await pp.evaluate(() => { const c = document.getElementById('predict'); return { top: c.getBoundingClientRect().top, pick: document.getElementById('predictPick').textContent,
+      pc: getComputedStyle(document.getElementById('predictPick')).color, pf: getComputedStyle(document.getElementById('predictPick')).fontSize, ao: getComputedStyle(document.getElementById('predictAnswer')).opacity }; });
+    ok('predict (T3-26): the top edge stays put through the reveal; "You chose: ..." line, 14 px --text-2', Math.abs(t26r.top - t26.top) < 0.5 && t26r.pick === 'You chose: A few sodium channels open, then more.' && t26r.pf === '14px' && t26r.pc === 'rgb(163, 162, 184)' && t26r.ao === '1', { t26, t26r });
+    const rv = await pp.evaluate(() => ({ t: document.getElementById('predictReveal').textContent, f: getComputedStyle(document.getElementById('predictReveal')).fontSize, c: getComputedStyle(document.getElementById('predictReveal')).color, ch: getComputedStyle(document.getElementById('predictChoices')).display }));
+    ok('predict: "2" shows the one-line reveal (14 px --text-2) in place of the answers, stage still 2', q.revealed && q.stage === 1 && rv.f === '14px' && rv.c === 'rgb(163, 162, 184)' && rv.ch === 'none' && rv.t === 'A few sodium channels open, then more.', { q, rv });
     const t0 = Date.now();
     await pp.waitForFunction(() => NF.appInstance.T.i === 2, null, { timeout: 4000 }).catch(() => {});
     const dtR = Date.now() - t0; q = await PS();
     const foc = await pp.evaluate(() => document.activeElement && document.activeElement.classList.contains('step') && document.activeElement.classList.contains('current'));
     ok('predict: then enters stage 3 within ~3 s, card gone, focus back on the step', q.stage === 2 && !q.shown && !q.pending && dtR < 3200 && foc, { q, dtR, foc });
+    const narrBack = await pp.evaluate(() => new Promise(r => setTimeout(() => r(+getComputedStyle(document.getElementById('narrBody')).opacity), 250)));
+    ok('predict (T3-26): narration body back to full opacity after the card closes', narrBack === 1, { narrBack });
     await pp.click('.step[data-i="3"]'); await pp.click('#cNext'); q = await PS(); const escUp = q.shown && q.stage === 3;
     await pp.keyboard.press('Escape'); q = await PS();
     ok('predict: Esc skips straight into stage 5 with no reveal', escUp && q.stage === 4 && !q.shown && !q.pending, { escUp, q });
@@ -639,6 +662,24 @@ const { chromium } = require(PW);
     g = await rp.evaluate(() => { const a = NF.appInstance; a.enterStage(2, { jump: true }); let seen = false; for (let k = 0; k < 15 * 30; k++) { a.fastForward(1 / 30); if (document.getElementById('meterWord').textContent === 'past the tipping point') seen = true; } return seen; });
     ok('meter words (T2-10): "past the tipping point" still shows in stage 3', g, g);
     await rp.close();
+  }
+  // T3-27: tablet Math sheet at 768 wide (touch): opaque background, the gate trace spans the sheet's content width
+  {
+    const tctx = await browser.newContext({ viewport: { width: 768, height: 1024 }, hasTouch: true, isMobile: true });
+    const tp = await tctx.newPage(); tp.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.text()); }); tp.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    await tp.goto('file://' + path.join(__dirname, '..', 'index.html'));
+    await tp.waitForFunction(() => window.NF && NF.appInstance && NF.appInstance.T); await tp.waitForTimeout(400);
+    const g = await tp.evaluate(async () => { const a = NF.appInstance; a.enterStage(4, { jump: true, fromAfar: true, instant: true }); a.ui.toggleMath(true); a.fastForward(3);
+      for (let k = 0; k < 120; k++) NF.trace.sample(1 / 60, true); NF.trace.drawNow(); await new Promise(r => setTimeout(r, 300));
+      const m = document.getElementById('math'), cs = getComputedStyle(m), c = m.querySelector('.gtrace-plot');
+      const inner = m.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), r = c.getBoundingClientRect();
+      const al = /rgba\([^)]*,\s*([\d.]+)\)/.exec(cs.backgroundColor);
+      return { bg: cs.backgroundColor, alpha: al ? +al[1] : 1, img: cs.backgroundImage, inner, cw: r.width, ch: r.height, store: c.width / (window.devicePixelRatio || 1) }; });
+    ok('tablet sheet (T3-27) 768: background alpha 1, gate trace >= 90 % of the sheet content width, 160 px tall, crisp backing store', g.alpha === 1 && g.img === 'none' && g.cw >= 0.9 * g.inner && Math.abs(g.ch - 160) < 1 && Math.abs(g.store - g.cw) <= 1, g);
+    await tp.setViewportSize({ width: 1440, height: 900 }); await tp.waitForTimeout(300);
+    const d = await tp.evaluate(() => { NF.trace.drawNow(); const c = document.querySelector('#math .gtrace-plot'), r = c.getBoundingClientRect(); return { w: r.width, h: r.height, store: c.width / (window.devicePixelRatio || 1) }; });
+    ok('tablet sheet (T3-27): at 1440 the gate trace stays 296 x 160', d.w === 296 && Math.abs(d.h - 160) < 1 && d.store === 296, d);
+    await tctx.close();
   }
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');

@@ -16,8 +16,8 @@ window.NF = window.NF || {};
 if (NF.settings && NF.ui) NF.settings.predict = NF.ui.store.get('predict', false) === true;
 NF.predict = (function () {
   const $ = (id) => document.getElementById(id);
-  const REVEAL_MS = 2500;
-  const P = { pending: false, target: -1, opts: null, wasPlaying: false, timer: null, revealed: false };
+  const REVEAL_MS = 2500, FADE_MS = 160;
+  const P = { pending: false, target: -1, opts: null, wasPlaying: false, timer: null, fade: null, revealed: false, item: null };
 
   const app = () => NF.appInstance;
   const text = () => NF.TEXT.predict;
@@ -26,12 +26,12 @@ NF.predict = (function () {
 
   function show(item, i, opts) {
     const a = app(), c = card(), T = text();
-    P.pending = true; P.target = i; P.opts = Object.assign({}, opts); P.revealed = false;
+    P.pending = true; P.target = i; P.opts = Object.assign({}, opts); P.revealed = false; P.item = item;
     P.wasPlaying = a.playing; a.setPlaying(false);
     a.ui.hideGlossary && a.ui.hideGlossary();
     $('predictEye').textContent = T.eyebrow;
     $('predictQ').textContent = item.q;
-    $('predictReveal').textContent = item.reveal;
+    $('predictPick').textContent = ''; $('predictReveal').textContent = item.reveal;
     $('predictSkip').textContent = T.skip;
     const box = $('predictChoices'); box.innerHTML = '';
     item.choices.forEach((ch, k) => {
@@ -40,18 +40,22 @@ NF.predict = (function () {
       b.addEventListener('click', () => pick(k));
       box.appendChild(b);
     });
-    c.classList.remove('revealed', 'show'); c.hidden = false;
+    c.classList.remove('revealed', 'revealing', 'show'); c.style.minHeight = ''; c.hidden = false;
+    // T3-26: the card keeps its question-state height through the reveal, so its top edge never moves
+    c.style.minHeight = Math.ceil(c.getBoundingClientRect().height) + 'px';
+    document.body.classList.add('predicting');   // the narration behind answers the question: dim it
     const s = $('predictScrim'); s.classList.add('open'); s.classList.remove('show');
     if (!NF.settings.reduceMotion) void c.offsetWidth;
     c.classList.add('show'); s.classList.add('show');
-    box.firstChild.focus({ preventScroll: true });
+    c.focus({ preventScroll: true });   // the card itself, so no answer looks pre-selected; Tab and 1/2/3 still work
   }
   function close() {
-    clearTimeout(P.timer); P.timer = null;
+    clearTimeout(P.timer); P.timer = null; clearTimeout(P.fade); P.fade = null;
     const c = card(), s = $('predictScrim');
     const had = c.contains(document.activeElement);
-    c.hidden = true; c.classList.remove('show', 'revealed'); s.classList.remove('open', 'show');
-    P.pending = false; P.target = -1; P.revealed = false;
+    c.hidden = true; c.classList.remove('show', 'revealed', 'revealing'); c.style.minHeight = ''; s.classList.remove('open', 'show');
+    document.body.classList.remove('predicting');
+    P.pending = false; P.target = -1; P.revealed = false; P.item = null;
     return had;
   }
   // enter the held stage (after a reveal, Skip or Esc)
@@ -65,10 +69,16 @@ NF.predict = (function () {
     const step = document.querySelector('#steps .step.current');
     if (step) step.focus({ preventScroll: true });
   }
-  function pick() {
+  function pick(k) {
     if (!P.pending || P.revealed) return;
     P.revealed = true;
-    const c = card(); c.classList.add('revealed'); c.focus({ preventScroll: true });
+    const c = card(), ch = P.item && P.item.choices[k];
+    $('predictPick').textContent = ch ? 'You chose: ' + ch.replace(/[.!?]+$/, '') + '.' : '';
+    // the rows fade out as the reveal fades in at the same spot (160 ms), then the rows leave the layout
+    $('predictAnswer').style.top = $('predictChoices').offsetTop + 'px';
+    c.classList.add('revealing'); c.focus({ preventScroll: true });
+    const done = () => { P.fade = null; c.classList.add('revealed'); };
+    if (NF.settings.reduceMotion) done(); else P.fade = setTimeout(done, FADE_MS);
     P.timer = setTimeout(finish, REVEAL_MS);
   }
   // something else took over (a jump, presenter, Explore): drop the card, keep the tour as it was
@@ -115,6 +125,9 @@ NF.predict = (function () {
   }, true);
 
   function wire() {
+    // the pick line sits above the reveal line (built here so the markup stays as it was)
+    if (!$('predictPick')) { const r = $('predictReveal'), w = document.createElement('div'), p = document.createElement('p');
+      w.id = 'predictAnswer'; p.id = 'predictPick'; r.parentNode.insertBefore(w, r); w.appendChild(p); w.appendChild(r); }
     $('predictSkip').addEventListener('click', () => finish());
     // presenter mode or Explore starting while the card is up drops it
     if (window.MutationObserver) new MutationObserver(() => {

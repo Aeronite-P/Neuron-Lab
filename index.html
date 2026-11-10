@@ -405,7 +405,8 @@ body.presenter.p-idle #pStrip:hover, body.presenter.p-idle #pStrip:focus-within 
 /* -- round 6: predict -- */
 /* T2-08: a small centred card over a light scrim; the tour holds on the previous stage while it is up */
 #predictScrim { position: fixed; inset: 0; background: rgba(5,6,10,0.28); z-index: 26; display: none; pointer-events: none; opacity: 0; transition: opacity .24s ease; }
-#predict { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 27; width: 440px; max-width: calc(100% - 32px);
+/* T3-26: at 40 % of the height; right of centre over empty scene from 1280 wide (the soma sits near the centre), centred below */
+#predict { position: fixed; top: 40%; left: 50%; transform: translate(-50%, -50%); z-index: 27; width: 440px; max-width: calc(100% - 32px);
            background: var(--panel-solid); padding: 24px; opacity: 0; transition: opacity .24s ease; }
 #predict[hidden], #predictScrim[hidden] { display: none; }
 #predictScrim.open { display: block; }
@@ -416,9 +417,20 @@ body.reduce-motion #predictScrim, body.reduce-motion #predict { transition: none
 #predictQ { margin: 0 0 16px; font-size: 16px; line-height: 1.5; color: var(--text); }
 #predictChoices { display: flex; flex-direction: column; gap: 8px; }
 #predictChoices .btn { width: 100%; height: auto; min-height: 40px; padding: 8px 12px; font-size: 14px; line-height: 1.4; white-space: normal; text-align: left; justify-content: flex-start; border-color: var(--line-strong); }
-#predictReveal { display: none; margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+@media (min-width: 1280px) { #predict { left: calc(50% + 120px); transform: translateY(-50%); } }
+/* T3-26: the rows cross-fade (160 ms) into "You chose: ..." and the reveal, placed where the rows start; the card's
+   inline min-height (its question-state height, set by predict.js) keeps the top edge still */
+#predictAnswer { position: absolute; left: 24px; right: 24px; opacity: 0; visibility: hidden; transition: opacity .16s ease, visibility .16s; }
+#predictPick, #predictReveal { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+#predictChoices, #predictSkip { transition: opacity .16s ease; }
+#predict.revealing #predictChoices, #predict.revealing #predictSkip { opacity: 0; pointer-events: none; }
+#predict.revealing #predictAnswer { opacity: 1; visibility: visible; }
 #predict.revealed #predictChoices, #predict.revealed #predictSkip { display: none; }
-#predict.revealed #predictReveal { display: block; }
+body.reduce-motion #predictAnswer, body.reduce-motion #predictChoices, body.reduce-motion #predictSkip { transition: none; }
+/* T3-26: the narration behind the card answers the question, so it dims while a question is open */
+#narrBody { transition: opacity .16s ease; }
+body.predicting #narrBody { opacity: 0.15; }
+body.reduce-motion #narrBody { transition: none; }
 #predictSkip { display: block; margin: 16px 0 0 auto; padding: 0; height: 24px; border: 0; background: none; cursor: pointer; font: inherit; font-size: 12px; color: var(--text-3);
                text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
 #predictSkip:hover { color: var(--text); }
@@ -444,6 +456,14 @@ body.reduce-motion .menu, body.reduce-motion #math, body.reduce-motion #scrim, b
 body.reduce-motion #narrTab, body.reduce-motion .step { transition: none; }
 /* T3-05: in Explore the scenarios have their own controls; the bar keeps restart, play, speed, camera, labels */
 body.explore #cPrev, body.explore #cNext, body.explore #cFire { display: none; }
+/* -- round 7 -- */
+/* T3-27: under 900 px the Math sheet is fully opaque and the gate trace spans its content width
+   (trace.js sizes the canvas backing store to the laid-out width; the height stays 160 px) */
+@media (max-width: 899px) {
+  #math { background: var(--panel-solid); }
+  #math .gtrace { width: 100%; }
+  #math .gtrace-plot { width: 100%; height: 160px; }
+}
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).
