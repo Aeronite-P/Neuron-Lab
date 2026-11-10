@@ -108,6 +108,13 @@ NF.ions = (function () {
         reflect(o, 2, B.z);
         reflect(o, 1, yRange(side[i]));
         if (cfg.avoid) cfg.avoid(pos, o, side[i]);
+        // a small keep-clear zone (the pump's inner mouth while its ATP mark
+        // docks, set by tour.js): a soft push out of a sphere, choreography
+        const R = api.repel;
+        if (R && R.r > 0) {
+          const dx = pos[o] - R.p.x, dy = pos[o + 1] - R.p.y, dz = pos[o + 2] - R.p.z, d = Math.hypot(dx, dy, dz);
+          if (d < R.r && d > 1e-4) { const k = (R.r - d) * Math.min(1, dt * 4) / d; pos[o] += dx * k; pos[o + 1] += dy * k; pos[o + 2] += dz * k; }
+        }
         // visitors wander for a while, then leave the view; then the slot
         // drifts back in on its home side
         if (mode[i] === 2) {
@@ -375,18 +382,39 @@ NF.ions = (function () {
         if (Math.abs(t.scr.y - scr.y) < 60) dirX = t.dirX * -1;
       }
       // leave room for the ion to move a little while the label is up
-      const fits = (d) => !labelHitsPanel({ dirX: d, el: null, w: 230 }, { x: scr.x, y: scr.y }, 30);
-      if (!fits(dirX)) { dirX = -dirX; if (!fits(dirX)) return false; }
-      const t = makeTag(i, dirX, text);
+      // and with its text off the two charge lines: above the ion first, then below
+      const fits = (d, dy) => !labelHitsPanel({ dirX: d, dy, el: null, w: 230 }, { x: scr.x, y: scr.y }, 30) && !labelHitsLines(d, dy, 230, scr);
+      let dy = -46;
+      if (!fits(dirX, dy)) { dirX = -dirX; if (!fits(dirX, dy)) { dy = 46; if (!fits(dirX, dy)) { dirX = -dirX; if (!fits(dirX, dy)) return false; } } }
+      const t = makeTag(i, dirX, text, dy);
       t.scr = scr;
       api.tags.push(t); api.lastTag = api.time;
       return true;
     };
-    function makeTag(i, dirX, text) {
+    // the label text's box (screen px) against the charge lines (ctx.chargeLines,
+    // from membrane.js), with a 6 px band around each visible line
+    const _a = new THREE.Vector3(), _b = new THREE.Vector3();
+    function labelHitsLines(dirX, dy, w, s) {
+      const lines = ctx.chargeLines || [];
+      const x0 = dirX > 0 ? s.x + 54 : s.x - 58 - w, x1 = x0 + w + 4, y0 = s.y + dy - 13, y1 = s.y + dy + 13;
+      for (const l of lines) {
+        if (!l.userData.seg || l.material.opacity < 0.04 || !l.visible) continue;
+        const g = l.userData.seg;
+        const A = toScreen(_a.set(g[0], g[1], g[2]).applyMatrix4(l.matrixWorld)), B = toScreen(_b.set(g[3], g[4], g[5]).applyMatrix4(l.matrixWorld));
+        if (!A || !B || Math.abs(B.x - A.x) < 1) continue;
+        const lo = Math.max(x0, Math.min(A.x, B.x)), hi = Math.min(x1, Math.max(A.x, B.x));
+        if (lo > hi) continue;
+        const yAt = (x) => A.y + (B.y - A.y) * (x - A.x) / (B.x - A.x);
+        const ya = yAt(lo), yb = yAt(hi);
+        if (Math.max(ya, yb) + 6 > y0 && Math.min(ya, yb) - 6 < y1) return true;
+      }
+      return false;
+    }
+    function makeTag(i, dirX, text, dyIn) {
       const ty = TYPES[api.typeOf(i)];
       const el = document.createElement('div');
       el.className = 'iontag'; el.style.color = ty.color; el.style.opacity = '0';
-      const dx = 54 * dirX, dy = -46;
+      const dx = 54 * dirX, dy = dyIn || -46;
       el.innerHTML = `<svg width="1" height="1"><line x1="0" y1="0" x2="${dx}" y2="${dy}" stroke="${ty.color}" stroke-width="1" stroke-opacity="0.85"/><circle cx="0" cy="0" r="2" fill="none" stroke="${ty.color}" stroke-opacity="0.9"/></svg><span class="lbl">${text || ty.label}</span>`;
       const lbl = el.querySelector('.lbl');
       lbl.style.top = (dy - 11) + 'px';
@@ -395,7 +423,7 @@ NF.ions = (function () {
       obj.center.set(0, 0);
       parent.add(obj);
       requestAnimationFrame(() => { el.style.opacity = '1'; });
-      return { i, el, obj, t: 0, dirX, dead: false };
+      return { i, el, obj, t: 0, dirX, dy, dead: false };
     }
     function updateTags(dt) {
       for (const t of api.tags) {
@@ -403,7 +431,8 @@ NF.ions = (function () {
         t.obj.position.set(pos[t.i * 3], pos[t.i * 3 + 1], pos[t.i * 3 + 2]);
         const p = t.obj.getWorldPosition(new THREE.Vector3()); const s = toScreen(p); if (s) t.scr = s;
         // the ion keeps moving: if its label runs into a panel, let it go early
-        const hitsPanel = s && labelHitsPanel(t, s);
+        // (same if its text drifts onto a charge line)
+        const hitsPanel = s && (labelHitsPanel(t, s) || labelHitsLines(t.dirX, t.dy, t.w || (t.el.querySelector('.lbl').offsetWidth || 200), s));
         if ((t.t > 2.4 || !s || hitsPanel || !api.labelsOn || api.fade < 0.5) && !t.fading) {
           t.fading = true; t.fadeAt = t.t;
           if (hitsPanel) t.el.style.transition = 'opacity .15s';   // get out of the way quickly
@@ -417,8 +446,10 @@ NF.ions = (function () {
     function labelHitsPanel(t, s, margin) {
       const m = margin || 0;
       const lb = t.el && t.el.querySelector('.lbl'), w = t.w || (lb ? lb.offsetWidth : 200);
-      const x0 = (t.dirX > 0 ? s.x : s.x - 58 - w) - m, x1 = (t.dirX > 0 ? s.x + 58 + w : s.x) + m, y0 = s.y - 62 - m, y1 = s.y + 6 + m;
-      if (x0 < 0 || x1 > window.innerWidth || y0 < 0) return true;
+      const below = (t.dy || -46) > 0;
+      const x0 = (t.dirX > 0 ? s.x : s.x - 58 - w) - m, x1 = (t.dirX > 0 ? s.x + 58 + w : s.x) + m;
+      const y0 = (below ? s.y - 6 : s.y - 62) - m, y1 = (below ? s.y + 62 : s.y + 6) + m;
+      if (x0 < 0 || x1 > window.innerWidth || y0 < 0 || y1 > window.innerHeight) return true;
       const rects = cfg.panelRects ? cfg.panelRects() : [];
       for (const r of rects) if (x1 > r.left && x0 < r.right && y1 > r.top && y0 < r.bottom) return true;
       return false;

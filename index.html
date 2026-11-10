@@ -248,6 +248,7 @@ body.presenter.explore #pPrev, body.presenter.explore #pNext { display: none; }
 @media (max-width: 1360px) { #brand span { display: none; } #narr { width: 312px; } }
 @media (max-width: 1180px) { .step .lbl { display: none; } .step.current .lbl { display: inline; } }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01s !important; } }
+<<<<<<< HEAD
 /* -- round 4: recap, myths, presenter notes -- */
 #endPrompt #endExplore { border-color: transparent; height: 24px; padding: 0; color: var(--text-3); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
 #endPrompt #endExplore:hover { color: var(--text); background: none; }
@@ -282,6 +283,15 @@ body.reduce-motion #recapScrim, body.reduce-motion #recap { transition: none; }
 body.presenter.p-notes:not(.explore) #pNotes { display: block; position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); z-index: 10;
   width: max-content; max-width: min(720px, calc(100% - 32px)); padding: 8px 16px; font-size: 14px; color: var(--text-2); text-align: center; }
 body.presenter.explore #pNotesBtn { display: none; }
+=======
+
+/* -- round 4: graphics -- */
+#settings { width: 272px; }   /* room for the one-line Graphics note */
+.gfx-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 40px; padding: 4px 8px; font-size: 14px; color: var(--text-2); }
+.gfx-row .seg button { height: 26px; }
+.gfx-note { width: 100%; font-size: 12px; white-space: nowrap; color: var(--text-3); padding: 2px 0 4px; }
+.gfx-note[hidden] { display: none; }
+>>>>>>> n2-M
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).
@@ -356,6 +366,7 @@ window.addEventListener('load', function () {
 <div id="settings" class="menu panel" role="menu" aria-label="Settings">
   <button class="toggle-row" role="menuitemcheckbox" id="tAuto" aria-checked="true" title="Move to the next stage on its own">Auto-advance stages<span class="switch"></span></button>
   <button class="toggle-row" role="menuitemcheckbox" id="tMotion" aria-checked="false" title="Fewer camera moves and fades">Reduce motion<span class="switch"></span></button>
+  <div class="gfx-row" id="gfxRow"><span class="gfx-lbl">Graphics</span><div class="seg" id="segGfx" role="group" aria-label="Graphics"><button type="button" data-v="high" title="Sharpest picture and full glow">High</button><button type="button" data-v="balanced" title="Fewer pixels and a softer glow, for slow screens">Balanced</button></div><div class="gfx-note" id="gfxNote" role="status" hidden></div></div>
 </div>
 <div id="explore" class="menu panel" role="dialog" aria-label="Explore scenarios">
   <h2>Explore</h2><p class="sub">“What if” experiments using the same neuron and the same model.</p>

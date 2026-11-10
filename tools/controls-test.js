@@ -194,6 +194,7 @@ const { chromium } = require(PW);
   ok('tooltips (T3-13): Labels is a 32x32 icon toggle with .on / aria-pressed', g.icon && lb === 'false,false|true,true', { g, lb });
   g = await page.evaluate(() => new Promise(res => { NF.appInstance.enterScenario('refract'); setTimeout(() => { const m = [...document.querySelectorAll('#scenarioControls button')].filter(b => !b.title).length; NF.appInstance.exitScenario(); res(m); }, 300); }));
   ok('tooltips (T3-13): scenario buttons get titles too', g === 0, g);
+<<<<<<< HEAD
   // T2-05: end-of-tour recap
   const RS = () => page.evaluate(() => { const a = NF.appInstance, r = document.getElementById('recap'), ep = document.getElementById('endPrompt');
     return { stage: a.T.i, open: r.classList.contains('open') && getComputedStyle(r).display !== 'none', items: r.querySelectorAll('#recapList li').length, icons: r.querySelectorAll('#recapList li svg').length,
@@ -267,6 +268,102 @@ const { chromium } = require(PW);
   await page.keyboard.press('p'); g = await NS();
   ok('notes (T2-07): P off hides it', !g.shown, g);
   ok('notes (T2-07): ten notes, no digits; Help lists N', await page.evaluate(() => NF.TEXT.notes.length === 10 && NF.TEXT.notes.every(n => n && !/\d/.test(n)) && [...document.querySelectorAll('#help td')].some(td => td.textContent === 'Presenter notes (in presenter mode)')));
+=======
+  // T4-02: Graphics setting + automatic fallback on a slow screen
+  await page.evaluate(() => NF.appInstance.ui.openMenu('settings'));
+  g = await page.evaluate(() => { const r = document.getElementById('gfxRow'), on = r.querySelector('.seg button.on'); return { row: !!r && r.getBoundingClientRect().height > 0, on: on && on.dataset.v, level: NF.appInstance.gfx.level, pr: NF.appInstance.ctx.renderer.getPixelRatio(), fps: NF.appInstance.fps.value }; });
+  ok('graphics (T4-02): settings row shows High by default, fps measured', g.row && g.on === 'high' && g.level === 'high' && g.fps > 50, g);
+  await page.click('#segGfx button[data-v="balanced"]');
+  g = await page.evaluate(() => ({ level: NF.appInstance.gfx.level, q: NF.appInstance.ctx.quality, stored: localStorage.getItem('nf.graphics') }));
+  ok('graphics (T4-02): Balanced = pixel ratio 1, bloom halved, stored', g.level === 'balanced' && g.q.pixelRatio === 1 && g.q.bloomScale === 0.5 && g.stored === '"balanced"', g);
+  await page.click('#segGfx button[data-v="high"]');
+  await page.evaluate(() => { NF.appInstance.gfx.auto = true; localStorage.removeItem('nf.graphics'); });   // back to a fresh session's state
+  const slowRun = async (pg) => pg.evaluate(() => new Promise(res => {
+    const raf0 = window.requestAnimationFrame, a = NF.appInstance, t0 = performance.now(); let sw = null, minFps = 1e9;
+    window.requestAnimationFrame = (cb) => raf0((t) => { const e = performance.now() + 40; while (performance.now() < e) { /* busy */ } cb(t); });
+    const iv = setInterval(() => {
+      if (a.fps.value) minFps = Math.min(minFps, a.fps.value);
+      if (sw == null && a.gfx.level === 'balanced') sw = (performance.now() - t0) / 1000;
+      if (performance.now() - t0 > 4500 || sw != null) { clearInterval(iv); window.requestAnimationFrame = raf0; setTimeout(() => res({ sw, minFps: Math.round(minFps * 10) / 10, level: a.gfx.level, pr: a.ctx.renderer.getPixelRatio(), note: document.getElementById('gfxNote').textContent, noteShown: !document.getElementById('gfxNote').hidden && document.getElementById('gfxNote').getBoundingClientRect().height > 0, stored: localStorage.getItem('nf.graphics') }), 300); }
+    }, 50);
+  }));
+  g = await slowRun(page);
+  console.log('  slow loop: measured fps ' + g.minFps + ', switched after ' + g.sw + ' s');
+  ok('graphics (T4-02): a slow loop (~40 ms frames) switches to Balanced within 4.5 s, note visible, not stored', g.sw != null && g.level === 'balanced' && g.minFps < 30 && g.noteShown && /Switched to Balanced/.test(g.note) && g.stored == null, g);
+  await page.waitForTimeout(1500);
+  g = await page.evaluate(() => ({ fps: NF.appInstance.fps.value }));
+  ok('graphics (T4-02): fps recovers after the slow loop ends (raw-time measurement)', g.fps > 50, g);
+  await page.click('#segGfx button[data-v="high"]');
+  g = await page.evaluate(() => ({ level: NF.appInstance.gfx.level, auto: NF.appInstance.gfx.auto, note: !document.getElementById('gfxNote').hidden }));
+  ok('graphics (T4-02): choosing High by hand restores it and turns the automatic switch off; the note stays for the session', g.level === 'high' && g.auto === false && g.note, g);
+  await page.evaluate(() => NF.appInstance.ui.closeMenus());
+  {
+    // DPR 2 screen: High = pixel ratio 2; the fallback drops it to 1; setGraphics('high') restores 2
+    const p2 = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+    p2.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.text()); });
+    p2.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    await p2.goto('file://' + path.join(__dirname, '..', 'index.html'));
+    await p2.waitForFunction(() => window.NF && NF.appInstance && NF.appInstance.T);
+    await p2.waitForTimeout(3200);
+    const pr0 = await p2.evaluate(() => NF.appInstance.ctx.renderer.getPixelRatio());
+    const r2 = await slowRun(p2);
+    console.log('  DPR 2 slow loop: measured fps ' + r2.minFps + ', switched after ' + r2.sw + ' s');
+    const pr2 = await p2.evaluate(() => { NF.appInstance.setGraphics('high'); window.dispatchEvent(new Event('resize')); return NF.appInstance.ctx.renderer.getPixelRatio(); });
+    ok('graphics (T4-02): DPR 2 context: 2 at High, 1 after the fallback, 2 again after setGraphics("high") and a resize', pr0 === 2 && r2.pr === 1 && pr2 === 2, { pr0, r2, pr2 });
+    await p2.close();
+  }
+  // T3-18: the charge lines hug the faces and no ion label's text sits on them
+  g = await page.evaluate(() => new Promise(res => {
+    const a = NF.appInstance; a.ui.closeMenus(); a.enterStage(3, { jump: true, fromAfar: true, instant: true }); a.fastForward(2.5); a.setPlaying(true);
+    const L = a.ctx.chargeLines, cam = a.ctx.camera, V = (x, y, z, l) => { const v = new THREE.Vector3(x, y, z).applyMatrix4(l.matrixWorld).project(cam); return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight }; };
+    let seen = 0, hits = 0; const t0 = performance.now();
+    const iv = setInterval(() => {
+      for (const el of document.querySelectorAll('.iontag:not(.parttag) .lbl')) {
+        if (+getComputedStyle(el.parentElement).opacity < 0.5) continue;
+        const r = el.getBoundingClientRect(); seen++;
+        for (const l of L) { if (l.material.opacity < 0.04) continue; const g = l.userData.seg, A = V(g[0], g[1], g[2], l), B = V(g[3], g[4], g[5], l);
+          const xm = (r.left + r.right) / 2, y = A.y + (B.y - A.y) * (xm - A.x) / (B.x - A.x); if (y > r.top + 2 && y < r.bottom - 2) hits++; }
+      }
+      if (performance.now() - t0 > 9000) { clearInterval(iv); const g = L.map(l => l.userData.seg[1]); res({ seen, hits, ys: g, ht: a.membrane ? a.membrane.HT : 0.8, w: L[0].material.linewidth }); }
+    }, 150);
+  }));
+  ok('charge lines (T3-18): lines at ±(HT + 0.08), 2.5 px, no ion label text on a line', Math.abs(g.ys[0] + 0.88) < 1e-6 && Math.abs(g.ys[1] - 0.88) < 1e-6 && g.w === 2.5 && g.hits === 0, g);
+  // T3-19: the ATP mark is outlined, named on its first docking in a stage, and bath ions keep off it
+  g = await page.evaluate(() => {
+    const a = NF.appInstance, I = a.ions; const au = NF.settings.autoAdvance; NF.settings.autoAdvance = false;
+    a.enterStage(7, { jump: true, fromAfar: true, instant: true });
+    let named = false, docked = 0, near = 0, edge = false;
+    for (let i = 0; i < 300; i++) {
+      a.fastForward(0.1); const s = a.pumpState();
+      if (s.atp === 'docking' && s.atpAlpha > 0.95) {
+        docked++;
+        const mark = a.membrane.group.children.find(c => c.isMesh && c.children.some(k => k.isLineSegments));
+        edge = !!mark;
+        if (mark) for (let k = 0; k < I.N; k++) if ((I.mode[k] === 0 || I.mode[k] === 2) && I.position(k).distanceTo(mark.position) < 0.45) near++;
+        if ([...document.querySelectorAll('.parttag .lbl')].some(e => e.textContent === 'ATP (fuel) used')) named = true;
+      }
+      if (s.atp === 'used') break;
+    }
+    NF.settings.autoAdvance = au;
+    return { named, docked, near, edge };
+  });
+  ok('ATP mark (T3-19): outlined, named while docking in stage 8, no bath ion on it', g.edge && g.named && g.docked > 5 && g.near === 0, g);
+  // T3-20: stage 2 keeps one gentle input about every 4 s after the burst, never two at once
+  g = await page.evaluate(() => {
+    const a = NF.appInstance, n = a.neuron, au = NF.settings.autoAdvance; NF.settings.autoAdvance = false;
+    a.enterStage(1, { jump: true, fromAfar: true, instant: true });
+    let maxG = 0, starts = [], seen = new Set(), quiet = 0, minGap = 99, last = -99;
+    for (let i = 0; i < 200; i++) {
+      a.fastForward(0.1); const t = (i + 1) * 0.1, gs = n.pulses.filter(p => p.gentle);
+      maxG = Math.max(maxG, gs.length);
+      for (const p of gs) if (!seen.has(p)) { seen.add(p); starts.push(Math.round(t * 10) / 10); minGap = Math.min(minGap, t - last); last = t; }
+      if (t > 10 && !n.pulses.length) quiet++;
+    }
+    NF.settings.autoAdvance = au;
+    return { maxG, starts, quiet, minGap, amp: n.pulses.length ? n.pulses[n.pulses.length - 1].amp : null };
+  });
+  ok('stage 2 (T3-20): gentle inputs from ~9 s, about every 4 s, one at a time, never pulse-free after 10 s', g.maxG === 1 && g.starts.length >= 2 && g.starts[0] > 8 && g.starts[0] < 10 && g.minGap >= 3.9 && g.quiet === 0, g);
+>>>>>>> n2-M
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();

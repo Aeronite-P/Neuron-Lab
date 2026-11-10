@@ -463,11 +463,18 @@ NF.app = (function () {
     // the pump's inner side while it binds Na⁺, docks, and is used at the
     // first flip (it dims and shrinks: ATP → ADP, then drifts off and fades).
     // Choreographed, like the pump itself; named once per cycle.
-    const atpMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.19, 0),
+    // Drawn as a dim fill with a 1 px outline in the structure colour, named
+    // ("ATP (fuel) used") when it first docks in each stage, and bath ions are
+    // gently kept out of a small zone around it while it docks and is used.
+    const atpGeo = new THREE.OctahedronGeometry(0.24, 0);
+    const atpMesh = new THREE.Mesh(atpGeo,
       new THREE.MeshBasicMaterial({ color: NF.COLORS.struct, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+    const atpEdge = new THREE.LineSegments(new THREE.EdgesGeometry(atpGeo),
+      new THREE.LineBasicMaterial({ color: NF.COLORS.struct, transparent: true, opacity: 0, depthWrite: false }));
+    atpMesh.add(atpEdge);
     atpMesh.visible = false;
     membrane.group.add(atpMesh);
-    const atpMark = { group: atpMesh, highlight: 0, state: 'none', t: 0, a: 0, from: V3(0, 0, 0), labelled: false };
+    const atpMark = { group: atpMesh, highlight: 0, state: 'none', t: 0, a: 0, from: V3(0, 0, 0), labelled: false, namedIn: -1, lastT: 0 };
     const ATP_DOCK = V3(-0.5, -1.6, 0.75);    // pump-local: just below the inner face
     function updateAtp(dt) {
       const A = atpMark, base = pump.group.position;
@@ -491,7 +498,15 @@ NF.app = (function () {
       }
       A.a += (goalA - A.a) * Math.min(1, dt * 3);
       atpMesh.scale.setScalar(scale * (1 + 0.3 * A.highlight));
-      atpMesh.material.opacity = 0.8 * A.a * membrane.fade;
+      atpMesh.material.opacity = 0.45 * A.a * membrane.fade;
+      atpEdge.material.opacity = 0.95 * A.a * membrane.fade;
+      // keep bath ions off the mark while it is up (soft, see ions.js)
+      ions.repel = A.state !== 'none' && A.a > 0.05 ? { p: atpMesh.position, r: 0.75 } : null;
+      // name it on its first docking in each stage (once per cycle); retried
+      // each frame while docked until the label fits beside the other labels
+      if (T.t < A.lastT) A.namedIn = -1;   // the stage was entered again
+      A.lastT = T.t;
+      if (A.state === 'docking' && A.t > 2.4 && A.namedIn !== T.i && app.mode === 'tour' && labelPart('atp')) { A.labelled = true; A.namedIn = T.i; }
       atpMesh.visible = A.a * membrane.fade > 0.01;
       atpMesh.rotation.y += dt * 0.6;
       A.highlight = Math.max(0, A.highlight - dt * 0.5);
@@ -503,7 +518,7 @@ NF.app = (function () {
       // name it at most once per cycle, and only when no other part label is up
       if (!A.labelled && !partTags.some(t => !t.fading)) A.labelled = labelPart('atp');
     }
-    function hideAtp() { atpMark.state = 'none'; atpMark.t = 0; atpMark.a = 0; atpMesh.visible = false; }
+    function hideAtp() { atpMark.state = 'none'; atpMark.t = 0; atpMark.a = 0; atpMesh.visible = false; ions.repel = null; }
     // flip with an occluded pause: the lobes close on the bound ions (pose
     // halfway, both sides shut), hold ~0.6 s, then open to the other side
     const OCC_IN = 1.1, OCC_HOLD = 0.6, OCC_OUT = 1.1;
@@ -636,6 +651,13 @@ NF.app = (function () {
         // four inputs arrive close together on different dendrites
         const times = [0.6, 1.3, 1.7, 2.4].map(x => x + T.animDelay + 2.4);
         while (T.inputsFired < 4 && T.t > times[T.inputsFired]) { neuron.fireInput(T.inputsFired, 1); T.inputsFired++; }
+        // after the burst, one gentle input about every 4 s until the stage
+        // ends, so the picture stays alive (choreographed, like the burst):
+        // dimmer, on the next dendrite in turn, never two at once
+        const nextGentle = times[3] + 4 * (T.inputsFired - 3);
+        if (T.inputsFired >= 4 && T.t > nextGentle && !neuron.pulses.some(p => p.gentle)) {
+          neuron.fireInput((T.inputsFired - 4) % neuron.inputs.length, 0.7, { gentle: true }); T.inputsFired++;
+        }
         sampleModel(0.9 + Math.min(1, neuron.somaInput * 0.25) * 0.6);
       }
       // stage-specific visuals
@@ -747,19 +769,51 @@ NF.app = (function () {
 
     // ---------------------------------------------------------------- main loop
     let last = performance.now();
-    const fps = { frames: 0, t: 0, value: 0 };
+    // fps from raw wall-clock time over ~1 s windows (the simulation step is
+    // clamped to 0.05 s, so it cannot be used to measure a slow screen)
+    const fps = { frames: 0, t: 0, value: 0, slowFor: 0, since: 0 };
     app.fps = fps;
+    // Graphics level (settings): 'high' or 'balanced'. While it is High, a
+    // screen that stays under 50 fps for 3 s of real time switches to
+    // Balanced once, with a note in the settings menu. Choosing High by hand
+    // afterwards turns the automatic switch off for the session.
+    const gfx = { level: NF.settings.graphics === 'balanced' ? 'balanced' : 'high', auto: true, note: '', switchedAt: null };
+    app.gfx = gfx;
+    app.setGraphics = function (level, opts) {
+      const manual = !!(opts && opts.manual);
+      gfx.level = level === 'balanced' ? 'balanced' : 'high';
+      if (manual && gfx.level === 'high') gfx.auto = false;
+      ctx.setGraphics(gfx.level);
+      NF.settings.graphics = gfx.level;
+      if (manual) NF.ui.store.set('graphics', gfx.level);   // the automatic switch is for this session only
+      ui.setGraphics && ui.setGraphics(gfx.level, gfx.note);
+      fps.slowFor = 0;
+    };
+    app.setGraphics(gfx.level);
+    let ffBusy = false, bootAt = performance.now();
     function frame(now) {
       requestAnimationFrame(frame);
-      let dtw = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
+      const raw = Math.max(0, (now - last) / 1000); last = now;
+      let dtw = Math.min(0.05, raw);
       if (document.hidden) dtw = 0;
       tick(dtw);
       ctx.render();
-      fps.frames++; fps.t += dtw;
-      if (fps.t > 1) { fps.value = fps.frames / fps.t; fps.frames = 0; fps.t = 0; }
+      if (document.hidden || raw > 1) { fps.frames = 0; fps.t = 0; fps.slowFor = 0; return; }   // a hidden tab or a stall is not a measurement
+      fps.frames++; fps.t += raw;
+      if (fps.t >= 1) {
+        fps.value = fps.frames / fps.t;
+        const settled = now - fps.t * 1000 - bootAt >= 3000 && !ffBusy;   // the whole window after the first 3 s
+        fps.slowFor = settled && gfx.level === 'high' && gfx.auto && fps.value < 50 ? fps.slowFor + fps.t : 0;
+        fps.frames = 0; fps.t = 0;
+        if (fps.slowFor >= 3) {
+          gfx.auto = false; gfx.switchedAt = (now - bootAt) / 1000;
+          gfx.note = 'Switched to Balanced: this screen was slow';
+          app.setGraphics('balanced');
+        }
+      }
     }
     // test hook: advance the whole app by `sec` seconds without waiting
-    app.fastForward = function (sec) { const n = Math.round(sec * 60); for (let i = 0; i < n; i++) tick(1 / 60); ctx.render(); };
+    app.fastForward = function (sec) { ffBusy = true; const n = Math.round(sec * 60); for (let i = 0; i < n; i++) tick(1 / 60); ctx.render(); fps.frames = 0; fps.t = 0; fps.slowFor = 0; last = performance.now(); ffBusy = false; };
     function tick(dtw) {
       const dt = app.playing ? dtw * app.speed : 0;
       ctx.rig.viewOffsetGoal = ui.sceneOffset();

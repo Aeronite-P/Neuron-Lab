@@ -48,7 +48,11 @@ NF.scene = (function () {
   function create(canvas, labelsEl) {
     const A = NF.addons;
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    // Graphics level (settings: High / Balanced). High: pixel ratio up to 2 and
+    // the full bloom. Balanced: pixel ratio 1 and half the bloom strength, for
+    // slow screens (same look, fewer pixels, a softer glow).
+    const quality = { level: 'high', pixelRatio: Math.min(window.devicePixelRatio || 1, 2), bloomScale: 1 };
+    renderer.setPixelRatio(quality.pixelRatio);
     renderer.setSize(window.innerWidth, window.innerHeight, false);
     renderer.toneMapping = THREE.NoToneMapping;
     const scene = new THREE.Scene();
@@ -57,7 +61,7 @@ NF.scene = (function () {
     camera.position.set(0, 4, 34);
 
     const composer = new A.EffectComposer(renderer);
-    composer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    composer.setPixelRatio(quality.pixelRatio);
     composer.setSize(window.innerWidth, window.innerHeight);
     composer.addPass(new A.RenderPass(scene, camera));
     const bloom = new A.UnrealBloomPass(new THREE.Vector2(window.innerWidth / 2, window.innerHeight / 2), 0.5, 0.22, 0.36);
@@ -75,7 +79,7 @@ NF.scene = (function () {
     // close-up's fade, so the change rides along with the zoom)
     function setBloom(view, w) {
       const a = BLOOM.default, b = BLOOM[view] || a, k = Math.max(0, Math.min(1, w || 0));
-      bloom.strength = a.strength + (b.strength - a.strength) * k;
+      bloom.strength = (a.strength + (b.strength - a.strength) * k) * quality.bloomScale;
       bloom.radius = a.radius + (b.radius - a.radius) * k;
       bloom.threshold = a.threshold + (b.threshold - a.threshold) * k;
     }
@@ -92,7 +96,7 @@ NF.scene = (function () {
     controls.minPolarAngle = 0.35; controls.maxPolarAngle = 2.5;
 
     const lineMats = [];
-    const ctx = { renderer, scene, camera, composer, bloom, BLOOM, setBloom, controls, labelRenderer, lineMats };
+    const ctx = { renderer, scene, camera, composer, bloom, BLOOM, setBloom, controls, labelRenderer, lineMats, quality };
 
     // --- materials ------------------------------------------------------------
     ctx.fresnel = function (o) {
@@ -249,6 +253,18 @@ NF.scene = (function () {
       for (const m of lineMats) m.resolution.set(W, H);
     };
     window.addEventListener('resize', ctx.resize);
+    // pixel ratio for the renderer and the bloom chain (resize keeps it)
+    ctx.setPixelRatio = function (r) {
+      quality.pixelRatio = r;
+      renderer.setPixelRatio(r); composer.setPixelRatio(r);
+      ctx.resize();
+    };
+    // 'high' | 'balanced'
+    ctx.setGraphics = function (level) {
+      quality.level = level === 'balanced' ? 'balanced' : 'high';
+      quality.bloomScale = quality.level === 'balanced' ? 0.5 : 1;
+      ctx.setPixelRatio(quality.level === 'balanced' ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    };
 
     ctx.render = function () {
       composer.render();

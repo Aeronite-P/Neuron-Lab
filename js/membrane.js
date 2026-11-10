@@ -90,22 +90,26 @@ NF.membrane = (function () {
     // charge layers: the excess charge sits in a thin double layer, one sheet
     // on each face of the membrane with opposite signs (negative inside /
     // positive outside at rest, reversed at the peak). Each face is drawn as a
-    // crisp 2 px line along the full width, just off the edge that forms the
-    // patch's silhouette from the tour cameras (outside: the far top edge,
-    // inside: the near bottom edge), so neither line cuts across the
-    // channels. No fill, no fade. Brightness follows |V|, so rest is visibly charged, the
+    // crisp 2.5 px line along the full width, hugging (0.08 units off) the
+    // edge that forms the patch's silhouette from the tour cameras (outside:
+    // the far top edge, inside: the near bottom edge), so neither line cuts
+    // across the channels. No fill, no fade. Kept below the bloom threshold
+    // (LINE_GAIN), so the glow does not break a thin line into dashes. Brightness follows |V|, so rest is visibly charged, the
     // undershoot a little more, and the zero crossing is dark on both sides.
     // Sign: the positive face is signal white, the negative face structure
     // violet (Na⁺ amber and K⁺ cyan are not used here; they mean the ions).
     const chargeLayer = (side) => {
-      const y = side * (HT + 0.3), z = side > 0 ? -D : D + 0.02;
-      const l = ctx.line([-W, y, z, W, y, z], { color: col.signal, width: 2, opacity: 0 });
+      const y = side * (HT + 0.08), z = side > 0 ? -D : D + 0.02;
+      const l = ctx.line([-W, y, z, W, y, z], { color: col.signal, width: 2.5, opacity: 0 });
       l.renderOrder = 2;
+      l.userData.seg = [-W, y, z, W, y, z];   // the ion-tag placer keeps labels off these lines
       group.add(l);
       return l;
     };
     const charge = chargeLayer(-1), chargeOut = chargeLayer(1);
     const chargeMat = charge.material, chargeOutMat = chargeOut.material;
+    ctx.chargeLines = [charge, chargeOut];
+    const LINE_GAIN = 0.6;   // brightness scale for the charge lines (rest ≈ 0.46: under the close-up's bloom threshold)
     const POS_COL = new THREE.Color(col.signal), NEG_COL = new THREE.Color(col.struct);
 
     // ----------------------------------------------------------------- proteins
@@ -310,8 +314,8 @@ NF.membrane = (function () {
       chargeMat.color.copy(NEG_COL).lerp(POS_COL, pos);
       chargeOutMat.color.copy(POS_COL).lerp(NEG_COL, pos);
       // violet reads dimmer than white at equal alpha: lift the negative face
-      chargeMat.opacity = Math.min(1, lvlC * (1 + 0.5 * (1 - pos)));
-      chargeOutMat.opacity = Math.min(1, lvlC * (1 + 0.5 * pos));
+      chargeMat.opacity = Math.min(1, LINE_GAIN * lvlC * (1 + 0.5 * (1 - pos)));
+      chargeOutMat.opacity = Math.min(1, LINE_GAIN * lvlC * (1 + 0.5 * pos));
       group.visible = api.fade > 0.003;
     };
     // pump rocking: 0 = open to the inside, 1 = open to the outside
