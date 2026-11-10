@@ -17,9 +17,9 @@ An interactive 3D walkthrough of one action potential, from rest to the synapse,
 
 | Where | What |
 |---|---|
-| Top bar | 10 stage steps: click one to jump. **Explore** opens the scenario menu. **Math specifics** opens the numbers panel. The gear holds settings (auto-advance, reduce motion). **?** lists the shortcuts. |
-| Left panel | Narration for the current stage. In the membrane stages, a small "inside of the cell" meter shows the voltage without numbers. Collapse it with the arrow. |
-| Bottom bar | Restart, previous, play/pause, next, speed (0.25×, 0.5×, 1×), Fire again, reset camera, ion labels. |
+| Top bar | 10 stage steps: click one to jump. **Explore** opens the scenario menu, whose last row is **Common myths** (ten misconceptions, each with a "Show me" that jumps to the moment that disproves it). **Math specifics** opens the numbers panel; in the membrane stages it also holds a live trace of the voltage and the three gates. The gear holds settings: auto-advance, reduce motion, Graphics (High / Balanced, with an automatic switch to Balanced on a slow machine) and "Ask me before key moments" (a short prediction question before four stages, off by default). **Help (?)** lists the shortcuts and a Words list. |
+| Left panel | Narration for the current stage; dotted terms show a one-line definition on hover or tap. In the membrane stages, a small "inside of the cell" meter shows the voltage in words, without numbers. Collapse it with the arrow. At the end of the tour a one-screen recap retells the ten stages. |
+| Bottom bar | Restart, previous, play/pause, next, speed (0.25×, 0.5×, 1×), Fire again, reset camera, ion labels (an icon toggle). Every control has a tooltip with its shortcut. |
 | Mouse | Drag to orbit, scroll to zoom. Both have limits so you can't get lost. |
 
 ### Keyboard
@@ -31,7 +31,8 @@ An interactive 3D walkthrough of one action potential, from rest to the synapse,
 | R | Restart the tour |
 | L | Ion labels on or off |
 | M | Math specifics panel |
-| P | Presenter mode: hides everything except a small title and a control strip |
+| P | Presenter mode: hides everything except a large title, a one-line caption and a control strip (sized for a projector) |
+| N | Presenter notes: one talking point per stage, in presenter mode only |
 | ? | Shortcut list |
 | Esc | Close menus, or leave presenter mode |
 
@@ -39,7 +40,9 @@ An interactive 3D walkthrough of one action potential, from rest to the synapse,
 
 All narration lives in **`js/narration.js`**:
 
-- `NF.TEXT.stages`: the 10 tour stages. Each has a `label` (top bar), `title`, `body` (2–4 sentences, HTML allowed) and `math` (the Math panel content).
+- `NF.TEXT.stages`: the 10 tour stages. Each has a `label` (top bar), `title`, `caption` (the one-line presenter caption), `body` (2–4 sentences, HTML allowed, no digits), an optional `scale` line and `math` (the Math panel content, the only place numbers appear).
+- `NF.TEXT.recap`, `NF.TEXT.myths`, `NF.TEXT.notes`, `NF.TEXT.predict`: the end-of-tour recap, the Common myths list, the presenter notes and the prediction prompts.
+- `js/glossary.js`: the 26 one-line definitions behind the dotted terms and the Help "Words" list.
 - `NF.TEXT.scenarios`: the Explore menu entries (one-line descriptions).
 - `NF.TEXT.scn`: each scenario's narration and Math panel content. A `{{name}}` placeholder is filled with live numbers from the model.
 
@@ -61,11 +64,16 @@ js/ions.js          ions: random walk, channel crossings, ion tags
 js/synapse.js       the synapse close-up (stage 10)
 js/tour.js          the stage controller and the app's main loop
 js/explore.js       the nine Explore scenarios
-js/ui.js            panels, menus, keyboard shortcuts, presenter mode
-tests/model.test.js 66 model checks
+js/ui.js            panels, menus, keyboard shortcuts, presenter mode, glossary card, recap, myths, notes
+js/glossary.js      the 26 plain-word definitions (dotted terms + the Help Words list)
+js/trace.js         the live gate trace inside the Math panel (runs only while the panel is open)
+js/predict.js       prediction moments (off by default; settings toggle)
+favicon.svg         the line-art mark used as favicon and load screen
+tests/model.test.js 83 model checks (every number the narration states is pinned)
 tools/              test and screenshot scripts (see below); vendor-three.js rebuilds vendor/
-screenshots/        tour/, explore/ and ui/ screenshots from the final run
-PLAN.md, PROGRESS.md, DECISIONS.md, MORNING_REPORT.md
+screenshots/        tour/, explore/, ui/ (night 1) and night2/ (every review set, before/after pairs,
+                    compare.html built by tools/night2-compare.py)
+PLAN.md, PROGRESS.md, DECISIONS.md, QUEUE.md, MORNING_REPORT.md, MORNING_REPORT_NIGHT2.md
 ```
 
 The JS files are plain scripts, not modules. That is what lets `index.html` work from a double-click: browsers block local ES modules under `file://`. For the same reason three.js (pinned at `three@0.160.0`) is not loaded as modules: `node tools/vendor-three.js` downloads it once and turns it into one plain script, `vendor/three-bundle.js`, which sets `window.THREE` and `NF.addons`. The output is committed, so nothing is fetched at run time.
@@ -76,7 +84,7 @@ The JS files are plain scripts, not modules. That is what lets `index.html` work
 node tests/model.test.js
 ```
 
-This runs 66 checks. They cover:
+This runs 83 checks. They cover:
 - the rate functions against the spec's tabulated values
 - rest at −65 mV, a +40 mV peak and a −76 mV undershoot
 - rheobase and all-or-none firing
@@ -87,6 +95,7 @@ This runs 66 checks. They cover:
 - hyperkalemia
 - dendritic summation and shunting
 - energy cost and channel noise
+- every number the narration states (threshold, open fractions, Na⁺ entry after the peak, time constants, refractory periods, node spike width, EPSP size, the Hodgkin–Huxley Na⁺-entry benchmark)
 
 These browser tests use `playwright-core` and the installed Google Chrome:
 
@@ -112,13 +121,13 @@ This one plays the whole tour the way a viewer sees it, screenshots every 2.5 s 
 node tools/crossing-probe.js
 ```
 
-This one prints, every 0.25 s through stages 3–7, how many channels are open and how many ions are crossing, to check that crossings follow the channels.
+This one prints, every 0.25 s through stages 3–7, how many channels are open and how many ions are crossing (inward and outward Na⁺, K⁺), to check that crossings follow the channels; it also checks that the pump completes a cycle in stages 1 and 8 and waits during the spike.
 
 ```bash
 node tools/shoot.js screenshots/wip tour
 ```
 
-This one saves screenshots of each stage.
+This one saves screenshots of each stage (`shots` mode runs a JSON list of page scripts; `tools/night2-shots.sh <W> <H> <outDir>` renders a whole review set: walkthrough, every scenario and every UI state at one size).
 
 ```bash
 node tools/engines-test.js

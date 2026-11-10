@@ -1,10 +1,10 @@
 # Morning report, Night 2
 
-(Draft written during round 3 at about 01:55; the final version is updated at handoff. Everything below is on `main`, committed after every verified change; `git log` shows the checkpoints.)
+(Updated during round 8 at about 04:05; finalised at handoff. Everything below is on `main`, committed after every verified change; `git log` shows the checkpoints.)
 
 ## In one paragraph
 
-Round 1 ran five fresh-eyes reviews (bug hunter, compatibility, design, science, education) across the whole app at three screen sizes and turned them into a 57-item tiered queue. Rounds 2 and 3 then worked it top-down with parallel fixers in git worktrees, merged one branch at a time, and re-ran every test after each merge. The biggest changes: every stage's narration rewritten to one idea with no numbers on the main screen; a hover glossary; stage 9 reframed and replaying; a calmer membrane scene; the science audit finished for the noise, TEA, hyperkalemia, race, refractory, energy, lidocaine, MS and dendrite scenarios; and (round 3) an offline bundle so double-click works with no internet.
+Round 1 ran five fresh-eyes reviews (bug hunter, compatibility, design, science, education) across the whole app at three screen sizes and turned them into a 57-item tiered queue. Rounds 2 to 7 then worked it top-down with parallel fixers in git worktrees, merged one branch at a time, and re-ran every test after each merge. The biggest changes: every stage's narration rewritten to one idea with no numbers on the main screen; a hover glossary; stage 9 reframed and replaying; a calmer membrane scene; the science audit finished for the noise, TEA, hyperkalemia, race, refractory, energy, lidocaine, MS and dendrite scenarios; and (round 3) an offline bundle so double-click works with no internet.
 
 ## What changed, by tier
 
@@ -39,7 +39,8 @@ Round 1 ran five fresh-eyes reviews (bug hunter, compatibility, design, science,
 - Explore: a clear question in each menu line and a "so what" sentence on every final readout; readouts in words only.
 - Round 4: an end-of-tour recap (ten neon icons, one line each, a closing line, Fire again / Explore; shown once per full run), a Common myths screen from the Explore menu (eight myths, each with a one-line truth and a "Show me" that jumps to the disproving moment), and presenter notes (N in presenter mode: one talking point per stage).
 - Round 5: a live gate trace (voltage, sodium gate m, sodium plug h, potassium gate n) inside the Math panel, with plain-word labels, that costs nothing while the panel is closed.
-- Not built: prediction moments (T2-08).
+- Round 6: prediction moments (a short question before stages 3, 5, 7 and 9, off by default behind the settings toggle "Ask me before key moments"), meter words in plain English, eased menus and a 250 ms text-first camera delay.
+- Round 7: a second whole-app discovery pass (design, science, education, compatibility) and its fixes.
 
 ### T3 Prestige polish
 - Narration panel: 14 px body, brighter first paragraph, 12 px under the title, no stray hairlines, the auto-advance line on the panel's bottom edge.
@@ -79,7 +80,10 @@ Clarity / calm / beauty / UI (design) and science and education clarity; full ta
 | Stage 5 (Na⁺ leaving), pump ATP mark (round 3) | 3/3/4/4, 3/4/3 | 4/3/4/4, 3/4/3 | 3 → 4 each | 2–3 (copy fixed) |
 
 ## Not finished, not verified, or blocked
-(updated at handoff)
+- Not built: the T5 extras (squid / mammalian preset, an AIS-initiation close-up beyond what stage 9 already shows, place-your-own synapses). The audit recommended the mammalian preset only after the fixes; it needs its own night.
+- Not verified on real hardware: a stock Safari and Firefox by double-click (only Playwright's engine builds), a real projector, a real tablet, and a genuinely slow GPU (CPU throttling never pushed the app under 50 fps long enough to trigger the automatic Balanced switch; the switch was verified with a forced slow loop).
+- Known and accepted: near the peak one unplugged Na⁺ channel carries both the inward and the rare outward Na⁺ events, so the probe still sees stacked events there; capping the drawn inward flow was declined.
+- Remaining reviewer notes are nits under "Later" in QUEUE.md (recap card air at 1440, the densest Explore panel, a lavender wash during the stage 3 dive, tablet portrait dead space).
 
 ## Decisions you should review
 All under "Night 2" in `DECISIONS.md`. The ones worth a look:
@@ -90,4 +94,8 @@ All under "Night 2" in `DECISIONS.md`. The ones worth a look:
 5. Declined: lighting only two nodes on the race's myelinated axon (the model's spike is a long wave).
 
 ## Suggested next steps
-(updated at handoff)
+1. Open it on the laptop you present from and on the projector; try presenter mode (P) with notes (N) and the Graphics setting.
+2. Read the narration aloud once (`js/narration.js`): every stage is under 80 words now, with a one-line `caption` per stage for the projector.
+3. Try the prediction toggle with a class; turn it off if it breaks the flow.
+4. The spec lines to update are listed at the end of MORNING_REPORT.md's corrections section.
+5. Next build: the mammalian preset (T5), with its own narration pass.
