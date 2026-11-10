@@ -392,6 +392,16 @@ body.presenter.p-idle #pStrip:hover, body.presenter.p-idle #pStrip:focus-within 
   .btn:active, .seg button:active { background: rgba(185,178,255,0.08); border-color: var(--line-strong); }
 }
 @media (hover: none) { .btn:hover:not(.on):not(:active) { background: transparent; } }
+/* -- round 6: tablet sheet -- */
+/* T3-24: the Math panel ends 16 px above the playback bar on touch (bar 64 px) and as a sheet under 900 px;
+   its last line clears a 24 px fade that marks a scrolling sheet; thin scrollbar like the narration card */
+#math { padding-bottom: 24px; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+#math::-webkit-scrollbar { width: 6px; } #math::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; } #math::-webkit-scrollbar-track { background: transparent; }
+#math.open::after { content: ""; display: block; position: sticky; bottom: -24px; height: 24px; margin: 0 -24px -24px; pointer-events: none;
+                    background: linear-gradient(to bottom, rgba(9,10,16,0), var(--panel-solid)); }
+@media (min-width: 900px) and (pointer: coarse) { #math { max-height: calc(100% - var(--bar-h) - 112px); } }
+@media (max-width: 899px) { #math { bottom: 80px; } }
+@media (max-width: 899px) and (pointer: coarse) { #math { bottom: 96px; } }
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).
