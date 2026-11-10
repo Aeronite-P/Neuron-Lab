@@ -151,6 +151,13 @@ const { chromium } = require(PW);
   ok('top bar (T3-04): Explore and Math get .on while open', g);
   g = await page.evaluate(() => { NF.appInstance.enterScenario('race'); const t = document.getElementById('scenarioTitle'); const r = { tag: !!t.querySelector('.tag'), text: t.textContent.trim() }; NF.appInstance.exitScenario(); return r; });
   ok('top bar (T3-04): no duplicate "Explore" tag before the scenario name', !g.tag && !/^Explore/.test(g.text), g);
+  // T3-06: every font size in the stylesheet and on every rendered element is on the scale
+  g = await page.evaluate(() => { const scale = new Set(['12px', '14px', '16px', '22px', '18px']), bad = [];
+    for (const sh of document.styleSheets) { let rules; try { rules = sh.cssRules; } catch (e) { continue; }
+      const walk = (rs) => { for (const r of rs) { if (r.cssRules) walk(r.cssRules); if (r.style && r.style.fontSize && r.style.fontSize !== 'inherit' && !scale.has(r.style.fontSize)) bad.push(r.selectorText + ' ' + r.style.fontSize); } }; walk(rules); }
+    for (const el of document.body.querySelectorAll('*')) { if (el.closest('svg') || el.closest('#labels')) continue; const fs = getComputedStyle(el).fontSize; if (!scale.has(fs) && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden') bad.push(el.id || el.className || el.tagName, fs); }
+    return bad; });
+  ok('type scale (T3-06): only 12/14/16/22 (+18 presenter) px', g.length === 0, g);
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();
