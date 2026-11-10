@@ -48,7 +48,10 @@ NF.neuron = (function () {
         g += uPulse[i].y * exp(-d * d);
       }
       if (uUseTex > 0.5) g += texture2D(uVtex, vec2(vX, 0.5)).r * uTexGain;
-      col += vec3(1.0) * g * (0.18 + 0.82 * pow(vFres, 1.1));
+      // soft knee: linear up to 0.6, then eases toward 0.9 so a strong signal
+      // never clips to a flat white blob (the structure under it stays readable)
+      float gk = g < 0.6 ? g : 0.6 + 0.3 * (1.0 - exp(-(g - 0.6) / 0.3));
+      col += vec3(1.0) * gk * (0.18 + 0.82 * pow(vFres, 1.1));
       float l = dot(col, vec3(0.299, 0.587, 0.114));
       col = mix(vec3(l), col, uSat) * uBright;
       gl_FragColor = vec4(col * uFade, 1.0);
@@ -397,7 +400,10 @@ NF.neuron = (function () {
         const a = p.amp * Math.exp(-(p.s0 - Math.max(0, p.s)) / LAMBDA) * (p.s < 0 ? Math.max(0, 1 + p.s / 0.8) : 1);
         for (const b of p.inp.branch.path) {
           const k = slot.get(b) || 0; if (k > 3) continue; slot.set(b, k + 1);
-          b.mat.uniforms.uPulse.value[k].set(p.s, a * 2.4, 0.7, 0);
+          // an input spreads and fades as it travels (passive, not a travelling spike):
+          // narrow and moderate at the synapse, wider and dimmer toward the soma
+          const spread = Math.max(0, p.s0 - Math.max(0, p.s));
+          b.mat.uniforms.uPulse.value[k].set(p.s, a * 1.5 / (1 + 0.35 * spread), 0.35 + 0.3 * spread, 0);
         }
       }
       // input bouton flash (the input event itself)

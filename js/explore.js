@@ -23,7 +23,8 @@ NF.explore = (function () {
   const FRAG = `uniform vec3 uColor; uniform float uRim; uniform float uPower; uniform float uFill; uniform float uFade;
     uniform sampler2D uVtex; uniform float uTexGain; varying float vFres; varying float vX;
     void main(){ float rim = pow(vFres, uPower); vec3 col = uColor * (uFill + uRim * rim);
-      float g = texture2D(uVtex, vec2(vX, 0.5)).r * uTexGain; col += vec3(1.0) * g * (0.18 + 0.82 * pow(vFres, 1.1));
+      float g = texture2D(uVtex, vec2(vX, 0.5)).r * uTexGain; float gk = g < 0.6 ? g : 0.6 + 0.3 * (1.0 - exp(-(g - 0.6) / 0.3));
+      col += vec3(1.0) * gk * (0.18 + 0.82 * pow(vFres, 1.1));
       gl_FragColor = vec4(col * uFade, 1.0); }`;
   function glowMat(tex, o) {
     o = o || {};
@@ -82,7 +83,7 @@ NF.explore = (function () {
       const pts = [], rad = [], xs = [];
       for (let i = 0; i <= 200; i++) { const u = i / 200; pts.push(V3(-12 + 24 * u, y + 0.04 * Math.sin(u * 9), 0)); rad.push(0.22); xs.push(u); }
       // capped ends
-      const core = new THREE.Mesh(NF.neuron.tube(pts, rad, 12, 0, 1, xs), glowMat(tex, { texGain: 1.6 }));
+      const core = new THREE.Mesh(NF.neuron.tube(pts, rad, 12, 0, 1, xs), glowMat(tex, myelinated ? { texGain: 0.9 } : { texGain: 0.9, rim: 1.4, fill: 0.05 }));   // bare axon: brighter structure line so it stays visible
       g.add(core);
       const api = { group: g, tex, data, VT, mats: [core.material], nodes: [], nodeX: [], sheaths: [], myelinated };
       if (myelinated) {
@@ -103,7 +104,7 @@ NF.explore = (function () {
               if (dmg) r *= 0.85 + 0.15 * Math.sin(i * 1.7);        // frayed, thin
               sr.push(r);
             }
-            const m = glowMat(tex, { texGain: 0.22, rim: dmg ? 0.28 : 0.55, power: 3.0 });
+            const m = glowMat(tex, { texGain: 0.12, rim: dmg ? 0.28 : 0.55, power: 3.0 });
             const mesh = new THREE.Mesh(NF.neuron.tube(sp, sr, 16, 0, 1, sx), m);
             g.add(mesh); api.sheaths.push(mesh); api.mats.push(m);
           }
