@@ -2,6 +2,8 @@ Night 2 round: 9 of max 14
 
 # Progress (this file is the session memory, so read it first after any reset)
 
+## Night 2 ended at handoff (round 9, 2026-11-10 ~04:35). Resume from QUEUE.md's "Later" list and MORNING_REPORT_NIGHT2.md's "Suggested next steps".
+
 ## How to resume
 - Project: `~/Personal Projects/neuron-firing/`. Run `git log --oneline` to see the checkpoints.
 - Model tests: `node tests/model.test.js` (45 checks)
