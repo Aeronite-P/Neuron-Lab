@@ -410,6 +410,8 @@ body.narr-collapsed #narrTab { opacity: 1; }
 .step { transition: color .2s ease, border-color .2s ease, background-color .2s ease; }
 body.reduce-motion .menu, body.reduce-motion #math, body.reduce-motion #scrim, body.reduce-motion #narr,
 body.reduce-motion #narrTab, body.reduce-motion .step { transition: none; }
+/* T3-05: in Explore the scenarios have their own controls; the bar keeps restart, play, speed, camera, labels */
+body.explore #cPrev, body.explore #cNext, body.explore #cFire { display: none; }
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).

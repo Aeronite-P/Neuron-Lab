@@ -556,6 +556,17 @@ const { chromium } = require(PW);
     a = await sampleOpen('#explore', "NF.appInstance.ui.closeMenus()", 60);
     ok('motion (T3-09): reduce motion opens and closes instantly, camera without delay', rmOpen && a[0].d === 'none' && g === 0, { rmOpen, close: a[0], camAt: g });
     await rp.evaluate(() => { NF.settings.reduceMotion = false; document.body.classList.remove('reduce-motion'); });
+    // T3-05: Explore bar
+    const bar = () => rp.evaluate(() => { const v = id => { const e = document.getElementById(id); return !!e.offsetParent && e.getBoundingClientRect().width > 0; }; const c = document.getElementById('controls').getBoundingClientRect();
+      const svgs = [...document.querySelectorAll('#controls svg')].filter(s => s.getBoundingClientRect().width > 0).map(s => { const cs = getComputedStyle(s); return cs.strokeWidth + '/' + cs.width; });
+      return { prev: v('cPrev'), next: v('cNext'), fire: v('cFire'), restart: v('cRestart'), play: v('cPlay'), cam: v('cCam'), labels: v('cLabels'), speed: !!document.querySelector('#controls .seg').offsetParent, centre: Math.abs((c.left + c.right) / 2 - innerWidth / 2), svgs: [...new Set(svgs)] }; });
+    await rp.evaluate(() => NF.appInstance.enterScenario('drugs')); await rp.waitForTimeout(400);
+    g = await bar();
+    ok('explore bar (T3-05): prev / next / Fire again hidden; restart, play, speed, camera, labels kept; bar centred', !g.prev && !g.next && !g.fire && g.restart && g.play && g.speed && g.cam && g.labels && g.centre < 1, g);
+    ok('explore bar (T3-05): every bar icon is 16 px at stroke 1.5', g.svgs.length === 1 && g.svgs[0] === '1.5px/16px', g);
+    await rp.evaluate(() => NF.appInstance.exitScenario()); await rp.waitForTimeout(400);
+    g = await bar();
+    ok('explore bar (T3-05): back in the tour prev / next / Fire again are visible again', g.prev && g.next && g.fire && g.centre < 1, g);
     await rp.close();
   }
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
