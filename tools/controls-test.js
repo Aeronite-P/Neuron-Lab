@@ -678,6 +678,19 @@ const { chromium } = require(PW);
     ok('tablet sheet (T3-27): at 1440 the gate trace stays 296 x 160', d.w === 296 && Math.abs(d.h - 160) < 1 && d.store === 296, d);
     await tctx.close();
   }
+  // round 9: at 1280x800 an Explore outcome sentence is scrolled into view when it lands below the fold
+  {
+    const sctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const sp = await sctx.newPage(); sp.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.text()); }); sp.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    await sp.goto('file://' + path.join(__dirname, '..', 'index.html'));
+    await sp.waitForFunction(() => window.NF && NF.appInstance && NF.appInstance.T); await sp.waitForTimeout(1600);
+    await sp.evaluate(() => { const a = NF.appInstance; a.enterScenario('ms'); a.fastForward(4); });
+    await sp.locator('#scenarioControls button', { hasText: 'Send a signal' }).first().click();
+    await sp.evaluate(() => NF.appInstance.fastForward(12)); await sp.waitForTimeout(700);
+    const vis = await sp.evaluate(() => { const o = document.querySelector('#scenarioControls .readout'), n = document.getElementById('narr'); const r = o.getBoundingClientRect(), b = n.getBoundingClientRect(); return { text: o.textContent.slice(0, 30), visible: r.bottom <= b.bottom - 20 && r.top >= b.top, scrollTop: n.scrollTop }; });
+    ok('explore outcome (R9): the result sentence is inside the visible panel at 1280x800', vis.visible && vis.text.length > 0, vis);
+    await sctx.close();
+  }
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();

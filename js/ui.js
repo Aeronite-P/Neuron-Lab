@@ -84,6 +84,21 @@ NF.ui = (function () {
     narrEl.addEventListener('scroll', updateMore, { passive: true });
     if (window.ResizeObserver) { const ro = new ResizeObserver(updateMore); ro.observe(narrEl); ro.observe($('narrText')); ro.observe($('scenarioControls')); }
     ui.updateNarrFade = updateMore;
+    // an Explore outcome that lands below the fold scrolls into view (at 1280×800 the result sentence
+    // could sit under the panel's bottom fade; design discovery 3, D4)
+    if (window.MutationObserver) {
+      const sc = $('scenarioControls');
+      let pendingScroll = 0;
+      new MutationObserver(() => {
+        if (pendingScroll) return;
+        pendingScroll = requestAnimationFrame(() => {
+          pendingScroll = 0;
+          const out = sc.querySelector('.readout'); if (!out || !out.textContent.trim()) return;
+          const r = out.getBoundingClientRect(), n = narrEl.getBoundingClientRect();
+          if (r.bottom > n.bottom - 28) narrEl.scrollTo({ top: narrEl.scrollTop + (r.bottom - (n.bottom - 28)), behavior: NF.settings.reduceMotion ? 'auto' : 'smooth' });
+        });
+      }).observe(sc, { childList: true, subtree: true, characterData: true });
+    }
 
     // --- glossary card (one shared card; terms are wrapped by NF.glossary.decorate) ------------
     // Shows on hover, keyboard focus or tap; hides on leave, blur, Esc, scrolling the panel or a new body.
