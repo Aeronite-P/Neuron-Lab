@@ -1,0 +1,86 @@
+# Morning report, Night 2
+
+(Draft written during round 3 at about 01:55; the final version is updated at handoff. Everything below is on `main`, committed after every verified change; `git log` shows the checkpoints.)
+
+## In one paragraph
+
+Round 1 ran five fresh-eyes reviews (bug hunter, compatibility, design, science, education) across the whole app at three screen sizes and turned them into a 57-item tiered queue. Rounds 2 and 3 then worked it top-down with parallel fixers in git worktrees, merged one branch at a time, and re-ran every test after each merge. The biggest changes: every stage's narration rewritten to one idea with no numbers on the main screen; a hover glossary; stage 9 reframed and replaying; a calmer membrane scene; the science audit finished for the noise, TEA, hyperkalemia, race, refractory, energy, lidocaine, MS and dendrite scenarios; and (round 3) an offline bundle so double-click works with no internet.
+
+## What changed, by tier
+
+### T0 Bugs
+- MS scenario: moving the warmth slider and leaving within 120 ms threw a TypeError (pending rebuild not cleared). Fixed; the Explore test now fails on any console error.
+- Presenter mode + Explore was unusable (controls hidden, prev/next dead). Scenario controls now appear in a compact panel above the presenter strip, with "Back to the tour".
+- Narration panel clipped the scale line and readouts at 1280×800 and in two scenarios at 1440×900. A bottom fade, a thin scrollbar, scroll-to-top on each stage, and 16 px more room; the text itself was shortened by the rewrite.
+- Stage 10's "runs" tally was global and showed a stray " · ". It resets with the tour.
+- Stage 9: the soma sat behind the panel and the axon was a thin line in empty black; the picture went still for 25 s. Reframed (soma clear of the panel at every size, centred in presenter mode) and the wave replays about every 13 s with the model clock restarting.
+- Stage 6's picture settled 12 s before its words ended. The fall now plays over 16 s with the reading hold capped.
+- Stage transitions showed the old title under the new eyebrow; eyebrow, scale line, title and body now fade as one.
+- Hold bar no longer fills on the last stage; ions no longer drift under the top bar.
+- Glossary card overlapping its sentence and the Help overlay overflowing at 800 px tall (found by the round-2b review; fixed in round 3).
+
+### T1 Science audit (items 18, 26–29, 31, 32, 34, 35, 37–41, 44–49 of the audit's list)
+- Noise: the binomial draw was biased (a clamped rounded normal); an exact Poisson draw for rare events makes "about half" true at a 6.9 µA/cm² push (51 % over 300 seeds); the patch area is stated.
+- TEA: block fraction 0.75 (0.9 self-fired after one push); the cap is drawn inside, where squid TEA acts; one push gives one wide spike (1.65 → 2.67 ms).
+- Hyperkalemia: levels labelled as blood K⁺ in mM; "No stable rest: fires on its own at about X Hz" for ×1.5 and ×2; "can no longer fire" only from ×3; blood–brain-barrier note.
+- Myelin race: both axons now use the same axial resistivity (ratio 14×); the Math note gives the real 20–50× range and the nodal channel density.
+- Refractory: "almost no push works (the 5 ms gap needs about 30× the usual push, and then only a stub)"; open K⁺ channels named as a second cause.
+- Energy: squid-overlap caveat and myelin's own upkeep in Math; the readout is hedged "in this squid-type model".
+- Lidocaine: the 1.6× visual gain dropped; unbinding speed-up disclosed; "open or plugged (inactivated)".
+- MS: partial 4-AP (0.5) with "mechanism not settled"; dendrites: bursts = groups of synapses (6–30), E_GABA at rest on purpose, inhibition described both ways.
+- Stage 6: "still trickling in" → "still pouring in (most enters after the peak)", and the top Na⁺ plug threshold raised to 0.90 so one drawn channel keeps conducting through the fall, as the model does.
+- Stage 2 input pulses are a spreading, fading glow (not a spike-like bump); two-sided charge layer whose brightness follows |V|; "30× faster" hedged; node spike 0.7 ms; AIS injection site disclosed; τ ranges corrected.
+- Docs: PLAN.md, README.md and a corrections appendix in MORNING_REPORT.md (audit #47). The spec lines you may want to update are listed there (244, 252, 290, 296).
+- Round 3 (in progress): occasional Na⁺ efflux near the peak, pump occlusion + ATP mark, and tests pinning every narrated number.
+
+### T2 Educational
+- Narration rewrite: one idea per stage, ≤ ~80 words, every term defined inline, "spike (action potential)" defined once in stage 3, "plug" used consistently, no digits anywhere on the main screen; plain-words scale line; labels "Tipping point" and "Recovery"; titles "The rise (depolarization)", "The fall (repolarization)".
+- Hover glossary: 25 terms underlined at first use, a one-line card on hover/focus/tap, and a "Words" list in Help from the same data (`js/glossary.js`).
+- Explore: a clear question in each menu line and a "so what" sentence on every final readout; readouts in words only.
+- Not built yet: end-of-tour recap, Common myths, presenter notes, prediction moments, gate trace in the Math panel (queue T2-05 to T2-10).
+
+### T3 Prestige polish
+- Narration panel: 14 px body, brighter first paragraph, 12 px under the title, no stray hairlines, the auto-advance line on the panel's bottom edge.
+- Membrane scene: bath ions as crisp dots below the bloom threshold, per-view bloom (0.35/0.22/0.5 in the close-up), only crossing ions glow; charge layer on both faces (round 3 redraws it as thin lines).
+- White signal tone-mapped so nothing clips to flat white (stage 2, race, energy); stage 9 camera and replay.
+- Round 3: top bar states, type scale, tooltips, small nits.
+
+### T4 Reliability
+- Round 3: `vendor/three-bundle.js` (one classic script built by `tools/vendor-three.js` from the pinned three.js 0.160.0 modules) and self-hosted Inter, so double-click works offline; a watchdog message if the 3D view cannot start; `tools/engines-test.js` runs Chrome, WebKit and Firefox with the network blocked.
+- Not done: Graphics setting + automatic fallback for weak GPUs (T4-02), touch tap targets and the tablet layout (T4-03).
+
+## Verified, and how
+After every merge: `node tests/model.test.js` (66 at the end of round 2), `node tools/controls-test.js`, `node tools/explore-test.js`, `node tools/walkthrough.js` at 1440×900 and 1280×800 (auto-checks: labels off screen or over panels, NaN, narration overflow, console), `node tools/crossing-probe.js`. Console clean under file:// in headless Chrome throughout. Review screenshot sets at 1440×900 after each half-round are in `screenshots/night2/round2/`, `round2b/`, …; the discovery set at 1280/1440/1920 in `screenshots/night2/discovery/`. Before/after pairs for every visual change: `screenshots/night2/compare.html`.
+
+## Reviewer scores, before → after (fresh-eyes reviewers, never the fixer)
+Clarity / calm / beauty / UI (design) and science and education clarity; full tables in `reports/night2/round*_*.md`.
+| View | Design before | Design after | Science | Education clarity |
+|---|---|---|---|---|
+| Stage 1 Rest | 3/3/4/3 | 4/3/4/4 | 4 → 5 | 3 → 4 |
+| Stage 2 Input | 4/4/4/4 | 4/4/4/4 | 4 → 4 | 3 → 4 |
+| Stage 3 Tipping point | 3/3/4/3 | 4/3/4/4 | 4 → 4 | 3 → 4 |
+| Stage 4 Rise | 3/3/4/3 | 4/4/4/4 | 4 → 5 | 4 → 4 |
+| Stage 5 Peak | 4/3/4/3 | (not re-scored) | 4 → 5 | 2 → 4 |
+| Stage 6 Fall | 4/3/4/3 | 4/4/5/4 | 3 → 5 | 3 → 4 |
+| Stage 7 Undershoot | 4/3/4/3 | (not re-scored) | 5 → 5 | 4 → 4 |
+| Stage 8 Recovery | 3/3/4/3 | 4/3/4/4 | 4 → 4 | 2 → 4 |
+| Stage 9 Travel | 2/3/3/3 (presenter 3/3/4/4) | 4/4/4/4 (presenter 4/5/5/5) | 4 → 5 | 2 → 4 |
+| Stage 10 Synapse | 3/3/4/3 | 4/3/4/4 | 4 → 4 | 3 → 4 |
+| Explore race / energy | 4/2/3/3 / 3/4/3/3 | 4/4/3/4 / 4/4/4/4 | 3 → 5 / 4 → 4 | 4 / 4 |
+| Explore drugs / kplus / noise | 3/3/3/3 / 4/3/4/3 / 4/3/4/3 | 4/4/4/3 / 4/4/4/4 / – | 3 → 5 / 3 → 5 / 2 → 4 | 3 → 4 / 4 / 4 |
+| Explore refract / MS / dendrite / rate | 4/3/3/3 … | (not re-scored) | 3 → 4 / 4 → 5 / 4 → 5 / 4 → 5 | 4 / 3 → 4 / 3 → 4 / 3 → 4 |
+| Glossary (new) | – | 3/4/3/3 (card overlap; fixed round 3) | 4 | 4 |
+
+## Not finished, not verified, or blocked
+(updated at handoff)
+
+## Decisions you should review
+All under "Night 2" in `DECISIONS.md`. The ones worth a look:
+1. Numbers on the main screen: digits were removed from every stage body and scale line, but the small model-time clock in stages 9–10 stays (it is the audit's honesty device for the time map), and the hyperkalemia buttons carry mM values as control labels. Say if you want those gone too.
+2. The speed control stays (the design reviewer wanted it dropped).
+3. TEA block fraction 0.75 (was 0.9), noise push 6.9 µA/cm², race resistivity equalised (ratio 10× → 14×), 4-AP partial block 0.5: each chosen so the picture and the text agree with the model; numbers logged.
+4. Stage 6 plays its fall over 16 s; stage 9 replays its wave; the top Na⁺ plug threshold is 0.90.
+5. Declined: lighting only two nodes on the race's myelinated axon (the model's spike is a long wave).
+
+## Suggested next steps
+(updated at handoff)
