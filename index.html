@@ -350,6 +350,15 @@ body.reduce-motion #loading { transition: none; }
   #math { bottom: 88px; }
   body:has(#math.open) #narr { max-height: calc(60% - var(--bar-h) - 112px); }
 }
+/* -- round 5: tablet -- */
+/* T0-14: on touch the 44 px controls make the playback bar 64 px tall, so the narration card stops 16 px above it */
+@media (pointer: coarse) { #narr { max-height: calc(100% - var(--bar-h) - 112px); } }
+/* T0-14: a narrow touch bar has no room for ten 44 px steps; it shows the current step only
+   (the playback bar's previous and next buttons, 44 px, sit right below the scene) */
+@media (max-width: 899px) and (pointer: coarse) {
+  .step:not(.current) { display: none; }
+  .step.current { min-width: 44px; justify-content: center; }
+}
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).

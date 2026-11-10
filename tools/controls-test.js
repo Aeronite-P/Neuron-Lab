@@ -400,6 +400,40 @@ const { chromium } = require(PW);
     ok(`touch (T4-03) ${W}x${H}: every button a 44 px target, Math open overlaps nothing, scene keeps 45 % of the width`, !small.length && geo.open && !geo.narrMath && !geo.mathCtl && geo.sceneW >= 0.45, { small, geo });
     await tctx.close();
   }
+  // T0-14: tablet touch layouts with Math open and closed, narration expanded and collapsed: the card never reaches the
+  // playback bar, every visible step is a 44 x 44 target (a narrow bar shows the current step only), the Math sheet
+  // takes at most 45 % of the height and never covers an open card, and closing the sheet brings back a card it collapsed
+  for (const [W, H] of [[1024, 768], [768, 1024]]) {
+    const tctx = await browser.newContext({ viewport: { width: W, height: H }, hasTouch: true, isMobile: true });
+    const tp = await tctx.newPage(); tp.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.text()); }); tp.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    await tp.goto('file://' + path.join(__dirname, '..', 'index.html'));
+    await tp.waitForFunction(() => window.NF && NF.appInstance && NF.appInstance.T); await tp.waitForTimeout(1200);
+    await tp.evaluate(() => { NF.settings.autoAdvance = false; NF.appInstance.enterStage(4, { jump: true }); });
+    const geo = () => tp.evaluate(() => {
+      const R = id => document.getElementById(id).getBoundingClientRect(); const n = R('narr'), c = R('controls'), m = R('math');
+      const ov = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+      const coll = document.getElementById('narr').classList.contains('collapsed'), open = document.getElementById('math').classList.contains('open');
+      const steps = [...document.querySelectorAll('.step')].map(s => s.getBoundingClientRect()).filter(r => r.width > 0);
+      const sw = document.getElementById('steps');
+      return { coll, open, narrCtl: !coll && ov(n, c), narrMath: open && !coll && ov(n, m), mathCtl: open && ov(m, c), mathH: open ? m.height / innerHeight : 0,
+        stepsOk: steps.length > 0 && (steps.every(r => r.width >= 44 && r.height >= 44) || sw.scrollWidth > sw.clientWidth + 1), current: !!document.querySelector('.step.current') && document.querySelector('.step.current').getBoundingClientRect().width >= 44 };
+    });
+    const res = [];
+    for (const startColl of [false, true]) {
+      await tp.evaluate((c) => { const u = NF.appInstance.ui; u.toggleMath(false); u.setCollapsed(c); }, startColl); await tp.waitForTimeout(150);
+      res.push(Object.assign({ step: 'closed', startColl }, await geo()));
+      await tp.tap('#btnMath'); await tp.waitForTimeout(200);
+      res.push(Object.assign({ step: 'open', startColl }, await geo()));
+      if (!startColl && W < 900) { await tp.tap('#narrTab'); await tp.waitForTimeout(200); res.push(Object.assign({ step: 'open+card', startColl }, await geo())); await tp.tap('#narrCollapse'); await tp.waitForTimeout(200); await tp.evaluate(() => NF.appInstance.ui.setCollapsed(false)); }
+      await tp.tap('#btnMath'); await tp.waitForTimeout(200);
+      res.push(Object.assign({ step: 'reclosed', startColl }, await geo()));
+    }
+    const bad = res.filter(r => r.narrCtl || r.narrMath || r.mathCtl || (W < 900 && r.mathH > 0.45) || !r.stepsOk || !r.current);
+    const auto = res.find(r => r.step === 'open' && !r.startColl), back = res.find(r => r.step === 'reclosed' && !r.startColl), keep = res.find(r => r.step === 'reclosed' && r.startColl);
+    const autoOk = W < 900 ? (auto.coll && !back.coll && keep.coll) : (!auto.coll && !back.coll);
+    ok(`tablet (T0-14) ${W}x${H}: card clear of the bar and the Math panel, steps 44 x 44, ${W < 900 ? 'sheet <= 45 % high, ' : ''}${W < 900 ? 'sheet collapses and restores the card' : 'card stays'}`, !bad.length && autoOk, { bad, auto, back, keep });
+    await tctx.close();
+  }
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();

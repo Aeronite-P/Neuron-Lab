@@ -145,9 +145,16 @@ NF.ui = (function () {
       if (c.note) html += `<p class="note">${c.note}</p>`;
       el.innerHTML = html;
     };
+    // which layout the width asks for: under 900 px the Math panel is a bottom sheet (CSS, same breakpoint)
+    // and replaces the narration card while it is open
+    function layoutForWidth() { return { sheet: window.innerWidth < 900 }; }
+    ui.layoutForWidth = layoutForWidth;
+    let mathCollapsedNarr = false;   // the sheet collapsed the card; reopen it when the sheet closes
     ui.toggleMath = function (force) {
       const el = $('math'); const open = force != null ? force : !el.classList.contains('open');
       el.classList.toggle('open', open); $('btnMath').classList.toggle('on', open); $('btnMath').setAttribute('aria-expanded', open);
+      if (open && layoutForWidth().sheet && !ui.isCollapsed()) { ui.setCollapsed(true, true); mathCollapsedNarr = true; }
+      else if (!open && mathCollapsedNarr) { mathCollapsedNarr = false; if (ui.isCollapsed()) ui.setCollapsed(false, true); }
       h.layoutChanged && h.layoutChanged();
     };
     $('btnMath').addEventListener('click', () => ui.toggleMath());
@@ -250,9 +257,11 @@ NF.ui = (function () {
     ui.setFireEnabled = function (on) { $('cFire').disabled = !on; $('cFire').style.opacity = on ? '' : '0.4'; };
 
     // --- narration collapse ----------------------------------------------------------------------
-    ui.setCollapsed = function (c) {
+    // auto: a layout change (the Math sheet), not the viewer's choice, so it is not remembered
+    ui.setCollapsed = function (c, auto) {
       $('narr').classList.toggle('collapsed', c); document.body.classList.toggle('narr-collapsed', c);
-      store.set('collapsed', c); h.layoutChanged && h.layoutChanged();
+      if (!auto) { store.set('collapsed', c); mathCollapsedNarr = false; }
+      h.layoutChanged && h.layoutChanged();
     };
     $('narrCollapse').addEventListener('click', () => ui.setCollapsed(true));
     $('narrTab').addEventListener('click', () => ui.setCollapsed(false));
@@ -410,11 +419,12 @@ NF.ui = (function () {
       return out;
     };
     // how far the visible scene centre should shift right (narration panel width)
+    // (a bottom-sheet Math panel takes height, not width, so it does not move the centre)
     ui.sceneOffset = function () {
-      if (ui.isPresenter() || ui.isCollapsed()) return 0;
-      const r = $('narr').getBoundingClientRect();
-      const m = $('math').classList.contains('open') ? $('math').getBoundingClientRect().width : 0;
-      return (r.right - m) / 2;
+      if (ui.isPresenter()) return 0;
+      const m = $('math').classList.contains('open') && !layoutForWidth().sheet ? $('math').getBoundingClientRect().width : 0;
+      if (ui.isCollapsed()) return -m / 2;
+      return ($('narr').getBoundingClientRect().right - m) / 2;
     };
     // the load mark finishes drawing (1.2 s after page start) before the 0.6 s fade; reduce motion hides at once
     ui.doneLoading = function () {
