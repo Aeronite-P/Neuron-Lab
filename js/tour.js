@@ -50,6 +50,7 @@ NF.app = (function () {
         // hidden reserves: they drift into view on the home side whenever an ion crosses away,
         // so each side's density stays the same while the crossed ions linger
         { type: 'na', side: 1, n: 45, reserve: true }, { type: 'k', side: -1, n: 50, reserve: true }, { type: 'na', side: -1, n: 4, reserve: true }, { type: 'k', side: 1, n: 6, reserve: true }],
+      idleBright: 0.6,     // bath ions dimmer than an ion crossing a pore (design D4)
       panelRects: () => app.ui ? app.ui.panelRects() : []
     });
     app.ions = ions;
@@ -655,6 +656,7 @@ NF.app = (function () {
       const mFade = app.mode === 'tour' || app.explore.usesMembrane ? smooth(6 * POSE.membrane.dist, 1.8 * POSE.membrane.dist, dMem) : 0;
       const sFade = app.mode === 'tour' ? smooth(4.2 * POSE.synapse.dist, 1.5 * POSE.synapse.dist, dSyn) : 0;
       membrane.fade = mFade; ions.fade = mFade; synapse.fade = sFade;
+      ctx.setBloom('membrane', mFade);   // the close-up's own (lower) bloom, see scene.js
       if (app.mode === 'tour' || app.explore.usesNeuron) neuron.fade = 1 - Math.max(smooth(16 * POSE.membrane.dist, 3.2 * POSE.membrane.dist, dMem), smooth(9 * POSE.synapse.dist, 2.6 * POSE.synapse.dist, dSyn));
       else neuron.fade = 0;
       if (app.mode === 'tour' && mFade > 0.01) {

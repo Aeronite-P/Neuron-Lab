@@ -295,7 +295,7 @@ NF.membrane = (function () {
       group.userData.tails.material.color.copy(structCol).multiplyScalar(0.32 * bf);
       // inside charge layer: 0 at the undershoot, ~0.12 at rest, up to 1 when positive
       const lvl = Math.max(0, Math.min(1, (st.V + 78) / 118));
-      chargeMat.uniforms.uLevel.value = (0.035 + 0.3 * lvl * lvl) * (0.4 + 0.6 * api.cur.charge);
+      chargeMat.uniforms.uLevel.value = 0.6 * (0.035 + 0.3 * lvl * lvl) * (0.4 + 0.6 * api.cur.charge);   // 0.6: the layer read as a grey floor slab (design nit)
       chargeMat.uniforms.uFade.value = api.fade;
       group.visible = api.fade > 0.003;
     };

@@ -3,7 +3,8 @@
    -----------------------------------------------------------------------------
    - Flat near-black background, no gradients.
    - Bloom is brightness-thresholded, so only bright neon lines, ions and the
-     signal pulse glow. Dark fills stay below the threshold.
+     signal pulse glow. Dark fills stay below the threshold. The membrane
+     close-up blooms less (a per-view setting, BLOOM below).
    - The camera rig flies smoothly between poses. Big zooms interpolate the
      distance on a log scale, so diving from the whole neuron into a
      membrane patch (about 250× closer) feels like one steady move.
@@ -62,6 +63,22 @@ NF.scene = (function () {
     const bloom = new A.UnrealBloomPass(new THREE.Vector2(window.innerWidth / 2, window.innerHeight / 2), 0.5, 0.22, 0.36);
     composer.addPass(bloom);
     composer.addPass(new A.OutputPass());
+    // Per-view bloom. The membrane close-up has 50-odd bath ions on screen, so
+    // it blooms less (and only above a higher threshold): idle ions stay
+    // crisp dots and only an ion at a pore and the channel edges glow. The
+    // overview, axon and synapse views keep the default.
+    const BLOOM = {
+      default: { strength: 0.5, radius: 0.22, threshold: 0.36 },
+      membrane: { strength: 0.35, radius: 0.22, threshold: 0.5 }
+    };
+    // blend from the default toward a view's setting (w = 0..1, e.g. the
+    // close-up's fade, so the change rides along with the zoom)
+    function setBloom(view, w) {
+      const a = BLOOM.default, b = BLOOM[view] || a, k = Math.max(0, Math.min(1, w || 0));
+      bloom.strength = a.strength + (b.strength - a.strength) * k;
+      bloom.radius = a.radius + (b.radius - a.radius) * k;
+      bloom.threshold = a.threshold + (b.threshold - a.threshold) * k;
+    }
 
     const labelRenderer = new A.CSS2DRenderer({ element: labelsEl });
     labelRenderer.setSize(window.innerWidth, window.innerHeight);
@@ -75,7 +92,7 @@ NF.scene = (function () {
     controls.minPolarAngle = 0.35; controls.maxPolarAngle = 2.5;
 
     const lineMats = [];
-    const ctx = { renderer, scene, camera, composer, bloom, controls, labelRenderer, lineMats };
+    const ctx = { renderer, scene, camera, composer, bloom, BLOOM, setBloom, controls, labelRenderer, lineMats };
 
     // --- materials ------------------------------------------------------------
     ctx.fresnel = function (o) {

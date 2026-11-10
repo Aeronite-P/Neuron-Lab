@@ -99,3 +99,6 @@ Source: `reports/Neuron sim science audit.md` (five research notes in `research_
 ### Round 2 (lead)
 - **Panel height follows the text.** Fixer C's 624 px minimum (for a still bottom edge) left stage 2 two-thirds empty; removed. The lingering-hairline fix stays.
 - **Stage 10 tally resets with the tour** (Restart or entering stage 1), and so does the "first visit releases exactly one vesicle" flag, so a presenter who restarts gets the clean first run again.
+
+### Round 2 (fixer D)
+- **Membrane bloom is per view** (supersedes the single bloom setting for the close-up only): the membrane view uses strength 0.35, radius 0.22, threshold 0.5, blended in with the close-up's fade (`scene.js` BLOOM / `setBloom`); overview, axon and synapse keep 0.5 / 0.22 / 0.36. Bath ions not crossing are drawn at 0.6 of their old brightness (`idleBright`), which keeps them below the threshold, so only an ion at a pore glows. Ion counts unchanged (26/4 out, 24/4 in): the dimmer dots no longer needed a cut.
