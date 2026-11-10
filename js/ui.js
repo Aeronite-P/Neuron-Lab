@@ -31,21 +31,45 @@ NF.ui = (function () {
         b.classList.toggle('current', k === i); b.classList.toggle('past', k < i);
         if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
       });
-      $('narrStep').textContent = `Stage ${i + 1} of ${stages.length}`;
-      $('pStage').textContent = `Stage ${i + 1} of ${stages.length}`;
+      ui.setEyebrow(`Stage ${i + 1} of ${stages.length}`);
     };
 
     // --- narration (soft fade between stages) -----------------------------------------
-    let swapTimer = null;
-    ui.setNarration = function (title, html, instant) {
-      const box = $('narrText');
-      const apply = () => { $('narrTitle').textContent = title; $('narrBody').innerHTML = html; $('pName').textContent = title; box.classList.remove('out'); };
-      clearTimeout(swapTimer);
-      if (instant || NF.settings.reduceMotion) { apply(); return; }
-      box.classList.add('out');
-      swapTimer = setTimeout(apply, 300);
+    // The eyebrow ("Stage N of 10"), the presenter title and the title/body all change in ONE swap:
+    // fade out 180 ms, swap, fade in 280 ms. A call that arrives mid-swap just updates what will be applied.
+    let swapTimer = null, eyeTimer = null;
+    const pend = { eyebrow: null, title: null, html: null };
+    const flush = () => {
+      swapTimer = eyeTimer = null;
+      if (pend.eyebrow != null) { $('narrStep').textContent = pend.eyebrow; $('pStage').textContent = pend.eyebrow; pend.eyebrow = null; }
+      if (pend.title != null) {
+        $('narrTitle').textContent = pend.title; $('narrBody').innerHTML = pend.html; $('pName').textContent = pend.title;
+        pend.title = pend.html = null; $('narr').scrollTop = 0;
+      }
+      $('narrText').classList.remove('out');
+      updateMore();
     };
-    ui.setEyebrow = function (t) { $('narrStep').textContent = t; };
+    ui.setNarration = function (title, html, instant) {
+      pend.title = title; pend.html = html;
+      clearTimeout(eyeTimer); eyeTimer = null;
+      if (instant || NF.settings.reduceMotion) { clearTimeout(swapTimer); flush(); return; }
+      if (swapTimer) return; // mid-swap: the latest content is applied when it fires
+      $('narrText').classList.add('out');
+      swapTimer = setTimeout(flush, 180);
+    };
+    ui.setEyebrow = function (t) {
+      pend.eyebrow = t;
+      if (swapTimer || eyeTimer) return;
+      // normally setNarration follows in the same tick and takes this over; otherwise apply it now
+      eyeTimer = setTimeout(flush, 0);
+    };
+    // bottom fade + scroll reset: #narr gets .more while there is content below the fold
+    const narrEl = $('narr');
+    function updateMore() { narrEl.classList.toggle('more', narrEl.scrollHeight - narrEl.clientHeight - narrEl.scrollTop > 2); }
+    narrEl.addEventListener('scroll', updateMore, { passive: true });
+    if (window.ResizeObserver) { const ro = new ResizeObserver(updateMore); ro.observe(narrEl); ro.observe($('narrText')); ro.observe($('scenarioControls')); }
+    ui.updateNarrFade = updateMore;
+    document.body.classList.toggle('reduce-motion', !!NF.settings.reduceMotion);
 
     // --- math panel (closed by default; the only place numbers appear) ------------------
     let mathContent = null;
@@ -110,6 +134,7 @@ NF.ui = (function () {
     $('pPrev').addEventListener('click', () => h.prev());
     $('pNext').addEventListener('click', () => h.next());
     $('pPlay').addEventListener('click', () => h.togglePlay());
+    $('pBack').addEventListener('click', () => $('backToTour').click());
     $('pExit').addEventListener('click', () => ui.togglePresenter(false));
     document.querySelectorAll('.seg button[data-speed]').forEach(b => b.addEventListener('click', () => h.setSpeed(+b.dataset.speed)));
     const PAUSE = '<path d="M5.5 3.5v9M10.5 3.5v9"/>', PLAY = '<path d="M5 3.2v9.6L12.5 8z"/>';
@@ -154,7 +179,7 @@ NF.ui = (function () {
       set(NF.settings[key]);
     }
     bindToggle('tAuto', 'autoAdvance');
-    bindToggle('tMotion', 'reduceMotion', (v) => h.reduceMotionChanged && h.reduceMotionChanged(v));
+    bindToggle('tMotion', 'reduceMotion', (v) => { document.body.classList.toggle('reduce-motion', v); h.reduceMotionChanged && h.reduceMotionChanged(v); });
 
     // explore list
     const list = $('scnList');
@@ -166,14 +191,23 @@ NF.ui = (function () {
       list.appendChild(b);
     });
     $('backToTour').addEventListener('click', () => h.exitScenario());
-    ui.enterExplore = function (name) { document.body.classList.add('explore'); $('scnName').textContent = name; $('pStage').textContent = 'Explore'; };
-    ui.exitExplore = function () { document.body.classList.remove('explore'); $('scenarioControls').innerHTML = ''; };
+    ui.enterExplore = function (name) { document.body.classList.add('explore'); $('scnName').textContent = name; $('pStage').textContent = 'Explore'; syncControls(); };
+    ui.exitExplore = function () { document.body.classList.remove('explore'); $('scenarioControls').innerHTML = ''; syncControls(); };
     ui.scenarioControls = $('scenarioControls');
 
     // --- presenter mode ----------------------------------------------------------------------------
+    // In presenter + Explore the scenario controls move next to the presenter strip; otherwise they live in #narr.
+    function syncControls() {
+      const b = document.body, sc = $('scenarioControls');
+      const want = b.classList.contains('presenter') && b.classList.contains('explore') ? $('pControls') : $('narr');
+      if (sc.parentNode === want) return;
+      if (want === $('narr')) $('narr').insertBefore(sc, $('meter')); else want.appendChild(sc);
+      updateMore();
+    }
     ui.togglePresenter = function (force) {
       const on = force != null ? force : !document.body.classList.contains('presenter');
       document.body.classList.toggle('presenter', on);
+      syncControls();
       ui.closeMenus();
       h.layoutChanged && h.layoutChanged();
     };

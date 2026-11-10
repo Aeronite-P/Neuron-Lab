@@ -75,16 +75,24 @@ body.explore #scenarioTitle { display: flex; }
 #topright { display: flex; align-items: center; gap: 4px; }
 
 /* -- narration panel (left) ---------------------------------------------------- */
-#narr { position: fixed; top: calc(var(--bar-h) + 16px); left: 16px; width: 344px; max-height: calc(100% - var(--bar-h) - 104px);
-        padding: 24px; z-index: 10; display: flex; flex-direction: column; gap: 16px; overflow: auto; transition: opacity .3s, transform .3s; }
+#narr { position: fixed; top: calc(var(--bar-h) + 16px); left: 16px; width: 344px; max-height: calc(100% - var(--bar-h) - 88px);
+        padding: 24px; z-index: 10; display: flex; flex-direction: column; gap: 16px; overflow: auto; transition: opacity .3s, transform .3s;
+        scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+body:not(.explore) #narr { min-height: min(624px, calc(100% - var(--bar-h) - 88px)); } /* tallest tour stage (8): the bottom edge stays still */
+#narr::-webkit-scrollbar { width: 6px; } #narr::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; } #narr::-webkit-scrollbar-track { background: transparent; }
+/* a fade (not decoration) that says there is more below; ui.js sets .more while scrolled short of the end */
+#narr.more::after { content: ""; flex: none; position: sticky; bottom: 0; height: 24px; margin: -40px -24px 0; pointer-events: none;
+                    background: linear-gradient(to bottom, rgba(9,10,16,0), var(--panel-solid)); }
 #narr.collapsed { opacity: 0; pointer-events: none; transform: translateX(-8px); }
 #narrEyebrow { font-size: 12px; color: var(--text-3); display: flex; justify-content: space-between; align-items: center; }
-#narrTitle { font-size: 22px; line-height: 1.25; font-weight: 500; margin: 0; letter-spacing: -0.01em; }
-#narrBody { font-size: 15px; line-height: 1.65; color: var(--text-2); margin: 0; }
+#narrTitle { font-size: 22px; line-height: 1.25; font-weight: 500; margin: 0 0 12px; letter-spacing: -0.01em; }
+#narrBody { font-size: 14px; line-height: 1.6; color: var(--text-2); margin: 0; }
+#narrBody p:first-child { color: var(--text); }
 #narrBody p { margin: 0 0 12px; } #narrBody p:last-child { margin: 0; }
 #narrBody b { color: var(--text); font-weight: 500; }
-.fade-swap { transition: opacity .35s ease; }
-.fade-swap.out { opacity: 0; }
+.fade-swap { transition: opacity .28s ease, transform .28s ease; }
+.fade-swap.out { opacity: 0; transform: translateY(4px); transition-duration: .18s; }
+body.reduce-motion .fade-swap, body.reduce-motion .fade-swap.out { transition: none; transform: none; }
 .na { color: var(--na); } .k { color: var(--k); } .ca { color: var(--ca); } .st { color: var(--struct); } .sig { color: var(--signal); }
 #narrCollapse { margin: -8px -8px 0 0; }
 #narrTab { position: fixed; top: calc(var(--bar-h) + 16px); left: 16px; width: 32px; height: 120px; display: none; z-index: 10;
@@ -104,11 +112,13 @@ body.narr-collapsed #narrTab { display: block; }
 /* what the model is and how it is scaled (always visible, small) */
 #scaleNote { font-size: 11px; line-height: 1.45; color: var(--text-3); padding-top: 10px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px; }
 #scaleNote:empty, #scaleText:empty { display: none; }
+#meter[style*="none"] + #scaleNote { border-top: 0; padding-top: 0; }
 #clock { color: var(--text-2); font-variant-numeric: tabular-nums; }
 #clock:empty { display: none; }
 #meterEnds { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-3); }
-#holdBar { height: 1px; background: var(--line); position: relative; overflow: hidden; }
-#holdFill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--text-3); }
+/* auto-advance progress: a 1px line that sits on the panel's bottom edge, out of the content flow */
+#holdBar { flex: none; height: 1px; position: sticky; bottom: 0; margin: auto -24px 0; transform: translateY(24px); z-index: 1; overflow: hidden; }
+#holdFill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--struct); opacity: 0.4; }
 #scenarioControls { display: none; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
 body.explore #scenarioControls { display: flex; }
 .ctl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -188,6 +198,17 @@ body.presenter #pTitle { display: block; position: fixed; top: 24px; left: 32px;
 body.presenter #pTitle span { display: block; font-size: 12px; color: var(--text-3); font-weight: 400; margin-bottom: 4px; }
 body.presenter #pStrip { display: flex; position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 10; padding: 4px; gap: 2px; opacity: 0.5; transition: opacity .2s; }
 body.presenter #pStrip:hover, body.presenter #pStrip:focus-within { opacity: 1; }
+#pControls, #pBack { display: none; }
+body.presenter.explore #pControls { display: block; position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); z-index: 10;
+  width: max-content; max-width: min(720px, calc(100% - 32px)); padding: 8px 16px; }
+body.presenter.explore #pBack { display: inline-flex; }
+body.presenter.explore #pPrev, body.presenter.explore #pNext { display: none; }
+#pControls #scenarioControls { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 0; border-top: 0; }
+#pControls .ctl-row { flex-wrap: nowrap; }
+#pControls .ctl-label { width: auto; gap: 8px; }
+#pControls input[type=range] { width: 144px; }
+#pControls .readout { flex: 1 0 100%; min-height: 0; font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#pControls .readout b { color: var(--text-2); }
 
 /* -- ion tags (CSS2D) ------------------------------------------------------------------ */
 .iontag { position: relative; width: 0; height: 0; transition: opacity .5s; }
@@ -296,10 +317,12 @@ body.presenter #pStrip:hover, body.presenter #pStrip:focus-within { opacity: 1; 
 
 <!-- presenter mode -->
 <div id="pTitle"><span id="pStage"></span><div id="pName"></div></div>
+<div id="pControls" class="panel" aria-label="Scenario controls"></div>
 <div id="pStrip" class="panel">
   <button class="btn icon" id="pPrev" aria-label="Previous stage"><svg viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
   <button class="btn icon" id="pPlay" aria-label="Play or pause"><svg viewBox="0 0 16 16"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg></button>
   <button class="btn icon" id="pNext" aria-label="Next stage"><svg viewBox="0 0 16 16"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></button>
+  <button class="btn outline" id="pBack">Back to the tour</button>
   <button class="btn" id="pExit">Exit (P)</button>
 </div>
 
