@@ -100,10 +100,10 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   undershoot looking the same. Fix: an outside layer of opposite sign; brightness follows |V| so the undershoot
   reads darker/different from rest. Files: js/membrane.js (100–110, 290–293). Done: before/after at stages 1,
   4, 7.
-- **T1-10** (open) Occasional Na⁺ efflux events (audit #37): `updateCrossings` only creates inward Na⁺. Fix:
+- **T1-10** (done, round 3) Occasional Na⁺ efflux events (audit #37): `updateCrossings` only creates inward Na⁺. Fix:
   rare outward Na⁺ crossings rising toward the peak (Ussing ratio ≈ 0.66 at +40 mV), labelled when tagged.
   Files: js/tour.js (updateCrossings). Done: crossing probe shows a few outward Na⁺ near the peak.
-- **T1-11** (open) Pump occlusion (audit #44): brief occlusion pause and an ATP→ADP mark in the pump cycle (a
+- **T1-11** (done, round 3) Pump occlusion (audit #44): brief occlusion pause and an ATP→ADP mark in the pump cycle (a
   small "ATP" tag consumed at the flip), Post–Albers line in the Math panel. Files: js/tour.js (updatePump),
   js/narration.js. Done: visible in stage 1 and 8; no numbers on screen.
 - **T1-12** (done, round 2) Lidocaine (audit #38; S11): drop the 1.6× visual gain (explore.js:383), add a disclosure
@@ -118,7 +118,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 - **T1-15** (done, round 2) Dendrite scenario (audit #31, #41): "each burst stands for a group of synapses (roughly
   10–40)"; one clause that E_GABA was set at rest on purpose (real E_Cl varies). Files: js/narration.js (248,
   252, 253). Done.
-- **T1-16** (open) Tests pinning narrated numbers (audit #46): threshold −57, m³ 0.1–0.2 %, ≤ ¼ conducting,
+- **T1-16** (done, round 3) Tests pinning narrated numbers (audit #46): threshold −57, m³ 0.1–0.2 %, ≤ ¼ conducting,
   88 % after peak, 13×, τh, ARP/RRP, node spike 0.7 ms, EPSP 9 mV, the HH Na⁺ benchmark (4.0–4.7 pmol/cm² at
   18.5 °C), and the noise fraction after T1-01. Files: tests/model.test.js. Done: the suite covers every number
   quoted in js/narration.js Math panels.
@@ -132,8 +132,8 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   Files: js/narration.js. Done.
 
 ## T0 (added after the round-2b reviews)
-- **T0-12** (open) Glossary card covers the text it defines and wraps to two lines (design 2b R3). Fix: anchor the card outside the narration panel (x = panel right + 8 px, at the term's line), `white-space: nowrap`, definitions ≤ ~48 characters or two short lines max; on narrow screens above the panel's bottom edge. Files: js/ui.js, index.html, js/glossary.js. Done: hovering never hides the sentence being read; controls test asserts no overlap with #narrBody.
-- **T0-13** (open) Help overlay at 800 px tall runs over the top bar and the toolbar; the scrim is weak so bright ions show through (design 2b R4). Fix: scrim ~0.75 black, overlay `max-height: calc(100vh - 96px); overflow: auto` starting below the bar; title "Help"; glossary term "spike" (short form) in the Words column. Files: index.html, js/ui.js. Done: 1440×800 and 1280×800 screenshots.
+- **T0-12** (done, round 3) Glossary card covers the text it defines and wraps to two lines (design 2b R3). Fix: anchor the card outside the narration panel (x = panel right + 8 px, at the term's line), `white-space: nowrap`, definitions ≤ ~48 characters or two short lines max; on narrow screens above the panel's bottom edge. Files: js/ui.js, index.html, js/glossary.js. Done: hovering never hides the sentence being read; controls test asserts no overlap with #narrBody.
+- **T0-13** (done, round 3) Help overlay at 800 px tall runs over the top bar and the toolbar; the scrim is weak so bright ions show through (design 2b R4). Fix: scrim ~0.75 black, overlay `max-height: calc(100vh - 96px); overflow: auto` starting below the bar; title "Help"; glossary term "spike" (short form) in the Words column. Files: index.html, js/ui.js. Done: 1440×800 and 1280×800 screenshots.
 
 ## T1 (added in round 2)
 - **T1-19** (done, round 2: top plug threshold 0.83 → 0.90; the probe shows Na⁺ crossings through stage 6) Stage 6: the drawn Na⁺ channels are all plugged after ~5 s (membrane.js plug thresholds on 1 − h/h_rest), so no Na⁺ crossings are drawn for the rest of the 16 s stage while the model's I_Na is still about −700 µA/cm² and the narration says Na⁺ is "still pouring in" (fixer D's note; audit #9 asked for the conducting count to follow m³h). Fix: keep the number of conducting Na⁺ channels tied to m³h·|V − E_Na| (at least one channel conducting while the model's Na⁺ current is large), and let crossings continue. Files: js/membrane.js, js/tour.js (updateCrossings). Done: the crossing probe shows Na⁺ crossings through stage 6; the plug count still follows 1 − h/h_rest for the rest.
@@ -203,7 +203,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   bill top axon, and the stage 9 head blow out to pure white with wide haze. Cap the pulse colour at the
   `--text` white × 0.9, narrower pulse, bare axon in `--struct` at higher opacity. Files: js/neuron.js (pulse
   shader), js/explore.js (bench axons). Done: node rings and internodes stay visible at the peak.
-- **T3-04** (open) Top bar (design D6): visited steps brighter than future ones (`.step.past` → `--text-2`),
+- **T3-04** (done, round 3) Top bar (design D6): visited steps brighter than future ones (`.step.past` → `--text-2`),
   12 px labels kept down to ~1180 px (hide the brand subtitle first), Explore and Math buttons in the same
   style with an `.on` state, scenario tag not duplicated. Files: index.html. Done: at 1280 the labels still
   show; one button style.
@@ -211,7 +211,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   icon toggle with a tooltip, consistent 1.5 px icon strokes, no double outline next to the speed segment,
   prev/next/Fire hidden in Explore (scenarios have their own), the panel's duplicate "Fire again" replaced by
   the recap (T2-05). Files: index.html, js/ui.js. Done: bar has one visual language; nothing duplicated.
-- **T3-06** (open) Type scale (design D8): 12 / 14 / 16 / 24 (+ 32 presenter); no 11 px or 12.5 px; unused
+- **T3-06** (done, round 3) Type scale (design D8): 12 / 14 / 16 / 24 (+ 32 presenter); no 11 px or 12.5 px; unused
   600 weight dropped from the font request. Files: index.html. Done: every font-size in the CSS is on the
   scale; `#scaleNote` and `#meterEnds` at 12 px.
 - **T3-07** (open) Presenter mode for a projector (design D9): title clamp(28px, 2.4vw, 44px), 16 px eyebrow,
@@ -231,11 +231,11 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   or remove); stage 8 pump sits under the panel edge (camera +40 px or a label); stage 10 vesicle fill dots
   halved (the charge layer is T1-09). Files: js/membrane.js, js/tour.js, js/synapse.js. Done: before/after
   shots at stages 4, 8, 10.
-- **T3-12** (open) Small UI nits (design §3): collapse chevron alignment, `#narrTab` as a 32×32 icon button,
+- **T3-12** (done, round 3) Small UI nits (design §3): collapse chevron alignment, `#narrTab` as a 32×32 icon button,
   meter dot glow 4 px, meter end words merged to one row, settings anchored under the gear, help table
   alignment, Explore menu description one line, `.btn.outline/.primary/.on` collapsed to `.btn` + `.btn.on`.
   Files: index.html, js/ui.js. Done: each nit checked off in the commit message.
-- **T3-13** (open) SVG icons on every control with one stroke and size, and tooltips with shortcuts. Files:
+- **T3-13** (done, round 3) SVG icons on every control with one stroke and size, and tooltips with shortcuts. Files:
   index.html, js/ui.js. Done: no text-only toggles; every control has a `title`.
 
 ## T4 — Reliability
