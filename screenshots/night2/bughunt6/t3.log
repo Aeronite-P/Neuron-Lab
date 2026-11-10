@@ -1,0 +1,30 @@
+race {"mode":"explore","active":"race","trace":false,"run":false,"mathOpen":true,"ctl":["Fire both"],"ranges":0,"V":null}
+ post {"V":null,"ok":true,"cam":true}
+refract {"mode":"explore","active":"refract","trace":true,"run":true,"mathOpen":true,"ctl":["Short","Medium","Long","Same","Stronger","Push twice"],"ranges":0,"V":-64.99637931601549}
+ post {"V":-33.14041711806898,"ok":true,"cam":true}
+rate {"mode":"explore","active":"rate","trace":false,"run":false,"mathOpen":true,"ctl":[],"ranges":1,"V":null}
+ post {"V":null,"ok":true,"cam":true}
+drugs {"mode":"explore","active":"drugs","trace":true,"run":true,"mathOpen":true,"ctl":["None","TTX","TEA","Lidocaine","Push once","6 fast pushes","6 slow pushes"],"ranges":0,"V":-64.9963793159668}
+ post {"V":-75.95929857949075,"ok":true,"cam":true}
+ms {"mode":"explore","active":"ms","trace":false,"run":false,"mathOpen":true,"ctl":["None","Mild","Moderate","Severe","Off","On","Send a signal"],"ranges":1,"V":null}
+ post {"V":null,"ok":true,"cam":true}
+dendrite {"mode":"explore","active":"dendrite","trace":false,"run":false,"mathOpen":true,"ctl":["Two inputs, together","Two inputs, far apart","One input","Inhibition alone","Two together + inhibition"],"ranges":0,"V":null}
+ post {"V":null,"ok":true,"cam":true}
+kplus {"mode":"explore","active":"kplus","trace":true,"run":true,"mathOpen":true,"ctl":["5","7.5","10","15","20","Push"],"ranges":0,"V":-64.99637932265325}
+ post {"V":-36.03780838133377,"ok":true,"cam":true}
+energy {"mode":"explore","active":"energy","trace":false,"run":false,"mathOpen":true,"ctl":["Send one spike down each"],"ranges":0,"V":null}
+ post {"V":null,"ok":true,"cam":true}
+noise {"mode":"explore","active":"noise","trace":true,"run":true,"mathOpen":true,"ctl":["Many","Few","Same push"],"ranges":0,"V":-65.23538330512055}
+ post {"V":-22.992720517264203,"ok":true,"cam":true}
+presenter in explore {"run":true,"fr":479,"mathVis":false,"cls":"panel open"} {"run":true,"fr":569}
+myth 0 {"mode":"tour","act":null,"i":7,"menus":[],"focus":"BODY#"}
+myth 1 {"mode":"tour","act":null,"i":3,"menus":[],"focus":"BODY#"}
+myth 2 {"mode":"tour","act":null,"i":0,"menus":[],"focus":"BODY#"}
+myth 3 {"mode":"explore","act":"dendrite","i":0,"menus":[],"focus":"BODY#"}
+myth 4 {"mode":"explore","act":"refract","i":0,"menus":[],"focus":"BODY#"}
+myth 5 {"mode":"explore","act":"rate","i":0,"menus":[],"focus":"BODY#"}
+myth 6 {"mode":"explore","act":"race","i":0,"menus":[],"focus":"BODY#"}
+myth 7 {"mode":"explore","act":"dendrite","i":0,"menus":[],"focus":"BODY#"}
+myth 8 {"mode":"explore","act":"noise","i":0,"menus":[],"focus":"BODY#"}
+myth 9 {"mode":"explore","act":"energy","i":0,"menus":[],"focus":"BODY#"}
+after back tour
