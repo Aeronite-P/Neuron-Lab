@@ -149,6 +149,12 @@ function pulseRun(c, pulses, tEnd, hold) {
   const n = kRun(1), h3 = kRun(3);
   check('hyperkalemia: 3x outside K+ depolarizes rest', h3.rest > n.rest + 10, h3.rest.toFixed(1) + ' mV');
   check('hyperkalemia: 3x outside K+ cannot fire', h3.r.peaks.length === 0);
+  // with no push (Night 2, T1-02): 1.5x fires full spikes on its own, 2x small ones, 3x settles
+  function own(mult) { const EK = -77 + M.rtf(6.3) * Math.log(mult); const EL = -54.387 + 0.3 * (EK + 77); const r = pulseRun(M.single({ EK, EL }), [], 600); return { n: r.peaks.length, pk: Math.max(-100, ...r.peaks) }; }
+  const o15 = own(1.5), o2 = own(2), o3 = own(3);
+  check('hyperkalemia: 1.5x fires full spikes on its own (about 50 Hz)', o15.n > 20 && o15.n < 40 && o15.pk > 25, o15.n + ' spikes in 600 ms, peak ' + o15.pk.toFixed(0) + ' mV');
+  check('hyperkalemia: 2x fires small spikes on its own (about 75 Hz)', o2.n > 35 && o2.n < 55 && o2.pk < 25, o2.n + ' spikes in 600 ms, peak ' + o2.pk.toFixed(0) + ' mV');
+  check('hyperkalemia: 3x is silent with no push', o3.n === 0);
 }
 {
   function trial(events) { const c = M.dendriteChain(); const I = new Float64Array(c.n); let fired = false, maxS = -100;

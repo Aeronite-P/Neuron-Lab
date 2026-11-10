@@ -183,7 +183,7 @@ NF.TEXT = {
     { id: 'drugs',    t: 'Toxins and drugs',          d: 'Pufferfish toxin, a potassium blocker, and a numbing drug.' },
     { id: 'ms',       t: 'Multiple sclerosis',        d: 'Damaged myelin slows and then blocks the signal; warmth makes it worse.' },
     { id: 'dendrite', t: 'Adding up inputs',          d: 'Timing matters, and inhibition can quietly short-circuit excitation.' },
-    { id: 'kplus',    t: 'Too much potassium',        d: 'Raise outside potassium and the neuron loses its ability to fire.' },
+    { id: 'kplus',    t: 'Too much potassium',        d: 'Raise outside potassium: the neuron first fires on its own, then cannot fire at all.' },
     { id: 'energy',   t: 'The energy bill',           d: 'How much fuel each spike costs, with and without myelin.' },
     { id: 'noise',    t: 'Random channels',           d: 'Near threshold, the same input sometimes fires and sometimes does not.' }
   ]
@@ -257,11 +257,12 @@ NF.TEXT.scn = {
   kplus: {
     title: 'Too much potassium',
     body: `<p>In hyperkalemia (high blood potassium) there is more K⁺ outside, so less K⁺ leaks out and the resting inside becomes less negative.</p>
-           <p>A little more makes the neuron twitchy. A lot more holds the inside up, the sodium channels stay plugged, and the neuron can no longer fire.</p>`,
+           <p>A little more makes the neuron twitchy: it fires on its own. More still, and it fires only small spikes on its own, because many sodium channels stay plugged. A lot more holds the inside up so far that the neuron can no longer fire.</p>`,
     math: { title: 'Hyperkalemia', sections: [
       { h: 'Nernst', eq: 'E<sub>K</sub> = (RT/F) · ln([K]<sub>out</sub> / [K]<sub>in</sub>)', p: '{{kplus}}' },
-      { h: 'Why firing fails', p: 'A depolarized rest lowers h (Na⁺ inactivation): fewer channels are available, so the patch cannot generate a full spike (depolarization block).' },
-      { h: 'Clinically', p: 'Normal blood K⁺ is about 3.5–5 mM; above about 6.5 mM is dangerous, mainly for the heart.' }
+      { h: 'The levels', p: 'The model only uses the ratio to normal outside K⁺: E<sub>K</sub> = −77 mV + (RT/F) · ln(ratio), at 6.3 °C. The buttons label the ratios ×1, 1.5, 2, 3 and 4 as blood K⁺ with 5 mM as normal (5, 7.5, 10, 15, 20 mM). The squid model\'s own normal outside K⁺ is about 16 mM (E<sub>K</sub> = −77 mV against about 400 mM inside), so in squid terms the same ratios are about 16, 24, 33, 49 and 65 mM.' },
+      { h: 'Why firing fails', p: 'A depolarized membrane lowers h (Na⁺ inactivation): fewer channels are available. At ×1.5 the patch fires full spikes on its own, at ×2 only small ones; from ×3 it settles at a depolarized rest and cannot fire at all (depolarization block).' },
+      { h: 'Clinically', p: 'Normal blood K⁺ is about 3.5–5 mM; above about 6.5 mM is dangerous, mainly for the heart. The brain\'s neurons are shielded from blood K⁺ swings by the blood–brain barrier; the heart is not, which is why hyperkalemia is a cardiac emergency.' }
     ], note: 'In this model the leak reversal shifts by 30% of the change in E<sub>K</sub> (part of the leak is K⁺).' }
   },
   energy: {

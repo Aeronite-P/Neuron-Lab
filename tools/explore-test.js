@@ -23,7 +23,12 @@ const out = process.argv[2] || path.join(__dirname, '..', 'screenshots', 'wip', 
     ['ms', [['slider', 38.5], ['exitNow'], ['wait', 300], ['enter', 'ms'], ['slider', 39], ['enter', 'drugs'], ['wait', 300], ['enter', 'ms'], ['slider', 37.5], ['clickExact', 'Severe'], ['enter', 'kplus'], ['wait', 300]]],
     ['ms', [['click', 'Send a signal'], ['ff', 10], ['shot', 'moderate37'], ['slider', 38.5], ['wait', 500], ['click', 'Send a signal'], ['ff', 10], ['shot', 'moderate38.5'], ['clickExact', 'On'], ['wait', 300], ['click', 'Send a signal'], ['ff', 10], ['shot', '4ap']]],
     ['dendrite', [['click', 'One input'], ['ff', 13], ['shot', 'one'], ['click', 'Two inputs, together'], ['ff', 3], ['shot', 'together_mid'], ['ff', 10], ['shot', 'together'], ['click', 'Two inputs, far apart'], ['ff', 13], ['shot', 'apart'], ['click', 'Two together + inhibition'], ['ff', 13], ['shot', 'inhib'], ['click', 'Inhibition alone'], ['ff', 13], ['shot', 'inhibOnly']]],
-    ['kplus', [['click', 'Push'], ['ff', 12], ['shot', 'normal'], ['click', '1.5×'], ['ff', 15], ['shot', '1.5'], ['click', '3×'], ['ff', 4], ['click', 'Push'], ['ff', 12], ['shot', '3x']]],
+    ['kplus', [['click', 'Push'], ['ff', 12], ['shot', 'normal'], ['expect', 'A normal spike'], ['expectMath', 'Resting voltage'],
+      ['clickExact', '7\\.5'], ['ff', 15], ['shot', '1.5'], ['expect', 'firing on its own'], ['expectMath', 'No stable rest'],
+      ['click', 'Push'], ['ff', 12], ['shot', '1.5_push'], ['expect', 'keeps firing on its own'],
+      ['clickExact', '10'], ['ff', 15], ['shot', '2x'], ['expect', 'small spikes on its own'], ['expectMath', 'No stable rest'],
+      ['click', 'Push'], ['ff', 12], ['shot', '2x_push'], ['expect', 'Only small spikes'],
+      ['clickExact', '15'], ['ff', 4], ['click', 'Push'], ['ff', 12], ['shot', '3x'], ['expect', 'No spike'], ['expectMath', 'Resting voltage']]],
     ['energy', [['click', 'Send one spike down each'], ['ff', 15], ['shot', 'done']]],
     ['noise', [['click', 'Same push'], ['ff', 8], ['click', 'Same push'], ['ff', 8], ['click', 'Same push'], ['ff', 8], ['click', 'Same push'], ['ff', 8], ['shot', 'many'], ['click', 'Few'], ['ff', 20], ['shot', 'few']]]
   ];
@@ -40,6 +45,10 @@ const out = process.argv[2] || path.join(__dirname, '..', 'screenshots', 'wip', 
       else if (op === 'clickExact') await page.locator('#scenarioControls button', { hasText: new RegExp('^' + arg + '$') }).first().click();
       else if (op === 'clickNth') await page.locator('#scenarioControls button', { hasText: arg }).nth(n || 0).click();
       else if (op === 'slider') await page.evaluate((v) => { const s = document.querySelector('#scenarioControls input[type=range]'); s.value = v; s.dispatchEvent(new Event('input')); }, arg);
+      else if (op === 'expect' || op === 'expectMath') {
+        const txt = await page.evaluate((m) => m ? document.getElementById('math').textContent : (document.querySelector('#scenarioControls .readout') || {}).innerText, op === 'expectMath');
+        if (!(txt || '').includes(arg)) { errs.push(`expectation failed in ${id}: ${op === 'expectMath' ? 'Math panel' : 'readout'} lacks "${arg}"`); console.log(`  FAIL ${id}: expected "${arg}"`); }
+      }
       else if (op === 'shot') {
         await page.waitForTimeout(150);
         await page.screenshot({ path: path.join(out, `${id}_${arg}.png`) });
