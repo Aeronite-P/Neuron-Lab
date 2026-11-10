@@ -567,6 +567,14 @@ const { chromium } = require(PW);
     await rp.evaluate(() => NF.appInstance.exitScenario()); await rp.waitForTimeout(400);
     g = await bar();
     ok('explore bar (T3-05): back in the tour prev / next / Fire again are visible again', g.prev && g.next && g.fire && g.centre < 1, g);
+    // T2-10: meter words follow the sign of dV/dt
+    g = await rp.evaluate(() => { const a = NF.appInstance, w = () => document.getElementById('meterWord').textContent, r = {}; NF.settings.autoAdvance = false; a.setPlaying(true);
+      const at = (i, t) => { a.enterStage(i, { jump: true }); a.fastForward(t); return w(); };
+      r.rest = at(0, 2); r.rising = at(2, 8); r.positive = at(3, 5.5); r.highest = at(4, 2); r.falling = at(5, 8); r.dipping = at(6, 1.2); r.recovering = at(6, 5); r.recovery = at(7, 3); return r; });
+    const want = { rest: 'at rest', rising: 'rising', positive: 'positive', highest: 'at its highest', falling: 'falling', dipping: 'dipping below rest', recovering: 'recovering', recovery: 'recovering' };
+    ok('meter words (T2-10): at rest / rising / positive / at its highest / falling / dipping below rest / recovering, no numbers', Object.keys(want).every(k => g[k] === want[k]) && !/\d/.test(Object.values(g).join('')), g);
+    g = await rp.evaluate(() => { const a = NF.appInstance; a.enterStage(2, { jump: true }); let seen = false; for (let k = 0; k < 15 * 30; k++) { a.fastForward(1 / 30); if (document.getElementById('meterWord').textContent === 'past the tipping point') seen = true; } return seen; });
+    ok('meter words (T2-10): "past the tipping point" still shows in stage 3', g, g);
     await rp.close();
   }
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
