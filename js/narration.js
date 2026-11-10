@@ -76,7 +76,7 @@ NF.TEXT = {
         sections: [
           { h: 'Sodium conductance', eq: 'g<sub>Na</sub> = ḡ<sub>Na</sub> · m³ · h', p: 'ḡ<sub>Na</sub> = 120 mS/cm², E<sub>Na</sub> = +50 mV (squid model). Three fast “m” activation gates must all open; the slower “h” gate must not yet have closed.' },
           { h: 'Gate kinetics', eq: 'dx/dt = α<sub>x</sub>(V)(1 − x) − β<sub>x</sub>(V)·x', p: 'Activation is fast (τ<sub>m</sub> ≈ 0.1–0.5 ms). In this run the membrane depolarizes at up to about 300 mV/ms. At most about a quarter of the Na⁺ channels conduct at the same moment.' },
-          { h: 'How much Na⁺ actually enters', p: 'In a squid giant axon one spike changes internal Na⁺ by about 1 part in 100,000; in a 1 µm mammalian axon about 0.5%, and a few % in the thinnest (0.1–0.2 µm) axons. One real spike through this patch would move less than one dot’s worth.' }
+          { h: 'How much Na⁺ actually enters', p: 'In a squid giant axon one spike changes internal Na⁺ by about 1 part in 100,000; in a 1 µm mammalian axon about 0.5%, and a few % in the thinnest (0.1–0.2 µm) axons. One real spike through this patch would move less than one dot’s worth. As a check on the model: it lets in about 4.2 pmol/cm² of Na⁺ per impulse at 18.5 °C, against the 4.3 Hodgkin and Huxley measured.' }
         ]
       }
     },
@@ -84,14 +84,14 @@ NF.TEXT = {
       label: 'Peak',
       title: 'The peak',
       body: `<p>The rise stops. Each sodium channel has a second gate: a short loop on its inner side that swings in and plugs the channel shortly after it opens. This is inactivation (a channel shutting itself even though it is still switched on).</p>
-             <p>As the plugs go in one by one, less Na⁺ gets through. At the same time, the slower potassium channels begin to open.</p>`,
+             <p>As the plugs go in one by one, less Na⁺ gets through. Near the top a few Na⁺ ions even slip back out, because the inside is now so positive that the pull inward has almost gone; far more still come in than go out. At the same time, the slower potassium channels begin to open.</p>`,
       math: {
         title: 'Peak',
         sections: [
           { h: 'Why the peak stops short of E<sub>Na</sub>', p: 'Peak ≈ +40 mV, below E<sub>Na</sub> = +50 mV, because h (inactivation) is already falling and n (K⁺ activation) is rising. The driving force (V − E<sub>Na</sub>) also shrinks as V nears E<sub>Na</sub>.' },
           { h: 'Two separate gates', p: 'Activation (m, fast) and inactivation (h, slower, τ<sub>h</sub> ≈ 1–8 ms) are different parts of the channel. A channel can be activated and inactivated at once: open activation gate, inactivation gate shut, no current. In real Na⁺ channels the inactivation gate is a short loop (the IFM motif) that docks beside the inner gate.' },
           { h: 'Delayed rectifier K⁺', eq: 'g<sub>K</sub> = ḡ<sub>K</sub> · n⁴', p: 'Four slower “n” gates, τ<sub>n</sub> ≈ 1–5.5 ms.' },
-          { h: 'Na⁺ leaving too (Ussing flux ratio)', eq: 'efflux / influx = exp((V − E<sub>Na</sub>) · F / RT)', p: 'Near the peak a few Na⁺ ions also leave: at +40 mV the outward flux is about two-thirds of the inward one, so net entry slows. At rest it is under 1%.' }
+          { h: 'Na⁺ leaving too', eq: 'outflux / influx = exp((V − E<sub>Na</sub>) · F / RT)', p: 'Near the peak Na⁺ ions also leave. Compare the number leaving per moment (outflux) with the number entering (influx): at +40 mV the outflux is about two-thirds of the influx, so net entry slows a lot. At rest it is under 1%. (Ussing flux ratio; the drawn crossings illustrate the ratio, not the exact counts.)' }
         ],
         note: 'In this model about 40% of Na⁺ channels are already inactivated at rest. The drawn inactivation gates show the extra inactivation caused by the spike; how many are shut follows the model.'
       }
@@ -133,9 +133,9 @@ NF.TEXT = {
         sections: [
           { h: 'Absolute refractory period', p: 'In this model (6.3 °C): about 3–4 ms after the push. h is near zero and extra K⁺ channels are open, so practically no push can produce a spike. In warm mammalian neurons: about 1 ms.' },
           { h: 'Relative refractory period', p: 'In this model until about 15 ms. h is partly recovered and n is still raised, so a spike needs a stronger push and is smaller.' },
-          { h: 'Recovery time', p: 'In this run h returns to 90% of its resting value about 12 ms after the input began (τ<sub>h</sub> at rest ≈ 7.5–8.5 ms at 6.3 °C).' },
+          { h: 'Recovery time', p: 'In this run h returns to 90% of its resting value about 12 ms after the input began (τ<sub>h</sub> at rest ≈ 8.5 ms at 6.3 °C).' },
           { h: 'One-way travel', p: 'The membrane just behind the spike is refractory, so the spreading current can excite only the patch ahead.' },
-          { h: 'The pump’s cycle (Post–Albers)', p: 'Bind 3 Na⁺ inside, use one ATP, occlude, open outward and release Na⁺; bind 2 K⁺ outside, occlude, open inward and release K⁺. One cycle takes about 10 ms in a real cell; here it is drawn over several seconds.' }
+          { h: 'The pump’s cycle (Post–Albers)', p: 'Bind 3 Na⁺ inside, use one ATP, close off (occlude) so the ions are trapped, open outward and release the Na⁺; bind 2 K⁺ outside, close off, open inward and release the K⁺. One pump cycles in about 10 ms at body temperature, but a cell needs very many cycles to undo even one spike, so full recovery takes seconds to minutes. Here one cycle is drawn over several seconds.' }
         ]
       }
     },

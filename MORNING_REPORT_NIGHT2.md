@@ -31,7 +31,7 @@ Round 1 ran five fresh-eyes reviews (bug hunter, compatibility, design, science,
 - Stage 6: "still trickling in" → "still pouring in (most enters after the peak)", and the top Na⁺ plug threshold raised to 0.90 so one drawn channel keeps conducting through the fall, as the model does.
 - Stage 2 input pulses are a spreading, fading glow (not a spike-like bump); two-sided charge layer whose brightness follows |V|; "30× faster" hedged; node spike 0.7 ms; AIS injection site disclosed; τ ranges corrected.
 - Docs: PLAN.md, README.md and a corrections appendix in MORNING_REPORT.md (audit #47). The spec lines you may want to update are listed there (244, 252, 290, 296).
-- Round 3 (in progress): occasional Na⁺ efflux near the peak, pump occlusion + ATP mark, and tests pinning every narrated number.
+- Round 3: occasional Na⁺ efflux near the peak (Ussing ratio), pump occlusion + an "ATP (fuel) used" mark with a reliable ~12 s cycle, and 17 tests pinning every narrated number (83 model checks).
 
 ### T2 Educational
 - Narration rewrite: one idea per stage, ≤ ~80 words, every term defined inline, "spike (action potential)" defined once in stage 3, "plug" used consistently, no digits anywhere on the main screen; plain-words scale line; labels "Tipping point" and "Recovery"; titles "The rise (depolarization)", "The fall (repolarization)".
@@ -43,10 +43,10 @@ Round 1 ran five fresh-eyes reviews (bug hunter, compatibility, design, science,
 - Narration panel: 14 px body, brighter first paragraph, 12 px under the title, no stray hairlines, the auto-advance line on the panel's bottom edge.
 - Membrane scene: bath ions as crisp dots below the bloom threshold, per-view bloom (0.35/0.22/0.5 in the close-up), only crossing ions glow; charge layer on both faces (round 3 redraws it as thin lines).
 - White signal tone-mapped so nothing clips to flat white (stage 2, race, energy); stage 9 camera and replay.
-- Round 3: top bar states, type scale, tooltips, small nits.
+- Round 3: charge layer as two thin lines (white positive face, violet negative), violet dendrite pulses, soft bench pulse; glossary card beside the panel; Help overlay fits and scrolls; top bar states and labels down to 1181 px; type scale 12/14/16/22; tooltips with shortcuts on every control; icon Labels toggle; meter in one row.
 
 ### T4 Reliability
-- Round 3: `vendor/three-bundle.js` (one classic script built by `tools/vendor-three.js` from the pinned three.js 0.160.0 modules) and self-hosted Inter, so double-click works offline; a watchdog message if the 3D view cannot start; `tools/engines-test.js` runs Chrome, WebKit and Firefox with the network blocked.
+- Done in round 3: `vendor/three-bundle.js` (one classic script built by `tools/vendor-three.js` from the pinned three.js 0.160.0 modules) and self-hosted Inter, so double-click works offline; a watchdog message if the 3D view cannot start; `tools/engines-test.js` runs Chrome, WebKit and Firefox with the network blocked.
 - Not done: Graphics setting + automatic fallback for weak GPUs (T4-02), touch tap targets and the tablet layout (T4-03).
 
 ## Verified, and how
@@ -69,7 +69,9 @@ Clarity / calm / beauty / UI (design) and science and education clarity; full ta
 | Explore race / energy | 4/2/3/3 / 3/4/3/3 | 4/4/3/4 / 4/4/4/4 | 3 → 5 / 4 → 4 | 4 / 4 |
 | Explore drugs / kplus / noise | 3/3/3/3 / 4/3/4/3 / 4/3/4/3 | 4/4/4/3 / 4/4/4/4 / – | 3 → 5 / 3 → 5 / 2 → 4 | 3 → 4 / 4 / 4 |
 | Explore refract / MS / dendrite / rate | 4/3/3/3 … | (not re-scored) | 3 → 4 / 4 → 5 / 4 → 5 / 4 → 5 | 4 / 3 → 4 / 3 → 4 / 3 → 4 |
-| Glossary (new) | – | 3/4/3/3 (card overlap; fixed round 3) | 4 | 4 |
+| Glossary (new) | – | 3/4/3/3 → 4/4/4/4 (round 3) | 4 | 4–5 |
+| Charge lines / Help / top bar / meter (round 3) | 2/3/3, 3/4/3/3, 3/4/3/3, 3/4/3/3 | 4/4/4, 4/4/4/4, 4/4/4/4, 4/4/4/4 | 4 | 4 |
+| Stage 5 (Na⁺ leaving), pump ATP mark (round 3) | 3/3/4/4, 3/4/3 | 4/3/4/4, 3/4/3 | 3 → 4 each | 2–3 (copy fixed) |
 
 ## Not finished, not verified, or blocked
 (updated at handoff)

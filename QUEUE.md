@@ -183,6 +183,13 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   rising / positive / falling / dipping below rest / recovering`, meter label "Inside of the cell, compared with
   outside". Files: js/narration.js, js/tour.js (meter words), index.html. Done: top bar, titles and meter agree.
 
+## T3 (added after the round-3 reviews; all low)
+- **T3-17** (open) Labels icon toggle: on and off states differ only by a faint border (design 3 R1). Fix: `.on` fills the icon (struct tint) or shows a slash when off; tooltip says the state. Files: index.html, js/ui.js.
+- **T3-18** (open) Charge lines float ~18 px above / ~36 px below the membrane faces and read as dashed bloom at the undershoot; the white line runs through the "Sodium entering" label (design 3 R2–R4). Fix: move the lines to within ~4 px of each face (y = ±(HT + 0.08)), lower their emitted brightness so the bloom does not break into dashes, and let the label placer treat the lines as obstacles (or raise label anchors). Files: js/membrane.js, js/ions.js (tag placement).
+- **T3-19** (open) ATP mark legibility: in stage 1 it is an unlabelled diamond until the label fires; in stage 8 it sits behind a K⁺ ion. Fix: draw the mark slightly larger with a 1 px outline, keep ions out of the pump's inner mouth zone while the mark docks, and show the "ATP (fuel) used" label on its first appearance each stage. Files: js/tour.js.
+- **T3-20** (open) Stage 2 goes nearly pulse-free after ~10 s; keep one gentle input every ~4 s until the stage ends (choreographed, disclosed). Files: js/tour.js, js/neuron.js.
+- **T3-21** (open) Explore button has no `.on` state while a scenario is running (design 3 R5); stage 5 shows inward and outward Na⁺ through one channel at the same moment (three events at once): spread outward events to a different open channel when one is free. Files: js/ui.js; js/tour.js.
+
 ## T3 (added after the round-2b reviews)
 - **T3-14** (done, round 3) Charge layer reads as a ~40 px grey slab that fades downward (design 2b R1): not legible as "positive face white / negative face violet" and looks like a gradient. Fix: each face as a 2 px line (or a row of small dots) along the membrane edge, white on the positive face, violet on the negative face, alpha from |V| with a floor of 0.25; delete the slab quad. Files: js/membrane.js. Done: before/after at rest, zero crossing, peak, undershoot; a non-scientist can say which side is positive.
 - **T3-15** (done, round 3) Stage 2 lit dendrite segments read grey-lavender, not neon (design 2b R2). Fix: tone-map toward the signal/structure tint (same hue, +10–15 % saturation), cap the peak at ~0.85 of white. Files: js/neuron.js. Done: stage 2 t=6 before/after.
@@ -274,6 +281,10 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 - Squid / mammalian preset; AIS-initiation + back-propagation close-up; place-your-own synapses.
 
 ## Later (nits logged, not scheduled)
+- Meter state word at the peak reads "positive" next to the end label "positive" (education 3 E8): use "at its highest".
+- Speed buttons "0.25× 0.5× 1×" and the stage numbers are digits on the main screen (education 3 E6); accepted as controls.
+- The pump sits partly under the panel edge at stage 8 (framing).
+- Charge-line exponent 0.7 lifts small voltages (science 3 S5); disclosed only in code; add to the Rest Math note if the layer is touched again.
 - Charge layer: the |V|^0.7 exponent lifts small voltages so they stay visible (science 2b S6); say so in the Rest Math note when T3-14 redraws the layer.
 - MS Math: optional "Severe damage is not rescued." (science 2b S5).
 - Glossary "pump" could add "restoring the balance" (science 2b S7).
