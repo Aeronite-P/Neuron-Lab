@@ -178,7 +178,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 - **T2-09** (done, round 5) Gate trace inside the Math panel only: a small live m/h/n (and V) trace, labelled in plain
   words, in the membrane stages. Files: js/ui.js (math panel), js/tour.js. Done: canvas in the Math panel; no
   cost when the panel is closed.
-- **T2-10** (open) Stage labels and titles in one voice (education E17/E18): label "Tipping point", "Recovery";
+- **T2-10** (done, round 6) Stage labels and titles in one voice (education E17/E18): label "Tipping point", "Recovery";
   titles "The rise (depolarization)", "The fall (repolarization)", "The dip below rest"; meter words `at rest /
   rising / positive / falling / dipping below rest / recovering`, meter label "Inside of the cell, compared with
   outside". Files: js/narration.js, js/tour.js (meter words), index.html. Done: top bar, titles and meter agree.
@@ -220,7 +220,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   12 px labels kept down to ~1180 px (hide the brand subtitle first), Explore and Math buttons in the same
   style with an `.on` state, scenario tag not duplicated. Files: index.html. Done: at 1280 the labels still
   show; one button style.
-- **T3-05** (part done: the panel's duplicate Fire again is gone (recap), Labels is an icon toggle, tooltips everywhere; remaining: prev/next/Fire hidden in Explore, icon stroke consistency) Bottom bar (design D7, minus the speed removal, which the plan keeps): `#cLabels` as an
+- **T3-05** (done, round 6; earlier: the panel's duplicate Fire again is gone (recap), Labels is an icon toggle, tooltips everywhere; remaining: prev/next/Fire hidden in Explore, icon stroke consistency) Bottom bar (design D7, minus the speed removal, which the plan keeps): `#cLabels` as an
   icon toggle with a tooltip, consistent 1.5 px icon strokes, no double outline next to the speed segment,
   prev/next/Fire hidden in Explore (scenarios have their own), the panel's duplicate "Fire again" replaced by
   the recap (T2-05). Files: index.html, js/ui.js. Done: bar has one visual language; nothing duplicated.
@@ -234,7 +234,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 - **T3-08** (done, round 4) First impression (design D10): a 1.2 s line-art neuron mark drawing itself on load, then a
   0.6 s fade to the overview; the proper page title and a favicon (SVG, neon line neuron). Files: index.html
   (loading, favicon), js/scene.js or js/tour.js (doneLoading timing). Done: no bare first frame; favicon shows.
-- **T3-09** (open) Stage transitions and motion: 250 ms pause after the text swap before the camera dive;
+- **T3-09** (done, round 6) Stage transitions and motion: 250 ms pause after the text swap before the camera dive;
   eased panel/menu open and close; Explore menu / settings / help fade+slide 160 ms; reduced motion respected.
   Files: index.html, js/ui.js, js/scene.js. Done: nothing pops in abruptly (frame-by-frame check).
 - **T3-10** (done, round 4: all panels fit at 1440×900 without clipping; rate 810 px and dendrite 823 px still pass the 780 px target only via the longer text, which is the education owner's) Explore panel density (design nits): refract/drugs/ms controls stacked too densely and
