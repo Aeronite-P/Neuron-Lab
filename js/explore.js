@@ -408,7 +408,8 @@ NF.explore = (function () {
       build() { return { damage: 'moderate', temp: 37, ap: false, axon: null, t: -1 }; },
       wraps: { none: 150, mild: 20, moderate: 8, severe: 3 },
       rebuild() {
-        const b = built.ms;
+        const b = built.ms; if (!b) return;   // a pending slider rebuild can fire after exit
+        b.tm = null;
         const w = this.wraps[b.damage];
         const dmg = b.damage === 'none' ? {} : { 4: w, 5: w, 6: w };
         if (b.axon) b.axon.dispose();
@@ -449,7 +450,7 @@ NF.explore = (function () {
           if (this.out.innerHTML !== msg) this.out.innerHTML = msg;
         }
       },
-      exit() { const b = built.ms; if (b && b.axon) b.axon.dispose(); delete built.ms; }
+      exit() { const b = built.ms; if (b) { clearTimeout(b.tm); b.tm = null; if (b.axon) b.axon.dispose(); } delete built.ms; }
     };
 
     // ---------------------------------------------------------------- 20 dendrite integration
