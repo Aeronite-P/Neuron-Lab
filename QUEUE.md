@@ -54,7 +54,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   specifics"). Evidence: bughunter B8, screenshots/night2/bughunt/ex_drugs.jpg. Files: js/ions.js, js/tour.js
   (membrane view bounds). Done: ions stay out of the top-bar strip (clamp the bath volume to the visible area
   below the bar), or the bar is opaque enough that halos never show.
-- **T0-11** (open) Edge-on orbit at the synapse blows out to white (additive strips). Evidence: bughunter B7.
+- **T0-11** (done, round 5) Edge-on orbit at the synapse blows out to white (additive strips). Evidence: bughunter B7.
   Files: js/synapse.js (materials), js/scene.js (orbit limits for the synapse pose). Done: orbit limits for the
   synapse pose prevent the edge-on view, or the materials cap their additive sum.
 
@@ -175,7 +175,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   prompts before stages 3, 5, 7, 9 with 2–3 choices (copy in education §4c); answer revealed by continuing; no
   score. Files: js/tour.js, js/ui.js, js/narration.js, index.html. Done: with the toggle off nothing changes;
   with it on, auto-advance pauses at the prompt; controls test covers both.
-- **T2-09** (open) Gate trace inside the Math panel only: a small live m/h/n (and V) trace, labelled in plain
+- **T2-09** (done, round 5) Gate trace inside the Math panel only: a small live m/h/n (and V) trace, labelled in plain
   words, in the membrane stages. Files: js/ui.js (math panel), js/tour.js. Done: canvas in the Math panel; no
   cost when the panel is closed.
 - **T2-10** (open) Stage labels and titles in one voice (education E17/E18): label "Tipping point", "Recovery";
@@ -184,10 +184,10 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   outside". Files: js/narration.js, js/tour.js (meter words), index.html. Done: top bar, titles and meter agree.
 
 ## T0 / T4 (added after the round-4 reviews)
-- **T0-14** (open) Tablet portrait 768×1024: the Math bottom sheet covers the narration card and leaves almost no scene; at 1024×768 the scene is a clipped sliver (design 4 R3). Fix: in the sheet layout collapse the narration automatically while Math is open (restore after), cap the sheet at 45 % of the height, and keep the scene's top half visible. Files: index.html (round-4 touch CSS), js/ui.js. Also (bughunter 4 B2, B3): at 1024×768 touch the narration card overlaps the playback bar by 8 px; at 768 wide the step buttons are 26 px wide. Done: 768×1024 and 1024×768 shots with Math open show the scene and no overlap; every tap target ≥ 44 px or the steps collapse to a scrollable row.
-- **T0-15** (open) Explore drugs on tablet sizes: the scene renders blank and "Push once" shows a teal fill (design 4 R4; may be a capture artefact mid camera-flight, and the teal is the coarse-pointer `.btn:active`/`.on` colour). Verify with a real-time run at 1024×768; fix the fill to the panel's own tint. Files: index.html, js/explore.js.
-- **T3-22** (open) Recap polish (design 4 R2, partly done by the lead: lighter scrim, 28 px icons, 14 px labels; the bar's Fire again and the panel's Explore link are hidden behind it). Remaining: icons drawn with more presence (neon stroke 2 px, a faint glow) and the closing line at 15 px. Files: index.html, js/ui.js.
-- **T3-23** (open) Stage 1 at 768×1024 leaves a large dead area under a tiny neuron (design 4 R5): fit the overview pose to the portrait aspect (height-limited fit). Files: js/tour.js (fitPoses).
+- **T0-14** (done, round 5) Tablet portrait 768×1024: the Math bottom sheet covers the narration card and leaves almost no scene; at 1024×768 the scene is a clipped sliver (design 4 R3). Fix: in the sheet layout collapse the narration automatically while Math is open (restore after), cap the sheet at 45 % of the height, and keep the scene's top half visible. Files: index.html (round-4 touch CSS), js/ui.js. Also (bughunter 4 B2, B3): at 1024×768 touch the narration card overlaps the playback bar by 8 px; at 768 wide the step buttons are 26 px wide. Done: 768×1024 and 1024×768 shots with Math open show the scene and no overlap; every tap target ≥ 44 px or the steps collapse to a scrollable row.
+- **T0-15** (done, round 5) Explore drugs on tablet sizes: the scene renders blank and "Push once" shows a teal fill (design 4 R4; may be a capture artefact mid camera-flight, and the teal is the coarse-pointer `.btn:active`/`.on` colour). Verify with a real-time run at 1024×768; fix the fill to the panel's own tint. Files: index.html, js/explore.js.
+- **T3-22** (done, round 5) Recap polish (design 4 R2, partly done by the lead: lighter scrim, 28 px icons, 14 px labels; the bar's Fire again and the panel's Explore link are hidden behind it). Remaining: icons drawn with more presence (neon stroke 2 px, a faint glow) and the closing line at 15 px. Files: index.html, js/ui.js.
+- **T3-23** (done, round 5) Stage 1 at 768×1024 leaves a large dead area under a tiny neuron (design 4 R5): fit the overview pose to the portrait aspect (height-limited fit). Files: js/tour.js (fitPoses).
 
 ## T3 (added after the round-3 reviews; all low)
 - **T3-17** (done, round 4) Labels icon toggle: on and off states differ only by a faint border (design 3 R1). Fix: `.on` fills the icon (struct tint) or shows a slash when off; tooltip says the state. Files: index.html, js/ui.js.
@@ -227,7 +227,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 - **T3-06** (done, round 3) Type scale (design D8): 12 / 14 / 16 / 24 (+ 32 presenter); no 11 px or 12.5 px; unused
   600 weight dropped from the font request. Files: index.html. Done: every font-size in the CSS is on the
   scale; `#scaleNote` and `#meterEnds` at 12 px.
-- **T3-07** (open) Presenter mode for a projector (design D9): title clamp(28px, 2.4vw, 44px), 16 px eyebrow,
+- **T3-07** (done, round 5) Presenter mode for a projector (design D9): title clamp(28px, 2.4vw, 44px), 16 px eyebrow,
   one-sentence caption (no numbers) from the stage's first sentence, strip 40 px buttons, 0.7 opacity with
   auto-hide after 3 s idle, subject centred (no panel offset). Files: index.html, js/ui.js, js/tour.js. Done:
   legible at 1920×1080 from the back of a room (screenshot in compare page).
@@ -240,7 +240,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 - **T3-10** (done, round 4: all panels fit at 1440×900 without clipping; rate 810 px and dendrite 823 px still pass the 780 px target only via the longer text, which is the education owner's) Explore panel density (design nits): refract/drugs/ms controls stacked too densely and
   clipping (see T0-03); one row per control group, 8 px grid, readout placeholders never show "-". Files:
   js/explore.js, index.html. Done: nothing clips at 1440×900 and 1280×800.
-- **T3-11** (open) Membrane scene craft: the grey floor slab under the membrane reads muddy (−40 % brightness
+- **T3-11** (done, round 5) Membrane scene craft: the grey floor slab under the membrane reads muddy (−40 % brightness
   or remove); stage 8 pump sits under the panel edge (camera +40 px or a label); stage 10 vesicle fill dots
   halved (the charge layer is T1-09). Files: js/membrane.js, js/tour.js, js/synapse.js. Done: before/after
   shots at stages 4, 8, 10.
@@ -276,7 +276,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   44 px; under ~900 px, opening the Math panel collapses the narration (or the Math panel becomes a bottom
   sheet); touch orbit and pinch already work. Files: index.html, js/ui.js. Done: 1024×768 and 768×1024
   screenshots with every control tappable (Playwright hasTouch), nothing overlapping.
-- **T4-04** (open) Projector legibility is T3-07 (C3). Done when T3-07 is done and the 1920×1080 presenter
+- **T4-04** (done, round 5) Projector legibility is T3-07 (C3). Done when T3-07 is done and the 1920×1080 presenter
   screenshots are in the compare page.
 - **T4-05** (done, round 3) Engines test in the verification loop: `tools/engines-test.js` runs Chrome + WebKit +
   Firefox (Playwright builds are in `~/Library/Caches/ms-playwright/`), reports console text, and is listed in
@@ -287,6 +287,8 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 - Squid / mammalian preset; AIS-initiation + back-propagation close-up; place-your-own synapses.
 
 ## Later (nits logged, not scheduled)
+- Tablet: the Math sheet auto-collapse applies under 900 px; at 1024×768 with both panels open the scene is a narrow strip (fixer P): raise the threshold to ~1160 px if a reviewer flags it. Stage 1 at 768×1024 still leaves empty space below the neuron (the neuron is 4× wider than tall); a portrait layout with the card below the scene would be a larger change.
+- Recap lines 13 px and closing 15 px are off the 12/14/16/22 scale (fixer Q, per the design request); the type-scale check lists them as the only exceptions.
 - Outward Na⁺ near the peak still shares the one unplugged channel with inward ions (~520 of 5,763 probe samples with > 2 events); the honest alternative is a second unplugged channel at a 0.95 threshold, which would also change the plug count the Explore refract readout quotes.
 - Recap could mention the pump restoring the balance (done: closing line); the myths list now has ten rows (determinism, energy): check it still fits at 1280×800 (it scrolls inside the panel if not).
 - Graphics row: an optional permanent line "Balanced: softer glow, runs better on slower screens" (education 4 E8).
