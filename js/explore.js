@@ -670,6 +670,7 @@ NF.explore = (function () {
       ui.setEyebrow('Explore');
       el = ui.scenarioControls; el.innerHTML = '';
       app.ions.resetAll(); app.ions.clearTags(); app.resetPump(); app.clearCrossings();
+      app.ions.keepInside.na = false;   // scenarios fire many spikes: arrivals drift away instead of piling up
       app.neuron.clearPulses();
       mgr.usesMembrane = sc.view === 'membrane';
       mgr.usesNeuron = sc.view === 'neuron';
@@ -699,6 +700,7 @@ NF.explore = (function () {
       for (let i = root.children.length - 1; i >= 0; i--) root.remove(root.children[i]);
       built = {};
       mgr.active = null; mgr.usesMembrane = false; mgr.usesNeuron = false; mgr.MS = null; root.visible = false;
+      app.ions.keepInside.na = true;
       app.ions.setSpares('k', 1, 0);
       if (!switching) { el && (el.innerHTML = ''); }
     };

@@ -37,3 +37,4 @@
 ## 2026-11-09 review fixes
 - Ion crossings rewritten: real-time rate from the model current, fast approach and crossing, glow + trail, in/out labels, no crossings through drug-capped pores. Verified: crossing probe, screenshots (rising, falling), model 45/45, controls 31/31, Explore all 9, console clean, 60 fps at 2× DPR headless.
 - Thorough check (2026-11-09): new `tools/walkthrough.js`; fixed synapse transmitter clearance, camera sweep through soma, meter word timing, label placement, glow overexposure, stage-3 hold. Walkthrough at 1440×900 and 1280×800: no automatic problems, console clean. Model 45/45, controls 31/31, Explore 9/9. Official screenshots refreshed.
+- Review fix 2 (2026-11-09): Na⁺ stays inside after entering (fades in recovery), reserves keep gradients, pump unbinds instead of stalling, amber flash on Na⁺ channel opening, cleaner pore path and trails. Model 45/45, controls all pass, Explore 27 checks, walkthrough clean, 60 fps.

@@ -7,10 +7,12 @@
      moves with a slight bias in the pore, and from how often an ion happens
      to wander near an open pore mouth.
    - Concentrations barely change. An ion that crosses joins the other side
-     as a visitor, wanders away, and leaves the view (it joins the huge bulk
-     solution), while an ion of the same kind drifts back into view on its
-     home side. So each side's density stays the same: what changes is
-     voltage and channel state, not the gradient.
+     as a visitor: it stays lit for a few seconds while it wanders and is
+     carried along the axon with the spreading charge, then leaves the view
+     (it joins the huge bulk solution). The moment it crosses, a hidden
+     "reserve" ion of the same kind drifts into view far out on its home
+     side, so each side's density stays the same: what changes is voltage
+     and channel state, not the gradient.
    ========================================================================== */
 window.NF = window.NF || {};
 NF.ions = (function () {
@@ -24,11 +26,14 @@ NF.ions = (function () {
   function create(ctx, parent, cfg) {
     const B = cfg.bounds;
     const list = [];
-    for (const p of cfg.pops) for (let i = 0; i < p.n; i++) list.push({ type: p.type, home: p.side, spare: !!p.hidden });
+    for (const p of cfg.pops) for (let i = 0; i < p.n; i++) list.push({ type: p.type, home: p.side, spare: !!p.hidden, reserve: !!p.reserve });
     const N = list.length;
     const pos = new Float32Array(N * 3), vel = new Float32Array(N * 3);
     const side = new Int8Array(N), mode = new Uint8Array(N), alpha = new Float32Array(N), age = new Float32Array(N);
-    const glow = new Float32Array(N);    // 1 while crossing, fades after the ion leaves the pore
+    const glow = new Float32Array(N);
+    const drift = new Int8Array(N);      // visitors: which way along the axon they are carried
+    const owed = new Uint8Array(N);
+    const fadeAt = new Float32Array(N);  // >0: a staying visitor starts to fade at this age      // 1 = no reserve was free when it crossed: respawn it at home later    // 1 while crossing, fades after the ion leaves the pore
     const typeIdx = new Uint8Array(N);
     const typeNames = Object.keys(TYPES);
     const transit = new Array(N).fill(null);
@@ -41,7 +46,7 @@ NF.ions = (function () {
     parent.add(mesh);
     // short fading trail behind ions that are crossing (or just crossed), so
     // each crossing reads as one clear path through the pore
-    const TRAIL = 10, TRAIL_N = 16 * TRAIL;
+    const TRAIL = 18, TRAIL_N = 16 * TRAIL;
     const trailMesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(rad * 0.62, 1), mat.clone(), TRAIL_N);
     trailMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     trailMesh.frustumCulled = false;
@@ -63,10 +68,11 @@ NF.ions = (function () {
     }
     for (let i = 0; i < N; i++) {
       typeIdx[i] = typeNames.indexOf(list[i].type);
-      side[i] = list[i].home; mode[i] = list[i].spare ? 5 : 0; alpha[i] = list[i].spare ? 0 : 1;
+      const hid = list[i].spare || list[i].reserve;
+      side[i] = list[i].home; mode[i] = hid ? 5 : 0; alpha[i] = hid ? 0 : 1;
       randomPlace(i, side[i], false);
     }
-    const api = { mesh, N, pos, side, mode, list, fade: 1, typeDim: { na: 1, k: 1, ca: 1 }, typeDimCur: { na: 1, k: 1, ca: 1 }, tags: [], labelsOn: true, lastTag: -10, time: 0 };
+    const api = { keepInside: { na: true }, keepMax: 14, mesh, N, pos, side, mode, list, fade: 1, typeDim: { na: 1, k: 1, ca: 1 }, typeDimCur: { na: 1, k: 1, ca: 1 }, tags: [], labelsOn: true, lastTag: -10, time: 0 };
     const TAU = 0.35, SIG = cfg.sigma || 1.1;   // velocity relaxation time, noise strength
 
     // --- per-frame update -------------------------------------------------------------
@@ -92,17 +98,39 @@ NF.ions = (function () {
         // smoothed Brownian motion (Ornstein–Uhlenbeck velocity)
         for (let a = 0; a < 3; a++) { vel[o + a] = vel[o + a] * decay + noise * gauss(); pos[o + a] += vel[o + a] * dt; }
         // reflect at the walls of this side's box
-        reflect(o, 0, B.x); reflect(o, 2, B.z);
+        if (mode[i] === 2) { if (pos[o] < B.x[0]) pos[o] = B.x[0]; if (pos[o] > B.x[1]) pos[o] = B.x[1]; } else reflect(o, 0, B.x);
+        reflect(o, 2, B.z);
         reflect(o, 1, yRange(side[i]));
         if (cfg.avoid) cfg.avoid(pos, o, side[i]);
         // visitors wander for a while, then leave the view; then the slot
         // drifts back in on its home side
-        glow[i] *= glowDecay;
         if (mode[i] === 2) {
+          // a fresh arrival stays lit for a few seconds, then is carried
+          // along the axon with the spreading charge and leaves the view
           age[i] += dt;
-          if (age[i] > 0.9) alpha[i] = Math.max(0, alpha[i] - dt / 0.9);
-          if (alpha[i] <= 0) { side[i] = list[i].home; randomPlace(i, side[i], true); mode[i] = 4; age[i] = 0; }
-        } else if (mode[i] === 4) {           // fading back in
+          glow[i] *= Math.exp(-dt / 3.2);
+          const stays = api.keepInside[typeNames[typeIdx[i]]] && side[i] < 0;
+          if (stays) {
+            // it is inside the cell now and stays there: it wanders like any
+            // other ion until the tour lets it fade (pump + diffusion, later)
+            if (pos[o] < B.x[0]) pos[o] = 2 * B.x[0] - pos[o];
+            if (pos[o] > B.x[1]) pos[o] = 2 * B.x[1] - pos[o];
+            if (fadeAt[i] > 0 && age[i] > fadeAt[i]) alpha[i] = Math.max(0, alpha[i] - dt / 1.5);
+          } else {
+            const ramp = Math.min(1, Math.max(0, (age[i] - 1.2) / 1.8));
+            pos[o] += drift[i] * 1.25 * ramp * dt;
+            const edge = B.x[1] - 0.6;
+            if (Math.abs(pos[o]) > edge || age[i] > 11 || (fadeAt[i] > 0 && age[i] > fadeAt[i])) alpha[i] = Math.max(0, alpha[i] - dt / 0.6);
+          }
+          if (alpha[i] <= 0) {
+            side[i] = list[i].home; glow[i] = 0; fadeAt[i] = 0;
+            if (owed[i]) { owed[i] = 0; randomPlace(i, side[i], true); mode[i] = 4; age[i] = 0; }
+            else { mode[i] = 5; }          // back into the hidden reserve of its home side
+          }
+        } else {
+          glow[i] *= glowDecay;
+        }
+        if (mode[i] === 4) {           // fading back in
           alpha[i] = Math.min(1, alpha[i] + dt / 1.4);
           if (alpha[i] >= 1) mode[i] = 0;
         }
@@ -130,14 +158,14 @@ NF.ions = (function () {
         if (mode[i] !== 1) tr.life -= dt / 0.9;            // trail fades after the crossing
         if (tr.life <= 0 || alpha[i] <= 0) { trails.delete(i); continue; }
         tr.acc += dt;
-        if (tr.acc > 0.035 && mode[i] !== 3) {
+        if (tr.acc > 0.018 && mode[i] !== 3) {
           tr.acc = 0;
           tr.pts.push(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]);
           if (tr.pts.length > TRAIL * 3) tr.pts.splice(0, 3);
         }
         const n = tr.pts.length / 3, col = baseCol[typeIdx[i]];
         for (let j = 0; j < n && k < TRAIL_N; j++, k++) {
-          const f = (j + 1) / n, sc = 0.45 + 0.55 * f;
+          const f = (j + 1) / n, sc = 0.35 + 0.5 * f;
           m4.makeScale(sc, sc, sc).setPosition(tr.pts[j * 3], tr.pts[j * 3 + 1], tr.pts[j * 3 + 2]);
           trailMesh.setMatrixAt(k, m4);
           tmpC.copy(col).multiplyScalar(0.55 * f * f * Math.max(0, tr.life) * api.fade * api.typeDimCur[typeNames[typeIdx[i]]]);
@@ -176,8 +204,15 @@ NF.ions = (function () {
       const start = new THREE.Vector3(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]);
       // the ion was already wandering near the mouth: it covers the last short
       // way quickly (about 0.2–0.6 s), then steps through the pore
-      const appDur = 0.18 + 0.09 * start.distanceTo(path[0]);
-      transit[i] = { path, s: 0, toSide, bias: opts.bias || 2.1, onDone: opts.onDone, onPore: opts.onPore, start, approach: 0, appRate: 1 / appDur, inPore: false };
+      // a clean route: curve in to a point just in front of the mouth (so it
+      // never cuts sideways through the channel walls), straight down the
+      // pore's axis, then a short glide out of the far mouth
+      const axisIn = path[0].clone().sub(path[1]).normalize();
+      const funnel = path[0].clone().addScaledVector(axisIn, 1.1);
+      const axisOut = path[2].clone().sub(path[1]).normalize();
+      const exit = path[2].clone().addScaledVector(axisOut, 0.9);
+      const appDur = 0.22 + 0.08 * start.distanceTo(funnel);
+      transit[i] = { path, s: 0, toSide, bias: opts.bias || 1.9, onDone: opts.onDone, onPore: opts.onPore, start, funnel, exit, approach: 0, appRate: 1 / appDur, inPore: false, out: 0 };
       glow[i] = 1;
       trails.set(i, { pts: [], acc: 0, life: 1 });
       return i;
@@ -188,31 +223,89 @@ NF.ions = (function () {
       // first drift the last short way into the mouth (it was already close)
       glow[i] = 1;
       if (tr.approach < 1) {
+        // quadratic curve: start -> (funnel) -> mouth
         tr.approach = Math.min(1, tr.approach + dt * tr.appRate);
-        const e = tr.approach * tr.approach * (3 - 2 * tr.approach);
-        tv.copy(tr.start).lerp(tr.path[0], e);
-        pos[o] = tv.x + gauss() * 0.02; pos[o + 1] = tv.y + gauss() * 0.02; pos[o + 2] = tv.z + gauss() * 0.02;
+        const u = tr.approach * tr.approach * (3 - 2 * tr.approach), w = 1 - u;
+        tv.copy(tr.start).multiplyScalar(w * w).addScaledVector(tr.funnel, 2 * w * u).addScaledVector(tr.path[0], u * u);
+        pos[o] = tv.x; pos[o + 1] = tv.y; pos[o + 2] = tv.z;
         return;
       }
-      // 1D random walk along the pore with a bias (it can hesitate or step back)
-      if (!tr.inPore) { tr.inPore = true; if (tr.onPore) tr.onPore(); }
-      tr.s += tr.bias * dt + 0.32 * Math.sqrt(dt) * gauss() * (rm ? 0.5 : 1);
-      if (tr.s < 0) tr.s = -tr.s * 0.5;
-      const s = Math.min(1, tr.s);
-      const seg = s < 0.5 ? 0 : 1, u = s < 0.5 ? s * 2 : (s - 0.5) * 2;
-      tv.copy(tr.path[seg]).lerp(tr.path[seg + 1], u);
-      pos[o] = tv.x + gauss() * 0.015; pos[o + 1] = tv.y; pos[o + 2] = tv.z + gauss() * 0.015;
-      if (tr.s >= 1) {
+      if (tr.s < 1) {
+        // 1D random walk along the pore with a bias: it can hesitate briefly
+        if (!tr.inPore) { tr.inPore = true; if (tr.onPore) tr.onPore(); }
+        tr.s += tr.bias * dt + 0.12 * Math.sqrt(dt) * gauss() * (rm ? 0.5 : 1);
+        if (tr.s < 0) tr.s = 0;
+        const s = Math.min(1, tr.s);
+        const seg = s < 0.5 ? 0 : 1, u = s < 0.5 ? s * 2 : (s - 0.5) * 2;
+        tv.copy(tr.path[seg]).lerp(tr.path[seg + 1], u);
+        pos[o] = tv.x; pos[o + 1] = tv.y; pos[o + 2] = tv.z;
+        return;
+      }
+      // glide out of the far mouth, then it is free (random motion again)
+      tr.out = Math.min(1, tr.out + dt / 0.28);
+      const e = 1 - (1 - tr.out) * (1 - tr.out);
+      tv.copy(tr.path[2]).lerp(tr.exit, e);
+      pos[o] = tv.x; pos[o + 1] = tv.y; pos[o + 2] = tv.z;
+      if (tr.out >= 1) {
         transit[i] = null;
         if (tr.onDone) tr.onDone(i);
         if (mode[i] === 1) api.becomeVisitor(i, tr.toSide);
       }
     }
+    // bring a hidden reserve ion of this type into view far out on side s
+    function refill(ti, s) {
+      for (let j = 0; j < N; j++) {
+        if (mode[j] === 5 && !list[j].spare && typeIdx[j] === ti && list[j].home === s) {
+          side[j] = s; randomPlace(j, s, true); alpha[j] = 0; mode[j] = 6; glow[j] = 0; return true;
+        }
+      }
+      return false;
+    }
+    // at most keepMax arrivals of a type on one side at once; past that,
+    // the oldest one fades (each dot stands for many ions, and showing every
+    // arrival would wrongly make the inside look as crowded as the outside)
+    function capVisitors(ti, s, newest) {
+      let k = 0, old = -1, oa = -1;
+      for (let j = 0; j < N; j++) {
+        if (j === newest || mode[j] !== 2 || typeIdx[j] !== ti || side[j] !== s || fadeAt[j] > 0) continue;
+        k++; if (age[j] > oa) { oa = age[j]; old = j; }
+      }
+      if (k >= api.keepMax && old >= 0) fadeAt[old] = age[old] + 0.01;
+    }
+    // send the home ion farthest from the membrane on side s back to the reserve
+    function trim(ti, s, except) {
+      let best = -1, bd = -1;
+      for (let j = 0; j < N; j++) {
+        if (j === except || mode[j] !== 0 || list[j].spare || typeIdx[j] !== ti || side[j] !== s || list[j].home !== s) continue;
+        const d = Math.abs(pos[j * 3 + 1]);
+        if (d > bd) { bd = d; best = j; }
+      }
+      if (best >= 0) mode[best] = 5;
+    }
     api.becomeVisitor = function (i, s) {
+      const wasVisitor = mode[i] === 2 || side[i] !== list[i].home;
       side[i] = s; mode[i] = s === list[i].home ? 0 : 2; age[i] = 0;
-      // a push away from the membrane, then pure random motion
-      vel[i * 3 + 1] = 1.3 * s;
+      if (mode[i] === 0 && wasVisitor) {
+        // back home (e.g. carried by the pump): a reserve already took its
+        // place, so one ion far out on this side quietly leaves the view
+        if (owed[i]) owed[i] = 0; else trim(typeIdx[i], s, i);
+      }
+      if (mode[i] === 2 && !wasVisitor) {
+        fadeAt[i] = 0;
+        capVisitors(typeIdx[i], s, i);
+        owed[i] = refill(typeIdx[i], list[i].home) ? 0 : 1;
+        drift[i] = pos[i * 3] > 0.3 ? 1 : pos[i * 3] < -0.3 ? -1 : (Math.random() < 0.5 ? -1 : 1);
+      }
+      // a gentle push away from the membrane, then pure random motion
+      vel[i * 3] = vel[i * 3 + 2] = 0; vel[i * 3 + 1] = 0.9 * s;
     };
+    // let the ions of a type that entered (and stayed) fade out gradually,
+    // staggered over `spread` seconds (the pump and diffusion, sped up)
+    api.fadeVisitors = function (type, spread) {
+      const ti = typeNames.indexOf(type);
+      for (let i = 0; i < N; i++) if (mode[i] === 2 && typeIdx[i] === ti && fadeAt[i] === 0) fadeAt[i] = age[i] + 0.01 + Math.random() * spread;
+    };
+    api.visitorCount = function (type) { const ti = typeNames.indexOf(type); let k = 0; for (let i = 0; i < N; i++) if (mode[i] === 2 && typeIdx[i] === ti) k++; return k; };
     api.hold = function (i, p) { mode[i] = 3; transit[i] = p.clone(); };
     api.setHoldPoint = function (i, p) { if (mode[i] === 3) transit[i] = p.clone(); };
     api.release = function (i, s) { transit[i] = null; api.becomeVisitor(i, s); };
@@ -231,8 +324,8 @@ NF.ions = (function () {
       }
     };
     api.resetAll = function () {
-      trails.clear(); glow.fill(0);
-      for (let i = 0; i < N; i++) { transit[i] = null; side[i] = list[i].home; mode[i] = list[i].spare ? 5 : 0; alpha[i] = list[i].spare ? 0 : 1; age[i] = 0; randomPlace(i, side[i], false); }
+      trails.clear(); glow.fill(0); owed.fill(0); fadeAt.fill(0);
+      for (let i = 0; i < N; i++) { const hid = list[i].spare || list[i].reserve; transit[i] = null; side[i] = list[i].home; mode[i] = hid ? 5 : 0; alpha[i] = hid ? 0 : 1; age[i] = 0; randomPlace(i, side[i], false); }
       for (const t of api.tags) t.dead = true;
     };
 

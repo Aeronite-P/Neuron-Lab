@@ -42,7 +42,10 @@ NF.app = (function () {
     app.membrane = membrane;
     const ions = NF.ions.create(ctx, membrane.group, {
       bounds: { x: [-11.4, 11.4], z: [-2.9, 2.9], out: [1.5, 5.6], in: [-5.6, -1.5] },
-      pops: [{ type: 'na', side: 1, n: 26 }, { type: 'na', side: -1, n: 4 }, { type: 'k', side: -1, n: 24 }, { type: 'k', side: 1, n: 4 }, { type: 'k', side: 1, n: 12, hidden: true }],
+      pops: [{ type: 'na', side: 1, n: 26 }, { type: 'na', side: -1, n: 4 }, { type: 'k', side: -1, n: 24 }, { type: 'k', side: 1, n: 4 }, { type: 'k', side: 1, n: 12, hidden: true },
+        // hidden reserves: they drift into view on the home side whenever an ion crosses away,
+        // so each side's density stays the same while the crossed ions linger
+        { type: 'na', side: 1, n: 45, reserve: true }, { type: 'k', side: -1, n: 50, reserve: true }, { type: 'na', side: -1, n: 4, reserve: true }, { type: 'k', side: 1, n: 6, reserve: true }],
       panelRects: () => app.ui ? app.ui.panelRects() : []
     });
     app.ions = ions;
@@ -202,6 +205,11 @@ NF.app = (function () {
       app.ui.showEnd(false);
       app.ui.showMeter(st.view === 'membrane');
       app.ui.meterWord(null);
+      // Na⁺ that came in during the spike stays inside through the fall and
+      // the undershoot; in the recovery stage (or before a spike) it fades
+      // away gradually: the pump and diffusion restore the inside, slowly
+      if (st.key === 'reset') ions.fadeVisitors('na', 7);
+      else if (i <= 2) ions.fadeVisitors('na', 1.5);
     }
     app.enterStage = enterStage;
 
@@ -306,6 +314,9 @@ NF.app = (function () {
         // bound ions settle into the sites
         P.bound.forEach((idx, k) => ions.setHoldPoint(idx, sitePos(k).add(V3(0, -0.7 + Math.min(0.7, P.t * 0.2), 0))));
         if (P.bound.length === 3 && P.t > 4) { P.phase = 1; P.t = 0; pump.highlight = 0.6; }
+        // binding is reversible: if the third Na⁺ is slow to wander by, the
+        // bound ones let go again (so the pump never sits half-loaded for long)
+        else if (P.bound.length && P.bound.length < 3 && P.t > 7) { for (const idx of P.bound) ions.release(idx, -1); P.bound = []; P.t = 0; }
       } else if (P.phase === 1) {   // flip (uses one ATP): opens to the outside
         const e = smooth(0, 2.2, P.t); membrane.setPumpPose(e);
         P.bound.forEach((idx, k) => ions.setHoldPoint(idx, sitePos(k).add(V3(0, 0.7 * e, 0))));
@@ -317,6 +328,7 @@ NF.app = (function () {
         }
         P.bound.forEach((idx, k) => ions.setHoldPoint(idx, sitePos(3 + k).add(V3(0, 0.9, 0))));
         if (P.bound.length === 2 && P.t > 3) { P.phase = 3; P.t = 0; pump.highlight = 0.6; }
+        else if (P.bound.length === 1 && P.t > 8) { for (const idx of P.bound) ions.release(idx, 1); P.bound = []; P.t = 1; }
       } else if (P.phase === 3) {   // flip back, release K⁺ inside
         const e = 1 - smooth(0, 2.2, P.t); membrane.setPumpPose(e);
         P.bound.forEach((idx, k) => ions.setHoldPoint(idx, sitePos(3 + k).add(V3(0, 0.9 * e - 0.6 * (1 - e), 0))));

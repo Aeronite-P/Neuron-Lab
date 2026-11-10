@@ -226,6 +226,11 @@ NF.membrane = (function () {
         ch.open += (goalOpen - ch.open) * k;
         ch.plug += (goalPlug - ch.plug) * Math.min(1, dt * 4.5);
         // brief neon accent when a gate changes state
+        // a gate swinging open gives a short flash of its ion's color in the
+        // pore (amber for Na⁺, a softer cyan for K⁺); at most ~3 per second
+        if (goalOpen && !ch.goalOpenLast && ch.type !== 'kleak' && !goalPlug && (ch.sinceFlash || 9) > 0.35) { ch.flash = ch.type === 'nav' ? 1 : 0.55; ch.sinceFlash = 0; }
+        ch.sinceFlash = (ch.sinceFlash || 0) + dt;
+        ch.flash = Math.max(0, (ch.flash || 0) - dt * 2.6);
         if (ch.goalOpenLast !== goalOpen || ch.goalPlugLast !== goalPlug) { ch.highlight = 1; ch.goalOpenLast = goalOpen; ch.goalPlugLast = goalPlug; }
         ch.highlight = Math.max(0, ch.highlight - dt * 0.9);
         ch.conduct = ch.type === 'kleak' ? 1 : ch.open * (1 - ch.plug);
@@ -264,8 +269,10 @@ NF.membrane = (function () {
         ch.mat.uniforms.uSat.value = 0.3 + 0.7 * f;
         ch.mat.uniforms.uFade.value = api.fade;
         if (ch.plugMat) { ch.plugMat.uniforms.uBright.value = ch.mat.uniforms.uBright.value * (1 + 0.6 * ch.plug); ch.plugMat.uniforms.uSat.value = ch.mat.uniforms.uSat.value; ch.plugMat.uniforms.uFade.value = api.fade; }
-        ch.ring.material.opacity = (0.35 + 0.5 * ch.conduct) * b;
-        ch.pore.material.opacity = Math.min(0.7, ch.flow) * b;
+        const fl = (ch.flash || 0) * (rm ? 0.5 : 1);
+        ch.ring.material.opacity = Math.min(1, (0.35 + 0.5 * ch.conduct + 0.6 * fl) * b);
+        ch.ring.material.linewidth = 1.6 + 2.2 * fl;
+        ch.pore.material.opacity = Math.min(0.9, Math.max(Math.min(0.7, ch.flow), 0.9 * fl)) * b;
         if (ch.tether) ch.tether.material.opacity = 0.7 * b;
       }
       const pf = (0.22 + 0.78 * api.cur.pump);

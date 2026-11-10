@@ -44,3 +44,13 @@ Found by `tools/walkthrough.js` (plays the whole tour as a viewer sees it, scree
 - **Ion labels:** a label is only placed where the whole label fits on screen and clear of panels, and leaves quickly if the ion drifts toward a panel.
 - **Crossing glow** capped so a glowing ion keeps its Na⁺/K⁺ color (it was overexposing to white).
 - **Stage hold:** reading time now counts from the start of the stage (including the camera dive), so stage 3 no longer sits ~20 s on a still scene.
+
+## 2026-11-09 (review fix 2): ions that cross stay visible; pump never stalls; opening flash
+- **Na⁺ that enters stays inside** (user request: the depolarization should be visible, not hidden). It keeps wandering inside through the peak, fall and undershoot, and fades gradually in stage 8 (the pump and diffusion restore the inside, sped up). This is also the more accurate picture: the Na⁺ that came in is still there right after a spike.
+- **Cap (`ions.keepMax = 14`):** at most 14 arrivals of a type on one side at once; past that, the oldest fades. Showing every crossing (~45 per spike) would make the inside look as crowded with Na⁺ as the outside, i.e. a reversed gradient (misconception). Raise it for a more dramatic look.
+- **Reserves keep the gradient:** each time an ion crosses away, a hidden reserve ion of the same kind drifts in far out on its home side; when an ion returns home (e.g. via the pump), one far-out ion quietly leaves. Visible counts stay at ~26 Na⁺ out and ~24 K⁺ in at rest and after the spike.
+- **K⁺ that leaves** lingers a few seconds outside and drifts away along the axon (same cap).
+- **Explore:** arrivals drift away instead of staying (scenarios fire many spikes).
+- **Pump:** binding is reversible: if it holds 1–2 Na⁺ (or 1 K⁺) and the next ion is slow to wander by, it lets go after ~7–8 s, so it never sits half-loaded.
+- **Opening flash:** a Na⁺ channel whose gate swings open flashes amber in its pore and ring (K⁺ channels: softer cyan); at most one flash per channel per 0.35 s (under 3 Hz).
+- **Cleaner crossings:** the ion curves in to a point in front of the mouth (never cutting through channel walls), goes straight down the pore axis (smaller hesitations), and glides out of the far mouth; the trail is sampled twice as densely so it reads as a streak, not beads.
