@@ -1,0 +1,44 @@
+race/a: With myelin: arrived.
+Without myelin: still on its way…
+race/b: With myelin: arrived.
+Without myelin: arrived, taking about fourteen times as long.
+The wrap lets the spike skip ahead instead of rebuilding itself at every point.
+refract/a: First push: spike.
+Second push: …
+refract/b: First push: spike.
+Second push: no spike. When it came, four of the five sodium channels were still plugged, and many potassium channels were still open, pulling the voltage back down.
+So a neuron has a top speed, and signals cannot run back.
+refract/c: First push: spike.
+Second push: a smaller spike. Some plugs had let go, so a stronger push was just enough.
+refract/d: First push: spike.
+Second push: a full spike. The plugs had let go in time.
+rate/a: Each mark is one spike. A stronger push brings them closer together; their height changes far less.
+rate/b: Each mark is one spike. A stronger push brings them closer together; their height changes far less.
+drugs/ttx: No spike. With the pores capped, sodium cannot get in, so the inside never turns positive.
+drugs/tea: A wide spike. With most potassium channels blocked, K⁺ leaves slowly, so the inside stays positive for longer.
+drugs/lidofast: Fast pushes: two of six fired. Each opening lets more drug in, and it has no time to leave.
+drugs/lidoslow: Slow pushes: six of six fired, a little smaller each time. Between pushes, the drug has time to leave.
+ms/moderate37: Arrived, but late: it took about four times as long as a healthy fiber.
+ms/moderate38.5: Blocked. The signal died at the damaged stretch: the node before the damage failed to bring the next node to threshold.
+This is why MS symptoms come and go with heat.
+ms/4ap: Arrived, but late: it took about four times as long as a healthy fiber.
+dendrite/one: No spike. One burst fades on its way and falls short of threshold.
+dendrite/together_mid: …
+dendrite/together: Fired! Two bursts close together overlap and add up.
+This is how a neuron counts its inputs.
+dendrite/apart: No spike. The first burst had faded before the second arrived.
+dendrite/inhib: No spike. The inhibitory input opened a leak on the path that drained the excitation.
+dendrite/inhibOnly: Almost no change. On its own, the inhibition barely moves the voltage: its effect only shows when excitation tries to pass.
+kplus/normal: A normal spike.
+kplus/1.5: It is firing on its own: the inside sits less negative, closer to threshold.
+kplus/1.5_push: The cell keeps firing on its own, push or no push: it is twitchy.
+kplus/2x: It fires small spikes on its own: the inside never settles, and many sodium channels stay plugged, so no spike is full size.
+kplus/2x_push: Only small spikes, push or no push. The inside never settles, and many sodium channels stay plugged.
+kplus/3x: No spike. The inside is held less negative, so most sodium channels stay plugged: there are too few left to fire.
+This is why high blood potassium is dangerous for the heart.
+energy/done: Same distance, same spike: without myelin it costs about a hundred times as much fuel, because sodium enters all along the axon instead of only at the nodes (in this squid-type model; real savings are smaller, see the Math note).
+noise/many: Same push, four tries: fired two times. Which channels happen to open first decides it.
+Many channels make a neuron reliable; few channels make it jumpy.
+noise/few: With only a few channels the noise is large. Watch: it may fire with no push at all.
+back to tour: {"mode":"tour","stage":0}
+console: clean
