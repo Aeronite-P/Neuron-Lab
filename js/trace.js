@@ -138,7 +138,7 @@ NF.trace = (function () {
   // called by ui.setMath after it rebuilds the panel content
   api.mount = function (panelEl, c) {
     const setNote = () => { if (!note) return; const a = app(); const drugs = a && a.mode === 'explore' && a.explore && a.explore.active === 'drugs';
-      note.textContent = 'Each curve is a share from none to all: sodium gates open first, sodium plugs follow, potassium gates open last. Time runs in slowed playback, not model time.' + (drugs ? ' Blockers cap the channel from outside; these curves show the gates, not the current.' : ''); };
+      note.textContent = 'Each curve is a share from none to all: sodium gates open first, sodium plugs follow, potassium gates open last. Time runs in slowed playback, not model time.' + (drugs ? ' With a blocker on, these curves still show the gates; the blocked current is what changes.' : ''); };
     if (!obs && window.MutationObserver) {
       const el = document.getElementById('math');
       if (el) { obs = new MutationObserver(sync); obs.observe(el, { attributes: true, attributeFilter: ['class'] }); obs.observe(document.body, { attributes: true, attributeFilter: ['class'] }); }
