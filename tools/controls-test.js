@@ -158,6 +158,30 @@ const { chromium } = require(PW);
     for (const el of document.body.querySelectorAll('*')) { if (el.closest('svg') || el.closest('#labels')) continue; const fs = getComputedStyle(el).fontSize; if (!scale.has(fs) && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden') bad.push(el.id || el.className || el.tagName, fs); }
     return bad; });
   ok('type scale (T3-06): only 12/14/16/22 (+18 presenter) px', g.length === 0, g);
+  // T3-12: small nits
+  await page.evaluate(() => { const a = NF.appInstance; a.enterStage(3, { jump: true, instant: true }); });
+  g = await page.evaluate(() => { const R = (id) => document.getElementById(id).getBoundingClientRect(), ey = R('narrStep'), ch = document.querySelector('#narrCollapse svg').getBoundingClientRect(), row = R('narrEyebrow');
+    const mr = [...document.getElementById('meterRow').children].map(e => e.getBoundingClientRect());
+    return { chevDy: Math.abs((ch.top + ch.bottom) / 2 - (ey.top + ey.bottom) / 2), rowH: row.height, glow: getComputedStyle(document.getElementById('meterDot')).boxShadow,
+      meterOneRow: mr.every(r => Math.abs((r.top + r.bottom) / 2 - (mr[1].top + mr[1].bottom) / 2) < 2), track: R('meterTrack').width, wordBesideLabel: R('meterWord').left - document.querySelector('#meterLabel span').getBoundingClientRect().right <= 8,
+      outlineRules: [...document.styleSheets].some(sh => { try { return [...sh.cssRules].some(r => /\.(outline|primary)\b/.test(r.selectorText || '')); } catch (e) { return false; } }),
+      helpRows: [...document.querySelectorAll('#help tr td:first-child')].every(td => td.querySelector('.kbd')) }; });
+  ok('nits (T3-12): collapse chevron centred on the eyebrow line, row not taller', g.chevDy <= 1 && g.rowH <= 20, g);
+  ok('nits (T3-12): meter glow 4 px, end words and track in one row, state word beside the label', /4px/.test(g.glow) && g.meterOneRow && g.track >= 140 && g.wordBesideLabel, g);
+  ok('nits (T3-12): no .outline/.primary styles; every help row starts with a key chip', !g.outlineRules && g.helpRows, g);
+  await page.click('#btnSettings');
+  g = await page.evaluate(() => { const s = document.getElementById('settings').getBoundingClientRect(), b = document.getElementById('btnSettings').getBoundingClientRect(); return { right: innerWidth - s.right, under: s.left <= b.left && s.right >= b.right && s.top >= b.bottom }; });
+  ok('nits (T3-12): settings anchored under the gear (right 16 px)', g.right === 16 && g.under, g);
+  await page.keyboard.press('Escape');
+  await page.evaluate(() => NF.appInstance.ui.closeMenus());
+  await page.click('#narrCollapse');
+  g = await page.evaluate(() => { const t = document.getElementById('narrTab'), r = t.getBoundingClientRect(); return { w: r.width, h: r.height, label: t.getAttribute('aria-label'), svg: !!t.querySelector('svg'), text: t.textContent.trim() }; });
+  ok('nits (T3-12): #narrTab is a 32x32 icon button with an aria-label', g.w === 32 && g.h === 32 && g.label && g.svg && !g.text, g);
+  await page.click('#narrTab');
+  await page.evaluate(() => NF.appInstance.ui.openMenu('explore'));
+  g = await page.evaluate(() => [...document.querySelectorAll('.scn .d')].map(d => Math.round(d.getBoundingClientRect().height)));
+  ok('nits (T3-12): every Explore menu description is one line', g.every(hh => hh <= 18), g);
+  await page.evaluate(() => NF.appInstance.ui.closeMenus());
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();

@@ -45,11 +45,12 @@ button { font: inherit; color: inherit; }
        color: var(--text-2); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
        transition: color .15s, border-color .15s, background-color .15s; }
 .btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
-.btn.outline { border-color: var(--line-strong); }
 .btn.on { color: var(--text); border-color: var(--line-strong); background: rgba(185,178,255,0.08); }
 .btn.icon { width: 32px; padding: 0; justify-content: center; }
 .btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.btn.primary { color: var(--text); border-color: var(--line-strong); }
+/* two button states only: .btn and .btn.on. Text buttons that sit in content (scenario panels, end prompt,
+   the two "Back to the tour" buttons) carry a hairline so they read as buttons, not words */
+#scenarioControls .btn, #endPrompt .btn, #backToTour, #pBack { border-color: var(--line-strong); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .sep { width: 1px; height: 24px; background: var(--line); margin: 0 4px; }
 .kbd { display: inline-block; min-width: 24px; height: 24px; padding: 0 6px; border: 1px solid var(--line-strong); border-radius: 4px;
@@ -102,28 +103,29 @@ body.reduce-motion #glCard { transition: none; }
 .fade-swap.out { opacity: 0; transform: translateY(4px); transition-duration: .18s; }
 body.reduce-motion .fade-swap, body.reduce-motion .fade-swap.out { transition: none; transform: none; }
 .na { color: var(--na); } .k { color: var(--k); } .ca { color: var(--ca); } .st { color: var(--struct); } .sig { color: var(--signal); }
-#narrCollapse { margin: -8px -8px 0 0; }
-#narrTab { position: fixed; top: calc(var(--bar-h) + 16px); left: 16px; width: 32px; height: 120px; display: none; z-index: 10;
-           writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12px; color: var(--text-2); cursor: pointer; padding: 0; }
-#narrTab:hover { color: var(--text); }
-body.narr-collapsed #narrTab { display: block; }
+/* 32 px hit target centred on the eyebrow line; the vertical margins only stop it from making the row taller */
+#narrCollapse { margin: -7px -8px -7px 0; }
+#narrTab { position: fixed; top: calc(var(--bar-h) + 16px); left: 16px; display: none; z-index: 10; background: var(--panel); border-color: var(--line); }
+body.narr-collapsed #narrTab { display: inline-flex; }
 
 /* inside-charge meter (no numbers: just where the inside sits) */
 #meter { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
-#meterLabel { font-size: 12px; color: var(--text-3); display: flex; justify-content: space-between; }
-#meterTrack { position: relative; height: 16px; }
+#meterLabel { font-size: 12px; color: var(--text-3); display: flex; gap: 8px; }
+#meterWord { color: var(--text-2); }
+/* one row: the end words sit either side of the track */
+#meterRow { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-3); white-space: nowrap; }
+#meterTrack { position: relative; height: 16px; flex: 1; }
 #meterTrack::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--line-strong); }
 #meterRest { position: absolute; top: 3px; width: 1px; height: 9px; background: var(--text-3); }
 #meterZero { position: absolute; top: 3px; width: 1px; height: 9px; background: var(--line-strong); }
 #meterDot { position: absolute; top: 3px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--signal);
-            box-shadow: 0 0 8px rgba(255,255,255,0.55); }
+            box-shadow: 0 0 4px rgba(255,255,255,0.55); }
 /* what the model is and how it is scaled (always visible, small) */
 #scaleNote { font-size: 12px; line-height: 1.5; color: var(--text-3); padding-top: 8px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
 #scaleNote:empty, #scaleText:empty { display: none; }
 #meter[style*="none"] + #scaleNote { border-top: 0; padding-top: 0; }
 #clock { color: var(--text-2); font-variant-numeric: tabular-nums; }
 #clock:empty { display: none; }
-#meterEnds { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-3); }
 /* auto-advance progress: a 1px line that sits on the panel's bottom edge, out of the content flow */
 #holdBar { flex: none; height: 1px; position: sticky; bottom: 0; margin: auto -24px 0; transform: translateY(24px); z-index: 1; overflow: hidden; }
 #holdFill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--struct); opacity: 0.4; }
@@ -175,14 +177,14 @@ input[type=range] { width: 100%; accent-color: var(--struct); }
 .menu { position: fixed; z-index: 30; display: none; padding: 8px; }
 .menu:focus { outline: none; }
 .menu.open { display: block; }
-#settings { top: calc(var(--bar-h) + 8px); right: 56px; width: 248px; }
+#settings { top: calc(var(--bar-h) + 8px); right: 16px; width: 248px; }
 .toggle-row { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 8px; font-size: 14px; color: var(--text-2);
               border-radius: 4px; cursor: pointer; width: 100%; background: none; border: 0; text-align: left; }
 .toggle-row:hover { background: rgba(255,255,255,0.03); color: var(--text); }
 .switch { width: 28px; height: 16px; border-radius: 8px; border: 1px solid var(--line-strong); position: relative; flex: none; }
 .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--text-3); transition: left .2s, background .2s; }
 .toggle-row[aria-checked=true] .switch::after { left: 14px; background: var(--struct); }
-#explore { top: calc(var(--bar-h) + 8px); left: 50%; transform: translateX(-50%); width: 560px; max-height: calc(100% - 120px); overflow: auto; padding: 16px; }
+#explore { top: calc(var(--bar-h) + 8px); left: 50%; transform: translateX(-50%); width: 608px; max-width: calc(100% - 32px); max-height: calc(100% - 120px); overflow: auto; padding: 16px; }
 #explore h2 { font-size: 16px; font-weight: 500; margin: 4px 8px 4px; }
 #explore .sub { font-size: 14px; color: var(--text-3); margin: 0 8px 12px; }
 .scn { display: grid; grid-template-columns: 24px 1fr; gap: 0 12px; width: 100%; text-align: left; padding: 12px 8px; border: 0; border-top: 1px solid var(--line);
@@ -258,7 +260,7 @@ body.presenter.explore #pPrev, body.presenter.explore #pNext { display: none; }
   <div id="brand">Neuron Firing<span>one action potential, step by step</span></div>
   <nav id="steps" aria-label="Stages"></nav>
   <div id="scenarioTitle"><span id="scnName"></span>
-    <button class="btn outline" id="backToTour">Back to the tour</button></div>
+    <button class="btn" id="backToTour">Back to the tour</button></div>
   <div id="topright">
     <button class="btn" id="btnExplore" aria-haspopup="dialog" aria-expanded="false">Explore</button>
     <button class="btn" id="btnMath" aria-expanded="false" title="Math specifics (M)">Math specifics</button>
@@ -280,14 +282,13 @@ body.presenter.explore #pPrev, body.presenter.explore #pNext { display: none; }
   <div id="scenarioControls"></div>
   <div id="meter" aria-hidden="true">
     <div id="meterLabel"><span>Inside of the cell</span><span id="meterWord">at rest</span></div>
-    <div id="meterTrack"><div id="meterZero"></div><div id="meterRest"></div><div id="meterDot"></div></div>
-    <div id="meterEnds"><span>more negative</span><span>more positive</span></div>
+    <div id="meterRow"><span>negative</span><div id="meterTrack"><div id="meterZero"></div><div id="meterRest"></div><div id="meterDot"></div></div><span>positive</span></div>
   </div>
   <div id="scaleNote" class="fade-swap"><span id="clock"></span><span id="scaleText"></span></div>
-  <div id="endPrompt"><button class="btn outline primary" id="endFire">Fire again</button><button class="btn outline" id="endExplore">Explore</button></div>
+  <div id="endPrompt"><button class="btn" id="endFire">Fire again</button><button class="btn" id="endExplore">Explore</button></div>
   <div id="holdBar"><div id="holdFill"></div></div>
 </aside>
-<button id="narrTab" class="panel" aria-label="Show narration">Narration</button>
+<button id="narrTab" class="btn icon" aria-label="Show narration" title="Show narration"><svg viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></button>
 
 <!-- TOP RIGHT: math specifics (closed by default) -->
 <aside id="math" class="panel" aria-label="Math specifics"></aside>
@@ -328,7 +329,7 @@ body.presenter.explore #pPrev, body.presenter.explore #pNext { display: none; }
     <tr><td><span class="kbd">P</span></td><td>Presenter mode</td></tr>
     <tr><td><span class="kbd">?</span></td><td>This list</td></tr>
     <tr><td><span class="kbd">Esc</span></td><td>Close menus</td></tr>
-    <tr><td>Drag / scroll</td><td>Orbit and zoom the view</td></tr>
+    <tr><td><span class="kbd">Drag</span> <span class="kbd">Scroll</span></td><td>Orbit and zoom the view</td></tr>
   </table>
   <h3 class="words">Words</h3>
   <dl id="helpWords" aria-label="Words used in the narration"></dl>
@@ -341,7 +342,7 @@ body.presenter.explore #pPrev, body.presenter.explore #pNext { display: none; }
   <button class="btn icon" id="pPrev" aria-label="Previous stage"><svg viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
   <button class="btn icon" id="pPlay" aria-label="Play or pause"><svg viewBox="0 0 16 16"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg></button>
   <button class="btn icon" id="pNext" aria-label="Next stage"><svg viewBox="0 0 16 16"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></button>
-  <button class="btn outline" id="pBack">Back to the tour</button>
+  <button class="btn" id="pBack">Back to the tour</button>
   <button class="btn" id="pExit">Exit (P)</button>
 </div>
 
