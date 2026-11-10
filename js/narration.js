@@ -90,7 +90,8 @@ NF.TEXT = {
         sections: [
           { h: 'Why the peak stops short of E<sub>Na</sub>', p: 'Peak ≈ +40 mV, below E<sub>Na</sub> = +50 mV, because h (inactivation) is already falling and n (K⁺ activation) is rising. The driving force (V − E<sub>Na</sub>) also shrinks as V nears E<sub>Na</sub>.' },
           { h: 'Two separate gates', p: 'Activation (m, fast) and inactivation (h, slower, τ<sub>h</sub> ≈ 1–8 ms) are different parts of the channel. A channel can be activated and inactivated at once: open activation gate, inactivation gate shut, no current. In real Na⁺ channels the inactivation gate is a short loop (the IFM motif) that docks beside the inner gate.' },
-          { h: 'Delayed rectifier K⁺', eq: 'g<sub>K</sub> = ḡ<sub>K</sub> · n⁴', p: 'Four slower “n” gates, τ<sub>n</sub> ≈ 1–5.5 ms.' }
+          { h: 'Delayed rectifier K⁺', eq: 'g<sub>K</sub> = ḡ<sub>K</sub> · n⁴', p: 'Four slower “n” gates, τ<sub>n</sub> ≈ 1–5.5 ms.' },
+          { h: 'Na⁺ leaving too (Ussing flux ratio)', eq: 'efflux / influx = exp((V − E<sub>Na</sub>) · F / RT)', p: 'Near the peak a few Na⁺ ions also leave: at +40 mV the outward flux is about two-thirds of the inward one, so net entry slows. At rest it is under 1%.' }
         ],
         note: 'In this model about 40% of Na⁺ channels are already inactivated at rest. The drawn inactivation gates show the extra inactivation caused by the spike; how many are shut follows the model.'
       }
@@ -133,7 +134,8 @@ NF.TEXT = {
           { h: 'Absolute refractory period', p: 'In this model (6.3 °C): about 3–4 ms after the push. h is near zero and extra K⁺ channels are open, so practically no push can produce a spike. In warm mammalian neurons: about 1 ms.' },
           { h: 'Relative refractory period', p: 'In this model until about 15 ms. h is partly recovered and n is still raised, so a spike needs a stronger push and is smaller.' },
           { h: 'Recovery time', p: 'In this run h returns to 90% of its resting value about 12 ms after the input began (τ<sub>h</sub> at rest ≈ 7.5–8.5 ms at 6.3 °C).' },
-          { h: 'One-way travel', p: 'The membrane just behind the spike is refractory, so the spreading current can excite only the patch ahead.' }
+          { h: 'One-way travel', p: 'The membrane just behind the spike is refractory, so the spreading current can excite only the patch ahead.' },
+          { h: 'The pump’s cycle (Post–Albers)', p: 'Bind 3 Na⁺ inside, use one ATP, occlude, open outward and release Na⁺; bind 2 K⁺ outside, occlude, open inward and release K⁺. One cycle takes about 10 ms in a real cell; here it is drawn over several seconds.' }
         ]
       }
     },
