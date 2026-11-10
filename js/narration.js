@@ -293,3 +293,22 @@ NF.TEXT.scn = {
     ], note: 'Reliability is an achievement of large numbers, not a built-in property (spec §13).' }
   }
 };
+
+// -- round 4: end-of-tour recap, common myths, presenter notes (education report §4b, §4e, §4d) --
+// The recap: one line per stage, in the tour's own words (the label under each icon is the stage label).
+NF.TEXT.recap = {
+  title: 'One nerve impulse, in ten steps',
+  lines: [
+    'Potassium drifts out, leaving the inside slightly negative.',
+    'Small nudges arrive and add up as they travel in.',
+    'Past it, sodium entry feeds itself.',
+    'Sodium floods in and the inside turns positive.',
+    'Sodium channels plug themselves; potassium channels open.',
+    'Potassium leaves and the inside goes negative again.',
+    'Slow potassium channels push it just below rest.',
+    'The plugs let go; for a while a new spike is hard.',
+    'The spike is rebuilt at each node, same size, forward only.',
+    'Calcium triggers a chemical message to the next neuron.'
+  ],
+  closing: 'That is one nerve impulse: random ions and a few kinds of channel. It is the same size every time, and the next neuron decides by adding many together.'
+};

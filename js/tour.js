@@ -278,6 +278,9 @@ NF.app = (function () {
       // a fresh tour starts a fresh tally of synapse runs (and shows the
       // one-vesicle run again); "Fire again" (stage 2 on) keeps counting
       if (i === 0) { synapse.resetTally(); T.synSeen = false; }
+      // the end-of-tour recap needs a full run: stages 2–9 seen since the last start (stage 1 or 2)
+      if (i <= 1 || !T.visited) { T.visited = new Set(); T.recapDone = false; }
+      T.visited.add(i);
       app.ui.setStage(i);
       app.ui.setNarration(NF.TEXT.stages[i].title, stageText(i), opts.instant);
       app.ui.setMath(NF.TEXT.stages[i].math);
@@ -683,7 +686,15 @@ NF.app = (function () {
         T.hold += dt;
         // nothing follows the last stage, so it has no hold bar
         app.ui.setHold(NF.settings.autoAdvance && T.i < STAGES.length - 1 ? T.hold / holdNeed : 0);
-        if (T.i === STAGES.length - 1) app.ui.showEnd(true);
+        if (T.i === STAGES.length - 1) {
+          app.ui.showEnd(true);
+          // once per run, and only after a full run (stages 2–9); never in presenter mode
+          if (!T.recapDone) {
+            T.recapDone = true;
+            let full = true; for (let k = 1; k < STAGES.length - 1; k++) if (!T.visited.has(k)) full = false;
+            if (full && app.mode === 'tour' && app.ui.showRecap()) ctx.rig.flyTo(POSE.overview, NF.settings.reduceMotion ? 0 : 2.4);
+          }
+        }
         else if (NF.settings.autoAdvance && T.hold > holdNeed) enterStage(T.i + 1);
       } else app.ui.setHold(0);
       // looks

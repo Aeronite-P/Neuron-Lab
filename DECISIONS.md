@@ -132,3 +132,6 @@ Source: `reports/Neuron sim science audit.md` (five research notes in `research_
 - **τh at rest in the stage 8 Math is "≈ 8.5 ms"** (model 8.52), aligned with the test (8–9 ms).
 - **The HH Na⁺-entry benchmark** (4.2 pmol/cm² at 18.5 °C vs 4.3 measured) is stated in the stage 4 Math so the pinned test matches a narrated number.
 - **Offline bundle**: one classic script built from the pinned modules by our own transform (fixer I); the import map is gone because Chrome blocks module imports between file:// files. Start time fell from ~600 ms to ~110 ms.
+
+### Round 4 (fixer L)
+- **End-of-tour recap (T2-05)** is one centred panel (720 px, light 0.4 scrim, 280 ms fade, instant under reduce motion) with the ten items in two rows of five rather than one row of ten: at 720 px a single row leaves about 60 px per column and the one-line copy wraps to six or more lines. Shown once per run, only when stages 2–9 were visited since the last start at stage 1 or 2 (tracked in `T.visited`), never in presenter mode or Explore; the camera flies back to the overview pose (2.4 s, instant under reduce motion). The panel's own "Fire again" is gone (the bottom bar keeps it) and "Explore" there is a quiet text link (design D7). Labels under the icons are the stages' own top-bar labels (so "Undershoot", not the report's "The dip").

@@ -194,6 +194,34 @@ const { chromium } = require(PW);
   ok('tooltips (T3-13): Labels is a 32x32 icon toggle with .on / aria-pressed', g.icon && lb === 'false,false|true,true', { g, lb });
   g = await page.evaluate(() => new Promise(res => { NF.appInstance.enterScenario('refract'); setTimeout(() => { const m = [...document.querySelectorAll('#scenarioControls button')].filter(b => !b.title).length; NF.appInstance.exitScenario(); res(m); }, 300); }));
   ok('tooltips (T3-13): scenario buttons get titles too', g === 0, g);
+  // T2-05: end-of-tour recap
+  const RS = () => page.evaluate(() => { const a = NF.appInstance, r = document.getElementById('recap'), ep = document.getElementById('endPrompt');
+    return { stage: a.T.i, open: r.classList.contains('open') && getComputedStyle(r).display !== 'none', items: r.querySelectorAll('#recapList li').length, icons: r.querySelectorAll('#recapList li svg').length,
+      title: document.getElementById('recapTitle').textContent, end: getComputedStyle(ep).display !== 'none', endFire: [...ep.querySelectorAll('button')].some(b => /fire/i.test(b.textContent)),
+      explore: document.getElementById('explore').classList.contains('open'), mode: a.mode }; });
+  const playRun = () => page.evaluate(() => { const a = NF.appInstance; a.ui.closeMenus(); a.enterStage(1, { jump: true }); a.setPlaying(true); for (let k = 0; k < 10; k++) a.fastForward(30); });
+  await page.evaluate(() => { const a = NF.appInstance; a.mode === 'explore' && a.exitScenario(); a.ui.togglePresenter(false); });
+  await playRun(); g = await RS();
+  ok('recap (T2-05): a full run ends on the recap with ten items, icons and the title', g.stage === 9 && g.open && g.items === 10 && g.icons === 10 && g.title === 'One nerve impulse, in ten steps', g);
+  ok('recap (T2-05): the panel end prompt stays behind it, without its own Fire again', g.end && !g.endFire, g);
+  await page.click('#recapFire'); g = await RS();
+  ok('recap (T2-05): Fire again closes it and goes to the input stage', !g.open && g.stage === 1, g);
+  await page.evaluate(() => NF.appInstance.fastForward(1)); g = await RS();
+  ok('recap (T2-05): not shown again until the tour reaches the end again', !g.open, g);
+  await playRun(); await page.click('#recapExplore'); g = await RS();
+  ok('recap (T2-05): Explore closes it and opens the Explore menu', !g.open && g.explore, g);
+  await page.keyboard.press('Escape');
+  await playRun(); await page.keyboard.press('Escape'); g = await RS();
+  ok('recap (T2-05): Esc dismisses it and leaves the end prompt', !g.open && g.end && g.stage === 9, g);
+  await page.evaluate(() => NF.appInstance.fastForward(5)); g = await RS();
+  ok('recap (T2-05): shown once per run (not again after Esc)', !g.open, g);
+  await playRun(); await page.mouse.click(20, 450); g = await RS();
+  ok('recap (T2-05): clicking the scrim dismisses it', !g.open && g.end, g);
+  await page.keyboard.press('r'); await page.click('.step[data-i="9"]'); await page.evaluate(() => { for (let k = 0; k < 3; k++) NF.appInstance.fastForward(30); }); g = await RS();
+  ok('recap (T2-05): not shown after a direct jump to stage 10', g.stage === 9 && !g.open && g.end, g);
+  await page.evaluate(() => { const a = NF.appInstance; a.ui.togglePresenter(true); a.enterStage(1, { jump: true }); for (let k = 0; k < 10; k++) a.fastForward(30); }); g = await RS();
+  ok('recap (T2-05): never in presenter mode', g.stage === 9 && !g.open, g);
+  await page.evaluate(() => NF.appInstance.ui.togglePresenter(false));
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();

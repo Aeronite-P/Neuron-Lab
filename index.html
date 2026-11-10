@@ -248,6 +248,26 @@ body.presenter.explore #pPrev, body.presenter.explore #pNext { display: none; }
 @media (max-width: 1360px) { #brand span { display: none; } #narr { width: 312px; } }
 @media (max-width: 1180px) { .step .lbl { display: none; } .step.current .lbl { display: inline; } }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01s !important; } }
+/* -- round 4: recap, myths, presenter notes -- */
+#endPrompt #endExplore { border-color: transparent; height: 24px; padding: 0; color: var(--text-3); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+#endPrompt #endExplore:hover { color: var(--text); background: none; }
+#recapScrim { position: fixed; inset: 0; background: rgba(5,6,10,0.4); z-index: 26; display: none; opacity: 0; transition: opacity .28s ease; }
+#recap { position: fixed; top: calc(50% - 5px); left: 50%; transform: translate(-50%, -50%); z-index: 27; width: 720px; max-width: calc(100% - 32px);
+         max-height: calc(100vh - var(--bar-h) - 98px); overflow: auto; padding: 24px; display: none; opacity: 0; transition: opacity .28s ease; }
+#recap:focus { outline: none; }
+#recapScrim.open, #recap.open { display: block; }
+#recapScrim.show, #recap.show { opacity: 1; }
+body.reduce-motion #recapScrim, body.reduce-motion #recap { transition: none; }
+#recap h2 { margin: 0 0 16px; font-size: 16px; font-weight: 500; text-align: center; }
+#recapList { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px 8px; }
+#recapList li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+#recapList svg { width: 24px; height: 24px; stroke: var(--struct); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; color: var(--struct); }
+#recapList .rl { font-size: 12px; color: var(--text); font-weight: 500; }
+#recapList .rt { font-size: 12px; color: var(--text-2); line-height: 1.5; }
+#recapClosing { margin: 24px 0 16px; font-size: 14px; color: var(--text-2); text-align: center; }
+.recap-btns { display: flex; justify-content: center; gap: 8px; }
+.recap-btns .btn { border-color: var(--line-strong); }
+@media (max-width: 760px) { #recapList { grid-template-columns: repeat(2, 1fr); } }
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).
@@ -295,7 +315,7 @@ window.addEventListener('load', function () {
     <div id="meterRow"><span>negative</span><div id="meterTrack"><div id="meterZero"></div><div id="meterRest"></div><div id="meterDot"></div></div><span>positive</span></div>
   </div>
   <div id="scaleNote" class="fade-swap"><span id="clock"></span><span id="scaleText"></span></div>
-  <div id="endPrompt"><button class="btn" id="endFire" title="Fire again">Fire again</button><button class="btn" id="endExplore" title="Explore: what-if experiments">Explore</button></div>
+  <div id="endPrompt"><button class="btn" id="endExplore" title="Explore: what-if experiments">Explore</button></div>
   <div id="holdBar"><div id="holdFill"></div></div>
 </aside>
 <button id="narrTab" class="btn icon" aria-label="Show narration" title="Show narration"><svg viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></button>
@@ -343,6 +363,15 @@ window.addEventListener('load', function () {
   </table>
   <h3 class="words">Words</h3>
   <dl id="helpWords" aria-label="Words used in the narration"></dl>
+</div>
+
+<!-- end-of-tour recap (shown once when stage 10 finishes after a full run) -->
+<div id="recapScrim"></div>
+<div id="recap" class="panel" role="dialog" aria-modal="false" aria-labelledby="recapTitle" tabindex="-1">
+  <h2 id="recapTitle"></h2>
+  <ol id="recapList"></ol>
+  <p id="recapClosing"></p>
+  <div class="recap-btns"><button class="btn" id="recapFire" title="Fire again: replay the spike from the input">Fire again</button><button class="btn" id="recapExplore" title="Explore: what-if experiments">Explore</button></div>
 </div>
 
 <!-- presenter mode -->
