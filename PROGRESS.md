@@ -1,4 +1,4 @@
-Night 2 round: 7 of max 14
+Night 2 round: 8 of max 14
 
 # Progress (this file is the session memory, so read it first after any reset)
 
