@@ -252,7 +252,7 @@ body.presenter.explore #pPrev, body.presenter.explore #pNext { display: none; }
 /* -- round 4: recap, myths, presenter notes -- */
 #endPrompt #endExplore { border-color: transparent; height: 24px; padding: 0; color: var(--text-3); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
 #endPrompt #endExplore:hover { color: var(--text); background: none; }
-#recapScrim { position: fixed; inset: 0; background: rgba(5,6,10,0.4); z-index: 26; display: none; opacity: 0; transition: opacity .28s ease; }
+#recapScrim { position: fixed; inset: 0; background: rgba(5,6,10,0.28); z-index: 26; display: none; opacity: 0; transition: opacity .28s ease; }
 #recap { position: fixed; top: calc(50% - 5px); left: 50%; transform: translate(-50%, -50%); z-index: 27; width: 720px; max-width: calc(100% - 32px);
          max-height: calc(100vh - var(--bar-h) - 98px); overflow: auto; padding: 24px; display: none; opacity: 0; transition: opacity .28s ease; }
 #recap:focus { outline: none; }
@@ -262,9 +262,10 @@ body.reduce-motion #recapScrim, body.reduce-motion #recap { transition: none; }
 #recap h2 { margin: 0 0 16px; font-size: 16px; font-weight: 500; text-align: center; }
 #recapList { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px 8px; }
 #recapList li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
-#recapList svg { width: 24px; height: 24px; stroke: var(--struct); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; color: var(--struct); }
-#recapList .rl { font-size: 12px; color: var(--text); font-weight: 500; }
+#recapList svg { width: 28px; height: 28px; stroke: var(--struct); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; color: var(--struct); }
+#recapList .rl { font-size: 14px; color: var(--text); font-weight: 500; }
 #recapList .rt { font-size: 12px; color: var(--text-2); line-height: 1.5; }
+body:has(#recap.open) #cFire, body:has(#recap.open) #endPrompt { visibility: hidden; }
 #recapClosing { margin: 24px 0 16px; font-size: 14px; color: var(--text-2); text-align: center; }
 .recap-btns { display: flex; justify-content: center; gap: 8px; }
 .recap-btns .btn { border-color: var(--line-strong); }

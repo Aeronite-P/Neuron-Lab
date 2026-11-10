@@ -183,6 +183,12 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   rising / positive / falling / dipping below rest / recovering`, meter label "Inside of the cell, compared with
   outside". Files: js/narration.js, js/tour.js (meter words), index.html. Done: top bar, titles and meter agree.
 
+## T0 / T4 (added after the round-4 reviews)
+- **T0-14** (open) Tablet portrait 768×1024: the Math bottom sheet covers the narration card and leaves almost no scene; at 1024×768 the scene is a clipped sliver (design 4 R3). Fix: in the sheet layout collapse the narration automatically while Math is open (restore after), cap the sheet at 45 % of the height, and keep the scene's top half visible. Files: index.html (round-4 touch CSS), js/ui.js. Done: 768×1024 and 1024×768 shots with Math open show the scene and no overlap.
+- **T0-15** (open) Explore drugs on tablet sizes: the scene renders blank and "Push once" shows a teal fill (design 4 R4; may be a capture artefact mid camera-flight, and the teal is the coarse-pointer `.btn:active`/`.on` colour). Verify with a real-time run at 1024×768; fix the fill to the panel's own tint. Files: index.html, js/explore.js.
+- **T3-22** (open) Recap polish (design 4 R2, partly done by the lead: lighter scrim, 28 px icons, 14 px labels; the bar's Fire again and the panel's Explore link are hidden behind it). Remaining: icons drawn with more presence (neon stroke 2 px, a faint glow) and the closing line at 15 px. Files: index.html, js/ui.js.
+- **T3-23** (open) Stage 1 at 768×1024 leaves a large dead area under a tiny neuron (design 4 R5): fit the overview pose to the portrait aspect (height-limited fit). Files: js/tour.js (fitPoses).
+
 ## T3 (added after the round-3 reviews; all low)
 - **T3-17** (done, round 4) Labels icon toggle: on and off states differ only by a faint border (design 3 R1). Fix: `.on` fills the icon (struct tint) or shows a slash when off; tooltip says the state. Files: index.html, js/ui.js.
 - **T3-18** (done, round 4) Charge lines float ~18 px above / ~36 px below the membrane faces and read as dashed bloom at the undershoot; the white line runs through the "Sodium entering" label (design 3 R2–R4). Fix: move the lines to within ~4 px of each face (y = ±(HT + 0.08)), lower their emitted brightness so the bloom does not break into dashes, and let the label placer treat the lines as obstacles (or raise label anchors). Files: js/membrane.js, js/ions.js (tag placement).
@@ -281,6 +287,8 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 - Squid / mammalian preset; AIS-initiation + back-propagation close-up; place-your-own synapses.
 
 ## Later (nits logged, not scheduled)
+- Recap could mention the pump restoring the balance (done: closing line); the myths list now has ten rows (determinism, energy): check it still fits at 1280×800 (it scrolls inside the panel if not).
+- Graphics row: an optional permanent line "Balanced: softer glow, runs better on slower screens" (education 4 E8).
 - Meter state word at the peak reads "positive" next to the end label "positive" (education 3 E8): use "at its highest".
 - Speed buttons "0.25× 0.5× 1×" and the stage numbers are digits on the main screen (education 3 E6); accepted as controls.
 - The pump sits partly under the panel edge at stage 8 (framing).

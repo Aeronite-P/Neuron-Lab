@@ -807,7 +807,7 @@ NF.app = (function () {
         fps.frames = 0; fps.t = 0;
         if (fps.slowFor >= 3) {
           gfx.auto = false; gfx.switchedAt = (now - bootAt) / 1000;
-          gfx.note = 'Switched to Balanced: this screen was slow';
+          gfx.note = 'Switched to Balanced because the animation was running slowly. Choose High to switch back.';
           app.setGraphics('balanced');
         }
       }

@@ -301,16 +301,16 @@ NF.TEXT.recap = {
   lines: [
     'Potassium drifts out, leaving the inside slightly negative.',
     'Small nudges arrive and add up as they travel in.',
-    'Past it, sodium entry feeds itself.',
+    'Past the tipping point, sodium coming in lets in even more sodium.',
     'Sodium floods in and the inside turns positive.',
     'Sodium channels plug themselves; potassium channels open.',
     'Potassium leaves and the inside goes negative again.',
-    'Slow potassium channels push it just below rest.',
+    'Slow potassium channels keep letting potassium out, so the voltage dips just below rest.',
     'The plugs let go; for a while a new spike is hard.',
     'The spike is rebuilt at each node, back to full size, forward only.',
     'Calcium triggers a chemical message to the next neuron.'
   ],
-  closing: 'That is one nerve impulse: random ions and a few kinds of channel. Under normal conditions it comes out full size every time, and the next neuron decides by adding many together.'
+  closing: 'That is one nerve impulse: random ions and a few kinds of channel. Under normal conditions it comes out full size every time, and the next neuron decides by adding many together. The pump restores the balance slowly, over minutes.'
 };
 // Common myths (Explore menu, last row). target: { stage: n } is the tour stage number (1-based);
 // { scenario: id, control: 'button text' } opens that experiment and presses that control.
@@ -321,12 +321,14 @@ NF.TEXT.myths = [
   { myth: 'A neuron is an on/off switch for its input.', truth: 'Inputs add up and can cancel; only the final spike is all-or-nothing.', target: { scenario: 'dendrite' } },
   { myth: 'Threshold is one fixed voltage.', truth: 'It moves with recent history: soon after a spike, only a stronger push works.', target: { scenario: 'refract' } },
   { myth: 'A stronger input makes a bigger spike.', truth: 'It makes more spikes, not bigger ones (each comes out full size unless the input is extreme).', target: { scenario: 'rate' } },
-  { myth: 'Myelin is just insulation.', truth: 'It makes the stretches between gaps quick to charge, so the spike only needs rebuilding at the nodes.', target: { scenario: 'race' } },
-  { myth: 'Inhibition always pushes the voltage down.', truth: 'Some inhibition hardly changes the voltage and just opens a leak.', target: { scenario: 'dendrite', control: 'Inhibition alone' } }
+  { myth: 'Myelin is just insulation.', truth: 'It also makes the stretches between gaps charge up quickly, so the spike only has to be rebuilt at the gaps.', target: { scenario: 'race' } },
+  { myth: 'Inhibition always pushes the voltage down.', truth: 'Some inhibition hardly changes the voltage and just opens a leak.', target: { scenario: 'dendrite', control: 'Inhibition alone' } },
+  { myth: 'The same input always gives the same result.', truth: 'Channels open and close by chance, so near the tipping point the same push sometimes fires and sometimes does not.', target: { scenario: 'noise' } },
+  { myth: 'Firing costs the cell almost nothing.', truth: 'Every spike lets ions leak across, and the pump has to spend fuel to put them back.', target: { scenario: 'energy' } }
 ];
 // Presenter notes: one talking point per stage, shown with N in presenter mode only.
 NF.TEXT.notes = [
-  'Ask where the electricity comes from: ions moving at random and one leaky channel, so nothing is ever idle.',
+  'Ask where the electricity comes from: ions jiggling at random and a few always-open potassium channels, so nothing is ever completely still.',
   'A single nudge fades, but the neuron adds many together; it is more like a vote than a switch.',
   'The tipping point is not a fixed voltage; ask what would make it easier to reach.',
   'Point at the meter: the voltage changes a lot while the ion counts barely change, so ions do not swap sides.',

@@ -228,10 +228,10 @@ const { chromium } = require(PW);
   g = await page.evaluate(() => { const rows = [...document.querySelectorAll('#scnList .scn')]; const last = rows[rows.length - 1]; return { last: last.querySelector('.t').textContent, hidden: !document.getElementById('myths').classList.contains('open') }; });
   ok('myths (T2-06): "Common myths" is the last Explore row; list closed until opened', g.last === 'Common myths' && g.hidden, g);
   await page.click('#mythsRow');
-  g = await page.evaluate(() => { const m = document.getElementById('myths'), r = m.getBoundingClientRect(); return { open: m.classList.contains('open') && r.height > 0, rows: m.querySelectorAll('#mythList li').length, btns: m.querySelectorAll('#mythList li button').length,
+  g = await page.evaluate(() => { const m = document.getElementById('myths'), r = m.getBoundingClientRect(); return { n: NF.TEXT.myths.length, open: m.classList.contains('open') && r.height > 0, rows: m.querySelectorAll('#mythList li').length, btns: m.querySelectorAll('#mythList li button').length,
     title: m.querySelector('h2').textContent, explore: document.getElementById('explore').classList.contains('open'), quoted: [...m.querySelectorAll('.mm')].every(x => /^“.*”$/.test(x.textContent)), digits: /\d/.test([...m.querySelectorAll('li > span')].map(x => x.textContent).join(' ')),
     fits: r.top >= document.getElementById('topbar').getBoundingClientRect().bottom && r.bottom <= innerHeight }; });
-  ok('myths (T2-06): opens "Common myths" with eight rows, each with Show me; no digits', g.open && g.rows === 8 && g.btns === 8 && g.title === 'Common myths' && !g.explore && g.quoted && !g.digits && g.fits, g);
+  ok('myths (T2-06): opens "Common myths" with every myth as a row, each with Show me; no digits', g.open && g.rows === g.n && g.btns === g.n && g.title === 'Common myths' && !g.explore && g.quoted && !g.digits && g.fits, g);
   await page.keyboard.press('Tab'); g = await page.evaluate(() => document.activeElement && document.activeElement.closest('#myths') && document.activeElement.textContent);
   ok('myths (T2-06): keyboard reaches the first Show me', g === 'Show me', g);
   await page.keyboard.press('Escape'); g = await page.evaluate(() => document.getElementById('myths').classList.contains('open'));
