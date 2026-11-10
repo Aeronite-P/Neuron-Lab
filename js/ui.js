@@ -23,6 +23,7 @@ NF.ui = (function () {
       b.className = 'step'; b.dataset.i = i;
       b.innerHTML = `<span class="num">${i + 1}</span><span class="lbl">${s.label}</span>`;
       b.setAttribute('aria-label', `Stage ${i + 1}: ${s.title}`);
+      b.title = s.title;
       b.addEventListener('click', () => h.jump(i));
       steps.appendChild(b);
     });
@@ -246,6 +247,7 @@ NF.ui = (function () {
       const b = document.createElement('button');
       b.className = 'scn';
       b.innerHTML = `<span class="n">${String(i + 1).padStart(2, '0')}</span><span class="t">${s.t}</span><span class="d">${s.d}</span>`;
+      b.title = s.t;
       b.addEventListener('click', () => { ui.closeMenus(); h.enterScenario(s.id); });
       list.appendChild(b);
     });
@@ -253,6 +255,10 @@ NF.ui = (function () {
     ui.enterExplore = function (name) { document.body.classList.add('explore'); $('scnName').textContent = name; $('pStage').textContent = 'Explore'; syncControls(); };
     ui.exitExplore = function () { document.body.classList.remove('explore'); $('scenarioControls').innerHTML = ''; syncControls(); };
     ui.scenarioControls = $('scenarioControls');
+    // scenario buttons are built by explore.js; give each a tooltip from its own text
+    if (window.MutationObserver) new MutationObserver(() => {
+      for (const b of $('scenarioControls').querySelectorAll('button:not([title])')) { const t = b.textContent.trim(); if (t) b.title = t; }
+    }).observe($('scenarioControls'), { childList: true, subtree: true });
 
     // --- presenter mode ----------------------------------------------------------------------------
     // In presenter + Explore the scenario controls move next to the presenter strip; otherwise they live in #narr.

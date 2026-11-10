@@ -182,6 +182,18 @@ const { chromium } = require(PW);
   g = await page.evaluate(() => [...document.querySelectorAll('.scn .d')].map(d => Math.round(d.getBoundingClientRect().height)));
   ok('nits (T3-12): every Explore menu description is one line', g.every(hh => hh <= 18), g);
   await page.evaluate(() => NF.appInstance.ui.closeMenus());
+  // T3-13: tooltips with shortcuts on every control; Labels is an icon toggle
+  g = await page.evaluate(() => { const want = { cPlay: 'Play or pause (Space)', cPrev: 'Previous stage (←)', cNext: 'Next stage (→)', cRestart: 'Restart (R)', cLabels: 'Ion labels (L)', btnMath: 'Math specifics (M)', btnHelp: 'Help (?)', pExit: 'Presenter mode (P)' };
+    const wrong = Object.entries(want).filter(([id, t]) => document.getElementById(id).title !== t).map(([id]) => id);
+    const missing = [...document.querySelectorAll('#topbar button, #controls button, #narr button, #narrTab, #pStrip button, .menu button')].filter(b => !b.title).map(b => b.id || b.textContent.trim());
+    const l = document.getElementById('cLabels'), r = l.getBoundingClientRect();
+    return { wrong, missing, icon: r.width === 32 && r.height === 32 && !!l.querySelector('svg') && !l.textContent.trim() }; });
+  ok('tooltips (T3-13): every control has a title, shortcuts named', !g.wrong.length && !g.missing.length, g);
+  await page.click('#cLabels'); let lb = await page.evaluate(() => [document.getElementById('cLabels').classList.contains('on'), document.getElementById('cLabels').getAttribute('aria-pressed')].join());
+  await page.click('#cLabels'); lb += '|' + await page.evaluate(() => [document.getElementById('cLabels').classList.contains('on'), document.getElementById('cLabels').getAttribute('aria-pressed')].join());
+  ok('tooltips (T3-13): Labels is a 32x32 icon toggle with .on / aria-pressed', g.icon && lb === 'false,false|true,true', { g, lb });
+  g = await page.evaluate(() => new Promise(res => { NF.appInstance.enterScenario('refract'); setTimeout(() => { const m = [...document.querySelectorAll('#scenarioControls button')].filter(b => !b.title).length; NF.appInstance.exitScenario(); res(m); }, 300); }));
+  ok('tooltips (T3-13): scenario buttons get titles too', g === 0, g);
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();
