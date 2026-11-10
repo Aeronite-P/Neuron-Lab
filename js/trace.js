@@ -125,7 +125,7 @@ NF.trace = (function () {
   }
   api.start = function () { if (api.running || !api.mounted) return; api.running = true; lastNow = 0; dirty = true; raf = requestAnimationFrame(loop); };
   api.stop = function () { api.running = false; if (raf) cancelAnimationFrame(raf); raf = 0; };
-  function panelOpen() { const el = document.getElementById('math'); return !!(el && el.classList.contains('open')); }
+  function panelOpen() { const el = document.getElementById('math'); return !!(el && el.classList.contains('open') && !document.body.classList.contains('presenter')); }
   function sync() { if (api.mounted && panelOpen()) api.start(); else api.stop(); }
 
   // called by ui.setMath after it rebuilds the panel content
@@ -134,7 +134,7 @@ NF.trace = (function () {
       note.textContent = 'Each curve is a share from none to all: sodium gates open first, sodium plugs follow, potassium gates open last. Time runs in slowed playback, not model time.' + (drugs ? ' Blockers cap the channel from outside; these curves show the gates, not the current.' : ''); };
     if (!obs && window.MutationObserver) {
       const el = document.getElementById('math');
-      if (el) { obs = new MutationObserver(sync); obs.observe(el, { attributes: true, attributeFilter: ['class'] }); }
+      if (el) { obs = new MutationObserver(sync); obs.observe(el, { attributes: true, attributeFilter: ['class'] }); obs.observe(document.body, { attributes: true, attributeFilter: ['class'] }); }
     }
     if (!wants(c)) {
       if (wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap);

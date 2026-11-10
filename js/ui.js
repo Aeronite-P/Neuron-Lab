@@ -183,7 +183,7 @@ NF.ui = (function () {
     ui.meterWord = function (w, sec) { holdWord = w; holdLeft = w ? sec : 0; if (w) { $('meterWord').textContent = w; lastWord = w; } };
     // T2-10 (education E18): the state word says where V is AND which way it is going, from the sign of
     // dV/dt over the sample history (a smoothed rate with a small dead band, so it never flickers):
-    // at rest / rising / positive / at its highest (peak stage) / falling / dipping below rest / recovering.
+    // at rest / rising / above zero / at its highest (peak stage) / falling / dipping below rest / recovering.
     // The rate only updates while V moves, so a frozen model (paused, or the reading pause at a stage's end)
     // keeps its direction; in Explore (no dt) a membrane that has settled for 1.5 s is at rest. No numbers.
     const MT = { V: null, rate: 0, dir: 0, age: 9, still: 0, last: 0 };
@@ -205,8 +205,8 @@ NF.ui = (function () {
       const vp = dt != null && app && app.mode === 'tour' && ui.stageIndex === 4 && app.trace && app.trace.events ? app.trace.events.Vpeak : null;
       let w;
       if (vp != null && V > vp - 6) w = 'at its highest';
-      else if (V > 0) w = 'positive';
-      else if ((Math.abs(d) < 2.5 && (Math.abs(MT.rate) < 1 || MT.still >= 0.5)) || (dt == null && MT.still >= 1.5)) w = 'at rest';
+      else if (V > 0) w = 'above zero';
+      else if ((Math.abs(d) < 4 && (Math.abs(MT.rate) < 1 || MT.still >= 0.5)) || (dt == null && MT.still >= 1.5)) w = 'at rest';
       else if (d > 0) w = MT.dir < 0 ? 'falling' : 'rising';
       else w = MT.dir > 0 ? 'recovering' : 'dipping below rest';
       // at most one word change every 0.35 s (nothing flashes faster than 3/s)
@@ -299,7 +299,16 @@ NF.ui = (function () {
 
     // --- menus ---------------------------------------------------------------------------------------
     const menus = ['settings', 'explore', 'help', 'myths'];
+    let lastOpener = null;
+    const restoreFocus = () => {
+      const ae = document.activeElement;
+      if (ae && ae !== document.body && !menus.some(m => $(m).contains(ae)) && !$('recap').contains(ae)) return;   // focus is already somewhere sensible
+      const to = (lastOpener && document.contains(lastOpener) && lastOpener.offsetParent) ? lastOpener : document.querySelector('#steps .step.current');
+      if (to) to.focus({ preventScroll: true });
+    };
+    ui.restoreFocus = restoreFocus;
     ui.openMenu = function (name) {
+      const ae = document.activeElement; if (ae && ae !== document.body && !menus.some(m => $(m).contains(ae))) lastOpener = ae;
       ui.hideRecap();
       for (const m of menus) $(m).classList.toggle('open', m === name && !$(m).classList.contains('open'));
       const any = menus.some(m => $(m).classList.contains('open'));
@@ -307,7 +316,7 @@ NF.ui = (function () {
       const ex = $('explore').classList.contains('open'); $('btnExplore').setAttribute('aria-expanded', ex); syncExploreBtn();
       if (any) { const el = $(name); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
     };
-    ui.closeMenus = function () { ui.hideRecap && ui.hideRecap(); for (const m of menus) $(m).classList.remove('open'); $('scrim').classList.remove('open'); $('btnExplore').setAttribute('aria-expanded', false); syncExploreBtn(); };
+    ui.closeMenus = function () { ui.hideRecap && ui.hideRecap(); for (const m of menus) $(m).classList.remove('open'); $('scrim').classList.remove('open'); $('btnExplore').setAttribute('aria-expanded', false); syncExploreBtn(); restoreFocus(); };
     // T3-21: the Explore button stays lit (aria-pressed) while a scenario runs, not only while its menu is open
     function syncExploreBtn() {
       const b = $('btnExplore'), run = document.body.classList.contains('explore');

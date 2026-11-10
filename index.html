@@ -424,6 +424,7 @@ body.reduce-motion #predictScrim, body.reduce-motion #predict { transition: none
 #predictSkip:hover { color: var(--text); }
 @media (pointer: coarse) { #predictChoices .btn { min-height: 44px; } #predictSkip { height: 44px; } }
 /* -- round 6: motion, explore bar -- */
+body:has(#math.open) #recap { left: calc((100% - 382px) / 2); }   /* centred left of an open Math panel */
 /* T3-09: menus, panels and the scrim fade in over 160 ms with a 4 px rise and fade out over 120 ms;
    display is held until the close fade ends (allow-discrete), so nothing pops. `translate` (not transform)
    keeps the centring transforms on #explore / #help / #myths intact. */

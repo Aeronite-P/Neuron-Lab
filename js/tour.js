@@ -814,7 +814,8 @@ NF.app = (function () {
     // screen that stays under 50 fps for 3 s of real time switches to
     // Balanced once, with a note in the settings menu. Choosing High by hand
     // afterwards turns the automatic switch off for the session.
-    const gfx = { level: NF.settings.graphics === 'balanced' ? 'balanced' : 'high', auto: true, note: '', switchedAt: null };
+    const storedGfx = NF.ui && NF.ui.store ? NF.ui.store.get('graphics', null) : null;   // only manual choices are stored
+    const gfx = { level: NF.settings.graphics === 'balanced' ? 'balanced' : 'high', auto: storedGfx !== 'high', note: '', switchedAt: null };
     app.gfx = gfx;
     app.setGraphics = function (level, opts) {
       const manual = !!(opts && opts.manual);

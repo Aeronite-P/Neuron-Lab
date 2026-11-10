@@ -286,11 +286,17 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 ## T5 — Only after T0–T4
 - Squid / mammalian preset; AIS-initiation + back-propagation close-up; place-your-own synapses.
 
+## T3 (added after the round-6 reviews; low)
+- **T3-26** (open) Prediction card (design 6 R1/R2): it covers the soma and the narration behind it answers the question; the reveal shrinks the card and jumps its top edge; the first row shows a focus ring on open. Fix: place the card in the lower third (or right of centre over empty scene), hide `#narrBody` while a question is open, keep the card's top edge fixed and cross-fade rows → reveal, no initial focus ring (`:focus-visible` only). Files: index.html (round-6 predict CSS), js/predict.js. Done: before/after at 1440×900.
+- **T3-27** (open) Tablet sheet (design 6 R3): the gate-trace chart uses under half the sheet width and the scene shows through the sheet. Fix: `#math` solid fill under 900 px (`--panel-solid`, no alpha), chart `width: 100%` of the content box. Files: index.html, js/trace.js. Done: 768×1024 shot.
+
 ## T3 (added after the round-5 reviews; low)
 - **T3-24** (done, round 6) Tablet Math sheet: design 5 R3/R4 asked for a 16 px gap above the playback bar and a solid fill with a bottom fade (the lead set bottom 88/96 px and `--panel-solid`; the bottom fade and a re-shoot remain). Files: index.html. Done: 1024×768 and 768×1024 shots with Math open.
 - **T3-25** (done, round 6) Gate trace: band labels now read "all"/"none"; a 160 px canvas and a note line were added. Remaining from design 5 R1: start the traces at the axis (done for short buffers), consider a 2 px V line. Files: js/trace.js.
 
 ## Later (nits logged, not scheduled)
+- Explore open: start the scrim ~40 ms before the panel so the scene art never crosses the list rows (design 6 R4); meter thumb at least 8 px inside the track ends (R5).
+- Prediction Q4 (before stage 9) asks about something not yet shown (education 6 E3); "Back to the tour" sits in the top bar, far from the bottom bar (E6).
 - Energy myth truth line tweak (education 5 E4); Help Words list scrolls inside its card without a cue (E5); recap line 8's "plugs" leans on stage 5 (E6).
 - Presenter caption fades the scene behind it with a text shadow only; if ions still collide at 1920 (design 5 R2), shift the membrane pose 8 % right in presenter mode.
 - Tablet: the Math sheet auto-collapse applies under 900 px; at 1024×768 with both panels open the scene is a narrow strip (fixer P): raise the threshold to ~1160 px if a reviewer flags it. Stage 1 at 768×1024 still leaves empty space below the neuron (the neuron is 4× wider than tall); a portrait layout with the card below the scene would be a larger change.
