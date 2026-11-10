@@ -37,17 +37,19 @@ Round 1 ran five fresh-eyes reviews (bug hunter, compatibility, design, science,
 - Narration rewrite: one idea per stage, ≤ ~80 words, every term defined inline, "spike (action potential)" defined once in stage 3, "plug" used consistently, no digits anywhere on the main screen; plain-words scale line; labels "Tipping point" and "Recovery"; titles "The rise (depolarization)", "The fall (repolarization)".
 - Hover glossary: 25 terms underlined at first use, a one-line card on hover/focus/tap, and a "Words" list in Help from the same data (`js/glossary.js`).
 - Explore: a clear question in each menu line and a "so what" sentence on every final readout; readouts in words only.
-- Not built yet: end-of-tour recap, Common myths, presenter notes, prediction moments, gate trace in the Math panel (queue T2-05 to T2-10).
+- Round 4: an end-of-tour recap (ten neon icons, one line each, a closing line, Fire again / Explore; shown once per full run), a Common myths screen from the Explore menu (eight myths, each with a one-line truth and a "Show me" that jumps to the disproving moment), and presenter notes (N in presenter mode: one talking point per stage).
+- Not built: prediction moments and the gate trace in the Math panel (T2-08, T2-09).
 
 ### T3 Prestige polish
 - Narration panel: 14 px body, brighter first paragraph, 12 px under the title, no stray hairlines, the auto-advance line on the panel's bottom edge.
 - Membrane scene: bath ions as crisp dots below the bloom threshold, per-view bloom (0.35/0.22/0.5 in the close-up), only crossing ions glow; charge layer on both faces (round 3 redraws it as thin lines).
 - White signal tone-mapped so nothing clips to flat white (stage 2, race, energy); stage 9 camera and replay.
+- Round 4: favicon and a self-drawing line-art load mark; Labels toggle with clear on/off states; charge lines hugging the membrane faces; ATP mark with an outline and label; a gentle input every ~4 s so stage 2 never goes still; Explore panels tightened so every scenario fits at 1440×900.
 - Round 3: charge layer as two thin lines (white positive face, violet negative), violet dendrite pulses, soft bench pulse; glossary card beside the panel; Help overlay fits and scrolls; top bar states and labels down to 1181 px; type scale 12/14/16/22; tooltips with shortcuts on every control; icon Labels toggle; meter in one row.
 
 ### T4 Reliability
 - Done in round 3: `vendor/three-bundle.js` (one classic script built by `tools/vendor-three.js` from the pinned three.js 0.160.0 modules) and self-hosted Inter, so double-click works offline; a watchdog message if the 3D view cannot start; `tools/engines-test.js` runs Chrome, WebKit and Firefox with the network blocked.
-- Not done: Graphics setting + automatic fallback for weak GPUs (T4-02), touch tap targets and the tablet layout (T4-03).
+- Round 4: Graphics setting (High / Balanced) in settings with an automatic switch to Balanced when a real fps measure stays under 50 for 3 s (with a one-line note); 44 px touch targets under a coarse pointer and the Math panel as a bottom sheet under 900 px wide; tablet 1024×768 and 768×1024 checked with touch taps, orbit and pinch.
 
 ## Verified, and how
 After every merge: `node tests/model.test.js` (66 at the end of round 2), `node tools/controls-test.js`, `node tools/explore-test.js`, `node tools/walkthrough.js` at 1440×900 and 1280×800 (auto-checks: labels off screen or over panels, NaN, narration overflow, console), `node tools/crossing-probe.js`. Console clean under file:// in headless Chrome throughout. Review screenshot sets at 1440×900 after each half-round are in `screenshots/night2/round2/`, `round2b/`, …; the discovery set at 1280/1440/1920 in `screenshots/night2/discovery/`. Before/after pairs for every visual change: `screenshots/night2/compare.html`.
