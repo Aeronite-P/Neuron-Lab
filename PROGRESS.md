@@ -8,6 +8,8 @@ Night 2 round: 3 of max 14
 - Screenshots and console check: `node tools/shoot.js screenshots/wip tour` (playwright-core in tools/node_modules plus the system Chrome; PLAN env = [[stageIndex, seconds], ...])
 - Explore smoke test: `node tools/explore-test.js`
 - UI and controls test: `node tools/controls-test.js` (31 checks: keys, buttons, presenter, rapid jumping, a full auto-advance run)
+- Engines, offline: `node tools/engines-test.js` (Chrome, WebKit, Firefox from file:// with all network blocked; Playwright builds in ~/Library/Caches/ms-playwright)
+- Offline bundle: `vendor/three-bundle.js` is built by `node tools/vendor-three.js` (downloads the pinned three.js 0.160.0 modules once into vendor/src and writes one classic script; `--bundle` rebuilds without network)
 - Live preview: built-in browser, server "neuron-firing" on port 8771 (~/.claude/launch.json). Never use 8765.
 
 ## Status
