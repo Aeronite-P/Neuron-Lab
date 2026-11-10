@@ -37,16 +37,19 @@ NF.ui = (function () {
     // --- narration (soft fade between stages) -----------------------------------------
     // The eyebrow ("Stage N of 10"), the presenter title and the title/body all change in ONE swap:
     // fade out 180 ms, swap, fade in 280 ms. A call that arrives mid-swap just updates what will be applied.
+    // The eyebrow, the scale line and the title/body are one fade group (#narrStep, #narrText, #scaleNote).
     let swapTimer = null, eyeTimer = null;
-    const pend = { eyebrow: null, title: null, html: null };
+    const pend = { eyebrow: null, title: null, html: null, scale: null };
+    const fadeEls = () => [$('narrText'), $('narrStep'), $('scaleNote')];
     const flush = () => {
       swapTimer = eyeTimer = null;
       if (pend.eyebrow != null) { $('narrStep').textContent = pend.eyebrow; $('pStage').textContent = pend.eyebrow; pend.eyebrow = null; }
+      if (pend.scale != null) { $('scaleText').innerHTML = pend.scale; pend.scale = null; }
       if (pend.title != null) {
         $('narrTitle').textContent = pend.title; $('narrBody').innerHTML = pend.html; $('pName').textContent = pend.title;
         pend.title = pend.html = null; $('narr').scrollTop = 0;
       }
-      $('narrText').classList.remove('out');
+      for (const el of fadeEls()) el.classList.remove('out');
       updateMore();
     };
     ui.setNarration = function (title, html, instant) {
@@ -54,15 +57,14 @@ NF.ui = (function () {
       clearTimeout(eyeTimer); eyeTimer = null;
       if (instant || NF.settings.reduceMotion) { clearTimeout(swapTimer); flush(); return; }
       if (swapTimer) return; // mid-swap: the latest content is applied when it fires
-      $('narrText').classList.add('out');
+      for (const el of fadeEls()) el.classList.add('out');
       swapTimer = setTimeout(flush, 180);
     };
-    ui.setEyebrow = function (t) {
-      pend.eyebrow = t;
-      if (swapTimer || eyeTimer) return;
-      // normally setNarration follows in the same tick and takes this over; otherwise apply it now
-      eyeTimer = setTimeout(flush, 0);
-    };
+    // the eyebrow and the scale line wait for the setNarration that normally follows in the same tick;
+    // if none comes, they are applied on their own on the next tick
+    const deferred = () => { if (swapTimer || eyeTimer) return; eyeTimer = setTimeout(flush, 0); };
+    ui.setEyebrow = function (t) { pend.eyebrow = t; deferred(); };
+    ui.setScale = function (html) { pend.scale = html || ''; deferred(); };
     // bottom fade + scroll reset: #narr gets .more while there is content below the fold
     const narrEl = $('narr');
     function updateMore() { narrEl.classList.toggle('more', narrEl.scrollHeight - narrEl.clientHeight - narrEl.scrollTop > 2); }
@@ -115,7 +117,6 @@ NF.ui = (function () {
       if (w !== lastWord) { $('meterWord').textContent = w; lastWord = w; }
     };
     // model + scale disclosure under the narration, and a model-time clock
-    ui.setScale = function (html) { $('scaleText').innerHTML = html || ''; };
     ui.setClock = function (t) { const c = $('clock'); if (c.textContent !== t) c.textContent = t; };
     ui.showMeter = function (on) { $('meter').style.display = on ? '' : 'none'; };
     ui.setHold = function (f) { $('holdFill').style.width = (Math.max(0, Math.min(1, f)) * 100) + '%'; };
