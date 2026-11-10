@@ -131,6 +131,10 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   less" (stage 10 body vs Math 0.3–1.7); rate body "shrink noticeably"; τh "about 1–8 ms", τn "about 1–5.5 ms".
   Files: js/narration.js. Done.
 
+## T0 (added after the round-2b reviews)
+- **T0-12** (open) Glossary card covers the text it defines and wraps to two lines (design 2b R3). Fix: anchor the card outside the narration panel (x = panel right + 8 px, at the term's line), `white-space: nowrap`, definitions ≤ ~48 characters or two short lines max; on narrow screens above the panel's bottom edge. Files: js/ui.js, index.html, js/glossary.js. Done: hovering never hides the sentence being read; controls test asserts no overlap with #narrBody.
+- **T0-13** (open) Help overlay at 800 px tall runs over the top bar and the toolbar; the scrim is weak so bright ions show through (design 2b R4). Fix: scrim ~0.75 black, overlay `max-height: calc(100vh - 96px); overflow: auto` starting below the bar; title "Help"; glossary term "spike" (short form) in the Words column. Files: index.html, js/ui.js. Done: 1440×800 and 1280×800 screenshots.
+
 ## T1 (added in round 2)
 - **T1-19** (open) Stage 6: the drawn Na⁺ channels are all plugged after ~5 s (membrane.js plug thresholds on 1 − h/h_rest), so no Na⁺ crossings are drawn for the rest of the 16 s stage while the model's I_Na is still about −700 µA/cm² and the narration says Na⁺ is "still pouring in" (fixer D's note; audit #9 asked for the conducting count to follow m³h). Fix: keep the number of conducting Na⁺ channels tied to m³h·|V − E_Na| (at least one channel conducting while the model's Na⁺ current is large), and let crossings continue. Files: js/membrane.js, js/tour.js (updateCrossings). Done: the crossing probe shows Na⁺ crossings through stage 6; the plug count still follows 1 − h/h_rest for the rest.
 
@@ -178,6 +182,11 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   titles "The rise (depolarization)", "The fall (repolarization)", "The dip below rest"; meter words `at rest /
   rising / positive / falling / dipping below rest / recovering`, meter label "Inside of the cell, compared with
   outside". Files: js/narration.js, js/tour.js (meter words), index.html. Done: top bar, titles and meter agree.
+
+## T3 (added after the round-2b reviews)
+- **T3-14** (open) Charge layer reads as a ~40 px grey slab that fades downward (design 2b R1): not legible as "positive face white / negative face violet" and looks like a gradient. Fix: each face as a 2 px line (or a row of small dots) along the membrane edge, white on the positive face, violet on the negative face, alpha from |V| with a floor of 0.25; delete the slab quad. Files: js/membrane.js. Done: before/after at rest, zero crossing, peak, undershoot; a non-scientist can say which side is positive.
+- **T3-15** (open) Stage 2 lit dendrite segments read grey-lavender, not neon (design 2b R2). Fix: tone-map toward the signal/structure tint (same hue, +10–15 % saturation), cap the peak at ~0.85 of white. Files: js/neuron.js. Done: stage 2 t=6 before/after.
+- **T3-16** (open) Race / energy bench: the bare-axon pulse is a hard-edged rectangle and the myelinated axon's halo is oversized (design 2b R5, partly). Fix: a soft longitudinal falloff (narrow bright core, trailing fade) on the bare pulse, halo under ~12 px. DECLINED part of R5: lighting only the current node and the one before it, because the model's spike spans all drawn nodes at once (non-negotiable: the spike is a long wave). Files: js/explore.js (bench shader/glow). Done: race mid-run before/after.
 
 ## T3 — Prestige polish
 
@@ -265,6 +274,11 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 - Squid / mammalian preset; AIS-initiation + back-propagation close-up; place-your-own synapses.
 
 ## Later (nits logged, not scheduled)
+- Glossary underlines repeat for terms already met in an earlier stage (design 2b nit); consider underlining each term once per session, max two per paragraph.
+- Stage 6/7 ion labels fade to near-invisible dark teal at partial alpha; fade background and border with the text.
+- Panel fill ~0.92 so channel silhouettes do not show faintly behind the narration text.
+- Help card title "Help" (holds shortcuts + Words).
+- Race and Refract bodies give no "so what" before the action (education 2b E4).
 - Stage 6 picture settles ~6 s before its words end (education round-2 E8); a replay like stage 9's is the model to copy if T0-07 does not solve it.
 - Stage 9: between replays the axon is quiet for ~6–8 s (design nit); consider restarting 2 s earlier.
 - Stage 9 presenter at 1440: soma touches the left frame edge; shift the target ~4 % right.

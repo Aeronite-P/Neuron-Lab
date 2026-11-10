@@ -14,7 +14,7 @@
 window.NF = window.NF || {};
 NF.TEXT = {
   // always-visible model + scale line under the narration (per stage via `scale`)
-  scaleDefault: 'A computer model of a squid’s giant nerve fibre, the first nerve cell ever studied in detail. It runs at a cool temperature and in slow motion, so each step is easy to watch. One dot stands for many ions; crossings are exaggerated.',
+  scaleDefault: 'A computer model of a squid’s giant nerve fibre, a classic subject of nerve research. It runs at a cool temperature and in slow motion, so each step is easy to watch. One dot stands for many ions; crossings are exaggerated.',
   scaleExplore: 'A computer model of squid nerve-fibre channels. Mammalian neurons work in the same basic way, only faster and with somewhat different channels.',
   stages: [
     {

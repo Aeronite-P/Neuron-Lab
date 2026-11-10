@@ -238,7 +238,7 @@ NF.explore = (function () {
         b.pTop(Math.min(t, b.myRun.times[b.myRun.times.length - 1])); b.pBot(Math.min(t, b.unRun.times[b.unRun.times.length - 1]));
         const myDone = t >= b.tMy, unDone = t >= b.tUn;
         const msg = (myDone ? '<b>With myelin:</b> arrived.' : '<b>With myelin:</b> on its way…') + '<br>' +
-          (unDone ? `<b>Without myelin:</b> arrived, ${fmtX(b.tUn / b.tMy)} later.<br>The wrap lets the spike skip ahead instead of rebuilding itself at every point.` : '<b>Without myelin:</b> still on its way…');
+          (unDone ? `<b>Without myelin:</b> arrived, taking ${fmtX(b.tUn / b.tMy)} as long.<br>The wrap lets the spike skip ahead instead of rebuilding itself at every point.` : '<b>Without myelin:</b> still on its way…');
         if (this.out.innerHTML !== msg) this.out.innerHTML = msg;
       }
     };
@@ -456,7 +456,7 @@ NF.explore = (function () {
         if (done) {
           const slow = !isNaN(b.arrive) ? b.arrive / b.arriveHealthy : 0;
           const msg = isNaN(b.arrive) ? '<b>Blocked.</b> The signal died at the damaged stretch: the node before the damage failed to bring the next node to threshold.<br>This is why MS symptoms come and go with heat.' :
-            (b.damage === 'none' ? '<b>Arrived</b> at full speed.' : slow > 1.25 ? `<b>Arrived, but late</b>: ${fmtX(slow)} later than a healthy fiber.` : '<b>Arrived</b>, only slightly late.');
+            (b.damage === 'none' ? '<b>Arrived</b> at full speed.' : slow > 1.25 ? `<b>Arrived, but late</b>: it took ${fmtX(slow)} as long as a healthy fiber.` : '<b>Arrived</b>, only slightly late.');
           if (this.out.innerHTML !== msg) this.out.innerHTML = msg;
         }
       },
@@ -638,7 +638,7 @@ NF.explore = (function () {
         const bm = document.getElementById('barMy'), bu = document.getElementById('barUn');
         if (bm) bm.style.width = (Math.max(0.006, fMy) * 100) + '%';
         if (bu) bu.style.width = (fUn * 100) + '%';
-        if (t > b.tUn) { const msg = `Same distance, same spike: without myelin it costs <b>${fmtX(b.atpUn / b.atpMy)} more fuel</b>, because sodium enters all along the axon instead of only at the nodes.`; if (this.out.innerHTML !== msg) this.out.innerHTML = msg; }
+        if (t > b.tUn) { const msg = `Same distance, same spike: without myelin it costs <b>${fmtX(b.atpUn / b.atpMy)} as much fuel</b>, because sodium enters all along the axon instead of only at the nodes.`; if (this.out.innerHTML !== msg) this.out.innerHTML = msg; }
       }
     };
 

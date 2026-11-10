@@ -15,7 +15,7 @@ const out = process.argv[2] || path.join(__dirname, '..', 'screenshots', 'wip', 
   await page.waitForFunction(() => window.NF && NF.appInstance && NF.appInstance.T);
   await page.waitForTimeout(500);
   const plan = JSON.parse(process.env.SCN || 'null') || [
-    ['race', [['fire', 0], ['ff', 4], ['shot', 'a'], ['ff', 12], ['shot', 'b'], ['expect', 'about fourteen times later'], ['expect', 'skip ahead'], ['expectMath', 'about 14×']]],
+    ['race', [['fire', 0], ['ff', 4], ['shot', 'a'], ['ff', 12], ['shot', 'b'], ['expect', 'about fourteen times as long'], ['expect', 'skip ahead'], ['expectMath', 'about 14×']]],
     ['refract', [['click', 'Short'], ['click', 'Push twice'], ['ff', 4], ['shot', 'a'], ['ff', 25], ['shot', 'b'], ['expect', 'potassium channels were still open'], ['expect', 'top speed'], ['click', 'Medium'], ['click', 'Stronger'], ['click', 'Push twice'], ['ff', 30], ['shot', 'c'], ['click', 'Long'], ['click', 'Same'], ['click', 'Push twice'], ['ff', 30], ['shot', 'd']]],
     ['rate', [['ff', 10], ['shot', 'a'], ['slider', 0.95], ['ff', 12], ['shot', 'b']]],
     ['drugs', [['click', 'TTX'], ['click', 'Push once'], ['ff', 14], ['shot', 'ttx'], ['click', 'TEA'], ['click', 'Push once'], ['ff', 16], ['shot', 'tea'], ['click', 'Lidocaine'], ['click', '6 fast pushes'], ['ff', 45], ['shot', 'lidofast'], ['click', 'Lidocaine'], ['click', '6 slow pushes'], ['ff', 90], ['shot', 'lidoslow']]],
@@ -29,7 +29,7 @@ const out = process.argv[2] || path.join(__dirname, '..', 'screenshots', 'wip', 
       ['clickExact', '10'], ['ff', 15], ['shot', '2x'], ['expect', 'small spikes on its own'], ['expectMath', 'No stable rest'],
       ['click', 'Push'], ['ff', 12], ['shot', '2x_push'], ['expect', 'Only small spikes'],
       ['clickExact', '15'], ['ff', 4], ['click', 'Push'], ['ff', 12], ['shot', '3x'], ['expect', 'No spike'], ['expectMath', 'Resting voltage']]],
-    ['energy', [['click', 'Send one spike down each'], ['ff', 15], ['shot', 'done'], ['expect', 'a hundred times more fuel'], ['expectMath', 'oligodendrocytes']]],
+    ['energy', [['click', 'Send one spike down each'], ['ff', 15], ['shot', 'done'], ['expect', 'a hundred times as much fuel'], ['expectMath', 'oligodendrocytes']]],
     ['noise', [['click', 'Same push'], ['ff', 8], ['click', 'Same push'], ['ff', 8], ['click', 'Same push'], ['ff', 8], ['click', 'Same push'], ['ff', 8], ['shot', 'many'], ['click', 'Few'], ['ff', 20], ['shot', 'few']]]
   ];
   for (const [id, steps] of plan) {
