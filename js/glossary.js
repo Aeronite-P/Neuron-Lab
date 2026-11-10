@@ -14,7 +14,7 @@ NF.GLOSSARY = [
   { term: 'depolarization', match: ['depolarization'], def: 'The inside becoming less negative, even turning positive.' },
   { term: 'repolarization', match: ['repolarization'], def: 'The voltage returning toward its resting level.' },
   { term: 'threshold', match: ['threshold'], def: 'The tipping point past which a spike builds itself.' },
-  { term: 'spike (action potential)', match: ['action potentials', 'action potential', 'spikes', 'spike'], def: 'One brief surge of voltage that travels along a neuron.' },
+  { term: 'spike', match: ['action potentials', 'action potential', 'spikes', 'spike'], def: 'An action potential: one brief surge of voltage that travels along a neuron.' },
   { term: 'inactivation', match: ['inactivation'], def: 'A sodium channel’s built-in plug blocking the pore soon after it opens.' },
   { term: 'refractory period', match: ['refractory period'], def: 'A short recovery time when a new spike is hard or impossible.' },
   { term: 'axon initial segment', match: ['axon initial segment'], def: 'The start of the axon, where the spike is triggered.' },

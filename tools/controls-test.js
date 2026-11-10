@@ -115,6 +115,19 @@ const { chromium } = require(PW);
   g = await page.evaluate(() => { const h = document.getElementById('help').getBoundingClientRect(); return { n: document.querySelectorAll('#helpWords dt').length, fits: h.top >= document.getElementById('topbar').getBoundingClientRect().bottom && h.bottom <= innerHeight }; });
   ok('glossary: Help lists every word and fits', g.n === NF_GLOSSARY_COUNT && g.fits, g);
   await page.keyboard.press('Escape');
+  // T0-13: Help sits between the top bar and the bottom bar at 800 px tall, scrolls inside, strong scrim
+  for (const [w, hh] of [[1440, 800], [1280, 800], [1440, 900]]) {
+    await page.setViewportSize({ width: w, height: hh }); await page.waitForTimeout(100);
+    await page.evaluate(() => NF.appInstance.ui.openMenu('help'));
+    g = await page.evaluate(() => { const el = document.getElementById('help'), h = el.getBoundingClientRect(), bar = document.getElementById('topbar').getBoundingClientRect(), c = document.getElementById('controls').getBoundingClientRect();
+      const lastDd = [...el.querySelectorAll('#helpWords dd')].pop(); el.scrollTop = 1e5; const lr = lastDd.getBoundingClientRect(); el.scrollTop = 0;
+      return { top: h.top, bar: bar.bottom, bottom: h.bottom, ctl: c.top, title: el.querySelector('h2').textContent, heads: [...el.querySelectorAll('h3')].map(x => x.textContent), spike: [...el.querySelectorAll('#helpWords dt')].some(d => d.textContent === 'spike'),
+        lastReachable: lr.bottom <= h.bottom + 1, scrim: getComputedStyle(document.getElementById('scrim')).backgroundColor, blur: getComputedStyle(document.getElementById('scrim')).backdropFilter }; });
+    ok(`help (T0-13) ${w}x${hh}: below the top bar, above the bottom bar, scrolls to the last word`, g.top >= g.bar + 8 && g.bottom <= g.ctl - 8 && g.lastReachable, g);
+    ok(`help (T0-13) ${w}x${hh}: title Help, two section headings, short term "spike", 0.75 scrim without blur`, g.title === 'Help' && g.heads.join('|') === 'Keyboard shortcuts|Words' && g.spike && /0\.75\)$/.test(g.scrim) && (g.blur === 'none' || !g.blur), g);
+    await page.evaluate(() => NF.appInstance.ui.closeMenus());
+  }
+  await page.setViewportSize({ width: +(process.env.W || 1440), height: +(process.env.H || 900) });
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();
