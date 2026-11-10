@@ -160,6 +160,7 @@ NF.synapse = (function () {
       for (const c of caCh) { c.open = 0; c.gate = 0; c.level = 0; c.openAt = null; c.closeAt = null; c.decided = false; }
       ions.resetAll(); ions.clearTags();
     };
+    api.resetTally = function () { api.tally.runs = 0; api.tally.none = 0; api.tally.released = 0; };
     // opts.forceOne: release exactly one vesicle (used the first time through
     // the tour, so the whole sequence can be seen once; the narration says so)
     api.start = function (opts) {

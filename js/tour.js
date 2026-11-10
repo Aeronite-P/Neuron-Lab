@@ -10,8 +10,9 @@
    myelinated cable run (soma + AIS + axon). Channel gates, crossing rates,
    voltage glows and the travelling spike read model values. Choreographed
    (timed by hand, for clarity): the dendritic input pulses, the ions' paths
-   to a pore, channel flicker dwell times, the pump cycle and the synapse's
-   time map; the narration says so where it matters.
+   to a pore, channel flicker dwell times, the pump cycle, the travel run's
+   replay timing and the synapse's time map; the narration says so where it
+   matters.
    ========================================================================== */
 window.NF = window.NF || {};
 NF.app = (function () {
@@ -78,7 +79,7 @@ NF.app = (function () {
     // ways, back into the soma and forward down the axon
     const cable = NF.model.myelinated({ nInternodes: 10, T: 18.5, head: {} });
     const AIS_D = cable.headIdx.ais[cable.headIdx.ais.length - 1];
-    const crun = NF.model.runCable(cable, { dt: 0.002, tEnd: 3.0, rec: 0.004, injDur: 0.1, injAmp: 0.02, injAt: 0.05, inj: AIS_D, recNodes: true });
+    const crun = NF.model.runCable(cable, { dt: 0.002, tEnd: 6.6, rec: 0.004, injDur: 0.1, injAmp: 0.02, injAt: 0.05, inj: AIS_D, recNodes: true });
     app.cable = cable; app.crun = crun;
     // texel → compartment map
     const nodeU = neuron.nodes.map(n => n.u);
@@ -104,6 +105,18 @@ NF.app = (function () {
     function travelTime(p) {
       if (p <= 0.6) return TRAVEL_T0 + (TRAVEL_T1 - TRAVEL_T0) * p / 0.6;
       return TRAVEL_T1 + (TRAVEL_T2 - TRAVEL_T1) * (p - 0.6) / 0.4;
+    }
+    // While the stage stays up, the run replays calmly: the last of the
+    // recovery plays on (the grey "cannot fire yet" tint fades, read from the
+    // model), the axon rests ~2 s, then the same run starts again (~every 13 s).
+    const TRAVEL_T3 = 6.4, REPLAY_REC = 1.0;
+    function travelPlay(ta, dur) {
+      if (ta <= dur) return travelTime(ta / dur);
+      const hold = NF.settings.reduceMotion ? 4 : 2;
+      const m = (ta - dur) % (REPLAY_REC + hold + dur);
+      if (m < REPLAY_REC) return TRAVEL_T2 + (TRAVEL_T3 - TRAVEL_T2) * m / REPLAY_REC;
+      if (m < REPLAY_REC + hold) return TRAVEL_T3;
+      return travelTime((m - REPLAY_REC - hold) / dur);
     }
     // linear interpolation between recorded frames (no stepping)
     function frameAt(arr, t, out) {
@@ -136,8 +149,28 @@ NF.app = (function () {
       const tv = Math.tan(ctx.camera.fov * Math.PI / 360), th = tv * visW / H;
       const fit = (halfW, halfH) => Math.max(halfW / th, halfH / tv);
       POSE.overview.dist = fit(19, 9); POSE.overview.minD = POSE.overview.dist * 0.45; POSE.overview.maxD = POSE.overview.dist * 1.3;
-      POSE.axon.dist = fit(15, 6); POSE.axon.minD = POSE.axon.dist * 0.4; POSE.axon.maxD = POSE.axon.dist * 1.4;
+      fitAxon(W, H, visW);
       POSE.dendrites.dist = fit(9.5, 7.5); POSE.dendrites.minD = POSE.dendrites.dist * 0.45; POSE.dendrites.maxD = POSE.dendrites.dist * 1.5;
+    }
+    // The travel view: frame the soma's left edge to the terminal boutons so
+    // they span ~90% of the visible area (at least 48 px of air on each side),
+    // centred in it. The view direction is tilted, so solve on a scratch camera
+    // (the scene's view offset then centres the result right of the panel).
+    const AX_L = V3(-1.15, 0, 0), AX_R = V3(26.6, 0.2, 0);
+    const fitCam = new THREE.PerspectiveCamera(ctx.camera.fov, 1, 0.1, 2000);
+    function fitAxon(W, H, visW) {
+      const P = POSE.axon, want = 2 * Math.min(0.9 * visW, visW - 96) / W;   // NDC width
+      fitCam.fov = ctx.camera.fov; fitCam.aspect = W / H; fitCam.updateProjectionMatrix();
+      const tgt = AX_L.clone().lerp(AX_R, 0.5);
+      let d = P.dist, a = new THREE.Vector3(), b = new THREE.Vector3();
+      for (let k = 0; k < 8; k++) {
+        fitCam.position.copy(tgt).addScaledVector(P.dir, d); fitCam.lookAt(tgt); fitCam.updateMatrixWorld();
+        a.copy(AX_L).project(fitCam); b.copy(AX_R).project(fitCam);
+        const w = b.x - a.x, mid = (a.x + b.x) / 2;
+        d *= w / want;
+        tgt.x += mid / Math.max(1e-3, w) * (AX_R.x - AX_L.x);
+      }
+      P.target.copy(tgt); P.dist = d; P.minD = d * 0.4; P.maxD = d * 1.4;
     }
     app.fitPoses = fitPoses;
     fitPoses();
@@ -233,6 +266,9 @@ NF.app = (function () {
       app.ui.setClock('');
       app.ui.setScale(NF.TEXT.stages[i].scale || NF.TEXT.scaleDefault);
       if (st.key === 'synapse') synapse.reset();
+      // a fresh tour starts a fresh tally of synapse runs (and shows the
+      // one-vesicle run again); "Fire again" (stage 2 on) keeps counting
+      if (i === 0) { synapse.resetTally(); T.synSeen = false; }
       app.ui.setStage(i);
       app.ui.setNarration(NF.TEXT.stages[i].title, stageText(i), opts.instant);
       app.ui.setMath(NF.TEXT.stages[i].math);
@@ -499,7 +535,7 @@ NF.app = (function () {
         //   axon glow  = voltage (V − rest): a long wave covering many nodes
         //   node spark = Na⁺ current flowing in at that node (where the spike is rebuilt)
         //   node tint  = inactivation (h low): recovering, cannot fire yet
-        const tc = travelTime(prog);
+        const tc = travelPlay(ta, st.dur);
         frameAt(crun.frames, tc, fV); frameAt(crun.nodeINa, tc, fI); frameAt(crun.nodeH, tc, fH);
         for (let i = 0; i < neuron.VT; i++) {
           const c = texComp[i], j = Math.floor(c), u = c - j, j1 = Math.min(cable.n - 1, j + 1);
@@ -522,7 +558,8 @@ NF.app = (function () {
         // sequence is seen once); after that the real odds apply
         if (ta > 0 && !synapse.started) { synapse.start({ forceOne: !T.synSeen }); T.synSeen = true; }
         const tl = synapse.tally;
-        app.ui.setClock(synapse.clockText() + (tl.runs > 1 ? ` · runs: ${tl.runs}, no release on ${tl.none}` : ''));
+        const clk = synapse.clockText();
+        app.ui.setClock(clk && tl.runs > 1 ? `${clk} · runs: ${tl.runs}, no release on ${tl.none}` : clk);
         termGlow += ((ta > 0 && ta < 2.5 ? 0.9 : 0) - termGlow) * Math.min(1, dt * 3);
         if (synapse.result === 0 && ta > 3 && !T.noneShown) { T.noneShown = true; app.ui.setNarration(NF.TEXT.stages[T.i].title, NF.TEXT.stages[T.i].bodyNone); }
       } else {
@@ -538,7 +575,8 @@ NF.app = (function () {
         const words = (NF.TEXT.stages[T.i].body.replace(/<[^>]+>/g, '').split(/\s+/).length);
         const holdNeed = Math.max(4, words * 0.24 - (st.dur + T.animDelay) * 0.6);   // reading starts when the stage does
         T.hold += dt;
-        app.ui.setHold(NF.settings.autoAdvance ? T.hold / holdNeed : 0);
+        // nothing follows the last stage, so it has no hold bar
+        app.ui.setHold(NF.settings.autoAdvance && T.i < STAGES.length - 1 ? T.hold / holdNeed : 0);
         if (T.i === STAGES.length - 1) app.ui.showEnd(true);
         else if (NF.settings.autoAdvance && T.hold > holdNeed) enterStage(T.i + 1);
       } else app.ui.setHold(0);
