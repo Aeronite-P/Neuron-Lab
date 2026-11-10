@@ -293,3 +293,47 @@ NF.TEXT.scn = {
     ], note: 'Reliability is an achievement of large numbers, not a built-in property (spec §13).' }
   }
 };
+
+// -- round 4: end-of-tour recap, common myths, presenter notes (education report §4b, §4e, §4d) --
+// The recap: one line per stage, in the tour's own words (the label under each icon is the stage label).
+NF.TEXT.recap = {
+  title: 'One nerve impulse, in ten steps',
+  lines: [
+    'Potassium drifts out, leaving the inside slightly negative.',
+    'Small nudges arrive and add up as they travel in.',
+    'Past it, sodium entry feeds itself.',
+    'Sodium floods in and the inside turns positive.',
+    'Sodium channels plug themselves; potassium channels open.',
+    'Potassium leaves and the inside goes negative again.',
+    'Slow potassium channels push it just below rest.',
+    'The plugs let go; for a while a new spike is hard.',
+    'The spike is rebuilt at each node, same size, forward only.',
+    'Calcium triggers a chemical message to the next neuron.'
+  ],
+  closing: 'That is one nerve impulse: random ions and a few kinds of channel. It is the same size every time, and the next neuron decides by adding many together.'
+};
+// Common myths (Explore menu, last row). target: { stage: n } is the tour stage number (1-based);
+// { scenario: id, control: 'button text' } opens that experiment and presses that control.
+NF.TEXT.myths = [
+  { myth: 'The pump makes the spike.', truth: 'The pump works over minutes; channels make the spike in milliseconds.', target: { stage: 8 } },
+  { myth: 'Sodium and potassium swap sides during a spike.', truth: 'Only a tiny fraction crosses; the voltage changes, the amounts do not.', target: { stage: 4 } },
+  { myth: 'Ions are drawn to where they belong.', truth: 'Every ion moves at random; more happen to cross one way. Watch the dots.', target: { stage: 1 } },
+  { myth: 'A neuron is an on/off switch for its input.', truth: 'Inputs add up and can cancel; only the final spike is all-or-nothing.', target: { scenario: 'dendrite' } },
+  { myth: 'Threshold is one fixed voltage.', truth: 'It moves with recent history: soon after a spike, only a stronger push works.', target: { scenario: 'refract' } },
+  { myth: 'A stronger input makes a bigger spike.', truth: 'It makes more spikes; each is the same size.', target: { scenario: 'rate' } },
+  { myth: 'Myelin is just insulation.', truth: 'It makes the stretches between gaps quick to charge, so the spike only needs rebuilding at the nodes.', target: { scenario: 'race' } },
+  { myth: 'Inhibition always pushes the voltage down.', truth: 'Some inhibition hardly changes the voltage and just opens a leak.', target: { scenario: 'dendrite', control: 'Inhibition alone' } }
+];
+// Presenter notes: one talking point per stage, shown with N in presenter mode only.
+NF.TEXT.notes = [
+  'Ask where the electricity comes from: ions moving at random and one leaky channel, so nothing is ever idle.',
+  'A single nudge fades, but the neuron adds many together; it is more like a vote than a switch.',
+  'The tipping point is not a fixed voltage; ask what would make it easier to reach.',
+  'Point at the meter: the voltage changes a lot while the ion counts barely change, so ions do not swap sides.',
+  'Name the two things that end the rise, the sodium plugs and potassium leaving; the pump is not one of them.',
+  'Charge leaving makes the inside negative again, and again only a tiny fraction of the ions cross.',
+  'Ask why it dips below rest: the potassium channels are slow to close.',
+  'Link to Explore, “Firing twice, quickly”; the pump works over minutes, not milliseconds.',
+  'Compare it to a relay race: the spike is rebuilt at each node, the same size, in one direction.',
+  'Close the loop: the next neuron is back at the input stage, and one synapse is rarely enough on its own.'
+];

@@ -33,6 +33,7 @@ NF.ui = (function () {
         if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
       });
       ui.setEyebrow(`Stage ${i + 1} of ${stages.length}`);
+      ui.stageIndex = i; ui.updateNotes && ui.updateNotes();
     };
 
     // --- narration (soft fade between stages) -----------------------------------------
@@ -178,9 +179,50 @@ NF.ui = (function () {
     ui.setClock = function (t) { const c = $('clock'); if (c.textContent !== t) c.textContent = t; };
     ui.showMeter = function (on) { $('meter').style.display = on ? '' : 'none'; };
     ui.setHold = function (f) { $('holdFill').style.width = (Math.max(0, Math.min(1, f)) * 100) + '%'; };
-    ui.showEnd = function (on) { $('endPrompt').classList.toggle('show', !!on); };
-    $('endFire').addEventListener('click', () => h.fire());
+    ui.showEnd = function (on) { $('endPrompt').classList.toggle('show', !!on); if (!on) ui.hideRecap(); };
     $('endExplore').addEventListener('click', () => ui.openMenu('explore'));
+
+    // --- end-of-tour recap (T2-05): ten small line icons, the stage labels, one line each -------
+    // 24 px glyphs on a 24 grid: rest line, input arrow, tipping curve, rising edge, peak, falling edge,
+    // dip, recovery arc (clock), wave along a line, synapse gap with dots
+    const RECAP_ICONS = [
+      '<path d="M3 14h18"/><path d="M3 18h18" opacity=".45"/>',
+      '<path d="M3 12h13"/><path d="m12 7 5 5-5 5"/><path d="M20 6v12" opacity=".45"/>',
+      '<path d="M3 17h7c3 0 4-1 5-4s2-7 6-8"/><circle cx="10" cy="17" r="1.2"/>',
+      '<path d="M3 19h6l3-14h9"/>',
+      '<path d="M3 19c4 0 5-1 6-6s1.5-8 3-8 2 3 3 8 2 6 6 6"/>',
+      '<path d="M3 5h9l3 14h6"/>',
+      '<path d="M3 10h5c2 0 2.5 7 5.5 7s3.5-7 5.5-7h2"/><path d="M3 10h18" opacity=".3"/>',
+      '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M17.5 3v4h-4"/><path d="M12 8v4l2.5 2"/>',
+      '<path d="M2 15h20" opacity=".45"/><path d="M5 15c1.5 0 2-6 3.5-6s2 6 3.5 6"/><path d="m17 12 3 3-3 3"/>',
+      '<path d="M3 5h6v14H3"/><path d="M21 5h-6v14h6"/><circle cx="12" cy="9" r=".9"/><circle cx="12" cy="13" r=".9"/><circle cx="12" cy="17" r=".9"/>'
+    ];
+    if (NF.TEXT.recap) {
+      $('recapTitle').textContent = NF.TEXT.recap.title;
+      $('recapClosing').textContent = NF.TEXT.recap.closing;
+      $('recapList').innerHTML = NF.TEXT.recap.lines.map((line, i) =>
+        `<li><svg viewBox="0 0 24 24" aria-hidden="true">${RECAP_ICONS[i]}</svg><span class="rl">${stages[i].label}</span><span class="rt">${line}</span></li>`).join('');
+    }
+    ui.isRecap = () => $('recap').classList.contains('open');
+    ui.showRecap = function () {
+      if (ui.isPresenter() || !NF.TEXT.recap) return false;   // presenter shows nothing extra
+      hideGloss();
+      const els = [$('recap'), $('recapScrim')];
+      for (const el of els) { el.classList.add('open'); el.classList.remove('show'); }
+      if (NF.settings.reduceMotion) for (const el of els) el.classList.add('show');
+      else { void $('recap').offsetWidth; for (const el of els) el.classList.add('show'); }
+      $('recap').focus({ preventScroll: true });
+      return true;
+    };
+    ui.hideRecap = function () {
+      if (!ui.isRecap()) return;
+      const had = $('recap').contains(document.activeElement);
+      for (const el of [$('recap'), $('recapScrim')]) el.classList.remove('open', 'show');
+      if (had) document.activeElement.blur();
+    };
+    $('recapScrim').addEventListener('click', () => ui.hideRecap());
+    $('recapFire').addEventListener('click', () => { ui.hideRecap(); h.fire(); });
+    $('recapExplore').addEventListener('click', () => { ui.hideRecap(); ui.openMenu('explore'); });
 
     // --- playback controls -------------------------------------------------------------------
     $('cRestart').addEventListener('click', () => h.restart());
@@ -216,15 +258,16 @@ NF.ui = (function () {
     ui.isCollapsed = () => $('narr').classList.contains('collapsed');
 
     // --- menus ---------------------------------------------------------------------------------------
-    const menus = ['settings', 'explore', 'help'];
+    const menus = ['settings', 'explore', 'help', 'myths'];
     ui.openMenu = function (name) {
+      ui.hideRecap();
       for (const m of menus) $(m).classList.toggle('open', m === name && !$(m).classList.contains('open'));
       const any = menus.some(m => $(m).classList.contains('open'));
       $('scrim').classList.toggle('open', any && name !== 'settings');
       const ex = $('explore').classList.contains('open'); $('btnExplore').classList.toggle('on', ex); $('btnExplore').setAttribute('aria-expanded', ex);
       if (any) { const el = $(name); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
     };
-    ui.closeMenus = function () { for (const m of menus) $(m).classList.remove('open'); $('scrim').classList.remove('open'); $('btnExplore').classList.remove('on'); $('btnExplore').setAttribute('aria-expanded', false); };
+    ui.closeMenus = function () { ui.hideRecap && ui.hideRecap(); for (const m of menus) $(m).classList.remove('open'); $('scrim').classList.remove('open'); $('btnExplore').classList.remove('on'); $('btnExplore').setAttribute('aria-expanded', false); };
     $('btnSettings').addEventListener('click', (e) => { e.stopPropagation(); ui.openMenu('settings'); });
     $('btnExplore').addEventListener('click', () => ui.openMenu('explore'));
     $('btnHelp').addEventListener('click', () => ui.openMenu('help'));
@@ -251,6 +294,33 @@ NF.ui = (function () {
       b.addEventListener('click', () => { ui.closeMenus(); h.enterScenario(s.id); });
       list.appendChild(b);
     });
+    // --- common myths (T2-06): last row of the Explore menu; each "Show me" lands on the view that answers it
+    if (NF.TEXT.myths) {
+      const row = document.createElement('button');
+      row.className = 'scn myths-row'; row.id = 'mythsRow'; row.title = 'Common myths';
+      row.innerHTML = '<span class="n">–</span><span class="t">Common myths</span><span class="d">Things people often believe about nerve impulses, and a view that shows each one.</span>';
+      row.addEventListener('click', () => ui.openMenu('myths'));
+      list.appendChild(row);
+      const scnName = (id) => (NF.TEXT.scenarios.find(x => x.id === id) || {}).t || id;
+      ui.showMyth = function (tg) {
+        ui.closeMenus();
+        if (tg.stage) { h.jump(tg.stage - 1); return; }
+        h.enterScenario(tg.scenario);
+        if (tg.control) {
+          const b = [...$('scenarioControls').querySelectorAll('button')].find(x => x.textContent.trim() === tg.control);
+          if (b) b.click();
+        }
+      };
+      $('mythList').innerHTML = '';
+      for (const m of NF.TEXT.myths) {
+        const li = document.createElement('li');
+        const where = m.target.stage ? `stage ${m.target.stage}, ${stages[m.target.stage - 1].label}` : `Explore, ${scnName(m.target.scenario)}${m.target.control ? ' (' + m.target.control + ')' : ''}`;
+        li.innerHTML = `<span class="mm">“${m.myth}”</span><span class="mt">${m.truth}</span>`;
+        const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.textContent = 'Show me'; b.title = 'Show me: ' + where;
+        b.addEventListener('click', () => ui.showMyth(m.target));
+        li.appendChild(b); $('mythList').appendChild(li);
+      }
+    }
     $('backToTour').addEventListener('click', () => h.exitScenario());
     ui.enterExplore = function (name) { document.body.classList.add('explore'); $('scnName').textContent = name; $('pStage').textContent = 'Explore'; syncControls(); };
     ui.exitExplore = function () { document.body.classList.remove('explore'); $('scenarioControls').innerHTML = ''; syncControls(); };
@@ -272,12 +342,23 @@ NF.ui = (function () {
     ui.togglePresenter = function (force) {
       const on = force != null ? force : !document.body.classList.contains('presenter');
       document.body.classList.toggle('presenter', on);
+      if (!on) ui.toggleNotes && ui.toggleNotes(false);
       hideGloss();
       syncControls();
       ui.closeMenus();
       h.layoutChanged && h.layoutChanged();
     };
     ui.isPresenter = () => document.body.classList.contains('presenter');
+    // presenter notes (T2-07): N toggles one talking point above the strip; presenter mode only, off by default
+    ui.updateNotes = function () { const n = NF.TEXT.notes, el = $('pNotes'); if (el && n) el.textContent = n[ui.stageIndex || 0] || ''; };
+    ui.toggleNotes = function (force) {
+      const on = !!(ui.isPresenter() && (force != null ? force : !document.body.classList.contains('p-notes')));
+      document.body.classList.toggle('p-notes', on);
+      $('pNotesBtn').classList.toggle('on', on); $('pNotesBtn').setAttribute('aria-pressed', on);
+      if (on) ui.updateNotes();
+    };
+    ui.notesOn = () => document.body.classList.contains('p-notes') && ui.isPresenter();
+    $('pNotesBtn').addEventListener('click', () => ui.toggleNotes());
 
     // --- keyboard shortcuts -------------------------------------------------------------------------
     document.addEventListener('keydown', (e) => {
@@ -290,7 +371,7 @@ NF.ui = (function () {
       if (k === ' ' || k === 'Spacebar') {
         // Space is play/pause everywhere except inside the menus (where it
         // activates the focused item, as usual). Enter still activates buttons.
-        if (e.target && e.target.closest && e.target.closest('#settings, #explore, #help, #scenarioControls')) return;
+        if (e.target && e.target.closest && e.target.closest('#settings, #explore, #help, #myths, #scenarioControls, #recap .btn')) return;
         e.preventDefault(); h.togglePlay();
       }
       else if (k === 'ArrowRight') { e.preventDefault(); h.next(); }
@@ -299,6 +380,7 @@ NF.ui = (function () {
       else if (k === 'l' || k === 'L') h.toggleLabels();
       else if (k === 'p' || k === 'P') ui.togglePresenter();
       else if (k === 'm' || k === 'M') ui.toggleMath();
+      else if (k === 'n' || k === 'N') { if (ui.isPresenter()) ui.toggleNotes(); }
       else if (k === '?' || k === '/') ui.openMenu('help');
       else if (k === 'Escape') { if (glTerm) { hideGloss(); return; } ui.closeMenus(); if (ui.isPresenter()) ui.togglePresenter(false); }
     });
@@ -306,7 +388,7 @@ NF.ui = (function () {
     // rectangles the ion tags must avoid (in screen pixels)
     ui.panelRects = function () {
       const out = [];
-      for (const id of ['topbar', 'narr', 'controls', 'math', 'pTitle', 'pStrip', 'narrTab']) {
+      for (const id of ['topbar', 'narr', 'controls', 'math', 'pTitle', 'pStrip', 'narrTab', 'pNotes', 'recap']) {
         const el = $(id); if (!el) continue;
         const r = el.getBoundingClientRect();
         if (r.width > 0 && r.height > 0 && getComputedStyle(el).display !== 'none' && !el.classList.contains('collapsed')) out.push(r);

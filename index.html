@@ -248,6 +248,40 @@ body.presenter.explore #pPrev, body.presenter.explore #pNext { display: none; }
 @media (max-width: 1360px) { #brand span { display: none; } #narr { width: 312px; } }
 @media (max-width: 1180px) { .step .lbl { display: none; } .step.current .lbl { display: inline; } }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01s !important; } }
+/* -- round 4: recap, myths, presenter notes -- */
+#endPrompt #endExplore { border-color: transparent; height: 24px; padding: 0; color: var(--text-3); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+#endPrompt #endExplore:hover { color: var(--text); background: none; }
+#recapScrim { position: fixed; inset: 0; background: rgba(5,6,10,0.4); z-index: 26; display: none; opacity: 0; transition: opacity .28s ease; }
+#recap { position: fixed; top: calc(50% - 5px); left: 50%; transform: translate(-50%, -50%); z-index: 27; width: 720px; max-width: calc(100% - 32px);
+         max-height: calc(100vh - var(--bar-h) - 98px); overflow: auto; padding: 24px; display: none; opacity: 0; transition: opacity .28s ease; }
+#recap:focus { outline: none; }
+#recapScrim.open, #recap.open { display: block; }
+#recapScrim.show, #recap.show { opacity: 1; }
+body.reduce-motion #recapScrim, body.reduce-motion #recap { transition: none; }
+#recap h2 { margin: 0 0 16px; font-size: 16px; font-weight: 500; text-align: center; }
+#recapList { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px 8px; }
+#recapList li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+#recapList svg { width: 24px; height: 24px; stroke: var(--struct); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; color: var(--struct); }
+#recapList .rl { font-size: 12px; color: var(--text); font-weight: 500; }
+#recapList .rt { font-size: 12px; color: var(--text-2); line-height: 1.5; }
+#recapClosing { margin: 24px 0 16px; font-size: 14px; color: var(--text-2); text-align: center; }
+.recap-btns { display: flex; justify-content: center; gap: 8px; }
+.recap-btns .btn { border-color: var(--line-strong); }
+@media (max-width: 760px) { #recapList { grid-template-columns: repeat(2, 1fr); } }
+#myths { top: calc(50% - 5px); left: 50%; transform: translate(-50%, -50%); width: 560px; max-width: calc(100% - 32px); padding: 24px;
+         max-height: calc(100vh - var(--bar-h) - 98px); overflow: auto; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+#myths h2 { margin: 0 0 8px; font-size: 16px; font-weight: 500; }
+#mythList { list-style: none; margin: 0; padding: 0; }
+#mythList li { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+#mythList li:first-child { border-top: 0; }
+#mythList .mm { font-size: 14px; color: var(--text); }
+#mythList .mt { grid-column: 1; font-size: 12px; color: var(--text-2); }
+#mythList .btn { grid-column: 2; grid-row: 1 / span 2; height: 32px; border-color: var(--line-strong); font-size: 12px; }
+.scn.myths-row .n { font-size: 12px; }
+#pNotes { display: none; }
+body.presenter.p-notes:not(.explore) #pNotes { display: block; position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); z-index: 10;
+  width: max-content; max-width: min(720px, calc(100% - 32px)); padding: 8px 16px; font-size: 14px; color: var(--text-2); text-align: center; }
+body.presenter.explore #pNotesBtn { display: none; }
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).
@@ -295,7 +329,7 @@ window.addEventListener('load', function () {
     <div id="meterRow"><span>negative</span><div id="meterTrack"><div id="meterZero"></div><div id="meterRest"></div><div id="meterDot"></div></div><span>positive</span></div>
   </div>
   <div id="scaleNote" class="fade-swap"><span id="clock"></span><span id="scaleText"></span></div>
-  <div id="endPrompt"><button class="btn" id="endFire" title="Fire again">Fire again</button><button class="btn" id="endExplore" title="Explore: what-if experiments">Explore</button></div>
+  <div id="endPrompt"><button class="btn" id="endExplore" title="Explore: what-if experiments">Explore</button></div>
   <div id="holdBar"><div id="holdFill"></div></div>
 </aside>
 <button id="narrTab" class="btn icon" aria-label="Show narration" title="Show narration"><svg viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></button>
@@ -337,6 +371,7 @@ window.addEventListener('load', function () {
     <tr><td><span class="kbd">L</span></td><td>Ion labels on or off</td></tr>
     <tr><td><span class="kbd">M</span></td><td>Math specifics</td></tr>
     <tr><td><span class="kbd">P</span></td><td>Presenter mode</td></tr>
+    <tr><td><span class="kbd">N</span></td><td>Presenter notes (in presenter mode)</td></tr>
     <tr><td><span class="kbd">?</span></td><td>This list</td></tr>
     <tr><td><span class="kbd">Esc</span></td><td>Close menus</td></tr>
     <tr><td><span class="kbd">Drag</span> <span class="kbd">Scroll</span></td><td>Orbit and zoom the view</td></tr>
@@ -345,14 +380,31 @@ window.addEventListener('load', function () {
   <dl id="helpWords" aria-label="Words used in the narration"></dl>
 </div>
 
+<!-- end-of-tour recap (shown once when stage 10 finishes after a full run) -->
+<div id="recapScrim"></div>
+<div id="recap" class="panel" role="dialog" aria-modal="false" aria-labelledby="recapTitle" tabindex="-1">
+  <h2 id="recapTitle"></h2>
+  <ol id="recapList"></ol>
+  <p id="recapClosing"></p>
+  <div class="recap-btns"><button class="btn" id="recapFire" title="Fire again: replay the spike from the input">Fire again</button><button class="btn" id="recapExplore" title="Explore: what-if experiments">Explore</button></div>
+</div>
+
+<!-- common myths (last row of the Explore menu opens it) -->
+<div id="myths" class="menu panel" role="dialog" aria-labelledby="mythsTitle">
+  <h2 id="mythsTitle">Common myths</h2>
+  <ol id="mythList"></ol>
+</div>
+
 <!-- presenter mode -->
 <div id="pTitle"><span id="pStage"></span><div id="pName"></div></div>
 <div id="pControls" class="panel" aria-label="Scenario controls"></div>
+<div id="pNotes" class="panel" aria-live="polite" aria-label="Presenter notes"></div>
 <div id="pStrip" class="panel">
   <button class="btn icon" id="pPrev" aria-label="Previous stage" title="Previous stage (←)"><svg viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
   <button class="btn icon" id="pPlay" aria-label="Play or pause" title="Play or pause (Space)"><svg viewBox="0 0 16 16"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg></button>
   <button class="btn icon" id="pNext" aria-label="Next stage" title="Next stage (→)"><svg viewBox="0 0 16 16"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></button>
   <button class="btn" id="pBack" title="Back to the tour">Back to the tour</button>
+  <button class="btn" id="pNotesBtn" aria-pressed="false" title="Presenter notes (N)">Notes (N)</button>
   <button class="btn" id="pExit" title="Presenter mode (P)">Exit (P)</button>
 </div>
 

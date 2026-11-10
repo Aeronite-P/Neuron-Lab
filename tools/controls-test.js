@@ -194,6 +194,79 @@ const { chromium } = require(PW);
   ok('tooltips (T3-13): Labels is a 32x32 icon toggle with .on / aria-pressed', g.icon && lb === 'false,false|true,true', { g, lb });
   g = await page.evaluate(() => new Promise(res => { NF.appInstance.enterScenario('refract'); setTimeout(() => { const m = [...document.querySelectorAll('#scenarioControls button')].filter(b => !b.title).length; NF.appInstance.exitScenario(); res(m); }, 300); }));
   ok('tooltips (T3-13): scenario buttons get titles too', g === 0, g);
+  // T2-05: end-of-tour recap
+  const RS = () => page.evaluate(() => { const a = NF.appInstance, r = document.getElementById('recap'), ep = document.getElementById('endPrompt');
+    return { stage: a.T.i, open: r.classList.contains('open') && getComputedStyle(r).display !== 'none', items: r.querySelectorAll('#recapList li').length, icons: r.querySelectorAll('#recapList li svg').length,
+      title: document.getElementById('recapTitle').textContent, end: getComputedStyle(ep).display !== 'none', endFire: [...ep.querySelectorAll('button')].some(b => /fire/i.test(b.textContent)),
+      explore: document.getElementById('explore').classList.contains('open'), mode: a.mode }; });
+  const playRun = () => page.evaluate(() => { const a = NF.appInstance; a.ui.closeMenus(); a.enterStage(1, { jump: true }); a.setPlaying(true); for (let k = 0; k < 10; k++) a.fastForward(30); });
+  await page.evaluate(() => { const a = NF.appInstance; a.mode === 'explore' && a.exitScenario(); a.ui.togglePresenter(false); });
+  await playRun(); g = await RS();
+  ok('recap (T2-05): a full run ends on the recap with ten items, icons and the title', g.stage === 9 && g.open && g.items === 10 && g.icons === 10 && g.title === 'One nerve impulse, in ten steps', g);
+  ok('recap (T2-05): the panel end prompt stays behind it, without its own Fire again', g.end && !g.endFire, g);
+  await page.click('#recapFire'); g = await RS();
+  ok('recap (T2-05): Fire again closes it and goes to the input stage', !g.open && g.stage === 1, g);
+  await page.evaluate(() => NF.appInstance.fastForward(1)); g = await RS();
+  ok('recap (T2-05): not shown again until the tour reaches the end again', !g.open, g);
+  await playRun(); await page.click('#recapExplore'); g = await RS();
+  ok('recap (T2-05): Explore closes it and opens the Explore menu', !g.open && g.explore, g);
+  await page.keyboard.press('Escape');
+  await playRun(); await page.keyboard.press('Escape'); g = await RS();
+  ok('recap (T2-05): Esc dismisses it and leaves the end prompt', !g.open && g.end && g.stage === 9, g);
+  await page.evaluate(() => NF.appInstance.fastForward(5)); g = await RS();
+  ok('recap (T2-05): shown once per run (not again after Esc)', !g.open, g);
+  await playRun(); await page.mouse.click(20, 450); g = await RS();
+  ok('recap (T2-05): clicking the scrim dismisses it', !g.open && g.end, g);
+  await page.keyboard.press('r'); await page.click('.step[data-i="9"]'); await page.evaluate(() => { for (let k = 0; k < 3; k++) NF.appInstance.fastForward(30); }); g = await RS();
+  ok('recap (T2-05): not shown after a direct jump to stage 10', g.stage === 9 && !g.open && g.end, g);
+  await page.evaluate(() => { const a = NF.appInstance; a.ui.togglePresenter(true); a.enterStage(1, { jump: true }); for (let k = 0; k < 10; k++) a.fastForward(30); }); g = await RS();
+  ok('recap (T2-05): never in presenter mode', g.stage === 9 && !g.open, g);
+  await page.evaluate(() => NF.appInstance.ui.togglePresenter(false));
+  // T2-06: common myths
+  await page.evaluate(() => { const a = NF.appInstance; a.ui.closeMenus(); a.enterStage(0, { jump: true, instant: true }); });
+  await page.click('#btnExplore');
+  g = await page.evaluate(() => { const rows = [...document.querySelectorAll('#scnList .scn')]; const last = rows[rows.length - 1]; return { last: last.querySelector('.t').textContent, hidden: !document.getElementById('myths').classList.contains('open') }; });
+  ok('myths (T2-06): "Common myths" is the last Explore row; list closed until opened', g.last === 'Common myths' && g.hidden, g);
+  await page.click('#mythsRow');
+  g = await page.evaluate(() => { const m = document.getElementById('myths'), r = m.getBoundingClientRect(); return { open: m.classList.contains('open') && r.height > 0, rows: m.querySelectorAll('#mythList li').length, btns: m.querySelectorAll('#mythList li button').length,
+    title: m.querySelector('h2').textContent, explore: document.getElementById('explore').classList.contains('open'), quoted: [...m.querySelectorAll('.mm')].every(x => /^“.*”$/.test(x.textContent)), digits: /\d/.test([...m.querySelectorAll('li > span')].map(x => x.textContent).join(' ')),
+    fits: r.top >= document.getElementById('topbar').getBoundingClientRect().bottom && r.bottom <= innerHeight }; });
+  ok('myths (T2-06): opens "Common myths" with eight rows, each with Show me; no digits', g.open && g.rows === 8 && g.btns === 8 && g.title === 'Common myths' && !g.explore && g.quoted && !g.digits && g.fits, g);
+  await page.keyboard.press('Tab'); g = await page.evaluate(() => document.activeElement && document.activeElement.closest('#myths') && document.activeElement.textContent);
+  ok('myths (T2-06): keyboard reaches the first Show me', g === 'Show me', g);
+  await page.keyboard.press('Escape'); g = await page.evaluate(() => document.getElementById('myths').classList.contains('open'));
+  ok('myths (T2-06): Esc closes the list', !g, g);
+  await page.evaluate(() => NF.appInstance.ui.openMenu('myths'));
+  await page.click('#mythList li:nth-child(1) button'); s = await S();
+  ok('myths (T2-06): first Show me jumps to stage 8 in the tour', s.stage === 7 && s.mode === 'tour' && !(await page.evaluate(() => document.getElementById('myths').classList.contains('open'))), s);
+  await page.evaluate(() => NF.appInstance.ui.openMenu('myths'));
+  await page.click('#mythList li:nth-child(6) button'); s = await S();
+  ok('myths (T2-06): a scenario Show me opens Explore (Stronger input)', s.mode === 'explore' && await page.evaluate(() => NF.appInstance.explore.active === 'rate'), s);
+  await page.evaluate(() => NF.appInstance.ui.openMenu('myths'));
+  await page.click('#mythList li:nth-child(8) button'); await page.waitForTimeout(300);
+  g = await page.evaluate(() => { const a = NF.appInstance; a.fastForward(60); const r = document.querySelector('#scenarioControls .readout'); return { mode: a.mode, active: a.explore.active, readout: r && r.innerText }; });
+  ok('myths (T2-06): Inhibition Show me opens Adding up inputs and runs "Inhibition alone"', g.mode === 'explore' && g.active === 'dendrite' && /Almost no change/.test(g.readout || ''), g);
+  await page.evaluate(() => NF.appInstance.exitScenario());
+  // T2-07: presenter notes
+  const NS = () => page.evaluate(() => { const el = document.getElementById('pNotes'), r = el.getBoundingClientRect(), st = document.getElementById('pStrip').getBoundingClientRect();
+    return { stage: NF.appInstance.T.i, shown: getComputedStyle(el).display !== 'none' && r.height > 0, text: el.textContent, want: NF.TEXT.notes[NF.appInstance.T.i], above: r.bottom <= st.top, fs: getComputedStyle(el).fontSize, w: r.width,
+      btn: document.getElementById('pNotesBtn').getAttribute('aria-pressed') }; });
+  await page.evaluate(() => { const a = NF.appInstance; a.mode === 'explore' && a.exitScenario(); a.ui.closeMenus(); a.enterStage(2, { jump: true, instant: true }); });
+  await page.keyboard.press('n'); g = await NS();
+  ok('notes (T2-07): N does nothing outside presenter mode', !g.shown, g);
+  await page.keyboard.press('p'); g = await NS();
+  ok('notes (T2-07): off by default in presenter mode', !g.shown && g.btn === 'false', g);
+  await page.keyboard.press('n'); await page.waitForTimeout(250); g = await NS();
+  ok('notes (T2-07): P then N shows the current stage note above the strip', g.shown && g.text === g.want && g.text.length > 0 && g.above && g.fs === '14px' && g.w <= 720 && g.btn === 'true', g);
+  const t0 = g.text; await page.keyboard.press('ArrowRight'); await page.waitForTimeout(250); g = await NS();
+  ok('notes (T2-07): → changes the note with the stage', g.shown && g.stage === 3 && g.text === g.want && g.text !== t0, g);
+  await page.keyboard.press('n'); g = await NS();
+  ok('notes (T2-07): N hides it', !g.shown, g);
+  await page.click('#pNotesBtn'); g = await NS();
+  ok('notes (T2-07): the strip Notes button shows it too', g.shown && g.btn === 'true', g);
+  await page.keyboard.press('p'); g = await NS();
+  ok('notes (T2-07): P off hides it', !g.shown, g);
+  ok('notes (T2-07): ten notes, no digits; Help lists N', await page.evaluate(() => NF.TEXT.notes.length === 10 && NF.TEXT.notes.every(n => n && !/\d/.test(n)) && [...document.querySelectorAll('#help td')].some(td => td.textContent === 'Presenter notes (in presenter mode)')));
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();
