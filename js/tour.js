@@ -270,6 +270,10 @@ NF.app = (function () {
       const inMem = prev >= 2 && prev <= 7 && st.view === 'membrane' && !opts.fromAfar;
       if (i === 0 && opts.continuing) T.camQueue = [{ pose: POSE.membrane, at: 0, dur: 3, done: false }];
       if (st.view === 'membrane' && inMem) T.camQueue = [{ pose: POSE.membrane, at: 0, dur: 0.9, done: false }];
+      // T3-09: text first. The flight starts 250 ms (real time, so scaled by the speed) after the text
+      // swap begins, so the sentence lands before the dive; counted in tour time (T.t), so fastForward
+      // stays deterministic. None under reduce motion or for instant jumps.
+      if (!opts.instant && !NF.settings.reduceMotion) { const lag = 0.25 * (app.speed || 1); for (const c of T.camQueue) c.at += lag; }
       T.animDelay = (st.animDelay != null && !inMem) ? st.animDelay : 0;
       if (st.key === 'rest' && i === 0) T.animDelay = 0;
       // model clock

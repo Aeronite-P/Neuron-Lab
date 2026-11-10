@@ -181,17 +181,36 @@ NF.ui = (function () {
     // a special word held for a while (in tour time, so pausing keeps it);
     // meterWord(null) clears it
     ui.meterWord = function (w, sec) { holdWord = w; holdLeft = w ? sec : 0; if (w) { $('meterWord').textContent = w; lastWord = w; } };
+    // T2-10 (education E18): the state word says where V is AND which way it is going, from the sign of
+    // dV/dt over the sample history (a smoothed rate with a small dead band, so it never flickers):
+    // at rest / rising / positive / at its highest (peak stage) / falling / dipping below rest / recovering.
+    // The rate only updates while V moves, so a frozen model (paused, or the reading pause at a stage's end)
+    // keeps its direction; in Explore (no dt) a membrane that has settled for 1.5 s is at rest. No numbers.
+    const MT = { V: null, rate: 0, dir: 0, age: 9, still: 0, last: 0 };
     ui.setMeter = function (V, restV, dt) {
+      const now = performance.now(), step = dt != null ? dt : Math.min(0.1, (now - (MT.last || now)) / 1000); MT.last = now;
+      const dv = MT.V == null ? 0 : V - MT.V; MT.V = V;
+      let jump = false;
+      if (Math.abs(dv) > 15) { MT.rate = 0; MT.dir = 0; MT.still = 0; jump = true; }     // a stage jump, not motion
+      else if (step > 0) {
+        MT.age += step;
+        if (Math.abs(dv) > 1e-4) { MT.rate += (dv / step - MT.rate) * 0.25; MT.still = 0; } else MT.still += step;
+        if (MT.rate > 0.05) MT.dir = 1; else if (MT.rate < -0.05) MT.dir = -1;
+      }
       if (holdWord) holdLeft -= dt || 0;
-      if (holdWord && holdLeft > 0) { $('meterDot').style.left = Math.max(0, Math.min(100, pct(V))) + '%'; return; }
-      holdWord = null;
       $('meterDot').style.left = Math.max(0, Math.min(100, pct(V))) + '%';
-      const r = restV != null ? restV : -65;
-      let w = 'at rest';
-      if (V > 0) w = 'positive';
-      else if (V > r + 4) w = 'less negative';
-      else if (V < r - 4) w = 'extra negative';
-      if (w !== lastWord) { $('meterWord').textContent = w; lastWord = w; }
+      if (holdWord && holdLeft > 0) return;
+      holdWord = null;
+      const r = restV != null ? restV : -65, d = V - r, app = NF.appInstance;
+      const vp = dt != null && app && app.mode === 'tour' && ui.stageIndex === 4 && app.trace && app.trace.events ? app.trace.events.Vpeak : null;
+      let w;
+      if (vp != null && V > vp - 6) w = 'at its highest';
+      else if (V > 0) w = 'positive';
+      else if ((Math.abs(d) < 2.5 && (Math.abs(MT.rate) < 1 || MT.still >= 0.5)) || (dt == null && MT.still >= 1.5)) w = 'at rest';
+      else if (d > 0) w = MT.dir < 0 ? 'falling' : 'rising';
+      else w = MT.dir > 0 ? 'recovering' : 'dipping below rest';
+      // at most one word change every 0.35 s (nothing flashes faster than 3/s)
+      if (w !== lastWord && (jump || MT.age >= 0.35 || !lastWord)) { $('meterWord').textContent = w; lastWord = w; MT.age = 0; }
     };
     // model + scale disclosure under the narration, and a model-time clock
     ui.setClock = function (t) { const c = $('clock'); if (c.textContent !== t) c.textContent = t; };

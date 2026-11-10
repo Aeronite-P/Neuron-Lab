@@ -152,6 +152,7 @@ const { chromium } = require(PW);
   g = await page.evaluate(() => { NF.appInstance.enterScenario('race'); const t = document.getElementById('scenarioTitle'); const r = { tag: !!t.querySelector('.tag'), text: t.textContent.trim() }; NF.appInstance.exitScenario(); return r; });
   ok('top bar (T3-04): no duplicate "Explore" tag before the scenario name', !g.tag && !/^Explore/.test(g.text), g);
   // T3-06: every font size in the stylesheet and on every rendered element is on the scale
+  await page.waitForTimeout(500);   // T3-09: let the Math panel's 120 ms close fade (it stays rendered while it fades) and the narration swap finish
   g = await page.evaluate(() => { const scale = new Set(['12px', '14px', '16px', '22px', '18px']), bad = [];
     for (const sh of document.styleSheets) { let rules; try { rules = sh.cssRules; } catch (e) { continue; }
       const walk = (rs) => { for (const r of rs) { if (r.cssRules) walk(r.cssRules); if (r.style && r.style.fontSize && r.style.fontSize !== 'inherit' && !scale.has(r.style.fontSize) && !(/^body\.presenter /.test(r.selectorText) && /^clamp\(/.test(r.style.fontSize)) && !(r.selectorText === '#recapList .rt' && r.style.fontSize === '13px') && !(r.selectorText === '#recapClosing' && r.style.fontSize === '15px')) bad.push(r.selectorText + ' ' + r.style.fontSize); } }; walk(rules); }
@@ -575,6 +576,69 @@ const { chromium } = require(PW);
     const rl = await pp.evaluate(() => ({ on: NF.settings.predict, aria: document.getElementById('tPredict').getAttribute('aria-checked') }));
     ok('predict: reload keeps the setting', rl.on === true && rl.aria === 'true', rl);
     await pctx.close();
+  // ---- round 6 (T3-09 motion, T3-05 explore bar, T2-10 meter words): a fresh page at 1440 x 900
+  }
+  {
+    const rp = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    rp.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.text()); });
+    rp.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    await rp.goto('file://' + path.join(__dirname, '..', 'index.html'));
+    await rp.waitForFunction(() => window.NF && NF.appInstance && NF.appInstance.T);
+    await rp.waitForTimeout(1600);
+    // opacity of an element sampled every frame for `ms` after `act` runs (same task, so frame 0 is the start)
+    const sampleOpen = (sel, act, ms) => rp.evaluate(([sel, act, ms]) => new Promise(res => {
+      const el = document.querySelector(sel), out = [], t0 = performance.now();
+      (0, eval)(act);
+      const f = () => { const cs = getComputedStyle(el); out.push({ t: performance.now() - t0, o: +cs.opacity, d: cs.display, open: el.classList.contains('open') }); if (performance.now() - t0 < ms) requestAnimationFrame(f); else res(out); };
+      f();
+    }), [sel, act, ms]);
+    const fadeIn = (a) => a[0].o < 0.5 && a.some(x => x.o > 0.05 && x.o < 0.95) && a.filter(x => x.t <= 300).pop().o > 0.99 && a.every(x => x.open);
+    let a = await sampleOpen('#explore', "document.getElementById('btnExplore').click()", 320);
+    let sc = await rp.evaluate(() => +getComputedStyle(document.getElementById('scrim')).opacity);
+    ok('motion (T3-09): Explore menu fades in (opacity 0 -> 1 within 300 ms, .open on), the scrim with it', fadeIn(a) && sc > 0.99, { a: a.map(x => x.t.toFixed(0) + ':' + x.o.toFixed(2)).join(' '), sc });
+    a = await sampleOpen('#explore', "NF.appInstance.ui.closeMenus()", 320);
+    ok('motion (T3-09): Explore menu fades out, stays displayed during the fade, display none after it', !a[0].open && a.some(x => x.t < 90 && x.d !== 'none' && x.o > 0.05) && a.filter(x => x.t >= 200).every(x => x.d === 'none'), a.map(x => x.t.toFixed(0) + ':' + x.o.toFixed(2) + ':' + x.d).join(' '));
+    for (const [sel, act] of [['#settings', "NF.appInstance.ui.openMenu('settings')"], ['#help', "NF.appInstance.ui.openMenu('help')"], ['#math', "NF.appInstance.ui.toggleMath(true)"]]) {
+      a = await sampleOpen(sel, act, 320);
+      ok(`motion (T3-09): ${sel} fades in within 300 ms`, fadeIn(a), a.map(x => x.t.toFixed(0) + ':' + x.o.toFixed(2)).join(' '));
+      await rp.evaluate(() => { NF.appInstance.ui.closeMenus(); NF.appInstance.ui.toggleMath(false); }); await rp.waitForTimeout(250);
+    }
+    await rp.evaluate(() => NF.appInstance.ui.setCollapsed(true));
+    a = await sampleOpen('#narrTab', '0', 320);
+    ok('motion (T3-09): narration tab cross-fades in after the card collapses', a[0].o < 0.5 && a.filter(x => x.t <= 300).pop().o > 0.99, a.map(x => x.t.toFixed(0) + ':' + x.o.toFixed(2)).join(' '));
+    await rp.evaluate(() => NF.appInstance.ui.setCollapsed(false)); await rp.waitForTimeout(300);
+    let g = await rp.evaluate(() => { const s = getComputedStyle(document.querySelector('.step')), n = getComputedStyle(document.getElementById('narr')); return { step: s.transitionProperty, narr: n.transitionProperty + ' ' + n.transitionDuration }; });
+    ok('motion (T3-09): top-bar step highlight and narration card collapse ease', /background-color/.test(g.step) && /color/.test(g.step) && /opacity/.test(g.narr) && /transform/.test(g.narr), g);
+    // camera: text first, the flight starts 250 ms after the swap (tour time, scaled by the speed)
+    g = await rp.evaluate(() => { const a = NF.appInstance; a.setPlaying(true); a.enterStage(2, { jump: true, fromAfar: true }); const at = a.T.camQueue[0].at; a.fastForward(0.2); const early = a.T.camQueue[0].done; a.fastForward(0.1); return { at, early, late: a.T.camQueue[0].done }; });
+    ok('motion (T3-09): stage change starts the camera 250 ms after the text swap', Math.abs(g.at - 0.25) < 1e-6 && !g.early && g.late, g);
+    // reduce motion: instant open/close, no camera delay
+    g = await rp.evaluate(() => { const a = NF.appInstance; NF.settings.reduceMotion = true; document.body.classList.add('reduce-motion'); a.enterStage(3, { jump: true }); return a.T.camQueue[0].at; });
+    a = await sampleOpen('#explore', "document.getElementById('btnExplore').click()", 60);
+    const rmOpen = a[0].o > 0.99 && a[0].open;
+    a = await sampleOpen('#explore', "NF.appInstance.ui.closeMenus()", 60);
+    ok('motion (T3-09): reduce motion opens and closes instantly, camera without delay', rmOpen && a[0].d === 'none' && g === 0, { rmOpen, close: a[0], camAt: g });
+    await rp.evaluate(() => { NF.settings.reduceMotion = false; document.body.classList.remove('reduce-motion'); });
+    // T3-05: Explore bar
+    const bar = () => rp.evaluate(() => { const v = id => { const e = document.getElementById(id); return !!e.offsetParent && e.getBoundingClientRect().width > 0; }; const c = document.getElementById('controls').getBoundingClientRect();
+      const svgs = [...document.querySelectorAll('#controls svg')].filter(s => s.getBoundingClientRect().width > 0).map(s => { const cs = getComputedStyle(s); return cs.strokeWidth + '/' + cs.width; });
+      return { prev: v('cPrev'), next: v('cNext'), fire: v('cFire'), restart: v('cRestart'), play: v('cPlay'), cam: v('cCam'), labels: v('cLabels'), speed: !!document.querySelector('#controls .seg').offsetParent, centre: Math.abs((c.left + c.right) / 2 - innerWidth / 2), svgs: [...new Set(svgs)] }; });
+    await rp.evaluate(() => NF.appInstance.enterScenario('drugs')); await rp.waitForTimeout(400);
+    g = await bar();
+    ok('explore bar (T3-05): prev / next / Fire again hidden; restart, play, speed, camera, labels kept; bar centred', !g.prev && !g.next && !g.fire && g.restart && g.play && g.speed && g.cam && g.labels && g.centre < 1, g);
+    ok('explore bar (T3-05): every bar icon is 16 px at stroke 1.5', g.svgs.length === 1 && g.svgs[0] === '1.5px/16px', g);
+    await rp.evaluate(() => NF.appInstance.exitScenario()); await rp.waitForTimeout(400);
+    g = await bar();
+    ok('explore bar (T3-05): back in the tour prev / next / Fire again are visible again', g.prev && g.next && g.fire && g.centre < 1, g);
+    // T2-10: meter words follow the sign of dV/dt
+    g = await rp.evaluate(() => { const a = NF.appInstance, w = () => document.getElementById('meterWord').textContent, r = {}; NF.settings.autoAdvance = false; a.setPlaying(true);
+      const at = (i, t) => { a.enterStage(i, { jump: true }); a.fastForward(t); return w(); };
+      r.rest = at(0, 2); r.rising = at(2, 8); r.positive = at(3, 5.5); r.highest = at(4, 2); r.falling = at(5, 8); r.dipping = at(6, 1.2); r.recovering = at(6, 5); r.recovery = at(7, 3); return r; });
+    const want = { rest: 'at rest', rising: 'rising', positive: 'positive', highest: 'at its highest', falling: 'falling', dipping: 'dipping below rest', recovering: 'recovering', recovery: 'recovering' };
+    ok('meter words (T2-10): at rest / rising / positive / at its highest / falling / dipping below rest / recovering, no numbers', Object.keys(want).every(k => g[k] === want[k]) && !/\d/.test(Object.values(g).join('')), g);
+    g = await rp.evaluate(() => { const a = NF.appInstance; a.enterStage(2, { jump: true }); let seen = false; for (let k = 0; k < 15 * 30; k++) { a.fastForward(1 / 30); if (document.getElementById('meterWord').textContent === 'past the tipping point') seen = true; } return seen; });
+    ok('meter words (T2-10): "past the tipping point" still shows in stage 3', g, g);
+    await rp.close();
   }
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
