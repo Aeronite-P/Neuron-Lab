@@ -46,7 +46,7 @@ function toJpeg(png) {
     if (started) {
       t = await page.evaluate(() => Math.round(performance.now()));
       await page.evaluate(() => { const a = NF.appInstance; a.enterStage(3, { jump: true, fromAfar: true, instant: true }); a.fastForward(5); });
-      await page.waitForTimeout(800);
+      await page.waitForTimeout(2000);   // past the 1.2 s load mark
       const png = path.join(OUT, `engine_${name}_offline.png`);
       await page.screenshot({ path: png }); shot = toJpeg(png);
     }

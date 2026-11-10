@@ -183,7 +183,7 @@ const { chromium } = require(PW);
   ok('nits (T3-12): every Explore menu description is one line', g.every(hh => hh <= 18), g);
   await page.evaluate(() => NF.appInstance.ui.closeMenus());
   // T3-13: tooltips with shortcuts on every control; Labels is an icon toggle
-  g = await page.evaluate(() => { const want = { cPlay: 'Play or pause (Space)', cPrev: 'Previous stage (←)', cNext: 'Next stage (→)', cRestart: 'Restart (R)', cLabels: 'Ion labels (L)', btnMath: 'Math specifics (M)', btnHelp: 'Help (?)', pExit: 'Presenter mode (P)' };
+  g = await page.evaluate(() => { const want = { cPlay: 'Play or pause (Space)', cPrev: 'Previous stage (←)', cNext: 'Next stage (→)', cRestart: 'Restart (R)', cLabels: 'Ion labels on (L)', btnMath: 'Math specifics (M)', btnHelp: 'Help (?)', pExit: 'Presenter mode (P)' };
     const wrong = Object.entries(want).filter(([id, t]) => document.getElementById(id).title !== t).map(([id]) => id);
     const missing = [...document.querySelectorAll('#topbar button, #controls button, #narr button, #narrTab, #pStrip button, .menu button')].filter(b => !b.title).map(b => b.id || b.textContent.trim());
     const l = document.getElementById('cLabels'), r = l.getBoundingClientRect();
@@ -361,6 +361,45 @@ const { chromium } = require(PW);
     return { maxG, starts, quiet, minGap, amp: n.pulses.length ? n.pulses[n.pulses.length - 1].amp : null };
   });
   ok('stage 2 (T3-20): gentle inputs from ~9 s, about every 4 s, one at a time, never pulse-free after 10 s', g.maxG === 1 && g.starts.length >= 2 && g.starts[0] > 8 && g.starts[0] < 10 && g.minGap >= 3.9 && g.quiet === 0, g);
+  // T3-17: Labels on = filled glyph in --text; off = outline + slash in --text-3; tooltip names the state
+  const labSt = () => page.evaluate(() => { const b = document.getElementById('cLabels'), cs = (sel) => getComputedStyle(b.querySelector(sel));
+    return { on: b.classList.contains('on'), title: b.title, color: getComputedStyle(b).color, fill: cs('.tag').fill, slash: cs('.slash').display }; });
+  await page.mouse.move(5, 450);
+  const lOn = await labSt(); await page.click('#cLabels'); await page.mouse.move(5, 450); await page.waitForTimeout(300); const lOff = await labSt(); await page.click('#cLabels');
+  ok('labels (T3-17): on is a filled glyph in --text, "Ion labels on (L)"', lOn.on && lOn.title === 'Ion labels on (L)' && lOn.color === 'rgb(233, 232, 242)' && lOn.fill !== 'none' && lOn.slash === 'none', lOn);
+  ok('labels (T3-17): off is an outline glyph with a slash in --text-3, "Ion labels off (L)"', !lOff.on && lOff.title === 'Ion labels off (L)' && lOff.color === 'rgb(138, 137, 163)' && lOff.fill === 'none' && lOff.slash !== 'none', lOff);
+  // T3-10: Explore panels fit at 1440x900. Rate and dendrite carry the longest narration (another owner's text), so they
+  // get a looser cap until that text shortens; nothing may clip (the panel shows everything or scrolls)
+  if ((+(process.env.W || 1440)) === 1440 && (+(process.env.H || 900)) === 900) {
+    const dens = [];
+    for (const id of ['race', 'refract', 'rate', 'drugs', 'ms', 'dendrite', 'kplus', 'energy', 'noise']) {
+      await page.evaluate(id => NF.appInstance.enterScenario(id), id); await page.waitForTimeout(250);
+      dens.push(await page.evaluate(id => { const n = document.getElementById('narr'), r = n.getBoundingClientRect(), c = document.getElementById('scenarioControls');
+        const push = c.querySelector('.ctl-joined'); const pr = push ? [...push.children].map(b => Math.round(b.getBoundingClientRect().top)) : [];
+        return { id, bottom: Math.round(r.top + n.scrollHeight), fits: n.scrollHeight <= n.clientHeight + 1, gap: getComputedStyle(c).rowGap, pushOneRow: !push || new Set(pr).size === 1,
+          readout0: [...c.querySelectorAll('.readout')].every(x => getComputedStyle(x).minHeight === '0px') }; }, id));
+    }
+    await page.evaluate(() => NF.appInstance.exitScenario());
+    const cap = (d) => (d.id === 'rate' || d.id === 'dendrite') ? 830 : 780;
+    const bad = dens.filter(d => d.bottom > cap(d) || !d.fits || d.gap !== '8px' || !d.pushOneRow || !d.readout0);
+    ok('explore density (T3-10): every panel ends by 780 px at 1440x900 (rate/dendrite 830), no clipping, 8 px groups, drugs pushes in one row', !bad.length, bad.length ? bad : dens.map(d => d.id + ':' + d.bottom).join(' '));
+  }
+  // T4-03: on touch every control is a 44 px target (step numbers keep 44 px height on a narrow bar), and under
+  // 900 px wide the Math panel is a bottom sheet that leaves the narration and the scene side clear
+  for (const [W, H] of [[1024, 768], [768, 1024]]) {
+    const tctx = await browser.newContext({ viewport: { width: W, height: H }, hasTouch: true, isMobile: true });
+    const tp = await tctx.newPage(); tp.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.text()); }); tp.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    await tp.goto('file://' + path.join(__dirname, '..', 'index.html'));
+    await tp.waitForFunction(() => window.NF && NF.appInstance && NF.appInstance.T); await tp.waitForTimeout(1400);
+    const small = await tp.evaluate(() => [...document.querySelectorAll('button')].filter(b => b.getBoundingClientRect().width > 0)
+      .map(b => { const r = b.getBoundingClientRect(); return { id: b.id || b.textContent.trim().slice(0, 16), w: Math.round(r.width), h: Math.round(r.height), step: b.classList.contains('step') }; })
+      .filter(x => x.h < 44 || (x.w < 44 && !(x.step && innerWidth < 900))));
+    await tp.tap('#btnMath'); await tp.waitForTimeout(200);
+    const geo = await tp.evaluate(() => { const n = document.getElementById('narr').getBoundingClientRect(), m = document.getElementById('math').getBoundingClientRect(), c = document.getElementById('controls').getBoundingClientRect();
+      const ov = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; return { open: document.getElementById('math').classList.contains('open'), narrMath: ov(n, m), mathCtl: ov(m, c), sceneW: (innerWidth - n.right) / innerWidth }; });
+    ok(`touch (T4-03) ${W}x${H}: every button a 44 px target, Math open overlaps nothing, scene keeps 45 % of the width`, !small.length && geo.open && !geo.narrMath && !geo.mathCtl && geo.sceneW >= 0.45, { small, geo });
+    await tctx.close();
+  }
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();

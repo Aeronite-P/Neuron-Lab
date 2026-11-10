@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neuron Firing</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <!-- Inter (variable, 400-600), self-hosted so the page works offline; see vendor/fonts/faces.json. -->
 <style>
 @font-face { font-family: Inter; font-style: normal; font-weight: 400 600; font-display: swap; src: url(vendor/fonts/inter-latin.woff2) format("woff2");
@@ -289,6 +290,65 @@ body.presenter.explore #pNotesBtn { display: none; }
 .gfx-row .seg button { height: 26px; }
 .gfx-note { width: 100%; font-size: 12px; white-space: nowrap; color: var(--text-3); padding: 2px 0 4px; }
 .gfx-note[hidden] { display: none; }
+
+/* -- round 4: touch, loading, labels, explore density -- */
+/* T3-17: the Labels toggle reads at a glance. On: filled tag in --text. Off: outline tag with a slash in --text-3 */
+#cLabels.on .tag { fill: currentColor; fill-opacity: 0.9; }
+#cLabels.on .hole { fill: var(--panel-solid); stroke: none; }
+#cLabels.on .slash { display: none; }
+#cLabels:not(.on) { color: var(--text-3); }
+#cLabels:not(.on):hover { color: var(--text-2); }
+/* T3-08: the load screen is the neuron mark drawing itself (1.2 s, once) above the name; ui.doneLoading fades it (0.6 s).
+   The watchdog and the boot error replace the content with plain text (textContent), which still centres here */
+#loading { flex-direction: column; gap: 8px; }
+.ld-mark { width: 24px; height: 24px; fill: none; stroke: var(--struct); stroke-width: 1.5; stroke-linecap: round; }
+.ld-mark * { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ld-draw .4s ease-out forwards; }
+.ld-mark path:nth-of-type(1) { animation-delay: .4s; }
+.ld-mark path:nth-of-type(2) { animation-delay: .8s; }
+@keyframes ld-draw { to { stroke-dashoffset: 0; } }
+.ld-word { font-size: 12px; line-height: 16px; color: var(--text-3); letter-spacing: 0.01em; }
+body.reduce-motion .ld-mark * { animation: none; stroke-dashoffset: 0; }
+body.reduce-motion #loading { transition: none; }
+@media (prefers-reduced-motion: reduce) { .ld-mark * { animation: none; stroke-dashoffset: 0; } #loading { transition: none; } }
+/* T3-10: Explore panels are tighter: 8 px between control groups, a segment shares its label's row when both fit,
+   captions sit 4 px above their tally, push buttons of one experiment form one segmented row, readouts take no reserved height */
+#scenarioControls { gap: 8px; }
+#scenarioControls .readout { min-height: 0; }
+#scenarioControls .ctl-seg { row-gap: 4px; }
+#scenarioControls .ctl-seg .ctl-label { width: auto; flex: 1 1 auto; }
+#scenarioControls .ctl-slider { row-gap: 0; }
+#scenarioControls .ctl-slider .ctl-label { gap: 8px; } #scenarioControls .ctl-slider .ctl-label b { white-space: nowrap; }
+#scenarioControls .ctl-slider input[type=range] { margin: 0; height: 16px; }
+#scenarioControls .ctl-compact .btn { padding: 0 8px; font-size: 12px; }
+#scenarioControls .ctl-cap { font-size: 12px; line-height: 16px; margin-bottom: -4px; }
+#scenarioControls .ctl-joined { gap: 0; flex-wrap: nowrap; }
+#scenarioControls .ctl-joined .btn { flex: 1 1 auto; justify-content: center; padding: 0 8px; font-size: 12px; border-radius: 0; min-width: 0; }
+#scenarioControls .ctl-joined .btn + .btn { margin-left: -1px; }
+#scenarioControls .ctl-joined .btn:first-child { border-radius: var(--r) 0 0 var(--r); }
+#scenarioControls .ctl-joined .btn:last-child { border-radius: 0 var(--r) var(--r) 0; }
+/* T4-03: touch. Every tap target is at least 44 px; icon buttons are 44 x 44; sliders get a 40 px hit band */
+@media (pointer: coarse) {
+  .btn, .step, .seg button, #scenarioControls .seg button, #scenarioControls .ctl-row .btn, #pStrip .btn { height: 44px; }
+  .btn.icon { width: 44px; }
+  .seg button { min-width: 44px; }
+  .scn { min-height: 48px; }
+  .toggle-row { height: 48px; }
+  #narrCollapse { margin: -12px -12px -12px 0; }
+  input[type=range], #scenarioControls .ctl-slider input[type=range] { height: 40px; }
+  body.presenter #pStrip { opacity: 0.8; }
+}
+/* under 900 px wide the Math panel is a bottom sheet above the playback bar, so the scene keeps the right side
+   and the narration stops above the sheet instead of under it */
+@media (max-width: 899px) {
+  #math { top: auto; left: 16px; right: 16px; width: auto; bottom: 80px; max-height: 40%; }
+  body:has(#math.open) #narr { max-height: calc(60% - var(--bar-h) - 104px); }
+}
+/* step numbers are 44 px squares where the bar has room for ten of them; on a narrow bar they keep 44 px height only */
+@media (min-width: 900px) and (pointer: coarse) { .step { min-width: 44px; justify-content: center; } }
+@media (max-width: 899px) and (pointer: coarse) {
+  #math { bottom: 88px; }
+  body:has(#math.open) #narr { max-height: calc(60% - var(--bar-h) - 112px); }
+}
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).
@@ -304,7 +364,7 @@ window.addEventListener('load', function () {
 <body>
 <canvas id="scene" aria-label="3D view of a neuron"></canvas>
 <div id="labels"></div>
-<div id="loading">Loading the neuron…</div>
+<div id="loading" role="status"><svg class="ld-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="16" r="5" pathLength="1"/><path d="M14 16h15" pathLength="1"/><path d="M20 13v6M25 13v6" pathLength="1"/></svg><span class="ld-word">Neuron Firing</span></div>
 
 <!-- TOP BAR: brand, stage steps, Explore / Math / settings / help -->
 <header id="topbar">
@@ -355,7 +415,7 @@ window.addEventListener('load', function () {
   <div class="sep"></div>
   <button class="btn" id="cFire" title="Fire again: replay the spike from the input">Fire again</button>
   <button class="btn icon" id="cCam" aria-label="Reset camera" title="Reset camera"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5"/><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3"/></svg></button>
-  <button class="btn icon on" id="cLabels" aria-pressed="true" aria-label="Ion labels (L)" title="Ion labels (L)"><svg viewBox="0 0 16 16"><path d="M2.5 2.5h5l6 6-5 5-6-6z"/><circle cx="5.5" cy="5.5" r="1"/></svg></button>
+  <button class="btn icon on" id="cLabels" aria-pressed="true" aria-label="Ion labels (L)" title="Ion labels on (L)"><svg viewBox="0 0 16 16"><path class="tag" d="M2.5 2.5h5l6 6-5 5-6-6z"/><circle class="hole" cx="5.5" cy="5.5" r="1"/><path class="slash" d="M2 14 14 2"/></svg></button>
 </div>
 
 <!-- menus -->

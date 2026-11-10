@@ -46,7 +46,7 @@ NF.explore = (function () {
     // ======================================================================== DOM helpers
     function h(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
     function segCtl(label, options, value, onChange) {
-      const wrap = h('div', 'ctl-row');
+      const wrap = h('div', 'ctl-row ctl-seg');
       wrap.appendChild(h('div', 'ctl-label', `<span>${label}</span>`));
       const seg = h('div', 'seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', label);
       for (const [v, t] of options) {
@@ -57,7 +57,7 @@ NF.explore = (function () {
       wrap.appendChild(seg); return wrap;
     }
     function sliderCtl(label, min, max, step, value, fmt, onChange) {
-      const wrap = h('div', 'ctl-row');
+      const wrap = h('div', 'ctl-row ctl-slider');
       const lab = h('div', 'ctl-label', `<span>${label}</span><b>${fmt(value)}</b>`);
       const inp = h('input'); inp.type = 'range'; inp.min = min; inp.max = max; inp.step = step; inp.value = value; inp.setAttribute('aria-label', label);
       inp.addEventListener('input', () => { lab.querySelector('b').textContent = fmt(+inp.value); onChange(+inp.value); });
@@ -65,6 +65,7 @@ NF.explore = (function () {
     }
     function btn(text, onClick, primary) { const b = h('button', 'btn outline' + (primary ? ' primary' : ''), text); b.type = 'button'; b.addEventListener('click', onClick); return b; }
     function row(...kids) { const r = h('div', 'ctl-row'); for (const k of kids) r.appendChild(k); return r; }
+    function joined(...kids) { const r = row(...kids); r.classList.add('ctl-joined'); r.setAttribute('role', 'group'); return r; }   // push buttons as one segmented row
     function readout() { const r = h('div', 'readout'); r.setAttribute('aria-live', 'polite'); return r; }
     function tally() { const t = h('div', 'tally'); t.setAttribute('aria-hidden', 'true'); return t; }
     function addTick(t, kind, hpx) { const k = h('span', 'tick' + (kind ? ' ' + kind : '')); if (hpx) k.style.height = hpx + 'px'; t.appendChild(k); while (t.children.length > 24) t.removeChild(t.firstChild); }
@@ -300,7 +301,7 @@ NF.explore = (function () {
       build() { return { cell: LiveCell(), strength: 0.35, pulses: [], ticks: null }; },
       controls(b) {
         el.appendChild(sliderCtl('Input strength', 0, 1, 0.01, b.strength, v => v < 0.06 ? 'too weak' : v < 0.4 ? 'gentle' : v < 0.75 ? 'strong' : 'very strong', v => { b.strength = v; }));
-        el.appendChild(h('div', 'ctl-label', '<span>Spikes leaving the axon (each mark = one spike; its height = that spike\'s peak)</span>'));
+        el.appendChild(h('div', 'ctl-label ctl-cap', '<span>Spikes leaving the axon (each mark = one spike; its height = that spike\'s peak)</span>'));
         b.ticks = tally(); el.appendChild(b.ticks);
         this.out = readout(); el.appendChild(this.out);
         this.out.innerHTML = 'Each mark is one spike. A stronger push brings them closer together; their height changes far less.';
@@ -370,8 +371,8 @@ NF.explore = (function () {
       },
       controls(b) {
         el.appendChild(segCtl('Drug', [['none', 'None'], ['ttx', 'TTX'], ['tea', 'TEA'], ['lido', 'Lidocaine']], b.drug, v => this.setDrug(v)));
-        el.appendChild(row(btn('Push once', () => this.train(1, 0), true), btn('6 fast pushes', () => this.train(6, 25)), btn('6 slow pushes', () => this.train(6, 150))));
-        el.appendChild(h('div', 'ctl-label', '<span>Spike sizes (each mark = one push)</span>'));
+        el.appendChild(joined(btn('Push once', () => this.train(1, 0), true), btn('6 fast pushes', () => this.train(6, 25)), btn('6 slow pushes', () => this.train(6, 150))));
+        el.appendChild(h('div', 'ctl-label ctl-cap', '<span>Spike sizes (each mark = one push)</span>'));
         b.ticks = tally(); el.appendChild(b.ticks);
         this.out = readout(); el.appendChild(this.out);
         this.setDrug(b.drug);
@@ -491,9 +492,9 @@ NF.explore = (function () {
         return { cell: null, inp, path, ring, sEnd: inp.branch.sEnd, flash: 0, mode: null, t: 0, events: [] };
       },
       controls(b) {
-        el.appendChild(row(btn('Two inputs, together', () => this.run('together'), true), btn('Two inputs, far apart', () => this.run('apart'))));
-        el.appendChild(row(btn('One input', () => this.run('one')), btn('Two together + inhibition', () => this.run('inhib'))));
-        el.appendChild(row(btn('Inhibition alone', () => this.run('inhibOnly'))));
+        const r = row(btn('Two inputs, together', () => this.run('together'), true), btn('Two inputs, far apart', () => this.run('apart')),
+          btn('One input', () => this.run('one')), btn('Inhibition alone', () => this.run('inhibOnly')), btn('Two together + inhibition', () => this.run('inhib')));
+        r.classList.add('ctl-compact'); el.appendChild(r);
         this.out = readout(); el.appendChild(this.out);
         this.out.innerHTML = 'Choose an experiment.';
         b.cell = M.dendriteChain();
@@ -584,8 +585,8 @@ NF.explore = (function () {
         if (this.out) this.out.innerHTML = { 1: 'Normal potassium. Try a push.', 1.5: 'A little more potassium outside. Watch first, then push.', 2: 'More potassium still. Watch first, then push.', 3: 'A lot more potassium. Try a push.', 4: 'Even more potassium. Try a push.' }[mult];
       },
       controls(b) {
-        el.appendChild(segCtl('Potassium outside the cell (mM)', [[1, '5'], [1.5, '7.5'], [2, '10'], [3, '15'], [4, '20']], b.mult, v => this.setK(v)));
-        el.appendChild(row(btn('Push', () => this.fire(), true)));
+        const k = segCtl('Potassium outside the cell (mM)', [[1, '5'], [1.5, '7.5'], [2, '10'], [3, '15'], [4, '20']], b.mult, v => this.setK(v));
+        k.appendChild(btn('Push', () => this.fire(), true)); el.appendChild(k);
         this.out = readout(); el.appendChild(this.out);
         this.setK(b.mult);
       },

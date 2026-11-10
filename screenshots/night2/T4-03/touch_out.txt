@@ -1,0 +1,11 @@
+tab1024x768 small: [] overlap: {"bad":[],"topScroll":false,"pageScroll":false}
+tab1024x768 math open geometry {"narrMath":false,"mathCtl":false,"sceneRightOfNarr":"68%","math":[640,72,1008,680],"narr":[16,72,328,696]}
+tab1024x768 explore small: []
+tab1024x768 all taps ok (29)
+tab1024x768 orbit moved: true pinch zoomed in: true {"c0":[3.83,15.8,52.34,54.81],"c1":[-18.33,22.13,40.47,49.64],"c2":[-1.14,9.71,17.57,20.1]}
+tab768x1024 small: [{"id":"2Input","w":26,"h":44},{"id":"3Tipping point","w":26,"h":44},{"id":"4Rising","w":26,"h":44},{"id":"5Peak","w":26,"h":44},{"id":"6Falling","w":26,"h":44},{"id":"7Undershoot","w":26,"h":44},{"id":"8Recovery","w":26,"h":44},{"id":"9Travel","w":26,"h":44},{"id":"10Synapse","w":34,"h":44}] overlap: {"bad":[],"topScroll":false,"pageScroll":false}
+tab768x1024 math open geometry {"narrMath":false,"mathCtl":false,"sceneRightOfNarr":"57%","math":[16,526,752,936],"narr":[16,72,328,518]}
+tab768x1024 explore small: []
+tab768x1024 all taps ok (29)
+tab768x1024 orbit moved: true pinch zoomed in: true {"c0":[-7.79,38.16,126.86,132.71],"c1":[-49.74,49.71,107.79,128.7],"c2":[-14.72,21.74,46.82,53.68]}
+console clean

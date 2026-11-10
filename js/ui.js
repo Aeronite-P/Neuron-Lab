@@ -245,7 +245,7 @@ NF.ui = (function () {
       $('cPlay').setAttribute('aria-label', p ? 'Pause (Space)' : 'Play (Space)');
     };
     ui.setSpeed = function (s) { document.querySelectorAll('.seg button[data-speed]').forEach(b => b.classList.toggle('on', +b.dataset.speed === s)); };
-    ui.setLabels = function (on) { $('cLabels').classList.toggle('on', on); $('cLabels').setAttribute('aria-pressed', on); };
+    ui.setLabels = function (on) { const b = $('cLabels'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.title = on ? 'Ion labels on (L)' : 'Ion labels off (L)'; };
     ui.setFireEnabled = function (on) { $('cFire').disabled = !on; $('cFire').style.opacity = on ? '' : '0.4'; };
 
     // --- narration collapse ----------------------------------------------------------------------
@@ -415,7 +415,12 @@ NF.ui = (function () {
       const m = $('math').classList.contains('open') ? $('math').getBoundingClientRect().width : 0;
       return (r.right - m) / 2;
     };
-    ui.doneLoading = function () { $('loading').classList.add('done'); };
+    // the load mark finishes drawing (1.2 s after page start) before the 0.6 s fade; reduce motion hides at once
+    ui.doneLoading = function () {
+      const done = () => $('loading').classList.add('done');
+      const wait = NF.settings.reduceMotion ? 0 : 1200 - performance.now();
+      if (wait > 0) setTimeout(done, wait); else done();
+    };
     ui.setCollapsed(store.get('collapsed', false));
     return ui;
   }
