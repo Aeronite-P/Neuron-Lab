@@ -1,3 +1,5 @@
+Night 2 round: 1 of max 14
+
 # Progress (this file is the session memory, so read it first after any reset)
 
 ## How to resume
@@ -39,3 +41,7 @@
 - Thorough check (2026-11-09): new `tools/walkthrough.js`; fixed synapse transmitter clearance, camera sweep through soma, meter word timing, label placement, glow overexposure, stage-3 hold. Walkthrough at 1440×900 and 1280×800: no automatic problems, console clean. Model 45/45, controls 31/31, Explore 9/9. Official screenshots refreshed.
 - Review fix 2 (2026-11-09): Na⁺ stays inside after entering (fades in recovery), reserves keep gradients, pump unbinds instead of stalling, amber flash on Na⁺ channel opening, cleaner pore path and trails. Model 45/45, controls all pass, Explore 27 checks, walkthrough clean, 60 fps.
 - Science audit fixes (2026-11-09): stage 9 and 10 rebuilt from the audit; priority-1 fixes and most text corrections done (see DECISIONS.md). Model 55/55, controls all pass, Explore all scenarios, walkthrough clean, console clean. Synapse release odds measured: P0 0.56, P1 0.33, P≥2 0.12.
+
+## Night 2 (2026-11-10)
+- Round 1 (00:29–01:00 CST), discovery. Baseline: model 55/55, controls all pass, Explore 9/9, console clean. Shared screenshots `screenshots/night2/discovery/` (walkthrough, Explore, UI states at 1280/1440/1920, JPEG; `tools/night2-shots.sh <W> <H> <outRoot>` regenerates them). Five read-only reviews in `reports/night2/round1_*.md`. Merged into `QUEUE.md`: 11 T0 bugs, 18 T1 audit items, 10 T2, 13 T3, 5 T4. Decisions under "Night 2" in DECISIONS.md. Reviewer scores at the start of the night are in each report (design mostly 3–4, education clarity 2–4, science 2–5). No code changed this round. Playwright Firefox was installed alongside WebKit for `tools/engines-test.js`.
+- Round 2 plan: T0-01..T0-05 and T1-01 (noise Poisson draw) first; then T0-06/07 (stage 9 replay, stage 6 timing) and T2-01 narration rewrite (one owner for js/narration.js per round).

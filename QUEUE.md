@@ -1,0 +1,280 @@
+# Night 2 queue
+
+Built in round 1 (2026-11-10, 00:30–01:30 CST) from five read-only reviews in `reports/night2/round1_*.md`
+(bug hunter, compatibility, design, science, education). Work strictly top-down; within a tier, quickest
+high-impact first. Each item: ID, problem, evidence, files, what "done" looks like. Status: open / in progress /
+done (round N) / blocked (what was tried). Never re-open Done or Blocked in the same night. Reviewer nits that
+do not earn an item go under "Later".
+
+Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1280,1440,1920}/` (JPEG).
+
+## T0 — Bugs
+
+- **T0-01** (open) MS scenario: moving the warmth slider then leaving/switching within 120 ms throws
+  `TypeError: Cannot read properties of undefined (reading 'damage')` at explore.js:411 (the pending
+  `setTimeout(rebuild)` is not cleared on exit). Evidence: bughunter B1. Files: js/explore.js (S.ms slider
+  handler + exit). Done: timeout cleared on exit; `rebuild` guards against a missing scenario; a controls-test
+  check covers slider→exit.
+- **T0-02** (open) Presenter mode + Explore: scenario controls are hidden (narration hidden) and the strip's
+  prev/next do nothing, so Explore is unusable in presenter mode. Evidence: bughunter B2,
+  screenshots/night2/bughunt/ui_presenter_explore.jpg. Files: js/ui.js (togglePresenter, strip), js/tour.js
+  (handlers), index.html (body.presenter CSS). Done: in presenter mode a scenario shows its controls in a
+  compact strip-level row (or Explore leaves presenter mode with a clear state), prev/next either work or are
+  hidden in Explore; controls test covers it.
+- **T0-03** (open) Narration panel scrolls and clips the scale line, readouts and the end prompt with no scroll
+  cue: at 1440×900 in Explore ms (48 px) and drugs (76 px); at 1280×800 in stages 1, 9 and most scenarios; at
+  1024×768 nearly everywhere. Evidence: bughunter B3, design nits, education E6/E9 (long text). Files:
+  index.html (#narr, @media), js/narration.js (text length), js/explore.js (control stacking). Done: at
+  1280×800 and 1440×900 nothing is clipped in any stage or scenario (walkthrough + explore test assert
+  `scrollHeight <= clientHeight`); below that a visible bottom fade + scrollbar.
+- **T0-04** (open) Stage 10 tally "runs: N, no release on M" is global (survives Restart and earlier visits) and
+  shows a stray leading " · " while the clock part is empty. Evidence: bughunter B4,
+  screenshots/night2/bughunt/trans_9_10_0.4s.jpg. Files: js/tour.js (synapse branch, setClock), js/synapse.js
+  (tally reset). Done: tally resets on Restart and on a fresh tour; no leading separator.
+- **T0-05** (open) Stage 9: the soma and dendrites sit half behind the narration panel at 1440×900 (soma centre
+  x≈360 px) and mostly behind it at 900×600; the axon is a thin line in a large empty field. Evidence: bughunter
+  B5, design D3, screenshots/night2/discovery/walk_1440/w060_s9_t14.4.jpg. Files: js/tour.js (POSE.axon,
+  fitPoses), js/ui.js (sceneOffset). Done: soma fully visible right of the panel, axon spans the visible area,
+  in normal and presenter mode, at 1280/1440/1920.
+- **T0-06** (open) Stage 9 picture goes still after ~8 s while the narration runs ~30 s more (wave gone, dim
+  axon). Evidence: design D3, education E4, walk_1440 w060–w066. Files: js/tour.js (travel stage timing),
+  js/neuron.js. Done: the travelling wave replays calmly (once per ~12 s, with the model-time clock
+  restarting) until the stage ends; no flash faster than 3/s.
+- **T0-07** (open) Stage 6: the event is over by ~5 s (meter "at rest") while the text still describes K⁺
+  leaving for ~12 s more. Evidence: education E10, walk_1440 w036–w041. Files: js/tour.js (falling window /
+  warp, hold), js/narration.js. Done: the falling stage's picture and words overlap: either the window plays
+  slower (warp) or the text is shorter, so the meter reaches "at rest" within ~3 s of the end of the stage.
+- **T0-08** (open) Stage transitions: the old title lingers under the new "Stage N of 10" eyebrow for ~0.5 s and
+  the panel passes through an empty state. Evidence: design D10, walk_1440 w007, w014, w030. Files: js/ui.js
+  (setNarration, eyebrow), index.html (.fade-swap). Done: eyebrow + title + body swap inside one fade cycle
+  (out 180 ms, in 280 ms); never an empty panel.
+- **T0-09** (open) Hold bar fills to 100 % on the last stage though nothing follows. Evidence: bughunter B6.
+  Files: js/tour.js (hold block). Done: no hold bar on stage 10.
+- **T0-10** (open) Ion halos drift under the top bar controls (Explore drugs: behind the gear and "Math
+  specifics"). Evidence: bughunter B8, screenshots/night2/bughunt/ex_drugs.jpg. Files: js/ions.js, js/tour.js
+  (membrane view bounds). Done: ions stay out of the top-bar strip (clamp the bath volume to the visible area
+  below the bar), or the bar is opaque enough that halos never show.
+- **T0-11** (open) Edge-on orbit at the synapse blows out to white (additive strips). Evidence: bughunter B7.
+  Files: js/synapse.js (materials), js/scene.js (orbit limits for the synapse pose). Done: orbit limits for the
+  synapse pose prevent the edge-on view, or the materials cap their additive sum.
+
+## T1 — Finish the science audit
+(audit item numbers refer to `reports/Neuron sim science audit.md`; S-numbers to `reports/night2/round1_science.md`)
+
+- **T1-01** (open) Noise scenario (audit #28, #48; S3): `binom` in model.js clamps a rounded normal at zero, so
+  rare events are over-drawn (8–23 % too many when N·p < 0.5); the text says 6.8 µA/cm² and "about half" but
+  the code pushes 7.0 and fires 74–82 %. Fix: exact Poisson draw when N·p < 12; code and text agree (7.0);
+  state the patch area (~450 µm² for 30,000 channels at 18 pS); pin the firing fraction (45–55 %) in a test.
+  Files: js/model.js (binom), js/explore.js:634, js/narration.js:284, tests/model.test.js. Done: test passes;
+  Explore readout "fired about half" is true over 20 tries.
+- **T1-02** (open) Hyperkalemia (audit #26; S4): Math prints "Resting voltage" and "h at rest" for a cell that
+  fires on its own (1.5× ≈ 50 Hz, 2× ≈ 73 Hz small spikes); the 2× message and body say it "can no longer
+  fire" (true only from 3×). Fix: "No stable rest: fires on its own at ~X Hz" when firing without a push; a 2×
+  message; mM labels on the buttons (5, 7.5, 10, 15, 20); the blood–brain-barrier note. Files: js/explore.js
+  (548, 567–570), js/narration.js (kplus). Done: explore test checks the 1.5× and 2× readouts.
+- **T1-03** (open) Stage 6 body says Na⁺ is "still trickling in" at the peak of Na⁺ entry (S2: I_Na −773 vs
+  I_K +816 µA/cm² at the stage start; 59 % of the spike's Na⁺ enters in this stage). Fix: "still pouring in …
+  but K⁺ now leaves a little faster still" (fold into the T2-01 rewrite). Files: js/narration.js:101. Done:
+  wording matches the Math panel and the crossing rates.
+- **T1-04** (open) TEA (audit #27; S6): f_TEA 0.9 + holding current self-fires (~11 Hz tail: spikes at 1.9,
+  92.7, 187.5, 282.4 ms) and the cap is drawn outside; squid TEA acts from the inside. Fix: f_TEA ≈ 0.75, cap
+  drawn inside (like lidocaine), one push → one wide spike, Math line "TEA acts from the inside in squid
+  axons"; a test asserts one spike per push under TEA. Files: js/explore.js (345, 384), js/model.js,
+  js/narration.js:231, tests. Done: test + explore screenshot.
+- **T1-05** (open) Myelin race (audit #29; S7): the unmyelinated axon uses Ri 35.4 and the myelinated 70
+  (undisclosed), nodal gNa 2500 vs 120 not stated, "the ratio is what to compare" misleads (model 9.8×, real
+  10 µm fibres ~20–50×). Fix: equal Ri (70) for both, or disclose; Math note with the real ratio range and the
+  nodal density. Files: js/model.js (builders), js/narration.js:202, tests (race ratio). Done: note and model
+  agree; the race test still passes with the new ratio.
+- **T1-06** (open) "About 30× faster" (S5) in the stage 1 Math note is Q10 arithmetic that contradicts the
+  stage 8 note (mammal 1 ms vs 3–4 ms). Fix: "several times faster (real mammalian spikes are 2–5× briefer,
+  with different channels)". Files: js/narration.js:34. Done.
+- **T1-07** (open) Refractory Math contradicts itself (audit #18; S10): "no push of any size works (5 ms gap)"
+  but 640 µA/cm² fires at 5 ms; nothing blames K⁺. Fix: "almost no push works (here the 5 ms gap needs ~30×
+  the normal push)"; add the open K⁺ channels as a cause in Math and in the explore readout. Files:
+  js/narration.js:210, js/explore.js:264–268. Done.
+- **T1-08** (open) Energy (audit #40; S9): the 97× is a squid-waste number; Math note should say mammalian
+  axons waste less so real savings are smaller, and that myelin (oligodendrocytes) has its own upkeep cost.
+  Files: js/narration.js (energy Math). Done.
+- **T1-09** (open) Two-sided charge layer (audit #34): the inside layer alone, brightness f(V) with rest and
+  undershoot looking the same. Fix: an outside layer of opposite sign; brightness follows |V| so the undershoot
+  reads darker/different from rest. Files: js/membrane.js (100–110, 290–293). Done: before/after at stages 1,
+  4, 7.
+- **T1-10** (open) Occasional Na⁺ efflux events (audit #37): `updateCrossings` only creates inward Na⁺. Fix:
+  rare outward Na⁺ crossings rising toward the peak (Ussing ratio ≈ 0.66 at +40 mV), labelled when tagged.
+  Files: js/tour.js (updateCrossings). Done: crossing probe shows a few outward Na⁺ near the peak.
+- **T1-11** (open) Pump occlusion (audit #44): brief occlusion pause and an ATP→ADP mark in the pump cycle (a
+  small "ATP" tag consumed at the flip), Post–Albers line in the Math panel. Files: js/tour.js (updatePump),
+  js/narration.js. Done: visible in stage 1 and 8; no numbers on screen.
+- **T1-12** (open) Lidocaine (audit #38; S11): drop the 1.6× visual gain (explore.js:383), add a disclosure
+  line (unbinding faster here so the effect shows in seconds), body "slips into channels that have opened and
+  shut (inactivated)". Files: js/explore.js, js/narration.js. Done.
+- **T1-13** (open) MS (audit #39): partial 4-AP (f ≈ 0.5) plus the "mechanism uncertain" note; keep the
+  "node before the damage failed" wording. Files: js/explore.js:417, js/narration.js, tests (4-AP rescue still
+  passes at 0.5). Done.
+- **T1-14** (open) EPSPs drawn as a spreading, fading glow in a different style from the spike (audit #32),
+  instead of a travelling bright bump. Files: js/neuron.js (fireInput/tick). Done: stage 2 before/after; still
+  disclosed as hand-animated.
+- **T1-15** (open) Dendrite scenario (audit #31, #41): "each burst stands for a group of synapses (roughly
+  10–40)"; one clause that E_GABA was set at rest on purpose (real E_Cl varies). Files: js/narration.js (248,
+  252, 253). Done.
+- **T1-16** (open) Tests pinning narrated numbers (audit #46): threshold −57, m³ 0.1–0.2 %, ≤ ¼ conducting,
+  88 % after peak, 13×, τh, ARP/RRP, node spike 0.7 ms, EPSP 9 mV, the HH Na⁺ benchmark (4.0–4.7 pmol/cm² at
+  18.5 °C), and the noise fraction after T1-01. Files: tests/model.test.js. Done: the suite covers every number
+  quoted in js/narration.js Math panels.
+- **T1-17** (open) Stale docs (audit #47): PLAN.md:13/16/18, MORNING_REPORT.md:15, 21–22, 33, 38, 45, 52, 60,
+  72–83, 102, 105, 116–118, README.md:63/77 ("45 checks") and no mention of the squid model; the spec lines
+  (244, 252, 290, 296) go in the morning report for the user. Files: PLAN.md, MORNING_REPORT.md (append a
+  correction section; never delete), README.md. Done.
+- **T1-18** (open) Small text truths (S8, S12): "does not turn back along the axon" (not "cannot"); node spike
+  ~0.7 ms; Math note that the push is injected at the distal AIS (600 vs 120 mS/cm²); "about a millivolt or
+  less" (stage 10 body vs Math 0.3–1.7); rate body "shrink noticeably"; τh "about 1–8 ms", τn "about 1–5.5 ms".
+  Files: js/narration.js. Done.
+
+## T2 — Educational upgrades
+
+- **T2-01** (open) Narration rewrite: every stage makes ONE idea land in ≤ ~70 words (≤ 28 s aloud), defines
+  its terms inline, uses the same word in tour and Explore ("plug"), defines "spike (action potential)" once in
+  stage 3 and then uses "spike", and removes every number from the main screen (65 mV, 3:2, 20 nm, millisecond,
+  millivolt). Rewrites for stages 1, 2, 3, 5, 6, 8, 9, 10 are drafted in education §3 (science must check
+  them against the model before they ship). Evidence: education E1–E7, E10, E11, E16; design D1. Files:
+  js/narration.js (stage bodies, stage 1 part labels), js/membrane.js or js/tour.js (stage-1 label text
+  "Potassium channel (always open)"). Done: word counts ≤ 75 per stage; no digits in any `body` or `scale`
+  string; a test asserts both.
+- **T2-02** (open) Scale line in plain words: "A computer model based on a squid's giant nerve fibre (the first
+  ever measured), run cold and in slow motion. One dot stands for many ions." with stage 9/10 variants; no
+  "Hodgkin–Huxley 1952, 6.3 °C" on the main screen (it stays in the Math note). Evidence: education E9, design
+  nits. Files: js/narration.js (scaleDefault, per-stage `scale`). Done: no digits in scale lines; the Math
+  panel keeps the full disclosure.
+- **T2-03** (open) Explore copy: a clear question in each menu line, a "so what" sentence on each final
+  readout (drafts in education E13, E14, §5), inhibition described both ways (E12), "TTX/TEA" expanded. Files:
+  js/narration.js (scenarios, scn), js/explore.js (readout strings). Done: every scenario's final readout ends
+  with a plain-English consequence; explore test checks the strings still match.
+- **T2-04** (open) Hover glossary: dotted underline on the first use of a term in the narration; hover (or tap)
+  shows a one-line card in the panel style; one shared `NF.GLOSSARY` object (20 entries drafted in education
+  §4a); also listed under a "Words" section in Help. Files: js/narration.js (data), js/ui.js (hover card),
+  index.html (CSS). Done: works with keyboard focus too; nothing visible until hover; no layout shift.
+- **T2-05** (open) End-of-tour recap: when stage 10 ends, one calm screen with ten small neon icons + one line
+  each (copy in education §4b) and "Fire again" / "Explore"; camera pulls back to the whole neuron. Files:
+  js/tour.js, js/ui.js, index.html, js/narration.js (recap lines). Done: appears once per run, Esc dismisses,
+  replaces the duplicate "Fire again" in the panel (design D7).
+- **T2-06** (open) Common myths: an entry at the bottom of the Explore menu opening a short list (8 myths, copy
+  in education §4e), each with "Show me" jumping to the stage/scenario. Files: js/ui.js, js/narration.js,
+  index.html. Done: invisible until opened; "Show me" lands on the right view with the right controls.
+- **T2-07** (open) Presenter notes: per-stage talking points (drafted in education §4d) shown in presenter mode
+  with N; stored in js/narration.js. Files: js/narration.js, js/ui.js, index.html. Done: N toggles a one-line
+  note above the strip; never visible outside presenter mode.
+- **T2-08** (open) Prediction moments (off by default; settings toggle "Ask me before key moments"): four
+  prompts before stages 3, 5, 7, 9 with 2–3 choices (copy in education §4c); answer revealed by continuing; no
+  score. Files: js/tour.js, js/ui.js, js/narration.js, index.html. Done: with the toggle off nothing changes;
+  with it on, auto-advance pauses at the prompt; controls test covers both.
+- **T2-09** (open) Gate trace inside the Math panel only: a small live m/h/n (and V) trace, labelled in plain
+  words, in the membrane stages. Files: js/ui.js (math panel), js/tour.js. Done: canvas in the Math panel; no
+  cost when the panel is closed.
+- **T2-10** (open) Stage labels and titles in one voice (education E17/E18): label "Tipping point", "Recovery";
+  titles "The rise (depolarization)", "The fall (repolarization)", "The dip below rest"; meter words `at rest /
+  rising / positive / falling / dipping below rest / recovering`, meter label "Inside of the cell, compared with
+  outside". Files: js/narration.js, js/tour.js (meter words), index.html. Done: top bar, titles and meter agree.
+
+## T3 — Prestige polish
+
+- **T3-01** (open) Narration panel rhythm (design D1/D2): body 14 px / 1.6, 12 px gap under the title, first
+  paragraph `--text`, second `--text-2`; stray bottom hairlines removed (hold bar into the panel border; scale
+  note border hidden when the meter is hidden); stable panel height across stages 1–8. Files: index.html (CSS),
+  js/ui.js. Done: the panel's bottom edge does not move between membrane stages; no double hairline.
+- **T3-02** (open) Ion halos and bloom balance in the membrane scenes (design D4): smaller, dimmer halos on
+  ions not crossing (glow radius −40 %, alpha ~0.35, opacity ~0.55), ~25 % fewer idle bath ions, bloom strength
+  ~0.35 / threshold ~0.5 in membrane stages (per-stage override), so only ions at a pore are the brightest
+  thing. Files: js/ions.js, js/scene.js, js/tour.js. Done: before/after at stage 4 and presenter 1920; the
+  channels read with more contrast than the bath; walkthrough label checks still pass.
+- **T3-03** (open) White signal clipping (design D5): the dendrite pulses (stage 2), the myelin race and energy
+  bill top axon, and the stage 9 head blow out to pure white with wide haze. Cap the pulse colour at the
+  `--text` white × 0.9, narrower pulse, bare axon in `--struct` at higher opacity. Files: js/neuron.js (pulse
+  shader), js/explore.js (bench axons). Done: node rings and internodes stay visible at the peak.
+- **T3-04** (open) Top bar (design D6): visited steps brighter than future ones (`.step.past` → `--text-2`),
+  12 px labels kept down to ~1180 px (hide the brand subtitle first), Explore and Math buttons in the same
+  style with an `.on` state, scenario tag not duplicated. Files: index.html. Done: at 1280 the labels still
+  show; one button style.
+- **T3-05** (open) Bottom bar (design D7, minus the speed removal, which the plan keeps): `#cLabels` as an
+  icon toggle with a tooltip, consistent 1.5 px icon strokes, no double outline next to the speed segment,
+  prev/next/Fire hidden in Explore (scenarios have their own), the panel's duplicate "Fire again" replaced by
+  the recap (T2-05). Files: index.html, js/ui.js. Done: bar has one visual language; nothing duplicated.
+- **T3-06** (open) Type scale (design D8): 12 / 14 / 16 / 24 (+ 32 presenter); no 11 px or 12.5 px; unused
+  600 weight dropped from the font request. Files: index.html. Done: every font-size in the CSS is on the
+  scale; `#scaleNote` and `#meterEnds` at 12 px.
+- **T3-07** (open) Presenter mode for a projector (design D9): title clamp(28px, 2.4vw, 44px), 16 px eyebrow,
+  one-sentence caption (no numbers) from the stage's first sentence, strip 40 px buttons, 0.7 opacity with
+  auto-hide after 3 s idle, subject centred (no panel offset). Files: index.html, js/ui.js, js/tour.js. Done:
+  legible at 1920×1080 from the back of a room (screenshot in compare page).
+- **T3-08** (open) First impression (design D10): a 1.2 s line-art neuron mark drawing itself on load, then a
+  0.6 s fade to the overview; the proper page title and a favicon (SVG, neon line neuron). Files: index.html
+  (loading, favicon), js/scene.js or js/tour.js (doneLoading timing). Done: no bare first frame; favicon shows.
+- **T3-09** (open) Stage transitions and motion: 250 ms pause after the text swap before the camera dive;
+  eased panel/menu open and close; Explore menu / settings / help fade+slide 160 ms; reduced motion respected.
+  Files: index.html, js/ui.js, js/scene.js. Done: nothing pops in abruptly (frame-by-frame check).
+- **T3-10** (open) Explore panel density (design nits): refract/drugs/ms controls stacked too densely and
+  clipping (see T0-03); one row per control group, 8 px grid, readout placeholders never show "-". Files:
+  js/explore.js, index.html. Done: nothing clips at 1440×900 and 1280×800.
+- **T3-11** (open) Membrane scene craft: the grey floor slab under the membrane reads muddy (−40 % brightness
+  or remove); stage 8 pump sits under the panel edge (camera +40 px or a label); stage 10 vesicle fill dots
+  halved (the charge layer is T1-09). Files: js/membrane.js, js/tour.js, js/synapse.js. Done: before/after
+  shots at stages 4, 8, 10.
+- **T3-12** (open) Small UI nits (design §3): collapse chevron alignment, `#narrTab` as a 32×32 icon button,
+  meter dot glow 4 px, meter end words merged to one row, settings anchored under the gear, help table
+  alignment, Explore menu description one line, `.btn.outline/.primary/.on` collapsed to `.btn` + `.btn.on`.
+  Files: index.html, js/ui.js. Done: each nit checked off in the commit message.
+- **T3-13** (open) SVG icons on every control with one stroke and size, and tooltips with shortcuts. Files:
+  index.html, js/ui.js. Done: no text-only toggles; every control has a `title`.
+
+## T4 — Reliability
+(C-numbers refer to `reports/night2/round1_compat.md`; WebKit, Firefox and Chrome all start from file:// today)
+
+- **T4-01** (open) Offline = permanent "Loading the neuron…" with no message (C1, C2, C8, severity 5): the boot
+  module's static imports from jsDelivr fail, so nothing runs. Chrome blocks module imports between file://
+  files, so a vendored import map will NOT fix double-click. Fix: `tools/vendor-three.js` downloads the pinned
+  three@0.160.0 core + the 8 addons (and their dependencies, 18 files, listed in C2) once and writes ONE
+  classic script `vendor/three-bundle.js` (a tiny module registry; exposes `window.THREE` and `NF.addons`),
+  committed to the repo; index.html loads it with a plain `<script src>` and drops the import map and the CDN;
+  the Inter variable woff2 is self-hosted in `vendor/fonts/` with `@font-face` and a system-font fallback; a
+  classic-script watchdog replaces the loading text with a plain message if `NF.appInstance` is not set after
+  ~8 s. Files: index.html, tools/vendor-three.js (new), vendor/ (new), tools/engines-test.js, README.md.
+  Done: `node tools/engines-test.js` passes in Chrome, WebKit and Firefox from file:// with ALL network
+  blocked; console clean; the walkthrough and all tests still pass; README says "works offline".
+- **T4-02** (open) No quality fallback on a weak GPU (C6): software GL gives 15–26 fps at DPR 1 and 6–8 fps at
+  DPR 2 with throttle; `fps.value` cannot read below ~20 because dt is clamped. Fix: measure fps from
+  unclamped elapsed time; a Graphics setting (High / Balanced) in settings; automatic fallback (DPR → 1, then
+  bloom off) when fps stays under ~50 for 3 s, with a one-line note in settings saying it happened. Files:
+  js/tour.js (frame loop, fps), js/scene.js (renderer DPR, composer), js/ui.js, index.html. Done: forced
+  slow-mode test (CPU throttle 20× or SwiftShader) shows the fallback kicking in; normal machines unchanged.
+- **T4-03** (open) Touch/tablet (C4, C5): tap targets are 30–32 px; at 768 px wide the narration and Math
+  panels leave ~72 px of scene. Fix: `@media (pointer: coarse)` raises `.btn`, `.step`, `.seg button` to
+  44 px; under ~900 px, opening the Math panel collapses the narration (or the Math panel becomes a bottom
+  sheet); touch orbit and pinch already work. Files: index.html, js/ui.js. Done: 1024×768 and 768×1024
+  screenshots with every control tappable (Playwright hasTouch), nothing overlapping.
+- **T4-04** (open) Projector legibility is T3-07 (C3). Done when T3-07 is done and the 1920×1080 presenter
+  screenshots are in the compare page.
+- **T4-05** (open) Engines test in the verification loop: `tools/engines-test.js` runs Chrome + WebKit +
+  Firefox (Playwright builds are in `~/Library/Caches/ms-playwright/`), reports console text, and is listed in
+  README and PROGRESS. Firefox's harmless three.js varying warning is noted. Files: tools/engines-test.js,
+  README.md. Done: one command checks all three engines offline.
+
+## T5 — Only after T0–T4
+- Squid / mammalian preset; AIS-initiation + back-propagation close-up; place-your-own synapses.
+
+## Later (nits logged, not scheduled)
+- A stock (non-Playwright) Firefox has not double-clicked index.html (C10); ask the user to try once.
+- Firefox-only three.js warning "Output of vertex shader ... not read by fragment shader" (C9): remove the unused varying if cheap.
+- Audit #42 time-warp badge (the per-stage slowdown varies 1,100–22,000×; "several thousand" is honest).
+- Audit #50 optional demos (refractory curve, strength–duration, accommodation).
+- Replace "Fire again" with "Replay" before the first spike (education E19).
+- Speed tooltip "Speed (slower still)".
+- Orbit/zoom extremes in stages 3, 5–8 unchecked (same pose as 4).
+- Labels off then on shows nothing until the next crossing (by design).
+- Auto-advance off: stage 1 holds with a 0 % bar and no hint (by design; a hint could go in the help).
+- Narration collapsed hides the stage-10 end prompt (bar still has Fire again; recap T2-05 fixes it).
+
+## Blocked
+(none)
+
+## Done
+(none yet)

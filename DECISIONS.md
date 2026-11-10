@@ -80,3 +80,13 @@ Source: `reports/Neuron sim science audit.md` (five research notes in `research_
 - **MS slider** renamed "Warmth (scaled: model runs 8 °C cooler)".
 - Tests: model 55/55 (new: AIS start + backpropagation, ~30 m/s, all 11 nodes depolarized at once, recovery by 3 ms, one-spike vs repetitive firing, rise/fall rates). Controls all pass; Explore all scenarios; walkthrough 1440×900 clean.
 - Not done yet (priority 2–3 in the report): TEA after-firing, hyperkalemia "fires at X Hz" readout, noise text 6.8 vs 7.0, myelin race resistivity, lidocaine unbinding, two-sided charge layer, Na⁺ efflux events, pump occlusion step, refractory "blame K⁺ too" message.
+
+## Night 2
+
+### Round 1 (2026-11-10, discovery)
+- **Queue built from five fresh-eyes reviews** (`reports/night2/round1_*.md`), merged and tiered in `QUEUE.md`. Reviewer scores at the start of the night: design (clarity/calm/beauty/UI) mostly 3–4; education clarity 2–4 per stage; science 2–5 per view (lowest: noise 2, falling/race/refract/drugs/kplus 3).
+- **Numbers on the main screen.** The reviewers found "about 65 mV", "20 nm", "3 Na⁺ out for 2 K⁺ in", "6.3 °C, 1952" and friends in narration bodies and the scale line, against the user's rule. Decision: remove every digit from stage bodies and scale lines (the full disclosure stays in the Math note), but keep the small model-time clock in stages 9–10 and the "runs" tally, because the audit's time map is the honesty device for those stages and a clock reads as a stopwatch, not an equation. Flagged for the user in the morning report.
+- **The speed control stays.** The design review proposed dropping 0.25×/0.5×; the user's layout sketch in PLAN.md includes it and presenters use it. Declined; the bar is tidied instead (T3-05).
+- **Narration length cap.** Each stage body ≤ ~75 words (≤ 30 s aloud) so it can be read in the time the stage is up (measured 12–32 s). The education reviewer's rewrites are the drafts; the science reviewer's findings (S2, S5, S8, S12) are folded into them before they ship, and the model, not the prose, decides any conflict.
+- **Stage 9 wave replays** while the stage is up (one calm replay about every 12 s, clock restarting), because the picture went still after ~8 s with ~25 s of narration left. Still reads the cable model; nothing is choreographed beyond the replay timing.
+- **Review-cycle cap** (from the brief): each view gets at most two review→fix cycles tonight; a score of 4 or more is then accepted and remaining notes go under "Later" in QUEUE.md.
