@@ -43,12 +43,19 @@ NF.ui = (function () {
     let swapTimer = null, eyeTimer = null;
     const pend = { eyebrow: null, title: null, html: null, scale: null };
     const fadeEls = () => [$('narrText'), $('narrStep'), $('scaleNote')];
+    // presenter caption (T3-07): the body's first sentence, tags stripped (the bodies carry no digits)
+    const firstSentence = (html) => {
+      const d = document.createElement('div'); d.innerHTML = String(html || '').replace(/<\/(p|li|div|h\d)>|<br\s*\/?>/gi, ' ');
+      const t = d.textContent.replace(/\s+/g, ' ').trim();
+      const m = t.match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : t;
+    };
+    ui.firstSentence = firstSentence;
     const flush = () => {
       swapTimer = eyeTimer = null;
       if (pend.eyebrow != null) { $('narrStep').textContent = pend.eyebrow; $('pStage').textContent = pend.eyebrow; pend.eyebrow = null; }
       if (pend.scale != null) { $('scaleText').innerHTML = pend.scale; pend.scale = null; }
       if (pend.title != null) {
-        $('narrTitle').textContent = pend.title; $('narrBody').innerHTML = pend.html; $('pName').textContent = pend.title;
+        $('narrTitle').textContent = pend.title; $('narrBody').innerHTML = pend.html; $('pName').textContent = pend.title; $('pCaption').textContent = firstSentence(pend.html);
         pend.title = pend.html = null; $('narr').scrollTop = 0;
         hideGloss(); NF.glossary && NF.glossary.decorate($('narrBody'));
       }
@@ -361,7 +368,15 @@ NF.ui = (function () {
       syncControls();
       ui.closeMenus();
       h.layoutChanged && h.layoutChanged();
+      wake();
     };
+    // the strip fades to 0.25 after 3 s without mouse or key input and comes back on the next one
+    let idleTimer = null;
+    function wake() {
+      document.body.classList.remove('p-idle'); clearTimeout(idleTimer); idleTimer = null;
+      if (ui.isPresenter()) idleTimer = setTimeout(() => document.body.classList.add('p-idle'), 3000);
+    }
+    for (const ev of ['mousemove', 'keydown', 'pointerdown']) document.addEventListener(ev, () => { if (ui.isPresenter() || idleTimer) wake(); }, { passive: true });
     ui.isPresenter = () => document.body.classList.contains('presenter');
     // presenter notes (T2-07): N toggles one talking point above the strip; presenter mode only, off by default
     ui.updateNotes = function () { const n = NF.TEXT.notes, el = $('pNotes'); if (el && n) el.textContent = n[ui.stageIndex || 0] || ''; };

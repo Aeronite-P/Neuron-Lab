@@ -218,9 +218,9 @@ input[type=range] { width: 100%; accent-color: var(--struct); }
 /* -- presenter mode ------------------------------------------------------------------- */
 #pTitle, #pStrip { display: none; }
 body.presenter #topbar, body.presenter #narr, body.presenter #narrTab, body.presenter #controls, body.presenter #math { display: none !important; }
-body.presenter #pTitle { display: block; position: fixed; top: 24px; left: 32px; z-index: 10; font-size: 18px; font-weight: 500; color: var(--text); }
-body.presenter #pTitle span { display: block; font-size: 12px; color: var(--text-3); font-weight: 400; margin-bottom: 4px; }
-body.presenter #pStrip { display: flex; position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 10; padding: 4px; gap: 2px; opacity: 0.5; transition: opacity .2s; }
+body.presenter #pTitle { display: block; position: fixed; top: 48px; left: 48px; z-index: 10; max-width: min(40vw, 640px); font-size: clamp(28px, 2.4vw, 44px); line-height: 1.2; letter-spacing: -0.015em; font-weight: 500; color: var(--text); }
+body.presenter #pTitle span { display: block; font-size: 16px; line-height: 24px; letter-spacing: 0; color: var(--text-3); font-weight: 400; margin-bottom: 8px; }
+body.presenter #pStrip { display: flex; position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 10; padding: 4px; gap: 4px; opacity: 0.7; transition: opacity .4s; }
 body.presenter #pStrip:hover, body.presenter #pStrip:focus-within { opacity: 1; }
 #pControls, #pBack { display: none; }
 body.presenter.explore #pControls { display: block; position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); z-index: 10;
@@ -282,7 +282,7 @@ body:has(#recap.open) #cFire, body:has(#recap.open) #endPrompt { visibility: hid
 .scn.myths-row .n { font-size: 12px; }
 #pNotes { display: none; }
 body.presenter.p-notes:not(.explore) #pNotes { display: block; position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); z-index: 10;
-  width: max-content; max-width: min(720px, calc(100% - 32px)); padding: 8px 16px; font-size: 14px; color: var(--text-2); text-align: center; }
+  width: max-content; max-width: min(720px, calc(100% - 32px)); padding: 8px 16px; font-size: 16px; line-height: 24px; color: var(--text-2); text-align: center; }
 body.presenter.explore #pNotesBtn { display: none; }
 
 /* -- round 4: graphics -- */
@@ -350,6 +350,18 @@ body.reduce-motion #loading { transition: none; }
   #math { bottom: 88px; }
   body:has(#math.open) #narr { max-height: calc(60% - var(--bar-h) - 112px); }
 }
+/* -- round 5: presenter, recap -- */
+/* T3-07: presenter for a projector. One-sentence caption under the title; 40 px strip that fades after 3 s idle */
+#pCaption { display: none; }
+body.presenter #pCaption { display: block; margin: 16px 0 0; max-width: 28ch; font-size: clamp(20px, 1.5vw, 28px); line-height: 1.35; letter-spacing: 0; font-weight: 400; color: var(--text-2); }
+body.presenter #pCaption:empty { display: none; }
+body.presenter #pStrip .btn { height: 40px; font-size: 14px; }
+body.presenter #pStrip .btn.icon { width: 40px; }
+body.presenter #pStrip .btn svg { width: 16px; height: 16px; }
+body.presenter.p-idle #pStrip { opacity: 0.25; }
+body.presenter.explore #pControls, body.presenter.p-notes:not(.explore) #pNotes { bottom: 80px; }   /* clear of the taller strip */
+body.presenter.p-idle #pStrip:hover, body.presenter.p-idle #pStrip:focus-within { opacity: 1; }
+@media (pointer: coarse) { body.presenter #pStrip .btn { height: 44px; } body.presenter #pStrip .btn.icon { width: 44px; } }
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).
@@ -465,7 +477,7 @@ window.addEventListener('load', function () {
 </div>
 
 <!-- presenter mode -->
-<div id="pTitle"><span id="pStage"></span><div id="pName"></div></div>
+<div id="pTitle"><span id="pStage"></span><div id="pName"></div><p id="pCaption"></p></div>
 <div id="pControls" class="panel" aria-label="Scenario controls"></div>
 <div id="pNotes" class="panel" aria-live="polite" aria-label="Presenter notes"></div>
 <div id="pStrip" class="panel">
