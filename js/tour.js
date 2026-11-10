@@ -451,7 +451,7 @@ NF.app = (function () {
 
     // ---------------------------------------------------------------- the pump (slow, background)
     const pump = membrane.pump;
-    const PS = { phase: 0, t: 0, bound: [] };
+    const PS = { phase: 0, t: 0, bound: [], coming: [], pick: 0, half: 0 };
     function sitePos(k, outward) {   // binding sites in membrane-group coords
       const sites = [V3(-0.28, 0.3, 0.62), V3(0, 0.42, 0.62), V3(0.28, 0.3, 0.62), V3(-0.16, -0.32, 0.62), V3(0.16, -0.32, 0.62)];
       return sites[k].clone().add(pump.group.position);
@@ -506,51 +506,83 @@ NF.app = (function () {
     const OCC_IN = 1.1, OCC_HOLD = 0.6, OCC_OUT = 1.1;
     const FLIP_END = OCC_IN + OCC_HOLD + OCC_OUT;
     function flipPose(t) { return 0.5 * smooth(0, OCC_IN, t) + 0.5 * smooth(OCC_IN + OCC_HOLD, FLIP_END, t); }
+    // Binding (Night 1: "binds ions from a wider range so it cycles steadily").
+    // The pump picks the nearest free ion of the right kind on the right side
+    // (wide range first, then anywhere on that side) and that ion wanders in:
+    // a jittery random walk with a drift toward the pump's open mouth, then
+    // into its site. Ions are not created or removed; one more is picked every
+    // 0.25 s until the sites are spoken for.
+    const NEED = { na: 3, k: 2 };
+    function gather(type, s, dt) {
+      const P = PS, mouth = pump.group.position.clone().add(s < 0 ? pump.mouthIn : pump.mouthOut);
+      if (P.bound.length + P.coming.length < NEED[type] && P.t - P.pick > 0.25) {
+        let idx = ions.findNear(type, s, mouth, 9.0);
+        if (idx < 0) idx = ions.findNear(type, s, mouth, 40.0);
+        if (idx >= 0) { P.pick = P.t; ions.hold(idx, ions.position(idx)); P.coming.push({ idx, p: ions.position(idx), viaMouth: false, wob: Math.random() * 6 }); }
+      }
+      for (const c of P.coming) {
+        const k = P.bound.length;
+        const goal = c.viaMouth ? (type === 'na' ? sitePos(k).add(V3(0, -1.0, 0)) : sitePos(3 + k).add(V3(0, 1.0, 0))) : mouth;
+        const d = goal.clone().sub(c.p), L = d.length();
+        if (L < 0.45) { if (c.viaMouth) c.done = true; else c.viaMouth = true; continue; }
+        // drift toward the mouth (reaches it within ~1.5 s from anywhere in view) plus jiggle
+        const sp = Math.max(2.6, L / 1.3), j = 0.8 * Math.sqrt(dt) * Math.min(1, L / 2.5);
+        c.wob += dt;
+        c.p.addScaledVector(d, Math.min(1, sp * dt / L));
+        c.p.x += j * NF_gauss(); c.p.z += j * NF_gauss() * 0.6;
+        c.p.y += j * NF_gauss() * 0.5;
+        // stay in this side's bath until it reaches the mouth
+        if (!c.viaMouth) c.p.y = s < 0 ? Math.min(c.p.y, -1.55) : Math.max(c.p.y, 1.55);
+        ions.setHoldPoint(c.idx, c.p);
+      }
+      for (const c of P.coming) if (c.done) P.bound.push(c.idx);
+      P.coming = P.coming.filter(c => !c.done);
+      // never sit half-loaded for long: after ~4 s the bound ions let go again
+      const half = P.bound.length > 0 && P.bound.length < NEED[type];
+      P.half = half ? P.half + dt : 0;
+      if (P.half > 4) { letGo(); P.half = 0; P.t = 0; P.pick = 0; }
+    }
+    function NF_gauss() { let u = 0; while (u === 0) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()); }
     function updatePump(dt) {
       PS.t += dt;
       const P = PS;
       updateAtp(dt);
-      if (P.phase === 0) {          // open to the inside: bind 3 Na⁺ that wander close
+      if (P.phase === 0) {          // open to the inside: bind 3 Na⁺
         membrane.setPumpPose(0);
-        if (P.bound.length < 3 && P.t > 1) {
-          const idx = ions.findNear('na', -1, pump.group.position.clone().add(pump.mouthIn), 6.0);
-          if (idx >= 0) { ions.hold(idx, sitePos(P.bound.length).add(V3(0, -1.0, 0))); P.bound.push(idx); }
-        }
+        if (P.t > 0.3) gather('na', -1, dt);
         // bound ions settle into the sites
         P.bound.forEach((idx, k) => ions.setHoldPoint(idx, sitePos(k).add(V3(0, -0.7 + Math.min(0.7, P.t * 0.2), 0))));
-        if (P.bound.length === 3 && P.t > 4) { P.phase = 1; P.t = 0; pump.highlight = 0.6; }
-        // binding is reversible: if the third Na⁺ is slow to wander by, the
-        // bound ones let go again (so the pump never sits half-loaded for long)
-        else if (P.bound.length && P.bound.length < 3 && P.t > 7) { for (const idx of P.bound) ions.release(idx, -1); P.bound = []; P.t = 0; }
+        if (P.bound.length === 3 && P.t > 3) { P.phase = 1; P.t = 0; P.pick = 0; pump.highlight = 0.6; }
       } else if (P.phase === 1) {   // flip (uses one ATP): occlude, then open to the outside
         if (P.t <= dt) atpUsed();
         const e = flipPose(P.t); membrane.setPumpPose(e); P.pose = e;
         P.bound.forEach((idx, k) => ions.setHoldPoint(idx, sitePos(k).add(V3(0, 0.7 * e, 0))));
-        if (P.t > FLIP_END + 0.2) { for (const idx of P.bound) ions.release(idx, 1); P.bound = []; P.phase = 2; P.t = 0; }
+        if (P.t > FLIP_END + 0.2) { for (const idx of P.bound) ions.release(idx, 1); P.bound = []; P.phase = 2; P.t = 0; P.pick = 0; }
       } else if (P.phase === 2) {   // bind 2 K⁺ from outside
-        if (P.bound.length < 2 && P.t > 1.2) {
-          const idx = ions.findNear('k', 1, pump.group.position.clone().add(pump.mouthOut), 6.5);
-          if (idx >= 0) { ions.hold(idx, sitePos(3 + P.bound.length).add(V3(0, 1.0, 0))); P.bound.push(idx); }
-        }
+        if (P.t > 0.3) gather('k', 1, dt);
         P.bound.forEach((idx, k) => ions.setHoldPoint(idx, sitePos(3 + k).add(V3(0, 0.9, 0))));
-        if (P.bound.length === 2 && P.t > 3) { P.phase = 3; P.t = 0; pump.highlight = 0.6; }
-        else if (P.bound.length === 1 && P.t > 8) { for (const idx of P.bound) ions.release(idx, 1); P.bound = []; P.t = 1; }
+        if (P.bound.length === 2 && P.t > 2.5) { P.phase = 3; P.t = 0; P.pick = 0; pump.highlight = 0.6; }
       } else if (P.phase === 3) {   // flip back (occlude, then open inward), release K⁺ inside
         const e = 1 - flipPose(P.t); membrane.setPumpPose(e); P.pose = e;
         P.bound.forEach((idx, k) => ions.setHoldPoint(idx, sitePos(3 + k).add(V3(0, 0.9 * e - 0.6 * (1 - e), 0))));
-        if (P.t > FLIP_END + 0.2) { for (const idx of P.bound) ions.release(idx, -1); P.bound = []; P.phase = 0; P.t = 0; }
+        if (P.t > FLIP_END + 0.2) { for (const idx of P.bound) ions.release(idx, -1); P.bound = []; P.phase = 0; P.t = 0; P.pick = 0; }
       }
       pump.highlight = Math.max(0, pump.highlight - dt * 0.5);
     }
     // put back whatever the pump is holding, on the side it was picked up from
-    function letGo() { for (const idx of PS.bound) ions.release(idx, ions.typeOf(idx) === 'na' ? -1 : 1); PS.bound = []; }
-    function resetPump() { letGo(); hideAtp(); PS.phase = 0; PS.t = 0; PS.pose = 0; membrane.setPumpPose(0); }
+    function letGo() {
+      for (const idx of PS.bound) ions.release(idx, ions.typeOf(idx) === 'na' ? -1 : 1);
+      for (const c of PS.coming) ions.release(c.idx, ions.typeOf(c.idx) === 'na' ? -1 : 1);
+      PS.bound = []; PS.coming = [];
+    }
+    function resetPump() { letGo(); hideAtp(); PS.phase = 0; PS.t = 0; PS.pick = 0; PS.half = 0; PS.pose = 0; membrane.setPumpPose(0); }
     // During a spike the pump is effectively still: one pump cycle takes about
     // 10 ms of real time, the whole spike about 2 ms, and the tour slows the
     // spike down enormously. So while the cell is firing, the pump lets go of
     // anything it holds, eases back to its resting pose, and waits.
     function quietPump(dt) {
-      if (PS.bound.length) letGo();
+      if (PS.bound.length || PS.coming.length) letGo();
+      PS.pick = 0; PS.half = 0;
       if (atpMark.state !== 'none' || atpMesh.visible) { if (atpMark.state === 'docking') atpMark.state = 'none'; updateAtp(dt); }
       PS.phase = 0; PS.t = 0;
       PS.pose = (PS.pose || 0) * Math.exp(-dt * 3);
@@ -561,7 +593,7 @@ NF.app = (function () {
     app.updatePump = updatePump;
     // for the tools: where the pump is in its cycle and what the ATP mark is doing
     app.pumpPose = () => PS.pose || 0;
-    app.pumpState = () => ({ phase: PS.phase, t: PS.t, bound: PS.bound.length, atp: atpMark.state, atpAlpha: atpMark.a, atpLabelled: atpMark.labelled });
+    app.pumpState = () => ({ phase: PS.phase, t: PS.t, bound: PS.bound.length, coming: PS.coming.length, atp: atpMark.state, atpAlpha: atpMark.a, atpLabelled: atpMark.labelled });
 
     // ---------------------------------------------------------------- per-frame tour update
     function updateTour(dt) {

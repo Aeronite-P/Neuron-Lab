@@ -39,25 +39,38 @@ const { chromium } = require(PW);
     const base = started.naOut, baseNa = started.na;
     for (let k = 0; k < 120; k++) { a.fastForward(0.25); if (a.T.i !== 0) a.enterStage(0, { jump: true, instant: true }); }
     out.push('REST (stage 1, 30 s): Na crossings started ' + (started.na - baseNa) + ', of them outward ' + (started.naOut - base));
-    // pump (T1-11): in stage 8 it completes cycles, uses the ATP mark once per
-    // cycle with an occluded pause at each flip, and never stalls; in stages
-    // 3–7 it waits (no ions held, ATP mark gone after a short fade)
+    // pump (T1-11): it completes full cycles (3 Na⁺ out, 2 K⁺ in, ATP mark
+    // used once per cycle, occluded pause at each flip) inside the time a
+    // stage gives it, never sits half-loaded for more than ~4 s, and waits
+    // in stages 3–7. Three runs each.
     NF.settings.autoAdvance = false;
-    a.enterStage(7, { jump: true, instant: true });
-    let cycles = 0, used = 0, prev = 0, prevAtp = '', occl = 0, half = 0, halfMax = 0, prevBound = 0;
-    for (let k = 0; k < 3000; k++) {
-      a.fastForward(0.1);
-      const p = a.pumpState();
-      if (p.atp === 'used' && prevAtp !== 'used') used++;
-      if ((p.phase === 1 || p.phase === 3) && Math.abs(a.pumpPose() - 0.5) < 0.01) occl++;
-      if (prev === 3 && p.phase === 0) cycles++;
-      // half-loaded and waiting (the stall the 7–8 s unbind rule prevents)
-      half = (p.bound > 0 && (p.phase === 0 ? p.bound < 3 : p.phase === 2 && p.bound < 2) && p.bound === prevBound && p.phase === prev) ? half + 0.1 : 0;
-      halfMax = Math.max(halfMax, half);
-      prev = p.phase; prevAtp = p.atp; prevBound = p.bound;
+    function watch(stage, tEnd, from) {
+      const r = { done: [], used: 0, occl: 0, halfMax: 0, firstT: null };
+      let prev = 0, prevAtp = '', half = 0, prevBound = 0;
+      for (let k = 1; k <= Math.round(tEnd * 10); k++) {
+        a.fastForward(0.1);
+        const t = k / 10, p = a.pumpState();
+        if (p.atp === 'used' && prevAtp !== 'used') r.used++;
+        if ((p.phase === 1 || p.phase === 3) && Math.abs(a.pumpPose() - 0.5) < 0.01) r.occl++;
+        if (prev === 3 && p.phase === 0) r.done.push(+t.toFixed(1));
+        half = (p.bound > 0 && (p.phase === 0 ? p.bound < 3 : p.phase === 2 && p.bound < 2)) ? half + 0.1 : 0;
+        r.halfMax = Math.max(r.halfMax, half);
+        prev = p.phase; prevAtp = p.atp; prevBound = p.bound;
+      }
+      return r;
     }
-    out.push('PUMP (stage 8, 300 s): ' + cycles + ' cycles, ATP used ' + used + ' times, occluded frames ' + occl + ', longest half-loaded wait ' + halfMax.toFixed(1) + ' s');
-    out.push((cycles >= 1 && Math.abs(used - cycles) <= 1 && occl >= cycles * 2 * 4 && halfMax < 9 ? 'PASS' : 'FAIL') + ' pump cycles with ATP once per cycle and occluded pauses, never stalls');
+    const pumpRuns = [];
+    for (let run = 0; run < 3; run++) {
+      a.resetPump(); a.enterStage(0, { jump: true, instant: true });
+      const s1 = watch(0, 22);
+      a.enterStage(6, { jump: true, instant: true }); a.fastForward(1);       // pump waiting, as after the spike
+      a.enterStage(7, { jump: true, instant: true });
+      const s8 = watch(7, 20);
+      const ok1 = s1.done.some(t => t >= 7 && t <= 22), ok8 = s8.done.length >= 1;
+      const okAll = ok1 && ok8 && s1.halfMax <= 4.2 && s8.halfMax <= 4.2 && Math.abs(s8.used - s8.done.length) <= 1 && s8.occl >= 8 * s8.done.length;
+      out.push('PUMP run ' + (run + 1) + ': stage 1 cycles done at ' + JSON.stringify(s1.done) + ' s, stage 8 at ' + JSON.stringify(s8.done) + ' s; ATP used ' + s1.used + '/' + s8.used + ', occluded frames ' + s8.occl + ', longest half-loaded ' + Math.max(s1.halfMax, s8.halfMax).toFixed(1) + ' s');
+      out.push((okAll ? 'PASS' : 'FAIL') + ' pump: a full cycle in stage 1 (7–22 s) and in stage 8 (first 20 s), ATP once per cycle, occluded flips, half-loaded ≤ 4 s');
+    }
     a.enterStage(2, { jump: true, instant: true }); a.fastForward(2);
     let busy = 0; for (let k = 0; k < 200 && a.T.i <= 6; k++) { a.fastForward(0.1); const p = a.pumpState(); if (p.phase !== 0 || p.bound || p.atpAlpha > 0.02) busy++; }
     out.push((busy === 0 ? 'PASS' : 'FAIL') + ' pump waits in stages 3-7 (' + busy + ' busy frames)');
