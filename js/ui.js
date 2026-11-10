@@ -50,12 +50,15 @@ NF.ui = (function () {
       const m = t.match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : t;
     };
     ui.firstSentence = firstSentence;
+    // the presenter caption: a stage's or scenario's own one-line takeaway when it has one
+    const captionFor = () => { const a = NF.appInstance; if (!a) return ''; if (a.mode === 'explore') { const id = a.explore && a.explore.active; const t = id && NF.TEXT.scn[id]; return (t && t.caption) || ''; } const st = NF.TEXT.stages[a.T ? a.T.i : 0]; return (st && st.caption) || ''; };
+    ui.captionFor = captionFor;
     const flush = () => {
       swapTimer = eyeTimer = null;
       if (pend.eyebrow != null) { $('narrStep').textContent = pend.eyebrow; $('pStage').textContent = pend.eyebrow; pend.eyebrow = null; }
       if (pend.scale != null) { $('scaleText').innerHTML = pend.scale; pend.scale = null; }
       if (pend.title != null) {
-        $('narrTitle').textContent = pend.title; $('narrBody').innerHTML = pend.html; $('pName').textContent = pend.title; $('pCaption').textContent = firstSentence(pend.html);
+        $('narrTitle').textContent = pend.title; $('narrBody').innerHTML = pend.html; $('pName').textContent = pend.title; $('pCaption').textContent = captionFor() || firstSentence(pend.html);
         pend.title = pend.html = null; $('narr').scrollTop = 0;
         hideGloss(); NF.glossary && NF.glossary.decorate($('narrBody'));
       }

@@ -286,7 +286,13 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 ## T5 — Only after T0–T4
 - Squid / mammalian preset; AIS-initiation + back-propagation close-up; place-your-own synapses.
 
+## T3 (added after the round-5 reviews; low)
+- **T3-24** (open) Tablet Math sheet: design 5 R3/R4 asked for a 16 px gap above the playback bar and a solid fill with a bottom fade (the lead set bottom 88/96 px and `--panel-solid`; the bottom fade and a re-shoot remain). Files: index.html. Done: 1024×768 and 768×1024 shots with Math open.
+- **T3-25** (open) Gate trace: band labels now read "all"/"none"; a 160 px canvas and a note line were added. Remaining from design 5 R1: start the traces at the axis (done for short buffers), consider a 2 px V line. Files: js/trace.js.
+
 ## Later (nits logged, not scheduled)
+- Energy myth truth line tweak (education 5 E4); Help Words list scrolls inside its card without a cue (E5); recap line 8's "plugs" leans on stage 5 (E6).
+- Presenter caption fades the scene behind it with a text shadow only; if ions still collide at 1920 (design 5 R2), shift the membrane pose 8 % right in presenter mode.
 - Tablet: the Math sheet auto-collapse applies under 900 px; at 1024×768 with both panels open the scene is a narrow strip (fixer P): raise the threshold to ~1160 px if a reviewer flags it. Stage 1 at 768×1024 still leaves empty space below the neuron (the neuron is 4× wider than tall); a portrait layout with the card below the scene would be a larger change.
 - Recap lines 13 px and closing 15 px are off the 12/14/16/22 scale (fixer Q, per the design request); the type-scale check lists them as the only exceptions.
 - Outward Na⁺ near the peak still shares the one unplugged channel with inward ions (~520 of 5,763 probe samples with > 2 events); the honest alternative is a second unplugged channel at a 0.95 threshold, which would also change the plug count the Explore refract readout quotes.

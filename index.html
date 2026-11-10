@@ -341,16 +341,17 @@ body.reduce-motion #loading { transition: none; }
 /* under 900 px wide the Math panel is a bottom sheet above the playback bar, so the scene keeps the right side
    and the narration stops above the sheet instead of under it */
 @media (max-width: 899px) {
-  #math { top: auto; left: 16px; right: 16px; width: auto; bottom: 80px; max-height: 40%; }
+  #math { top: auto; left: 16px; right: 16px; width: auto; bottom: 88px; max-height: 40%; background: var(--panel-solid); }
   body:has(#math.open) #narr { max-height: calc(60% - var(--bar-h) - 104px); }
 }
 /* step numbers are 44 px squares where the bar has room for ten of them; on a narrow bar they keep 44 px height only */
 @media (min-width: 900px) and (pointer: coarse) { .step { min-width: 44px; justify-content: center; } }
 @media (max-width: 899px) and (pointer: coarse) {
-  #math { bottom: 88px; }
+  #math { bottom: 96px; }
   body:has(#math.open) #narr { max-height: calc(60% - var(--bar-h) - 112px); }
 }
 /* -- round 5: gate trace -- */
+.gtrace-note { font-size: 12px; line-height: 1.45; color: var(--text-3); margin: 4px 0 0; }
 #math .gtrace { margin: 0 0 16px; }
 #math .gtrace-plot { display: block; width: 296px; max-width: 100%; height: auto; }
 #math .gtrace-legend { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: auto auto; justify-content: start; gap: 4px 16px; font-size: 12px; line-height: 16px; color: var(--text-2); }
@@ -363,7 +364,8 @@ body.reduce-motion #loading { transition: none; }
 /* -- round 5: presenter, recap -- */
 /* T3-07: presenter for a projector. One-sentence caption under the title; 40 px strip that fades after 3 s idle */
 #pCaption { display: none; }
-body.presenter #pCaption { display: block; margin: 16px 0 0; max-width: 28ch; font-size: clamp(20px, 1.5vw, 28px); line-height: 1.35; letter-spacing: 0; font-weight: 400; color: var(--text-2); }
+body.presenter #pCaption { display: block; margin: 16px 0 0; max-width: 28ch; font-size: clamp(20px, 1.5vw, 28px); line-height: 1.35; letter-spacing: 0; font-weight: 400; color: var(--text-2); text-wrap: balance; text-shadow: 0 0 10px var(--bg), 0 0 22px var(--bg), 0 0 36px var(--bg); }
+body.presenter #pTitle { text-shadow: 0 0 10px var(--bg), 0 0 22px var(--bg); }
 body.presenter #pCaption:empty { display: none; }
 body.presenter #pStrip .btn { height: 40px; font-size: 14px; }
 body.presenter #pStrip .btn.icon { width: 40px; }

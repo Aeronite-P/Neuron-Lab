@@ -19,6 +19,7 @@ NF.TEXT = {
   stages: [
     {
       label: 'Rest',
+      caption: 'At rest, the inside of a nerve cell is slightly more negative than the outside.',
       title: 'A neuron at rest',
       body: `<p>Everything you think, feel or do runs on signals in cells like this one: a neuron (a nerve cell). Its thin skin, the membrane, separates two salty liquids, with lots of <b class="na">sodium (Na⁺)</b> outside and lots of <b class="k">potassium (K⁺)</b> inside.</p>
              <p>Ions (atoms carrying an electric charge) jiggle at random. A few always-open potassium channels (tiny tunnels through the membrane) let K⁺ wander out now and then. That leaves the inside slightly more negative than the outside, and it stays that way.</p>`,
@@ -36,6 +37,7 @@ NF.TEXT = {
     },
     {
       label: 'Input',
+      caption: 'Many small nudges from other neurons arrive and add up.',
       title: 'A signal arrives',
       scale: 'Input pulses are animated by hand (not computed). Each touch stands for a group of synapses.',
       body: `<p>Other neurons pass messages to this one at synapses (meeting points where one neuron nudges the next), mostly on its dendrites (the branching input wires). Each nudge is a small electrical blip that fades as it travels toward the soma (the cell body).</p>
@@ -52,6 +54,7 @@ NF.TEXT = {
     },
     {
       label: 'Tipping point',
+      caption: 'Past the tipping point, sodium entering opens more sodium channels, and a spike is under way.',
       title: 'The tipping point',
       body: `<p>The added-up nudges reach the axon initial segment (the start of the output cable). It is packed with sodium channels (tunnels for Na⁺, the sodium ion) whose gates (little doors) swing open when the inside becomes less negative.</p>
              <p>A few open and let Na⁺ in, which opens more. Past the tipping point, the threshold, this feeds itself and runs to completion: a spike (one brief, full-size surge of voltage, also called an action potential). Under normal conditions a spike comes out full size, or not at all.</p>`,
@@ -68,6 +71,7 @@ NF.TEXT = {
     },
     {
       label: 'Rising',
+      caption: 'Sodium rushes in and the inside of the cell turns positive.',
       title: 'The rise (depolarization)',
       body: `<p>Now many more sodium channels open. Na⁺ is crowded outside and the inside is negative, so its random steps carry it in through the open channels far more often than out.</p>
              <p>The Na⁺ that gets in spreads into the cell, and its positive charge flips the inside to positive: depolarization (the inside turning positive). Only a tiny fraction of the ions cross, so the amounts on each side barely change; what changes is the voltage.</p>`,
@@ -82,9 +86,10 @@ NF.TEXT = {
     },
     {
       label: 'Peak',
+      caption: 'Sodium channels plug themselves, so the rise stops.',
       title: 'The peak',
       body: `<p>The rise stops. Each sodium channel has a second gate: a short loop on its inner side that swings in and plugs the channel shortly after it opens. This is inactivation (a channel shutting itself even though it is still switched on).</p>
-             <p>As the plugs go in one by one, less Na⁺ gets through. Near the top a few Na⁺ ions even slip back out, because the inside is now so positive that the pull inward has almost gone; far more still come in than go out. At the same time, the slower potassium channels begin to open.</p>`,
+             <p>As the plugs go in one by one, less Na⁺ gets through. Near the top a few Na⁺ ions even slip back out, because the inside is now so positive that the pull inward has almost gone; still more come in than go out, so the net flow is inward but small. At the same time, the slower potassium channels begin to open.</p>`,
       math: { trace: true,
         title: 'Peak',
         sections: [
@@ -98,6 +103,7 @@ NF.TEXT = {
     },
     {
       label: 'Falling',
+      caption: 'Potassium rushes out, so the inside goes negative again.',
       title: 'The fall (repolarization)',
       body: `<p>The potassium (K⁺) channels are open now. Sodium (Na⁺) is still pouring in (in this model most of it enters after the peak), but K⁺ leaves even faster, so the inside loses positive charge.</p>
              <p>That pulls the voltage back down: repolarization (the inside returning to negative). Again only a tiny share of the K⁺ crosses, so the amounts on each side barely change.</p>`,
@@ -112,6 +118,7 @@ NF.TEXT = {
     },
     {
       label: 'Undershoot',
+      caption: 'Potassium keeps leaving a moment too long, so the voltage dips below rest.',
       title: 'The undershoot',
       body: `<p>Potassium channels close slowly, so for a moment extra K⁺ keeps leaving.</p>
              <p>The inside dips a little more negative than at rest: the undershoot (a brief dip below the resting level). As the last potassium gates close, it drifts back.</p>`,
@@ -125,6 +132,7 @@ NF.TEXT = {
     },
     {
       label: 'Recovery',
+      caption: 'Until the sodium plugs let go, a new spike is hard or impossible.',
       title: 'A short recovery',
       body: `<p>Now the plugs on the sodium channels let go, one by one. Until enough have, this stretch of membrane cannot fire again at all; for a while after that it fires only with a stronger push, because the tipping point has moved. This quiet time is the refractory period (the time when firing again is hard or impossible).</p>
              <p>The sodium–potassium pump (a protein that burns fuel to carry Na⁺ out and K⁺ back in) works far more slowly, over seconds to minutes. It tops up the supplies; it does not make the spike.</p>`,
@@ -141,6 +149,7 @@ NF.TEXT = {
     },
     {
       label: 'Travel',
+      caption: 'The spike races down the axon, rebuilt at each gap in the myelin.',
       title: 'Racing down the axon',
       scale: 'Spacing is not to scale: the gaps are drawn far longer, and the wrapped stretches far shorter, than real. The clock shows model time; the Math panel gives the speeds.',
       body: `<p>Watch the spike (the brief surge of voltage) race down the axon (the long output cable). Most of the axon is wrapped in myelin (a fatty sleeve made by helper cells), with small bare gaps called nodes.</p>
@@ -159,6 +168,7 @@ NF.TEXT = {
     },
     {
       label: 'Synapse',
+      caption: 'At the tip, calcium makes the cell release a chemical message to the next neuron.',
       title: 'Passing the message on',
       scale: 'Vesicles, gap and receptors are drawn to scale with each other. Time is slowed by a different amount at each step (the clock shows model time). One dot is many molecules.',
       body: `<p>At the axon terminal (the output tip), the spike opens calcium channels at random. Each open one lets in a tiny cloud of <b class="ca">calcium (Ca²⁺)</b>. A vesicle (a tiny bubble of chemical messenger) next to a cloud may fuse with the membrane and release its messenger, a neurotransmitter.</p>
@@ -195,6 +205,7 @@ NF.TEXT = {
 NF.TEXT.scn = {
   race: {
     title: 'Myelin race',
+    caption: 'Myelin makes a spike travel much faster along an axon of the same width.',
     body: `<p>Two axons of exactly the same width. The top one is wrapped in myelin (a fatty sleeve) with gaps called nodes; the bottom one is bare.</p>
            <p>Press <b>Fire</b>. On the bare axon the spike has to be rebuilt at every point along the way. On the wrapped one it is rebuilt only at the nodes.</p>`,
     math: { title: 'Conduction velocity', sections: [

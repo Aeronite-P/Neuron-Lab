@@ -412,9 +412,9 @@ const { chromium } = require(PW);
       const r = c.getBoundingClientRect(), m = document.getElementById('math').getBoundingClientRect(), title = document.querySelector('#math .m-title');
       return { canvas: true, lit, w: Math.round(r.width), h: Math.round(r.height), inside: r.left >= m.left && r.right <= m.right, underTitle: title.nextElementSibling === c.parentNode,
         legend: [...document.querySelectorAll('#math .gtrace-legend li')].map(x => x.textContent.trim()), samples: NF.trace.samples.length, running: NF.trace.running }; });
-    ok('gate trace: open on stage 4, a 296x120 canvas under the title, drawn, with the four plain-word labels',
-      tr.canvas && tr.lit > 200 && tr.w === 296 && tr.h === 120 && tr.inside && tr.underTitle && tr.running && tr.samples > 10 &&
-      JSON.stringify(tr.legend) === JSON.stringify(['voltage (V)', 'sodium gate open (m)', 'sodium plug off (h)', 'potassium gate open (n)']), tr);
+    ok('gate trace: open on stage 4, a 296x160 canvas under the title, drawn, with the four plain-word labels',
+      tr.canvas && tr.lit > 200 && tr.w === 296 && tr.h === 160 && tr.inside && tr.underTitle && tr.running && tr.samples > 10 &&
+      JSON.stringify(tr.legend) === JSON.stringify(['voltage (V)', 'sodium gate open (m)', 'sodium unplugged (h)', 'potassium gate open (n)']), tr);
     await page.evaluate(() => NF.appInstance.ui.toggleMath(false)); await page.waitForTimeout(100);
     const g0 = await page.evaluate(() => NF.trace.frames); await page.waitForTimeout(600);
     tr = await page.evaluate((g0) => ({ running: NF.trace.running, frames: NF.trace.frames - g0 }), g0);
@@ -436,14 +436,14 @@ const { chromium } = require(PW);
     const pres = [];
     for (const i of [0, 5, 8]) {
       await pp.evaluate(i => NF.appInstance.enterStage(i, { jump: true, instant: true }), i); await pp.waitForTimeout(100);
-      pres.push(await pp.evaluate(i => { const want = NF.TEXT.stages[i].body.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().match(/^.*?[.!?](?=\s|$)/)[0];
+      pres.push(await pp.evaluate(i => { const want = NF.TEXT.stages[i].caption || NF.TEXT.stages[i].body.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().match(/^.*?[.!?](?=\s|$)/)[0];
         const cap = document.getElementById('pCaption'); return { i, title: parseFloat(getComputedStyle(document.getElementById('pName')).fontSize), eyebrow: parseFloat(getComputedStyle(document.getElementById('pStage')).fontSize),
           cap: cap.textContent, want, capPx: parseFloat(getComputedStyle(cap).fontSize), digits: /\d/.test(cap.textContent), shown: cap.getBoundingClientRect().height > 0 }; }, i));
     }
-    ok('presenter (T3-07) 1920: title >= 28 px, eyebrow 16 px, caption 20-28 px equals the body\'s first sentence, no digits', pres.every(p => p.title >= 28 && p.eyebrow === 16 && p.capPx >= 20 && p.capPx <= 28 && p.cap === p.want && !p.digits && p.shown), pres);
+    ok('presenter (T3-07) 1920: title >= 28 px, eyebrow 16 px, caption 20-28 px equals the stage caption, no digits', pres.every(p => p.title >= 28 && p.eyebrow === 16 && p.capPx >= 20 && p.capPx <= 28 && p.cap === p.want && !p.digits && p.shown), pres);
     await pp.evaluate(() => NF.appInstance.enterScenario('race')); await pp.waitForTimeout(400);
-    const pe = await pp.evaluate(() => ({ cap: document.getElementById('pCaption').textContent, want: NF.TEXT.scn.race.body.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().match(/^.*?[.!?](?=\s|$)/)[0], eye: document.getElementById('pStage').textContent }));
-    ok('presenter (T3-07) Explore: caption is the scenario\'s first sentence', pe.cap === pe.want && pe.eye === 'Explore', pe);
+    const pe = await pp.evaluate(() => ({ cap: document.getElementById('pCaption').textContent, want: NF.TEXT.scn.race.caption, eye: document.getElementById('pStage').textContent }));
+    ok('presenter (T3-07) Explore: caption is the scenario caption', pe.cap === pe.want && pe.eye === 'Explore', pe);
     const strip = () => pp.evaluate(() => { const s = document.getElementById('pStrip'); return { op: +getComputedStyle(s).opacity, h: Math.round(document.getElementById('pExit').getBoundingClientRect().height), iw: Math.round(document.getElementById('pPlay').getBoundingClientRect().width) }; });
     await pp.mouse.move(100, 500); await pp.waitForTimeout(600); const st0 = await strip();
     await pp.waitForTimeout(3200); const st1 = await strip();
