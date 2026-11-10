@@ -44,7 +44,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   leaving for ~12 s more. Evidence: education E10, walk_1440 w036–w041. Files: js/tour.js (falling window /
   warp, hold), js/narration.js. Done: the falling stage's picture and words overlap: either the window plays
   slower (warp) or the text is shorter, so the meter reaches "at rest" within ~3 s of the end of the stage.
-- **T0-08** (done, round 2) Stage transitions: the old title lingers under the new "Stage N of 10" eyebrow for ~0.5 s and
+- **T0-08** (done, round 2; eyebrow + scale line added to the fade group after design R1) Stage transitions: the old title lingers under the new "Stage N of 10" eyebrow for ~0.5 s and
   the panel passes through an empty state. Evidence: design D10, walk_1440 w007, w014, w030. Files: js/ui.js
   (setNarration, eyebrow), index.html (.fade-swap). Done: eyebrow + title + body swap inside one fade cycle
   (out 180 ms, in 280 ms); never an empty panel.
@@ -262,6 +262,11 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 - Squid / mammalian preset; AIS-initiation + back-propagation close-up; place-your-own synapses.
 
 ## Later (nits logged, not scheduled)
+- Stage 6 picture settles ~6 s before its words end (education round-2 E8); a replay like stage 9's is the model to copy if T0-07 does not solve it.
+- Stage 9: between replays the axon is quiet for ~6–8 s (design nit); consider restarting 2 s earlier.
+- Stage 9 presenter at 1440: soma touches the left frame edge; shift the target ~4 % right.
+- TEA caps: a 1 px brighter cyan outline would read as a deliberate cap.
+- Stage 10 "slowed ~2,000×" in the clock line is a number on the main screen (education E9); consider "slowed a lot" or Math only.
 - Hyperkalemia buttons now read 5 / 7.5 / 10 / 15 / 20 (mM): digits on the main screen as a control label. Consider word labels (Normal / A bit more / Double / Triple / Four times) with the mM in Math.
 - Noise readout switches to digits above ten tries ("61 times"); cap the tally or spell larger numbers.
 - The T3-01 "stable panel height" idea was tried (624 px minimum) and dropped: short stages looked empty. Accept the height following the text.
