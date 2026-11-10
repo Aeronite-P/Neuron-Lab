@@ -175,3 +175,7 @@ Source: `reports/Neuron sim science audit.md` (five research notes in `research_
 - **Meter word "above zero"** instead of "positive" (education 6 E4: "positive" read oddly after "Inside of the cell"); the at-rest band is 4 mV so the end of stage 8 (about −69 mV, drifting) reads "at rest" rather than "recovering" for the whole stage.
 - **Prediction questions**: the stage 7 question no longer gives away its answer; the stage 5 choices use plain words and the reveal says a pump does clear the sodium later, only far too slowly.
 - **Bug hunt 6**: focus returns to the opener (or the current step) when a menu or the recap closes; a stored manual High disables the automatic Balanced switch after a reload; the recap centres in the free width beside an open Math panel; the trace loop stops while presenter mode hides the panel.
+
+### Round 7 (lead)
+- **Second discovery pass** found no T0 in design or education and three wording T0s in science, all fixed the same round (trace note on blockers, hyperkalemia glossary line, "cannot run back"). The remaining reviewer notes are nits under Later; by the brief's review-cycle cap they do not reopen items.
+- **Screenshot tools wait 1.6 s after the app starts** so they never capture the 1.2 s title card (the "blank myelin race" in the discovery-2 set was that).
