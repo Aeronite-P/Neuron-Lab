@@ -285,6 +285,29 @@ body.reduce-motion #loading { transition: none; }
 #scenarioControls .ctl-joined .btn + .btn { margin-left: -1px; }
 #scenarioControls .ctl-joined .btn:first-child { border-radius: var(--r) 0 0 var(--r); }
 #scenarioControls .ctl-joined .btn:last-child { border-radius: 0 var(--r) var(--r) 0; }
+/* T4-03: touch. Every tap target is at least 44 px; icon buttons are 44 x 44; sliders get a 40 px hit band */
+@media (pointer: coarse) {
+  .btn, .step, .seg button, #scenarioControls .seg button, #scenarioControls .ctl-row .btn, #pStrip .btn { height: 44px; }
+  .btn.icon { width: 44px; }
+  .seg button { min-width: 44px; }
+  .scn { min-height: 48px; }
+  .toggle-row { height: 48px; }
+  #narrCollapse { margin: -12px -12px -12px 0; }
+  input[type=range], #scenarioControls .ctl-slider input[type=range] { height: 40px; }
+  body.presenter #pStrip { opacity: 0.8; }
+}
+/* under 900 px wide the Math panel is a bottom sheet above the playback bar, so the scene keeps the right side
+   and the narration stops above the sheet instead of under it */
+@media (max-width: 899px) {
+  #math { top: auto; left: 16px; right: 16px; width: auto; bottom: 80px; max-height: 40%; }
+  body:has(#math.open) #narr { max-height: calc(60% - var(--bar-h) - 104px); }
+}
+/* step numbers are 44 px squares where the bar has room for ten of them; on a narrow bar they keep 44 px height only */
+@media (min-width: 900px) and (pointer: coarse) { .step { min-width: 44px; justify-content: center; } }
+@media (max-width: 899px) and (pointer: coarse) {
+  #math { bottom: 88px; }
+  body:has(#math.open) #narr { max-height: calc(60% - var(--bar-h) - 112px); }
+}
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).

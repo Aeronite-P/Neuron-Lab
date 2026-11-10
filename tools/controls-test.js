@@ -217,6 +217,22 @@ const { chromium } = require(PW);
     const bad = dens.filter(d => d.bottom > cap(d) || !d.fits || d.gap !== '8px' || !d.pushOneRow || !d.readout0);
     ok('explore density (T3-10): every panel ends by 780 px at 1440x900 (rate/dendrite 830), no clipping, 8 px groups, drugs pushes in one row', !bad.length, bad.length ? bad : dens.map(d => d.id + ':' + d.bottom).join(' '));
   }
+  // T4-03: on touch every control is a 44 px target (step numbers keep 44 px height on a narrow bar), and under
+  // 900 px wide the Math panel is a bottom sheet that leaves the narration and the scene side clear
+  for (const [W, H] of [[1024, 768], [768, 1024]]) {
+    const tctx = await browser.newContext({ viewport: { width: W, height: H }, hasTouch: true, isMobile: true });
+    const tp = await tctx.newPage(); tp.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.text()); }); tp.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    await tp.goto('file://' + path.join(__dirname, '..', 'index.html'));
+    await tp.waitForFunction(() => window.NF && NF.appInstance && NF.appInstance.T); await tp.waitForTimeout(1400);
+    const small = await tp.evaluate(() => [...document.querySelectorAll('button')].filter(b => b.getBoundingClientRect().width > 0)
+      .map(b => { const r = b.getBoundingClientRect(); return { id: b.id || b.textContent.trim().slice(0, 16), w: Math.round(r.width), h: Math.round(r.height), step: b.classList.contains('step') }; })
+      .filter(x => x.h < 44 || (x.w < 44 && !(x.step && innerWidth < 900))));
+    await tp.tap('#btnMath'); await tp.waitForTimeout(200);
+    const geo = await tp.evaluate(() => { const n = document.getElementById('narr').getBoundingClientRect(), m = document.getElementById('math').getBoundingClientRect(), c = document.getElementById('controls').getBoundingClientRect();
+      const ov = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; return { open: document.getElementById('math').classList.contains('open'), narrMath: ov(n, m), mathCtl: ov(m, c), sceneW: (innerWidth - n.right) / innerWidth }; });
+    ok(`touch (T4-03) ${W}x${H}: every button a 44 px target, Math open overlaps nothing, scene keeps 45 % of the width`, !small.length && geo.open && !geo.narrMath && !geo.mathCtl && geo.sceneW >= 0.45, { small, geo });
+    await tctx.close();
+  }
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();
