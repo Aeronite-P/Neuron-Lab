@@ -248,6 +248,14 @@ body.presenter.explore #pPrev, body.presenter.explore #pNext { display: none; }
 @media (max-width: 1360px) { #brand span { display: none; } #narr { width: 312px; } }
 @media (max-width: 1180px) { .step .lbl { display: none; } .step.current .lbl { display: inline; } }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01s !important; } }
+
+/* -- round 4: touch, loading, labels, explore density -- */
+/* T3-17: the Labels toggle reads at a glance. On: filled tag in --text. Off: outline tag with a slash in --text-3 */
+#cLabels.on .tag { fill: currentColor; fill-opacity: 0.9; }
+#cLabels.on .hole { fill: var(--panel-solid); stroke: none; }
+#cLabels.on .slash { display: none; }
+#cLabels:not(.on) { color: var(--text-3); }
+#cLabels:not(.on):hover { color: var(--text-2); }
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).
@@ -314,7 +322,7 @@ window.addEventListener('load', function () {
   <div class="sep"></div>
   <button class="btn" id="cFire" title="Fire again: replay the spike from the input">Fire again</button>
   <button class="btn icon" id="cCam" aria-label="Reset camera" title="Reset camera"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5"/><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3"/></svg></button>
-  <button class="btn icon on" id="cLabels" aria-pressed="true" aria-label="Ion labels (L)" title="Ion labels (L)"><svg viewBox="0 0 16 16"><path d="M2.5 2.5h5l6 6-5 5-6-6z"/><circle cx="5.5" cy="5.5" r="1"/></svg></button>
+  <button class="btn icon on" id="cLabels" aria-pressed="true" aria-label="Ion labels (L)" title="Ion labels on (L)"><svg viewBox="0 0 16 16"><path class="tag" d="M2.5 2.5h5l6 6-5 5-6-6z"/><circle class="hole" cx="5.5" cy="5.5" r="1"/><path class="slash" d="M2 14 14 2"/></svg></button>
 </div>
 
 <!-- menus -->

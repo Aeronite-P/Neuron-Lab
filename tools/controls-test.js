@@ -183,7 +183,7 @@ const { chromium } = require(PW);
   ok('nits (T3-12): every Explore menu description is one line', g.every(hh => hh <= 18), g);
   await page.evaluate(() => NF.appInstance.ui.closeMenus());
   // T3-13: tooltips with shortcuts on every control; Labels is an icon toggle
-  g = await page.evaluate(() => { const want = { cPlay: 'Play or pause (Space)', cPrev: 'Previous stage (←)', cNext: 'Next stage (→)', cRestart: 'Restart (R)', cLabels: 'Ion labels (L)', btnMath: 'Math specifics (M)', btnHelp: 'Help (?)', pExit: 'Presenter mode (P)' };
+  g = await page.evaluate(() => { const want = { cPlay: 'Play or pause (Space)', cPrev: 'Previous stage (←)', cNext: 'Next stage (→)', cRestart: 'Restart (R)', cLabels: 'Ion labels on (L)', btnMath: 'Math specifics (M)', btnHelp: 'Help (?)', pExit: 'Presenter mode (P)' };
     const wrong = Object.entries(want).filter(([id, t]) => document.getElementById(id).title !== t).map(([id]) => id);
     const missing = [...document.querySelectorAll('#topbar button, #controls button, #narr button, #narrTab, #pStrip button, .menu button')].filter(b => !b.title).map(b => b.id || b.textContent.trim());
     const l = document.getElementById('cLabels'), r = l.getBoundingClientRect();
@@ -194,6 +194,13 @@ const { chromium } = require(PW);
   ok('tooltips (T3-13): Labels is a 32x32 icon toggle with .on / aria-pressed', g.icon && lb === 'false,false|true,true', { g, lb });
   g = await page.evaluate(() => new Promise(res => { NF.appInstance.enterScenario('refract'); setTimeout(() => { const m = [...document.querySelectorAll('#scenarioControls button')].filter(b => !b.title).length; NF.appInstance.exitScenario(); res(m); }, 300); }));
   ok('tooltips (T3-13): scenario buttons get titles too', g === 0, g);
+  // T3-17: Labels on = filled glyph in --text; off = outline + slash in --text-3; tooltip names the state
+  const labSt = () => page.evaluate(() => { const b = document.getElementById('cLabels'), cs = (sel) => getComputedStyle(b.querySelector(sel));
+    return { on: b.classList.contains('on'), title: b.title, color: getComputedStyle(b).color, fill: cs('.tag').fill, slash: cs('.slash').display }; });
+  await page.mouse.move(5, 450);
+  const lOn = await labSt(); await page.click('#cLabels'); await page.mouse.move(5, 450); await page.waitForTimeout(300); const lOff = await labSt(); await page.click('#cLabels');
+  ok('labels (T3-17): on is a filled glyph in --text, "Ion labels on (L)"', lOn.on && lOn.title === 'Ion labels on (L)' && lOn.color === 'rgb(233, 232, 242)' && lOn.fill !== 'none' && lOn.slash === 'none', lOn);
+  ok('labels (T3-17): off is an outline glyph with a slash in --text-3, "Ion labels off (L)"', !lOff.on && lOff.title === 'Ion labels off (L)' && lOff.color === 'rgb(138, 137, 163)' && lOff.fill === 'none' && lOff.slash !== 'none', lOff);
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();

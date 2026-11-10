@@ -203,7 +203,7 @@ NF.ui = (function () {
       $('cPlay').setAttribute('aria-label', p ? 'Pause (Space)' : 'Play (Space)');
     };
     ui.setSpeed = function (s) { document.querySelectorAll('.seg button[data-speed]').forEach(b => b.classList.toggle('on', +b.dataset.speed === s)); };
-    ui.setLabels = function (on) { $('cLabels').classList.toggle('on', on); $('cLabels').setAttribute('aria-pressed', on); };
+    ui.setLabels = function (on) { const b = $('cLabels'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.title = on ? 'Ion labels on (L)' : 'Ion labels off (L)'; };
     ui.setFireEnabled = function (on) { $('cFire').disabled = !on; $('cFire').style.opacity = on ? '' : '0.4'; };
 
     // --- narration collapse ----------------------------------------------------------------------
