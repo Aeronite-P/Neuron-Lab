@@ -400,6 +400,32 @@ const { chromium } = require(PW);
     ok(`touch (T4-03) ${W}x${H}: every button a 44 px target, Math open overlaps nothing, scene keeps 45 % of the width`, !small.length && geo.open && !geo.narrMath && !geo.mathCtl && geo.sceneW >= 0.45, { small, geo });
     await tctx.close();
   }
+  // T2-09: the gate trace lives inside the Math panel only, and costs nothing while the panel is closed
+  {
+    await page.evaluate(() => { const a = NF.appInstance; a.ui.togglePresenter(false); a.ui.closeMenus(); if (a.mode === 'explore') a.exitScenario(); a.ui.toggleMath(false); a.enterStage(3, { jump: true, fromAfar: true, instant: true }); a.setPlaying(true); });
+    const f0 = await page.evaluate(() => NF.trace.frames); await page.waitForTimeout(1000);
+    const f1 = await page.evaluate(() => NF.trace.frames);
+    ok('gate trace (T2-09): panel closed, no trace frames in 1 s', f1 === f0, { f0, f1 });
+    await page.evaluate(() => NF.appInstance.ui.toggleMath(true)); await page.waitForTimeout(700);
+    let tr = await page.evaluate(() => { const c = document.querySelector('#math .gtrace canvas'); if (!c) return { canvas: false };
+      const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let lit = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 0 && (d[i] > 40 || d[i + 1] > 40 || d[i + 2] > 40)) lit++;
+      const r = c.getBoundingClientRect(), m = document.getElementById('math').getBoundingClientRect(), title = document.querySelector('#math .m-title');
+      return { canvas: true, lit, w: Math.round(r.width), h: Math.round(r.height), inside: r.left >= m.left && r.right <= m.right, underTitle: title.nextElementSibling === c.parentNode,
+        legend: [...document.querySelectorAll('#math .gtrace-legend li')].map(x => x.textContent.trim()), samples: NF.trace.samples.length, running: NF.trace.running }; });
+    ok('gate trace: open on stage 4, a 296x120 canvas under the title, drawn, with the four plain-word labels',
+      tr.canvas && tr.lit > 200 && tr.w === 296 && tr.h === 120 && tr.inside && tr.underTitle && tr.running && tr.samples > 10 &&
+      JSON.stringify(tr.legend) === JSON.stringify(['voltage (V)', 'sodium gate open (m)', 'sodium plug off (h)', 'potassium gate open (n)']), tr);
+    await page.evaluate(() => NF.appInstance.ui.toggleMath(false)); await page.waitForTimeout(100);
+    const g0 = await page.evaluate(() => NF.trace.frames); await page.waitForTimeout(600);
+    tr = await page.evaluate((g0) => ({ running: NF.trace.running, frames: NF.trace.frames - g0 }), g0);
+    ok('gate trace: closing the panel stops it', !tr.running && tr.frames === 0, tr);
+    tr = await page.evaluate(() => new Promise(res => { const a = NF.appInstance; a.enterScenario('drugs'); a.ui.toggleMath(true);
+      setTimeout(() => res({ canvas: !!document.querySelector('#math .gtrace canvas'), running: NF.trace.running, samples: NF.trace.samples.length }), 600); }));
+    ok('gate trace: present in Explore drugs', tr.canvas && tr.running && tr.samples > 0, tr);
+    tr = await page.evaluate(() => { const a = NF.appInstance; a.exitScenario(); a.enterStage(1, { jump: true, fromAfar: true, instant: true }); return { canvas: !!document.querySelector('#math .gtrace'), running: NF.trace.running }; });
+    ok('gate trace: absent on stage 2 (no trace there)', !tr.canvas && !tr.running, tr);
+    await page.evaluate(() => NF.appInstance.ui.toggleMath(false));
+  }
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();

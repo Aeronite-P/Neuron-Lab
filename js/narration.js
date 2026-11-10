@@ -22,7 +22,7 @@ NF.TEXT = {
       title: 'A neuron at rest',
       body: `<p>Everything you think, feel or do runs on signals in cells like this one: a neuron (a nerve cell). Its thin skin, the membrane, separates two salty liquids, with lots of <b class="na">sodium (Na⁺)</b> outside and lots of <b class="k">potassium (K⁺)</b> inside.</p>
              <p>Ions (atoms carrying an electric charge) jiggle at random. A few always-open potassium channels (tiny tunnels through the membrane) let K⁺ wander out now and then. That leaves the inside slightly more negative than the outside, and it stays that way.</p>`,
-      math: {
+      math: { trace: true,
         title: 'Resting potential',
         sections: [
           { h: 'Voltage across the membrane', p: 'V = V<sub>inside</sub> − V<sub>outside</sub> ≈ −65 mV in this model (−60 to −70 mV in real neurons).' },
@@ -55,7 +55,7 @@ NF.TEXT = {
       title: 'The tipping point',
       body: `<p>The added-up nudges reach the axon initial segment (the start of the output cable). It is packed with sodium channels (tunnels for Na⁺, the sodium ion) whose gates (little doors) swing open when the inside becomes less negative.</p>
              <p>A few open and let Na⁺ in, which opens more. Past the tipping point, the threshold, this feeds itself and runs to completion: a spike (one brief, full-size surge of voltage, also called an action potential). Under normal conditions a spike comes out full size, or not at all.</p>`,
-      math: {
+      math: { trace: true,
         title: 'Threshold',
         sections: [
           { h: 'What threshold really is', p: 'Not a fixed voltage. It is the moment the inward Na⁺ current starts to exceed the outward K⁺ + leak current, so the depolarization feeds itself.' },
@@ -71,7 +71,7 @@ NF.TEXT = {
       title: 'The rise (depolarization)',
       body: `<p>Now many more sodium channels open. Na⁺ is crowded outside and the inside is negative, so its random steps carry it in through the open channels far more often than out.</p>
              <p>The Na⁺ that gets in spreads into the cell, and its positive charge flips the inside to positive: depolarization (the inside turning positive). Only a tiny fraction of the ions cross, so the amounts on each side barely change; what changes is the voltage.</p>`,
-      math: {
+      math: { trace: true,
         title: 'Rising phase',
         sections: [
           { h: 'Sodium conductance', eq: 'g<sub>Na</sub> = ḡ<sub>Na</sub> · m³ · h', p: 'ḡ<sub>Na</sub> = 120 mS/cm², E<sub>Na</sub> = +50 mV (squid model). Three fast “m” activation gates must all open; the slower “h” gate must not yet have closed.' },
@@ -85,7 +85,7 @@ NF.TEXT = {
       title: 'The peak',
       body: `<p>The rise stops. Each sodium channel has a second gate: a short loop on its inner side that swings in and plugs the channel shortly after it opens. This is inactivation (a channel shutting itself even though it is still switched on).</p>
              <p>As the plugs go in one by one, less Na⁺ gets through. Near the top a few Na⁺ ions even slip back out, because the inside is now so positive that the pull inward has almost gone; far more still come in than go out. At the same time, the slower potassium channels begin to open.</p>`,
-      math: {
+      math: { trace: true,
         title: 'Peak',
         sections: [
           { h: 'Why the peak stops short of E<sub>Na</sub>', p: 'Peak ≈ +40 mV, below E<sub>Na</sub> = +50 mV, because h (inactivation) is already falling and n (K⁺ activation) is rising. The driving force (V − E<sub>Na</sub>) also shrinks as V nears E<sub>Na</sub>.' },
@@ -101,7 +101,7 @@ NF.TEXT = {
       title: 'The fall (repolarization)',
       body: `<p>The potassium (K⁺) channels are open now. Sodium (Na⁺) is still pouring in (in this model most of it enters after the peak), but K⁺ leaves even faster, so the inside loses positive charge.</p>
              <p>That pulls the voltage back down: repolarization (the inside returning to negative). Again only a tiny share of the K⁺ crosses, so the amounts on each side barely change.</p>`,
-      math: {
+      math: { trace: true,
         title: 'Falling phase',
         sections: [
           { h: 'Potassium current', eq: 'I<sub>K</sub> = ḡ<sub>K</sub> · n⁴ · (V − E<sub>K</sub>)', p: 'ḡ<sub>K</sub> = 36 mS/cm², E<sub>K</sub> = −77 mV (squid model). The net current is now outward; in this run V falls at up to about 70 mV/ms.' },
@@ -115,7 +115,7 @@ NF.TEXT = {
       title: 'The undershoot',
       body: `<p>Potassium channels close slowly, so for a moment extra K⁺ keeps leaving.</p>
              <p>The inside dips a little more negative than at rest: the undershoot (a brief dip below the resting level). As the last potassium gates close, it drifts back.</p>`,
-      math: {
+      math: { trace: true,
         title: 'Afterhyperpolarization',
         sections: [
           { h: 'How low', p: 'Minimum ≈ −76 mV in this run, close to E<sub>K</sub> = −77 mV, because g<sub>K</sub> is still above its resting value.' },
@@ -128,7 +128,7 @@ NF.TEXT = {
       title: 'A short recovery',
       body: `<p>Now the plugs on the sodium channels let go, one by one. Until enough have, this stretch of membrane cannot fire again at all; for a while after that it fires only with a stronger push, because the tipping point has moved. This quiet time is the refractory period (the time when firing again is hard or impossible).</p>
              <p>The sodium–potassium pump (a protein that burns fuel to carry Na⁺ out and K⁺ back in) works far more slowly, over seconds to minutes. It tops up the supplies; it does not make the spike.</p>`,
-      math: {
+      math: { trace: true,
         title: 'Refractory period',
         sections: [
           { h: 'Absolute refractory period', p: 'In this model (6.3 °C): about 3–4 ms after the push. h is near zero and extra K⁺ channels are open, so practically no push can produce a spike. In warm mammalian neurons: about 1 ms.' },
@@ -209,7 +209,7 @@ NF.TEXT.scn = {
     title: 'Firing twice, quickly',
     body: `<p>Push the membrane twice and choose how long to wait between the pushes.</p>
            <p>Right after a spike most sodium channels are still plugged (inactivated), so a second push cannot open enough of them. Watch the plugs: the longer you wait, the more of them have let go.</p>`,
-    math: { title: 'Refractory periods', sections: [
+    math: { trace: true, title: 'Refractory periods', sections: [
       { h: 'Protocol', p: 'Two 0.5 ms current pulses (20 µA/cm², or 80 µA/cm² for the stronger push) separated by 5, 10 or 20 ms. HH squid model at 6.3 °C.' },
       { h: 'Absolute refractory period', p: 'h is near zero and many K⁺ channels are still open: almost no push works. Here the 5 ms gap needs about 30× the usual push (about 560 µA/cm² against the 20 used for the first push), and even then only a stub that peaks near 0 mV; at a 3 ms gap nothing up to 6,000 µA/cm² fires.' },
       { h: 'Relative refractory period', p: 'h is partly recovered and n is still raised: a stronger push can fire a slightly smaller spike (the 10 ms gap).' },
@@ -231,7 +231,7 @@ NF.TEXT.scn = {
     title: 'Toxins and drugs',
     body: `<p><b>TTX</b> (pufferfish toxin) caps the outside of sodium channels: no spike at all. <b>TEA</b> blocks potassium channels, so the inside stays positive longer and the spike gets wide.</p>
            <p><b>Lidocaine</b> (a numbing drug) slips into sodium channels from the inside, mostly into ones that are open or plugged (inactivated). A busy nerve has more of those, so it is blocked more than a quiet one.</p>`,
-    math: { title: 'Channel blockers', sections: [
+    math: { trace: true, title: 'Channel blockers', sections: [
       { h: 'TTX', eq: 'g<sub>Na</sub> = ḡ<sub>Na</sub> m³h · (1 − f<sub>TTX</sub>)', p: 'Blocks the outer pore, regardless of voltage. Here f = 1.' },
       { h: 'TEA', eq: 'g<sub>K</sub> = ḡ<sub>K</sub> n⁴ · (1 − f<sub>TEA</sub>)', p: 'Here f = 0.75, with a small holding current (−3.3 µA/cm², as experimenters use) so the cell rests at −65 mV instead of firing on its own. Spike width (above −20 mV) goes from about 1.7 ms to about 2.7 ms, and one push gives one spike (a stronger block, f = 0.9, keeps firing even with the holding current). TEA acts from the inside in squid axons (from the outside in many mammalian neurons).' },
       { h: 'Lidocaine (use-dependent)', eq: 'g<sub>Na</sub> = ḡ<sub>Na</sub> m³h · (1 − D)', p: 'D binds open and inactivated channels and unbinds slowly. Fast pushes (every 25 ms) leave no time to unbind, so D builds up; slow pushes (every 150 ms) give it time to leave. The caps drawn on the channels follow D directly (one of five capped ≈ 20% bound).' }
@@ -263,7 +263,7 @@ NF.TEXT.scn = {
     title: 'Too much potassium',
     body: `<p>In hyperkalemia (high blood potassium) there is more K⁺ outside, so less K⁺ leaks out and the resting inside becomes less negative.</p>
            <p>Raise it a little and the neuron turns twitchy: in this model it fires on its own. Raise it further and it fires only small spikes on its own, because many sodium channels stay plugged (shut by their inner plug). Raise it a lot and the inside is held up so far that the neuron can no longer fire.</p>`,
-    math: { title: 'Hyperkalemia', sections: [
+    math: { trace: true, title: 'Hyperkalemia', sections: [
       { h: 'Nernst', eq: 'E<sub>K</sub> = (RT/F) · ln([K]<sub>out</sub> / [K]<sub>in</sub>)', p: '{{kplus}}' },
       { h: 'The levels', p: 'The model only uses the ratio to normal outside K⁺: E<sub>K</sub> = −77 mV + (RT/F) · ln(ratio), at 6.3 °C. The buttons label the ratios ×1, 1.5, 2, 3 and 4 as blood K⁺ with 5 mM as normal (5, 7.5, 10, 15, 20 mM). The squid model\'s own normal outside K⁺ is about 16 mM (E<sub>K</sub> = −77 mV against about 400 mM inside), so in squid terms the same ratios are about 16, 24, 33, 49 and 65 mM.' },
       { h: 'Why firing fails', p: 'A depolarized membrane lowers h (Na⁺ inactivation): fewer channels are available. At ×1.5 the patch fires full spikes on its own, at ×2 only small ones; from ×3 it settles at a depolarized rest and cannot fire at all (depolarization block).' },
@@ -285,7 +285,7 @@ NF.TEXT.scn = {
     title: 'Random channels',
     body: `<p>Each channel opens and closes at random. With thousands of them the randomness mostly averages out, but near threshold it still matters.</p>
            <p>Give the same push several times: sometimes it fires, sometimes not. With fewer channels the patch even fires on its own.</p>`,
-    math: { title: 'Channel noise', sections: [
+    math: { trace: true, title: 'Channel noise', sections: [
       { h: 'Model', p: 'Each Na⁺ channel is an 8-state Markov chain (m0–m3 × h), each K⁺ channel a 5-state chain (n0–n4); transitions are binomial draws every 0.01 ms.' },
       { h: 'Channel counts', p: 'Many: 30,000 Na⁺ and 9,000 K⁺ channels. Few: 3,000 and 900. Noise in the open count scales as 1/√N.' },
       { h: 'Patch size', p: 'ḡ<sub>Na</sub> = 120 mS/cm² is 1,200 pS/µm². At about 18 pS per channel that is about 67 Na⁺ channels per µm², so 30,000 channels fill about 450 µm² of membrane (a patch about 21 µm on a side). The K⁺ count gives the same area (360 pS/µm² ÷ 18 pS ≈ 20 per µm²). The Few patch is ten times smaller, about 45 µm².' },

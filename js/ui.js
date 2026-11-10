@@ -144,6 +144,7 @@ NF.ui = (function () {
       }
       if (c.note) html += `<p class="note">${c.note}</p>`;
       el.innerHTML = html;
+      NF.trace && NF.trace.mount(el, c);
     };
     ui.toggleMath = function (force) {
       const el = $('math'); const open = force != null ? force : !el.classList.contains('open');

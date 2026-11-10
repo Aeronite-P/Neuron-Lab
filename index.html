@@ -350,6 +350,16 @@ body.reduce-motion #loading { transition: none; }
   #math { bottom: 88px; }
   body:has(#math.open) #narr { max-height: calc(60% - var(--bar-h) - 112px); }
 }
+/* -- round 5: gate trace -- */
+#math .gtrace { margin: 0 0 16px; }
+#math .gtrace-plot { display: block; width: 296px; max-width: 100%; height: auto; }
+#math .gtrace-legend { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: auto auto; justify-content: start; gap: 4px 16px; font-size: 12px; line-height: 16px; color: var(--text-2); }
+#math .gtrace-legend li { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+#math .gtrace-legend i { flex: 0 0 14px; height: 0; border-top: 1px solid currentColor; }
+#math .gtrace-legend .gl-v i { color: var(--signal); }
+#math .gtrace-legend .gl-m i { color: var(--na); }
+#math .gtrace-legend .gl-h i { color: var(--na); opacity: 0.6; border-top-style: dashed; }
+#math .gtrace-legend .gl-n i { color: var(--k); }
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).
@@ -492,6 +502,7 @@ window.addEventListener('load', function () {
 <script src="js/tour.js"></script>
 <script src="js/explore.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/trace.js"></script>
 
 <!-- Boot. -->
 <script>
