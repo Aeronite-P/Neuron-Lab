@@ -14,14 +14,14 @@
 window.NF = window.NF || {};
 NF.TEXT = {
   // always-visible model + scale line under the narration (per stage via `scale`)
-  scaleDefault: 'Model: squid giant axon (Hodgkin–Huxley 1952), 6.3 °C, slowed several thousand times. Each dot stands for many ions; crossings are exaggerated.',
-  scaleExplore: 'Model: squid giant axon (Hodgkin–Huxley 1952) channels. Mammalian neurons work the same way, faster and with somewhat different channels.',
+  scaleDefault: 'A computer model of a squid’s giant nerve fibre (the first one ever measured in detail), run cold and in slow motion. One dot stands for many ions; crossings are exaggerated.',
+  scaleExplore: 'A computer model of squid nerve-fibre channels. Mammalian neurons work the same way, faster and with somewhat different channels.',
   stages: [
     {
       label: 'Rest',
       title: 'A neuron at rest',
-      body: `<p>This is a neuron (a nerve cell). Its thin skin, the membrane, separates two salty liquids: lots of <b class="na">sodium (Na⁺)</b> outside and lots of <b class="k">potassium (K⁺)</b> inside.</p>
-             <p>Every ion (a charged atom) jiggles at random. A few always-open potassium leak channels (tiny tunnels through the membrane) let K⁺ wander out now and then. That leaves a tiny excess of negative charge on the inside, enough to make it about 65 mV more negative than the outside.</p>`,
+      body: `<p>Everything you think, feel or do runs on signals in cells like this one: a neuron (a nerve cell). Its thin skin, the membrane, separates two salty liquids, with lots of <b class="na">sodium (Na⁺)</b> outside and lots of <b class="k">potassium (K⁺)</b> inside.</p>
+             <p>Ions (atoms carrying an electric charge) jiggle at random. A few always-open potassium channels (tiny tunnels through the membrane) let K⁺ wander out now and then. That leaves the inside slightly more negative than the outside, and it stays that way.</p>`,
       math: {
         title: 'Resting potential',
         sections: [
@@ -31,15 +31,15 @@ NF.TEXT = {
           { h: 'Why rest is near E<sub>K</sub>', p: 'At rest the membrane is about 25–40× more permeable to K⁺ than Na⁺ (P<sub>K</sub> : P<sub>Na</sub> ≈ 1 : 0.04), so the voltage sits close to E<sub>K</sub>, pulled up by a small Na⁺ leak (in real neurons partly through NALCN channels; not drawn here). It is a steady state, not an equilibrium. In the Hodgkin–Huxley model some resting K⁺ also flows through partly open voltage-gated channels.' },
           { h: 'The pump', p: 'Na⁺/K⁺-ATPase: 3 Na⁺ out, 2 K⁺ in, per ATP. It adds only a few mV directly; its job is keeping the gradients over minutes to hours.' }
         ],
-        note: 'What you are watching: the classic squid giant axon model (Hodgkin & Huxley 1952), run cold (6.3 °C) and slowed thousands of times. A warm mammalian neuron works the same way but about 30× faster, with somewhat different channels. Ion counts are symbolic: each dot stands for many ions, crossings are exaggerated, only positive ions are drawn (the inside also holds negative ions and proteins), and channels are drawn far more crowded than in real membrane. Colors are a code, not what ions look like.'
+        note: 'What you are watching: the classic squid giant axon model (Hodgkin & Huxley 1952), run cold (6.3 °C) and slowed thousands of times. A warm mammalian neuron works the same way, several times faster and with somewhat different channels (simply warming these squid kinetics would give about 30×; real mammalian spikes are 2–5× briefer). Ion counts are symbolic: each dot stands for many ions, crossings are exaggerated, only positive ions are drawn (the inside also holds negative ions and proteins), and channels are drawn far more crowded than in real membrane. Colors are a code, not what ions look like.'
       }
     },
     {
       label: 'Input',
       title: 'A signal arrives',
       scale: 'Input pulses are animated by hand (not computed). Each touch stands for a group of synapses.',
-      body: `<p>Other neurons touch this one on its dendrites (the branching input wires). Each touch drawn here stands for a group of synapses firing together: it opens channels and sends a small electrical nudge toward the soma (the cell body).</p>
-             <p>The nudge fades as it travels. One is far too weak, but many arriving together add up.</p>`,
+      body: `<p>Other neurons pass messages to this one at synapses (meeting points where one neuron nudges the next), mostly on its dendrites (the branching input wires). Each nudge is a small electrical blip that fades as it travels toward the soma (the cell body).</p>
+             <p>One nudge is far too weak to matter, but many arriving together add up.</p>`,
       math: {
         title: 'Synaptic input',
         sections: [
@@ -51,10 +51,10 @@ NF.TEXT = {
       }
     },
     {
-      label: 'Threshold',
+      label: 'Tipping point',
       title: 'The tipping point',
-      body: `<p>The combined nudge reaches the axon initial segment (the first stretch of the axon), which is packed with voltage-gated sodium channels (tunnels that open when the inside becomes less negative).</p>
-             <p>A few of their gates flick open and let Na⁺ in, which opens more gates. Past this tipping point, the threshold, the loop feeds itself and almost always runs to completion. That is why a neuron fires all the way or not at all.</p>`,
+      body: `<p>The added-up nudges reach the axon initial segment (the start of the output cable). It is packed with sodium channels whose gates (little doors) swing open when the inside becomes less negative.</p>
+             <p>A few open and let Na⁺ in, which opens more. Past the tipping point, the threshold, this feeds itself and runs to completion: a spike (one brief, full-size surge of voltage, also called an action potential). A spike happens in full, or not at all.</p>`,
       math: {
         title: 'Threshold',
         sections: [
@@ -68,7 +68,7 @@ NF.TEXT = {
     },
     {
       label: 'Rising',
-      title: 'Depolarization',
+      title: 'The rise (depolarization)',
       body: `<p>Now many more sodium channels open. Na⁺ is crowded outside and the inside is negative, so its random steps carry it in through the open channels far more often than out.</p>
              <p>The Na⁺ that gets in spreads into the cell, and its positive charge flips the inside to positive: depolarization (the inside turning positive). Only a tiny fraction of the ions cross (the crossings here are exaggerated), so the amounts on each side barely change; what changes is the voltage.</p>`,
       math: {
@@ -83,23 +83,23 @@ NF.TEXT = {
     {
       label: 'Peak',
       title: 'The peak',
-      body: `<p>Each sodium channel has a second gate: a short loop on its inner side that folds in and shuts the channel from the side, about a millisecond after it opens. This inactivation shuts the channels one by one, so the sodium flow starts to weaken.</p>
-             <p>At the same time, slower voltage-gated potassium channels begin to open.</p>`,
+      body: `<p>The rise stops. Each sodium channel has a second gate: a short loop on its inner side that swings in and plugs the channel shortly after it opens. This is inactivation (a channel shutting itself even though it is still switched on).</p>
+             <p>As the plugs go in one by one, less Na⁺ gets through. At the same time, the slower potassium channels begin to open.</p>`,
       math: {
         title: 'Peak',
         sections: [
           { h: 'Why the peak stops short of E<sub>Na</sub>', p: 'Peak ≈ +40 mV, below E<sub>Na</sub> = +50 mV, because h (inactivation) is already falling and n (K⁺ activation) is rising. The driving force (V − E<sub>Na</sub>) also shrinks as V nears E<sub>Na</sub>.' },
-          { h: 'Two separate gates', p: 'Activation (m, fast) and inactivation (h, slower, τ<sub>h</sub> ≈ 1–5 ms) are different parts of the channel. A channel can be activated and inactivated at once: open activation gate, inactivation gate shut, no current. In real Na⁺ channels the inactivation gate is a short loop (the IFM motif) that docks beside the inner gate.' },
-          { h: 'Delayed rectifier K⁺', eq: 'g<sub>K</sub> = ḡ<sub>K</sub> · n⁴', p: 'Four slower “n” gates, τ<sub>n</sub> ≈ 1–5 ms.' }
+          { h: 'Two separate gates', p: 'Activation (m, fast) and inactivation (h, slower, τ<sub>h</sub> ≈ 1–8 ms) are different parts of the channel. A channel can be activated and inactivated at once: open activation gate, inactivation gate shut, no current. In real Na⁺ channels the inactivation gate is a short loop (the IFM motif) that docks beside the inner gate.' },
+          { h: 'Delayed rectifier K⁺', eq: 'g<sub>K</sub> = ḡ<sub>K</sub> · n⁴', p: 'Four slower “n” gates, τ<sub>n</sub> ≈ 1–5.5 ms.' }
         ],
         note: 'In this model about 40% of Na⁺ channels are already inactivated at rest. The drawn inactivation gates show the extra inactivation caused by the spike; how many are shut follows the model.'
       }
     },
     {
       label: 'Falling',
-      title: 'Repolarization',
-      body: `<p>In this squid model Na⁺ is still trickling in (much of it enters after the peak), but the open potassium channels now let K⁺ wander out faster still.</p>
-             <p>Losing that positive charge makes the inside negative again: repolarization (the inside returning to negative). Mammalian neurons are leaner: their sodium channels shut sooner, so the two flows overlap much less.</p>`,
+      title: 'The fall (repolarization)',
+      body: `<p>The potassium channels are open now. Na⁺ is still pouring in (in this model most of it enters after the peak), but K⁺ leaves even faster, so the inside loses positive charge.</p>
+             <p>That pulls the voltage back down: repolarization (the inside returning to negative). Again only a tiny share of the K⁺ crosses, so the amounts on each side barely change.</p>`,
       math: {
         title: 'Falling phase',
         sections: [
@@ -123,10 +123,10 @@ NF.TEXT = {
       }
     },
     {
-      label: 'Reset',
+      label: 'Recovery',
       title: 'A short recovery',
-      body: `<p>The sodium channels’ inactivation gates let go one by one and the gates reset. Until enough have recovered, this patch cannot fire at all, and for a while after that only with a stronger push: the refractory period (a short recovery time). That is why a spike does not turn back on itself.</p>
-             <p>Separately, over seconds to minutes, the sodium–potassium pump (a protein that uses energy to swap 3 Na⁺ out for 2 K⁺ in) keeps both sides stocked. It is not what resets the gates, and it does not make the spike.</p>`,
+      body: `<p>Now the plugs let go, one by one. Until enough have, this patch cannot fire again at all; for a while after that it fires only with a stronger push, because the tipping point has moved. This quiet time is the refractory period (a short recovery time).</p>
+             <p>Meanwhile the sodium–potassium pump (a protein that burns fuel to carry Na⁺ out and K⁺ back in) works far more slowly, over seconds to minutes. It keeps the supplies topped up; it does not make the spike.</p>`,
       math: {
         title: 'Refractory period',
         sections: [
@@ -140,13 +140,13 @@ NF.TEXT = {
     {
       label: 'Travel',
       title: 'Racing down the axon',
-      scale: 'Cable model, squid-type channels at 18.5 °C (≈ 30 m/s here; up to ~60 m/s or more in warm mammals). Time slowed about 13,000×. Nodes drawn ~30× too long; internodes ~10× too short for the fiber width.',
-      body: `<p>Back to the moment of firing: the spike left for the axon (the long output cable) while the patch was still near its peak. It starts in the axon initial segment and also spreads back into the soma.</p>
-             <p>Most of the axon is wrapped in myelin (a fatty sleeve made by helper cells), with tiny gaps called nodes. The spike is rebuilt only at the nodes (the bright rings), always at full size; the wrapped stretches charge in a few hundredths of a millisecond. The spike is so long that it covers many nodes at once. Nodes behind it need time to recover (grey), so it cannot turn back.</p>`,
+      scale: 'Spacing is not to scale: the gaps are drawn far longer, and the wrapped stretches far shorter, than real. The clock shows model time; the Math panel gives the speeds.',
+      body: `<p>The spike now races down the axon (the long output cable). Most of the axon is wrapped in myelin (a fatty sleeve made by helper cells), with small bare gaps called nodes.</p>
+             <p>A wrapped stretch passes the voltage on very fast, so the spike is rebuilt only at the nodes (the bright rings), at full size every time. That is what makes it quick. The nodes just behind it are still recovering (grey), so it does not turn back.</p>`,
       math: {
         title: 'Saltatory conduction',
         sections: [
-          { h: 'In this run', p: 'About 30 m/s, about 33 µs per internode; each node’s spike lasts about 0.8 ms, so all 11 drawn nodes are depolarized at the same moment. Glow = voltage; node rings = Na⁺ current flowing in at that node.' },
+          { h: 'In this run', p: 'About 30 m/s, about 33 µs per internode; each node’s spike lasts about 0.7 ms, so all 11 drawn nodes are depolarized at the same moment: the spike is a wave far longer than the drawn axon, not a packet hopping between nodes. It starts at the far end of the axon initial segment, where the input is injected (its channels are about 5× denser than the soma’s), and also spreads back into the soma. Glow = voltage; node rings = Na⁺ current flowing in at that node.' },
           { h: 'Myelinated speed (real fibers)', p: 'v ≈ 6 m/s per µm of fiber diameter (axon + myelin; Hursh 1939): a 10 µm fiber conducts at about 60 m/s at body temperature. About 20 µs per internode in rat nerve at 37 °C.' },
           { h: 'Unmyelinated speed', p: 'v grows only with √d: a 1 µm C-fiber manages about 0.5–2 m/s; the squid giant axon (500 µm) needs its huge size to reach about 20 m/s.' },
           { h: 'Why myelin works', p: 'Many wraps in series cut the internode’s capacitance (and leak) by about the number of wraps, so it needs very little charge to change voltage. Na⁺ channels sit at the nodes (about 1,000 to several thousand per µm², almost none under the myelin).' },
@@ -158,9 +158,9 @@ NF.TEXT = {
     {
       label: 'Synapse',
       title: 'Passing the message on',
-      scale: 'Drawn to scale with each other: vesicle 40 nm, cleft 20 nm. Time is slowed by different amounts per step (see the clock). Each transmitter dot ≈ 25 molecules.',
-      body: `<p>At the axon terminal (the output tip), the spike opens calcium channels at random. Each open one lets in a tiny, intense cloud of <b class="ca">calcium (Ca²⁺)</b>.</p>
-             <p>A vesicle (a tiny bubble of chemical messenger) next to a cloud may fuse with the membrane. The messenger, a neurotransmitter, spreads across the synaptic cleft (a gap about 20 nm wide) in under a millionth of a second. Receptor channels on the next cell open when two molecules bind and let Na⁺ in; transporters then clear the transmitter away. One synapse nudges the next neuron by less than a millivolt: it takes many together to fire it.</p>`,
+      scale: 'Vesicles, gap and receptors are drawn to scale with each other. Time is slowed by a different amount at each step (the clock shows model time). One dot is many molecules.',
+      body: `<p>At the axon terminal (the output tip), the spike opens calcium channels at random. Each open one lets in a tiny cloud of <b class="ca">calcium (Ca²⁺)</b>. A vesicle (a tiny bubble of chemical messenger) next to a cloud may fuse with the membrane and release its messenger, a neurotransmitter.</p>
+             <p>The messenger spreads across the synaptic cleft (the tiny gap to the next cell), briefly opens channels there that let Na⁺ in, and is then cleared away. One synapse gives the next neuron only a small nudge: it takes many together to fire it.</p>`,
       bodyNone: `<p>At the axon terminal (the output tip), the spike opens calcium channels at random. Each open one lets in a tiny, intense cloud of <b class="ca">calcium (Ca²⁺)</b>.</p>
              <p>This time, by chance, no vesicle (bubble of chemical messenger) was released. Small synapses fail like this on more than half of spikes; reliability comes from having many of them. Press Fire again to try once more.</p>`,
       math: {
@@ -215,7 +215,7 @@ NF.TEXT.scn = {
   rate: {
     title: 'Stronger input',
     body: `<p>Hold the input steady and change how strong it is. Above a minimum, the cell fires over and over, and a stronger push brings each next spike sooner.</p>
-           <p>You get more spikes, not bigger ones: this is how neurons signal "how much" (frequency coding). In this squid model the spikes even shrink a little at very strong input, because the sodium channels have less time to recover.</p>`,
+           <p>You get more spikes, not bigger ones: this is how neurons signal "how much" (frequency coding). In this squid model the spikes even shrink noticeably at very strong input, because the sodium channels have less time to recover.</p>`,
     math: { title: 'Frequency coding', sections: [
       { h: 'Input', p: 'A steady current into the HH patch: about 6.5 to 40 µA/cm². From about 2.3 µA/cm² the patch fires one spike and stops; it fires over and over only above about 6.3 µA/cm², starting abruptly at about 50 spikes/s (class 2 excitability).' },
       { h: 'Rate', p: '{{rate}}' },
@@ -267,7 +267,7 @@ NF.TEXT.scn = {
   },
   energy: {
     title: 'The energy bill',
-    body: `<p>Every spike lets Na⁺ in, and the pump has to push it back out, spending one ATP (the cell's fuel molecule) for every 3 Na⁺ it moves.</p>
+    body: `<p>Every spike lets Na⁺ in, and the pump has to push it back out, spending ATP (the cell's fuel molecule) on every few Na⁺ it moves.</p>
            <p>Compare the fuel needed to send one spike the same distance with and without myelin.</p>`,
     math: { title: 'ATP cost', sections: [
       { h: 'Ledger', eq: 'ATP = Q<sub>Na</sub> / (3e)', p: 'Q<sub>Na</sub> is the Na⁺ charge that entered (∫ I<sub>Na</sub> dt), e = 1.602 × 10⁻¹⁹ C.' },
