@@ -426,6 +426,8 @@
     if (N <= 0 || p <= 0) return 0;
     if (p >= 1) return N;
     if (N < 40) { let k = 0; for (let i = 0; i < N; i++) if (rnd() < p) k++; return k; }
+    // rare events: exact Poisson draw (a clamped, rounded normal over-draws them)
+    if (N * p < 12) { const L = Math.exp(-N * p); let k = 0, q = 1; do { k++; q *= rnd(); } while (q > L); return Math.min(N, k - 1); }
     // normal approximation for big N
     const mu = N * p, sd = Math.sqrt(N * p * (1 - p));
     let u = 0, v = 0; while (u === 0) u = rnd(); v = rnd();

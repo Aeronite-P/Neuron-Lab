@@ -183,7 +183,7 @@ NF.TEXT = {
     { id: 'drugs',    t: 'Toxins and drugs',          d: 'Pufferfish toxin, a potassium blocker, and a numbing drug.' },
     { id: 'ms',       t: 'Multiple sclerosis',        d: 'Damaged myelin slows and then blocks the signal; warmth makes it worse.' },
     { id: 'dendrite', t: 'Adding up inputs',          d: 'Timing matters, and inhibition can quietly short-circuit excitation.' },
-    { id: 'kplus',    t: 'Too much potassium',        d: 'Raise outside potassium and the neuron loses its ability to fire.' },
+    { id: 'kplus',    t: 'Too much potassium',        d: 'Raise outside potassium: the neuron first fires on its own, then cannot fire at all.' },
     { id: 'energy',   t: 'The energy bill',           d: 'How much fuel each spike costs, with and without myelin.' },
     { id: 'noise',    t: 'Random channels',           d: 'Near threshold, the same input sometimes fires and sometimes does not.' }
   ]
@@ -228,7 +228,7 @@ NF.TEXT.scn = {
            <p><b>Lidocaine</b> (a numbing drug) slips into sodium channels from the inside, mostly into ones that keep opening. So it blocks a busy nerve more than a quiet one.</p>`,
     math: { title: 'Channel blockers', sections: [
       { h: 'TTX', eq: 'g<sub>Na</sub> = ḡ<sub>Na</sub> m³h · (1 − f<sub>TTX</sub>)', p: 'Blocks the outer pore, regardless of voltage. Here f = 1.' },
-      { h: 'TEA', eq: 'g<sub>K</sub> = ḡ<sub>K</sub> n⁴ · (1 − f<sub>TEA</sub>)', p: 'Here f = 0.9, with a small holding current so the cell stays at −65 mV. Spike width (above −20 mV) goes from about 1.7 ms to about 3.6 ms.' },
+      { h: 'TEA', eq: 'g<sub>K</sub> = ḡ<sub>K</sub> n⁴ · (1 − f<sub>TEA</sub>)', p: 'Here f = 0.75, with a small holding current (−3.3 µA/cm², as experimenters use) so the cell rests at −65 mV instead of firing on its own. Spike width (above −20 mV) goes from about 1.7 ms to about 2.7 ms, and one push gives one spike (a stronger block, f = 0.9, keeps firing even with the holding current). TEA acts from the inside in squid axons (from the outside in many mammalian neurons).' },
       { h: 'Lidocaine (use-dependent)', eq: 'g<sub>Na</sub> = ḡ<sub>Na</sub> m³h · (1 − D)', p: 'D binds open and inactivated channels and unbinds slowly. Fast pushes (every 25 ms) leave no time to unbind, so D builds up; slow pushes (every 150 ms) give it time to leave.' }
     ] }
   },
@@ -257,11 +257,12 @@ NF.TEXT.scn = {
   kplus: {
     title: 'Too much potassium',
     body: `<p>In hyperkalemia (high blood potassium) there is more K⁺ outside, so less K⁺ leaks out and the resting inside becomes less negative.</p>
-           <p>A little more makes the neuron twitchy. A lot more holds the inside up, the sodium channels stay plugged, and the neuron can no longer fire.</p>`,
+           <p>A little more makes the neuron twitchy: it fires on its own. More still, and it fires only small spikes on its own, because many sodium channels stay plugged. A lot more holds the inside up so far that the neuron can no longer fire.</p>`,
     math: { title: 'Hyperkalemia', sections: [
       { h: 'Nernst', eq: 'E<sub>K</sub> = (RT/F) · ln([K]<sub>out</sub> / [K]<sub>in</sub>)', p: '{{kplus}}' },
-      { h: 'Why firing fails', p: 'A depolarized rest lowers h (Na⁺ inactivation): fewer channels are available, so the patch cannot generate a full spike (depolarization block).' },
-      { h: 'Clinically', p: 'Normal blood K⁺ is about 3.5–5 mM; above about 6.5 mM is dangerous, mainly for the heart.' }
+      { h: 'The levels', p: 'The model only uses the ratio to normal outside K⁺: E<sub>K</sub> = −77 mV + (RT/F) · ln(ratio), at 6.3 °C. The buttons label the ratios ×1, 1.5, 2, 3 and 4 as blood K⁺ with 5 mM as normal (5, 7.5, 10, 15, 20 mM). The squid model\'s own normal outside K⁺ is about 16 mM (E<sub>K</sub> = −77 mV against about 400 mM inside), so in squid terms the same ratios are about 16, 24, 33, 49 and 65 mM.' },
+      { h: 'Why firing fails', p: 'A depolarized membrane lowers h (Na⁺ inactivation): fewer channels are available. At ×1.5 the patch fires full spikes on its own, at ×2 only small ones; from ×3 it settles at a depolarized rest and cannot fire at all (depolarization block).' },
+      { h: 'Clinically', p: 'Normal blood K⁺ is about 3.5–5 mM; above about 6.5 mM is dangerous, mainly for the heart. The brain\'s neurons are shielded from blood K⁺ swings by the blood–brain barrier; the heart is not, which is why hyperkalemia is a cardiac emergency.' }
     ], note: 'In this model the leak reversal shifts by 30% of the change in E<sub>K</sub> (part of the leak is K⁺).' }
   },
   energy: {
@@ -281,7 +282,8 @@ NF.TEXT.scn = {
     math: { title: 'Channel noise', sections: [
       { h: 'Model', p: 'Each Na⁺ channel is an 8-state Markov chain (m0–m3 × h), each K⁺ channel a 5-state chain (n0–n4); transitions are binomial draws every 0.01 ms.' },
       { h: 'Channel counts', p: 'Many: 30,000 Na⁺ and 9,000 K⁺ channels. Few: 3,000 and 900. Noise in the open count scales as 1/√N.' },
-      { h: 'The push', p: 'A 1 ms pulse of 6.8 µA/cm². Deterministic HH needs about 7; with noise it succeeds about half the time.' }
+      { h: 'Patch size', p: 'ḡ<sub>Na</sub> = 120 mS/cm² is 1,200 pS/µm². At about 18 pS per channel that is about 67 Na⁺ channels per µm², so 30,000 channels fill about 450 µm² of membrane (a patch about 21 µm across). The K⁺ count gives the same area (360 pS/µm² ÷ 18 pS ≈ 20 per µm²). The Few patch is ten times smaller, about 45 µm².' },
+      { h: 'The push', p: 'A 1 ms pulse of 6.9 µA/cm², just below the deterministic HH threshold (about 7). With the Many patch it fires about half the time (measured 51–52% over 1,000 runs).' }
     ], note: 'Reliability is an achievement of large numbers, not a built-in property (spec §13).' }
   }
 };

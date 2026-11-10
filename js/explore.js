@@ -339,10 +339,10 @@ NF.explore = (function () {
         const b = built.drugs; b.drug = d;
         b.cell.reset(null, (c) => {
           if (d === 'ttx') c.fTTX = 1;
-          if (d === 'tea') c.fTEA = 0.9;
+          if (d === 'tea') c.fTEA = 0.75;   // 0.9 self-fires with the holding current (spikes every ~95 ms)
           if (d === 'lido') c.lido = 0.3;
         });
-        b.cell.bias = d === 'tea' ? -4.4 * 0.9 : 0;   // holding current keeps rest at −65 mV under TEA
+        b.cell.bias = d === 'tea' ? -4.4 * 0.75 : 0;   // holding current keeps rest at −65 mV under TEA
         if (d === 'tea') { const I = new Float64Array([b.cell.bias]); for (let k = 0; k < 4000; k++) b.cell.c.step(0.02, I); }
         if (this.out) this.out.innerHTML = { none: 'No drug. Try a push.', ttx: 'TTX caps every sodium channel from outside. Try a push.', tea: 'TEA blocks most potassium channels. Try a push.', lido: 'Lidocaine is in the cell. Compare fast and slow pushes.' }[d];
         if (b.ticks) b.ticks.innerHTML = '';
@@ -375,13 +375,13 @@ NF.explore = (function () {
           b.ticks.appendChild(k); b.marked++;
           if (b.marked === b.pushT.length) this.out.innerHTML = this.summary(b);
         }
-        // caps: TTX outside Na, TEA outside K, lidocaine inside Na (∝ bound fraction)
+        // caps: TTX outside Na, TEA inside K (squid), lidocaine inside Na (∝ bound fraction)
         const D = L.c.D[0];
         let navK = 0;
         for (const c of b.caps) {
           let go = 0, gi = 0;
           if (c.ch.type === 'nav') { if (b.drug === 'ttx') go = 1; if (b.drug === 'lido') { gi = (navK + 0.5) / 5 < D * 1.6 ? 1 : 0; } navK++; }
-          if (c.ch.type === 'kv' && b.drug === 'tea') go = 1;
+          if (c.ch.type === 'kv' && b.drug === 'tea') gi = 1;
           c.so += (go - c.so) * Math.min(1, dt * 3); c.si += (gi - c.si) * Math.min(1, dt * 3);
           c.out.scale.setScalar(Math.max(0.001, c.so)); c.inn.scale.setScalar(Math.max(0.001, c.si));
           c.ch.blocked = go || gi;          // a capped pore lets nothing through
@@ -408,7 +408,8 @@ NF.explore = (function () {
       build() { return { damage: 'moderate', temp: 37, ap: false, axon: null, t: -1 }; },
       wraps: { none: 150, mild: 20, moderate: 8, severe: 3 },
       rebuild() {
-        const b = built.ms;
+        const b = built.ms; if (!b) return;   // a pending slider rebuild can fire after exit
+        b.tm = null;
         const w = this.wraps[b.damage];
         const dmg = b.damage === 'none' ? {} : { 4: w, 5: w, 6: w };
         if (b.axon) b.axon.dispose();
@@ -449,7 +450,7 @@ NF.explore = (function () {
           if (this.out.innerHTML !== msg) this.out.innerHTML = msg;
         }
       },
-      exit() { const b = built.ms; if (b && b.axon) b.axon.dispose(); delete built.ms; }
+      exit() { const b = built.ms; if (b) { clearTimeout(b.tm); b.tm = null; if (b.axon) b.axon.dispose(); } delete built.ms; }
     };
 
     // ---------------------------------------------------------------- 20 dendrite integration
@@ -538,6 +539,16 @@ NF.explore = (function () {
     S.kplus = {
       view: 'membrane', tagType: 'k',
       build() { return { cell: LiveCell(), mult: 1 }; },
+      // run a copy of the patch with no push: does it settle, or fire on its own?
+      probe(params) {
+        const c = M.single(params), I = new Float64Array(1); let n = 0, up = false, pk = -100;
+        for (let t = 0; t < 600; t += 0.01) {
+          c.step(0.01, I); const v = c.V[0];
+          if (!up && v > 0) { up = true; pk = v; }
+          if (up) { pk = Math.max(pk, v); if (v < -30) { up = false; if (t > 200) n++; } }
+        }
+        return { rate: n / 0.4, peak: pk, V: c.V[0], h: c.h[0] };
+      },
       setK(mult) {
         const b = built.kplus; b.mult = mult;
         const EK = -77 + M.rtf(6.3) * Math.log(mult);
@@ -545,11 +556,14 @@ NF.explore = (function () {
         b.cell.reset({ EK, EL }); b.cell.quiet = 8;
         b.cell.spikes = []; b.spont = 0; b.pushAt = null; b.reported = false;
         app.ions.setSpares('k', 1, Math.round((mult - 1) * 4));
-        setMath('kplus', `Outside K⁺ ×${mult}: E<sub>K</sub> = ${EK.toFixed(1)} mV (normal −77 mV). Resting voltage ≈ ${b.cell.c.V[0].toFixed(1)} mV; h at rest = ${b.cell.c.h[0].toFixed(2)} (normal 0.60).`);
-        if (this.out) this.out.innerHTML = { 1: 'Normal potassium. Try a push.', 1.5: 'A little more potassium outside. Watch the resting state, then push.', 2: 'Twice the normal potassium.', 3: 'Three times normal.', 4: 'Four times normal.' }[mult];
+        const pr = b.probe = this.probe({ EK, EL });
+        const state = pr.rate > 0 ? `No stable rest: with no push the patch fires on its own at about ${Math.round(pr.rate / 5) * 5} Hz (spike peaks about ${pr.peak > 0 ? '+' : ''}${pr.peak.toFixed(0)} mV).` :
+          `Resting voltage ≈ ${pr.V.toFixed(1)} mV; h at rest = ${pr.h.toFixed(2)} (normal 0.60).`;
+        setMath('kplus', `Outside K⁺ ×${mult} (${5 * mult} mM in blood terms): E<sub>K</sub> = ${EK.toFixed(1)} mV (normal −77 mV). ${state}`);
+        if (this.out) this.out.innerHTML = { 1: 'Normal potassium. Try a push.', 1.5: 'A little more potassium outside. Watch first, then push.', 2: 'More potassium still. Watch first, then push.', 3: 'A lot more potassium. Try a push.', 4: 'Even more potassium. Try a push.' }[mult];
       },
       controls(b) {
-        el.appendChild(segCtl('Potassium outside the cell', [[1, 'Normal'], [1.5, '1.5×'], [2, '2×'], [3, '3×'], [4, '4×']], b.mult, v => this.setK(v)));
+        el.appendChild(segCtl('Potassium outside the cell (mM)', [[1, '5'], [1.5, '7.5'], [2, '10'], [3, '15'], [4, '20']], b.mult, v => this.setK(v)));
         el.appendChild(row(btn('Push', () => this.fire(), true)));
         this.out = readout(); el.appendChild(this.out);
         this.setK(b.mult);
@@ -560,14 +574,21 @@ NF.explore = (function () {
         const dModel = L.step(dt);
         mgr.MS = L.ms();
         app.driveMembrane(dt, mgr.MS);
+        const own = b.probe && b.probe.rate > 0;   // this level fires with no push (model probe)
         if (b.pushAt != null && !b.reported && L.t > b.pushAt + 8) {
           b.reported = true;
           const got = L.spikes.filter(s => s.t >= b.pushAt - 0.2 && s.t < b.pushAt + 8);
           const big = got.some(s => s.peak > 25);
-          this.out.innerHTML = got.length === 0 ? '<b>No spike.</b> The inside is held less negative, so most sodium channels stay plugged: there are too few left to fire.' :
-            big ? (b.mult > 1 ? '<b>A spike</b>, and the cell may keep firing on its own: it is twitchy.' : '<b>A normal spike.</b>') : '<b>Only a weak, small spike.</b> Many sodium channels are already plugged at rest.';
+          // a cell that fires on its own is judged by its own spikes: a push can land while it recovers
+          this.out.innerHTML = own ? (b.probe.peak > 25 ? '<b>The cell keeps firing on its own</b>, push or no push: it is twitchy.' :
+              '<b>Only small spikes</b>, push or no push. The inside never settles, and many sodium channels stay plugged.') :
+            got.length === 0 ? '<b>No spike.</b> The inside is held less negative, so most sodium channels stay plugged: there are too few left to fire.' :
+            big ? '<b>A normal spike.</b>' : '<b>Only a weak, small spike.</b> Many sodium channels are already plugged at rest.';
         }
-        if (b.mult === 1.5 && b.pushAt == null && L.spikes.length && this.out.innerHTML.indexOf('own') < 0) this.out.innerHTML = 'It is firing <b>on its own</b>: a less negative rest sits closer to threshold.';
+        if (own && b.pushAt == null && L.spikes.length && this.out.innerHTML.indexOf('own') < 0) {
+          this.out.innerHTML = b.probe.peak > 25 ? 'It is firing <b>on its own</b>: the inside sits less negative, closer to threshold.' :
+            'It fires <b>small spikes on its own</b>: the inside never settles, and many sodium channels stay plugged, so no spike is full size.';
+        }
       },
       exit() { app.ions.setSpares('k', 1, 0); delete built.kplus; }
     };
@@ -631,7 +652,7 @@ NF.explore = (function () {
         this.out = readout(); el.appendChild(this.out);
         this.setN(true);
       },
-      fire() { const b = built.noise; if (b.pushAt != null && b.cell.t < b.pushAt + 8) return; b.pushAt = b.cell.t + 0.5; b.cell.push(0.5, 1, 7.0); b.judged = false; },
+      fire() { const b = built.noise; if (b.pushAt != null && b.cell.t < b.pushAt + 8) return; b.pushAt = b.cell.t + 0.5; b.cell.push(0.5, 1, 6.9); b.judged = false; },   // 6.9 µA/cm² for 1 ms fires about half the time (tests/model.test.js)
       update(dt) {
         const b = built.noise, L = b.cell;
         const dModel = L.step(dt);

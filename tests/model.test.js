@@ -131,9 +131,14 @@ function pulseRun(c, pulses, tEnd, hold) {
   const c = M.single(); c.fTTX = 1;
   check('TTX: no spike', pulseRun(c, [[1, 0.5, 20]], 30).peaks.length === 0);
   const base = pulseRun(M.single(), [[1, 0.5, 20]], 30).wTot;
-  const t = M.single(); t.fTEA = 0.9; const hold = -4.4 * 0.9; { const I = new Float64Array([hold]); for (let k = 0; k < 4000; k++) t.step(0.02, I); }
+  const teaCell = () => { const t = M.single(); t.fTEA = 0.75; const I = new Float64Array([-4.4 * 0.75]); for (let k = 0; k < 4000; k++) t.step(0.02, I); return t; };
+  const hold = -4.4 * 0.75, t = teaCell();
+  check('TEA: holding current keeps rest at -65 mV', near(t.V[0], -65, 0.3), t.V[0].toFixed(2) + ' mV');
   const r = pulseRun(t, [[1, 0.5, 20]], 60, hold);
-  check('TEA: one spike, about twice as wide', r.peaks.length === 1 && r.wTot > 1.8 * base, r.wTot.toFixed(2) + ' vs ' + base.toFixed(2) + ' ms');
+  check('TEA: one spike, clearly wider (narrated 1.7 -> 2.7 ms)', r.peaks.length === 1 && r.wTot > 1.45 * base && near(r.wTot, 2.7, 0.15), r.wTot.toFixed(2) + ' vs ' + base.toFixed(2) + ' ms');
+  const r1 = pulseRun(teaCell(), [[1, 0.5, 20]], 300, hold);
+  const r3 = pulseRun(teaCell(), [[1, 0.5, 20], [101, 0.5, 20], [201, 0.5, 20]], 400, hold);
+  check('TEA: exactly one spike per push, none on its own', r1.peaks.length === 1 && r3.peaks.length === 3, r1.peaks.length + ' in 300 ms after one push; ' + r3.peaks.length + ' for three pushes');
   const fast = M.single(); fast.lido = 0.3; const slow = M.single(); slow.lido = 0.3;
   const pf = [], ps = []; for (let k = 0; k < 6; k++) { pf.push([1 + k * 25, 0.5, 20]); ps.push([1 + k * 150, 0.5, 20]); }
   const nf = pulseRun(fast, pf, 170).peaks.length, ns = pulseRun(slow, ps, 920).peaks.length;
@@ -144,6 +149,12 @@ function pulseRun(c, pulses, tEnd, hold) {
   const n = kRun(1), h3 = kRun(3);
   check('hyperkalemia: 3x outside K+ depolarizes rest', h3.rest > n.rest + 10, h3.rest.toFixed(1) + ' mV');
   check('hyperkalemia: 3x outside K+ cannot fire', h3.r.peaks.length === 0);
+  // with no push (Night 2, T1-02): 1.5x fires full spikes on its own, 2x small ones, 3x settles
+  function own(mult) { const EK = -77 + M.rtf(6.3) * Math.log(mult); const EL = -54.387 + 0.3 * (EK + 77); const r = pulseRun(M.single({ EK, EL }), [], 600); return { n: r.peaks.length, pk: Math.max(-100, ...r.peaks) }; }
+  const o15 = own(1.5), o2 = own(2), o3 = own(3);
+  check('hyperkalemia: 1.5x fires full spikes on its own (about 50 Hz)', o15.n > 20 && o15.n < 40 && o15.pk > 25, o15.n + ' spikes in 600 ms, peak ' + o15.pk.toFixed(0) + ' mV');
+  check('hyperkalemia: 2x fires small spikes on its own (about 75 Hz)', o2.n > 35 && o2.n < 55 && o2.pk < 25, o2.n + ' spikes in 600 ms, peak ' + o2.pk.toFixed(0) + ' mV');
+  check('hyperkalemia: 3x is silent with no push', o3.n === 0);
 }
 {
   function trial(events) { const c = M.dendriteChain(); const I = new Float64Array(c.n); let fired = false, maxS = -100;
@@ -168,6 +179,17 @@ function pulseRun(c, pulses, tEnd, hold) {
   for (let k = 0; k < 24; k++) { const c = M.single(); M.enableStochastic(c, 30000, 9000, rnd); const I = new Float64Array(1); let f = false;
     for (let t = 0; t < 20; t += 0.01) { I[0] = (t >= 1 && t < 2) ? 7.0 : 0; c.step(0.01, I); if (c.V[0] > 0) f = true; } if (f) fired++; }
   check('random channels: the same near-threshold push sometimes fires, sometimes not', fired > 3 && fired < 21, fired + '/24');
+}
+
+{
+  // binom: exact Poisson draw for rare events (Night 2, T1-01); the clamped normal gave 0.37 here
+  const rnd = M.mulberry32(3); let sum = 0; for (let i = 0; i < 20000; i++) sum += M.binom(300, 0.001, rnd);
+  check('binom: rare-event mean for n=300, p=0.001 is 0.27-0.33', sum / 20000 > 0.27 && sum / 20000 < 0.33, (sum / 20000).toFixed(3));
+  // the noise scenario push (explore.js S.noise, narration "about half the time")
+  const r2 = M.mulberry32(5); let fired = 0;
+  for (let k = 0; k < 150; k++) { const c = M.single(); M.enableStochastic(c, 30000, 9000, r2); const I = new Float64Array(1); let f = false;
+    for (let t = 0; t < 20; t += 0.01) { I[0] = (t >= 1 && t < 2) ? 6.9 : 0; c.step(0.01, I); if (c.V[0] > 0) f = true; } if (f) fired++; }
+  check('random channels: a 1 ms 6.9 µA/cm² push fires about half the time', fired / 150 > 0.35 && fired / 150 < 0.65, fired + '/150');
 }
 
 // Audit fixes (Nov 2026): numbers the narration now quotes
