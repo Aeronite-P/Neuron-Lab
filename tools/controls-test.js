@@ -543,9 +543,6 @@ const { chromium } = require(PW);
     ok('predict: the stage holds at 2 while pending, even playing through fastForward(30)', q.stage === 1 && q.pending && q.shown, q);
     await pp.keyboard.press('ArrowRight'); q = await PS();
     ok('predict: → again keeps the card (no double advance)', q.stage === 1 && q.pending, q);
-    await pp.keyboard.press('2'); q = await PS();
-    const rv = await pp.evaluate(() => ({ want: NF.TEXT.predict.items[0].reveal, t: document.getElementById('predictReveal').textContent, f: getComputedStyle(document.getElementById('predictReveal')).fontSize, c: getComputedStyle(document.getElementById('predictReveal')).color, ch: getComputedStyle(document.getElementById('predictChoices')).display }));
-    ok('predict: "2" shows the one-line reveal (14 px --text-2) in place of the answers, stage still 2', q.revealed && q.stage === 1 && rv.f === '14px' && rv.c === 'rgb(163, 162, 184)' && rv.ch === 'none' && rv.t === rv.want, { q, rv });
     // T3-26: placement, dimmed narration, no ring on open (focus on the card itself), top edge recorded before the reveal
     const t26 = await pp.evaluate(() => { const c = document.getElementById('predict'), r = c.getBoundingClientRect();
       return { left: r.left, top: r.top, w: innerWidth, h: innerHeight, cy: (r.top + r.bottom) / 2, narr: +getComputedStyle(document.getElementById('narrBody')).opacity,
@@ -565,8 +562,8 @@ const { chromium } = require(PW);
     const t26r = await pp.evaluate(() => { const c = document.getElementById('predict'); return { top: c.getBoundingClientRect().top, pick: document.getElementById('predictPick').textContent,
       pc: getComputedStyle(document.getElementById('predictPick')).color, pf: getComputedStyle(document.getElementById('predictPick')).fontSize, ao: getComputedStyle(document.getElementById('predictAnswer')).opacity }; });
     ok('predict (T3-26): the top edge stays put through the reveal; "You chose: ..." line, 14 px --text-2', Math.abs(t26r.top - t26.top) < 0.5 && t26r.pick === 'You chose: A few sodium channels open, then more.' && t26r.pf === '14px' && t26r.pc === 'rgb(163, 162, 184)' && t26r.ao === '1', { t26, t26r });
-    const rv = await pp.evaluate(() => ({ t: document.getElementById('predictReveal').textContent, f: getComputedStyle(document.getElementById('predictReveal')).fontSize, c: getComputedStyle(document.getElementById('predictReveal')).color, ch: getComputedStyle(document.getElementById('predictChoices')).display }));
-    ok('predict: "2" shows the one-line reveal (14 px --text-2) in place of the answers, stage still 2', q.revealed && q.stage === 1 && rv.f === '14px' && rv.c === 'rgb(163, 162, 184)' && rv.ch === 'none' && rv.t === 'A few sodium channels open, then more.', { q, rv });
+    const rv = await pp.evaluate(() => ({ want: NF.TEXT.predict.items[0].reveal, t: document.getElementById('predictReveal').textContent, f: getComputedStyle(document.getElementById('predictReveal')).fontSize, c: getComputedStyle(document.getElementById('predictReveal')).color, ch: getComputedStyle(document.getElementById('predictChoices')).display }));
+    ok('predict: "2" shows the one-line reveal (14 px --text-2) in place of the answers, stage still 2', q.revealed && q.stage === 1 && rv.f === '14px' && rv.c === 'rgb(163, 162, 184)' && rv.ch === 'none' && rv.t === rv.want, { q, rv });
     const t0 = Date.now();
     await pp.waitForFunction(() => NF.appInstance.T.i === 2, null, { timeout: 4000 }).catch(() => {});
     const dtR = Date.now() - t0; q = await PS();
