@@ -14,8 +14,8 @@
 window.NF = window.NF || {};
 NF.TEXT = {
   // always-visible model + scale line under the narration (per stage via `scale`)
-  scaleDefault: 'A computer model of a squid’s giant nerve fibre (the first one ever measured in detail), run cold and in slow motion. One dot stands for many ions; crossings are exaggerated.',
-  scaleExplore: 'A computer model of squid nerve-fibre channels. Mammalian neurons work the same way, faster and with somewhat different channels.',
+  scaleDefault: 'A computer model of a squid’s giant nerve fibre, the first nerve cell ever studied in detail. It runs at a cool temperature and in slow motion, so each step is easy to watch. One dot stands for many ions; crossings are exaggerated.',
+  scaleExplore: 'A computer model of squid nerve-fibre channels. Mammalian neurons work in the same basic way, only faster and with somewhat different channels.',
   stages: [
     {
       label: 'Rest',
@@ -53,8 +53,8 @@ NF.TEXT = {
     {
       label: 'Tipping point',
       title: 'The tipping point',
-      body: `<p>The added-up nudges reach the axon initial segment (the start of the output cable). It is packed with sodium channels whose gates (little doors) swing open when the inside becomes less negative.</p>
-             <p>A few open and let Na⁺ in, which opens more. Past the tipping point, the threshold, this feeds itself and runs to completion: a spike (one brief, full-size surge of voltage, also called an action potential). A spike happens in full, or not at all.</p>`,
+      body: `<p>The added-up nudges reach the axon initial segment (the start of the output cable). It is packed with sodium channels (tunnels for Na⁺, the sodium ion) whose gates (little doors) swing open when the inside becomes less negative.</p>
+             <p>A few open and let Na⁺ in, which opens more. Past the tipping point, the threshold, this feeds itself and runs to completion: a spike (one brief, full-size surge of voltage, also called an action potential). Under normal conditions a spike comes out full size, or not at all.</p>`,
       math: {
         title: 'Threshold',
         sections: [
@@ -70,7 +70,7 @@ NF.TEXT = {
       label: 'Rising',
       title: 'The rise (depolarization)',
       body: `<p>Now many more sodium channels open. Na⁺ is crowded outside and the inside is negative, so its random steps carry it in through the open channels far more often than out.</p>
-             <p>The Na⁺ that gets in spreads into the cell, and its positive charge flips the inside to positive: depolarization (the inside turning positive). Only a tiny fraction of the ions cross (the crossings here are exaggerated), so the amounts on each side barely change; what changes is the voltage.</p>`,
+             <p>The Na⁺ that gets in spreads into the cell, and its positive charge flips the inside to positive: depolarization (the inside turning positive). Only a tiny fraction of the ions cross, so the amounts on each side barely change; what changes is the voltage.</p>`,
       math: {
         title: 'Rising phase',
         sections: [
@@ -98,7 +98,7 @@ NF.TEXT = {
     {
       label: 'Falling',
       title: 'The fall (repolarization)',
-      body: `<p>The potassium channels are open now. Na⁺ is still pouring in (in this model most of it enters after the peak), but K⁺ leaves even faster, so the inside loses positive charge.</p>
+      body: `<p>The potassium (K⁺) channels are open now. Sodium (Na⁺) is still pouring in (in this model most of it enters after the peak), but K⁺ leaves even faster, so the inside loses positive charge.</p>
              <p>That pulls the voltage back down: repolarization (the inside returning to negative). Again only a tiny share of the K⁺ crosses, so the amounts on each side barely change.</p>`,
       math: {
         title: 'Falling phase',
@@ -125,8 +125,8 @@ NF.TEXT = {
     {
       label: 'Recovery',
       title: 'A short recovery',
-      body: `<p>Now the plugs let go, one by one. Until enough have, this patch cannot fire again at all; for a while after that it fires only with a stronger push, because the tipping point has moved. This quiet time is the refractory period (a short recovery time).</p>
-             <p>Meanwhile the sodium–potassium pump (a protein that burns fuel to carry Na⁺ out and K⁺ back in) works far more slowly, over seconds to minutes. It keeps the supplies topped up; it does not make the spike.</p>`,
+      body: `<p>Now the plugs on the sodium channels let go, one by one. Until enough have, this stretch of membrane cannot fire again at all; for a while after that it fires only with a stronger push, because the tipping point has moved. This quiet time is the refractory period (the time when firing again is hard or impossible).</p>
+             <p>The sodium–potassium pump (a protein that burns fuel to carry Na⁺ out and K⁺ back in) works far more slowly, over seconds to minutes. It tops up the supplies; it does not make the spike.</p>`,
       math: {
         title: 'Refractory period',
         sections: [
@@ -141,8 +141,8 @@ NF.TEXT = {
       label: 'Travel',
       title: 'Racing down the axon',
       scale: 'Spacing is not to scale: the gaps are drawn far longer, and the wrapped stretches far shorter, than real. The clock shows model time; the Math panel gives the speeds.',
-      body: `<p>The spike now races down the axon (the long output cable). Most of the axon is wrapped in myelin (a fatty sleeve made by helper cells), with small bare gaps called nodes.</p>
-             <p>A wrapped stretch passes the voltage on very fast, so the spike is rebuilt only at the nodes (the bright rings), at full size every time. That is what makes it quick. The nodes just behind it are still recovering (grey), so it does not turn back.</p>`,
+      body: `<p>Watch the spike (the brief surge of voltage) race down the axon (the long output cable). Most of the axon is wrapped in myelin (a fatty sleeve made by helper cells), with small bare gaps called nodes.</p>
+             <p>A wrapped stretch passes the voltage on very fast, so the spike is rebuilt only at the nodes (the bright rings), back to full size each time. That is what makes it quick. The nodes just behind it are still recovering (grey), so it does not turn back.</p>`,
       math: {
         title: 'Saltatory conduction',
         sections: [
@@ -160,7 +160,7 @@ NF.TEXT = {
       title: 'Passing the message on',
       scale: 'Vesicles, gap and receptors are drawn to scale with each other. Time is slowed by a different amount at each step (the clock shows model time). One dot is many molecules.',
       body: `<p>At the axon terminal (the output tip), the spike opens calcium channels at random. Each open one lets in a tiny cloud of <b class="ca">calcium (Ca²⁺)</b>. A vesicle (a tiny bubble of chemical messenger) next to a cloud may fuse with the membrane and release its messenger, a neurotransmitter.</p>
-             <p>The messenger spreads across the synaptic cleft (the tiny gap to the next cell), briefly opens channels there that let Na⁺ in, and is then cleared away. One synapse gives the next neuron only a small nudge: it takes many together to fire it.</p>`,
+             <p>The messenger crosses the synaptic cleft (the tiny gap to the next cell) and briefly opens channels there that let Na⁺ in. One synapse gives only a small nudge: it takes many together to fire the next neuron.</p>`,
       bodyNone: `<p>At the axon terminal (the output tip), the spike opens calcium channels at random. Each open one lets in a tiny, intense cloud of <b class="ca">calcium (Ca²⁺)</b>.</p>
              <p>This time, by chance, no vesicle (bubble of chemical messenger) was released. Small synapses fail like this on more than half of spikes; reliability comes from having many of them. Press Fire again to try once more.</p>`,
       math: {
