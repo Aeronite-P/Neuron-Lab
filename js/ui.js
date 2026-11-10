@@ -257,7 +257,7 @@ NF.ui = (function () {
     ui.isCollapsed = () => $('narr').classList.contains('collapsed');
 
     // --- menus ---------------------------------------------------------------------------------------
-    const menus = ['settings', 'explore', 'help'];
+    const menus = ['settings', 'explore', 'help', 'myths'];
     ui.openMenu = function (name) {
       ui.hideRecap();
       for (const m of menus) $(m).classList.toggle('open', m === name && !$(m).classList.contains('open'));
@@ -293,6 +293,33 @@ NF.ui = (function () {
       b.addEventListener('click', () => { ui.closeMenus(); h.enterScenario(s.id); });
       list.appendChild(b);
     });
+    // --- common myths (T2-06): last row of the Explore menu; each "Show me" lands on the view that answers it
+    if (NF.TEXT.myths) {
+      const row = document.createElement('button');
+      row.className = 'scn myths-row'; row.id = 'mythsRow'; row.title = 'Common myths';
+      row.innerHTML = '<span class="n">–</span><span class="t">Common myths</span><span class="d">Things people often believe about nerve impulses, and a view that shows each one.</span>';
+      row.addEventListener('click', () => ui.openMenu('myths'));
+      list.appendChild(row);
+      const scnName = (id) => (NF.TEXT.scenarios.find(x => x.id === id) || {}).t || id;
+      ui.showMyth = function (tg) {
+        ui.closeMenus();
+        if (tg.stage) { h.jump(tg.stage - 1); return; }
+        h.enterScenario(tg.scenario);
+        if (tg.control) {
+          const b = [...$('scenarioControls').querySelectorAll('button')].find(x => x.textContent.trim() === tg.control);
+          if (b) b.click();
+        }
+      };
+      $('mythList').innerHTML = '';
+      for (const m of NF.TEXT.myths) {
+        const li = document.createElement('li');
+        const where = m.target.stage ? `stage ${m.target.stage}, ${stages[m.target.stage - 1].label}` : `Explore, ${scnName(m.target.scenario)}${m.target.control ? ' (' + m.target.control + ')' : ''}`;
+        li.innerHTML = `<span class="mm">“${m.myth}”</span><span class="mt">${m.truth}</span>`;
+        const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.textContent = 'Show me'; b.title = 'Show me: ' + where;
+        b.addEventListener('click', () => ui.showMyth(m.target));
+        li.appendChild(b); $('mythList').appendChild(li);
+      }
+    }
     $('backToTour').addEventListener('click', () => h.exitScenario());
     ui.enterExplore = function (name) { document.body.classList.add('explore'); $('scnName').textContent = name; $('pStage').textContent = 'Explore'; syncControls(); };
     ui.exitExplore = function () { document.body.classList.remove('explore'); $('scenarioControls').innerHTML = ''; syncControls(); };
@@ -332,7 +359,7 @@ NF.ui = (function () {
       if (k === ' ' || k === 'Spacebar') {
         // Space is play/pause everywhere except inside the menus (where it
         // activates the focused item, as usual). Enter still activates buttons.
-        if (e.target && e.target.closest && e.target.closest('#settings, #explore, #help, #scenarioControls, #recap .btn')) return;
+        if (e.target && e.target.closest && e.target.closest('#settings, #explore, #help, #myths, #scenarioControls, #recap .btn')) return;
         e.preventDefault(); h.togglePlay();
       }
       else if (k === 'ArrowRight') { e.preventDefault(); h.next(); }

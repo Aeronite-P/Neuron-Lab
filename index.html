@@ -268,6 +268,16 @@ body.reduce-motion #recapScrim, body.reduce-motion #recap { transition: none; }
 .recap-btns { display: flex; justify-content: center; gap: 8px; }
 .recap-btns .btn { border-color: var(--line-strong); }
 @media (max-width: 760px) { #recapList { grid-template-columns: repeat(2, 1fr); } }
+#myths { top: calc(50% - 5px); left: 50%; transform: translate(-50%, -50%); width: 560px; max-width: calc(100% - 32px); padding: 24px;
+         max-height: calc(100vh - var(--bar-h) - 98px); overflow: auto; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+#myths h2 { margin: 0 0 8px; font-size: 16px; font-weight: 500; }
+#mythList { list-style: none; margin: 0; padding: 0; }
+#mythList li { display: grid; grid-template-columns: 1fr auto; gap: 0 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+#mythList li:first-child { border-top: 0; }
+#mythList .mm { font-size: 14px; color: var(--text); }
+#mythList .mt { grid-column: 1; font-size: 12px; color: var(--text-2); }
+#mythList .btn { grid-column: 2; grid-row: 1 / span 2; height: 32px; border-color: var(--line-strong); font-size: 12px; }
+.scn.myths-row .n { font-size: 12px; }
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).
@@ -372,6 +382,12 @@ window.addEventListener('load', function () {
   <ol id="recapList"></ol>
   <p id="recapClosing"></p>
   <div class="recap-btns"><button class="btn" id="recapFire" title="Fire again: replay the spike from the input">Fire again</button><button class="btn" id="recapExplore" title="Explore: what-if experiments">Explore</button></div>
+</div>
+
+<!-- common myths (last row of the Explore menu opens it) -->
+<div id="myths" class="menu panel" role="dialog" aria-labelledby="mythsTitle">
+  <h2 id="mythsTitle">Common myths</h2>
+  <ol id="mythList"></ol>
 </div>
 
 <!-- presenter mode -->

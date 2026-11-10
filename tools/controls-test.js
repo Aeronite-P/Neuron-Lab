@@ -222,6 +222,31 @@ const { chromium } = require(PW);
   await page.evaluate(() => { const a = NF.appInstance; a.ui.togglePresenter(true); a.enterStage(1, { jump: true }); for (let k = 0; k < 10; k++) a.fastForward(30); }); g = await RS();
   ok('recap (T2-05): never in presenter mode', g.stage === 9 && !g.open, g);
   await page.evaluate(() => NF.appInstance.ui.togglePresenter(false));
+  // T2-06: common myths
+  await page.evaluate(() => { const a = NF.appInstance; a.ui.closeMenus(); a.enterStage(0, { jump: true, instant: true }); });
+  await page.click('#btnExplore');
+  g = await page.evaluate(() => { const rows = [...document.querySelectorAll('#scnList .scn')]; const last = rows[rows.length - 1]; return { last: last.querySelector('.t').textContent, hidden: !document.getElementById('myths').classList.contains('open') }; });
+  ok('myths (T2-06): "Common myths" is the last Explore row; list closed until opened', g.last === 'Common myths' && g.hidden, g);
+  await page.click('#mythsRow');
+  g = await page.evaluate(() => { const m = document.getElementById('myths'), r = m.getBoundingClientRect(); return { open: m.classList.contains('open') && r.height > 0, rows: m.querySelectorAll('#mythList li').length, btns: m.querySelectorAll('#mythList li button').length,
+    title: m.querySelector('h2').textContent, explore: document.getElementById('explore').classList.contains('open'), quoted: [...m.querySelectorAll('.mm')].every(x => /^“.*”$/.test(x.textContent)), digits: /\d/.test([...m.querySelectorAll('li > span')].map(x => x.textContent).join(' ')),
+    fits: r.top >= document.getElementById('topbar').getBoundingClientRect().bottom && r.bottom <= innerHeight }; });
+  ok('myths (T2-06): opens "Common myths" with eight rows, each with Show me; no digits', g.open && g.rows === 8 && g.btns === 8 && g.title === 'Common myths' && !g.explore && g.quoted && !g.digits && g.fits, g);
+  await page.keyboard.press('Tab'); g = await page.evaluate(() => document.activeElement && document.activeElement.closest('#myths') && document.activeElement.textContent);
+  ok('myths (T2-06): keyboard reaches the first Show me', g === 'Show me', g);
+  await page.keyboard.press('Escape'); g = await page.evaluate(() => document.getElementById('myths').classList.contains('open'));
+  ok('myths (T2-06): Esc closes the list', !g, g);
+  await page.evaluate(() => NF.appInstance.ui.openMenu('myths'));
+  await page.click('#mythList li:nth-child(1) button'); s = await S();
+  ok('myths (T2-06): first Show me jumps to stage 8 in the tour', s.stage === 7 && s.mode === 'tour' && !(await page.evaluate(() => document.getElementById('myths').classList.contains('open'))), s);
+  await page.evaluate(() => NF.appInstance.ui.openMenu('myths'));
+  await page.click('#mythList li:nth-child(6) button'); s = await S();
+  ok('myths (T2-06): a scenario Show me opens Explore (Stronger input)', s.mode === 'explore' && await page.evaluate(() => NF.appInstance.explore.active === 'rate'), s);
+  await page.evaluate(() => NF.appInstance.ui.openMenu('myths'));
+  await page.click('#mythList li:nth-child(8) button'); await page.waitForTimeout(300);
+  g = await page.evaluate(() => { const a = NF.appInstance; a.fastForward(60); const r = document.querySelector('#scenarioControls .readout'); return { mode: a.mode, active: a.explore.active, readout: r && r.innerText }; });
+  ok('myths (T2-06): Inhibition Show me opens Adding up inputs and runs "Inhibition alone"', g.mode === 'explore' && g.active === 'dendrite' && /Almost no change/.test(g.readout || ''), g);
+  await page.evaluate(() => NF.appInstance.exitScenario());
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();
