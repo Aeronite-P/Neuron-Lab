@@ -10,33 +10,33 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 
 ## T0 — Bugs
 
-- **T0-01** (open) MS scenario: moving the warmth slider then leaving/switching within 120 ms throws
+- **T0-01** (done, round 2) MS scenario: moving the warmth slider then leaving/switching within 120 ms throws
   `TypeError: Cannot read properties of undefined (reading 'damage')` at explore.js:411 (the pending
   `setTimeout(rebuild)` is not cleared on exit). Evidence: bughunter B1. Files: js/explore.js (S.ms slider
   handler + exit). Done: timeout cleared on exit; `rebuild` guards against a missing scenario; a controls-test
   check covers slider→exit.
-- **T0-02** (open) Presenter mode + Explore: scenario controls are hidden (narration hidden) and the strip's
+- **T0-02** (done, round 2) Presenter mode + Explore: scenario controls are hidden (narration hidden) and the strip's
   prev/next do nothing, so Explore is unusable in presenter mode. Evidence: bughunter B2,
   screenshots/night2/bughunt/ui_presenter_explore.jpg. Files: js/ui.js (togglePresenter, strip), js/tour.js
   (handlers), index.html (body.presenter CSS). Done: in presenter mode a scenario shows its controls in a
   compact strip-level row (or Explore leaves presenter mode with a clear state), prev/next either work or are
   hidden in Explore; controls test covers it.
-- **T0-03** (open) Narration panel scrolls and clips the scale line, readouts and the end prompt with no scroll
+- **T0-03** (part done, round 2: fade + scrollbar + scroll reset + 16 px more room; the text-length part is T2-01) Narration panel scrolls and clips the scale line, readouts and the end prompt with no scroll
   cue: at 1440×900 in Explore ms (48 px) and drugs (76 px); at 1280×800 in stages 1, 9 and most scenarios; at
   1024×768 nearly everywhere. Evidence: bughunter B3, design nits, education E6/E9 (long text). Files:
   index.html (#narr, @media), js/narration.js (text length), js/explore.js (control stacking). Done: at
   1280×800 and 1440×900 nothing is clipped in any stage or scenario (walkthrough + explore test assert
   `scrollHeight <= clientHeight`); below that a visible bottom fade + scrollbar.
-- **T0-04** (open) Stage 10 tally "runs: N, no release on M" is global (survives Restart and earlier visits) and
+- **T0-04** (done, round 2) Stage 10 tally "runs: N, no release on M" is global (survives Restart and earlier visits) and
   shows a stray leading " · " while the clock part is empty. Evidence: bughunter B4,
   screenshots/night2/bughunt/trans_9_10_0.4s.jpg. Files: js/tour.js (synapse branch, setClock), js/synapse.js
   (tally reset). Done: tally resets on Restart and on a fresh tour; no leading separator.
-- **T0-05** (open) Stage 9: the soma and dendrites sit half behind the narration panel at 1440×900 (soma centre
+- **T0-05** (done, round 2) Stage 9: the soma and dendrites sit half behind the narration panel at 1440×900 (soma centre
   x≈360 px) and mostly behind it at 900×600; the axon is a thin line in a large empty field. Evidence: bughunter
   B5, design D3, screenshots/night2/discovery/walk_1440/w060_s9_t14.4.jpg. Files: js/tour.js (POSE.axon,
   fitPoses), js/ui.js (sceneOffset). Done: soma fully visible right of the panel, axon spans the visible area,
   in normal and presenter mode, at 1280/1440/1920.
-- **T0-06** (open) Stage 9 picture goes still after ~8 s while the narration runs ~30 s more (wave gone, dim
+- **T0-06** (done, round 2) Stage 9 picture goes still after ~8 s while the narration runs ~30 s more (wave gone, dim
   axon). Evidence: design D3, education E4, walk_1440 w060–w066. Files: js/tour.js (travel stage timing),
   js/neuron.js. Done: the travelling wave replays calmly (once per ~12 s, with the model-time clock
   restarting) until the stage ends; no flash faster than 3/s.
@@ -44,11 +44,11 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   leaving for ~12 s more. Evidence: education E10, walk_1440 w036–w041. Files: js/tour.js (falling window /
   warp, hold), js/narration.js. Done: the falling stage's picture and words overlap: either the window plays
   slower (warp) or the text is shorter, so the meter reaches "at rest" within ~3 s of the end of the stage.
-- **T0-08** (open) Stage transitions: the old title lingers under the new "Stage N of 10" eyebrow for ~0.5 s and
+- **T0-08** (done, round 2) Stage transitions: the old title lingers under the new "Stage N of 10" eyebrow for ~0.5 s and
   the panel passes through an empty state. Evidence: design D10, walk_1440 w007, w014, w030. Files: js/ui.js
   (setNarration, eyebrow), index.html (.fade-swap). Done: eyebrow + title + body swap inside one fade cycle
   (out 180 ms, in 280 ms); never an empty panel.
-- **T0-09** (open) Hold bar fills to 100 % on the last stage though nothing follows. Evidence: bughunter B6.
+- **T0-09** (done, round 2) Hold bar fills to 100 % on the last stage though nothing follows. Evidence: bughunter B6.
   Files: js/tour.js (hold block). Done: no hold bar on stage 10.
 - **T0-10** (open) Ion halos drift under the top bar controls (Explore drugs: behind the gear and "Math
   specifics"). Evidence: bughunter B8, screenshots/night2/bughunt/ex_drugs.jpg. Files: js/ions.js, js/tour.js
@@ -61,13 +61,13 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 ## T1 — Finish the science audit
 (audit item numbers refer to `reports/Neuron sim science audit.md`; S-numbers to `reports/night2/round1_science.md`)
 
-- **T1-01** (open) Noise scenario (audit #28, #48; S3): `binom` in model.js clamps a rounded normal at zero, so
+- **T1-01** (done, round 2) Noise scenario (audit #28, #48; S3): `binom` in model.js clamps a rounded normal at zero, so
   rare events are over-drawn (8–23 % too many when N·p < 0.5); the text says 6.8 µA/cm² and "about half" but
   the code pushes 7.0 and fires 74–82 %. Fix: exact Poisson draw when N·p < 12; code and text agree (7.0);
   state the patch area (~450 µm² for 30,000 channels at 18 pS); pin the firing fraction (45–55 %) in a test.
   Files: js/model.js (binom), js/explore.js:634, js/narration.js:284, tests/model.test.js. Done: test passes;
   Explore readout "fired about half" is true over 20 tries.
-- **T1-02** (open) Hyperkalemia (audit #26; S4): Math prints "Resting voltage" and "h at rest" for a cell that
+- **T1-02** (done, round 2) Hyperkalemia (audit #26; S4): Math prints "Resting voltage" and "h at rest" for a cell that
   fires on its own (1.5× ≈ 50 Hz, 2× ≈ 73 Hz small spikes); the 2× message and body say it "can no longer
   fire" (true only from 3×). Fix: "No stable rest: fires on its own at ~X Hz" when firing without a push; a 2×
   message; mM labels on the buttons (5, 7.5, 10, 15, 20); the blood–brain-barrier note. Files: js/explore.js
@@ -76,7 +76,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   I_K +816 µA/cm² at the stage start; 59 % of the spike's Na⁺ enters in this stage). Fix: "still pouring in …
   but K⁺ now leaves a little faster still" (fold into the T2-01 rewrite). Files: js/narration.js:101. Done:
   wording matches the Math panel and the crossing rates.
-- **T1-04** (open) TEA (audit #27; S6): f_TEA 0.9 + holding current self-fires (~11 Hz tail: spikes at 1.9,
+- **T1-04** (done, round 2) TEA (audit #27; S6): f_TEA 0.9 + holding current self-fires (~11 Hz tail: spikes at 1.9,
   92.7, 187.5, 282.4 ms) and the cap is drawn outside; squid TEA acts from the inside. Fix: f_TEA ≈ 0.75, cap
   drawn inside (like lidocaine), one push → one wide spike, Math line "TEA acts from the inside in squid
   axons"; a test asserts one spike per push under TEA. Files: js/explore.js (345, 384), js/model.js,
@@ -178,7 +178,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 
 ## T3 — Prestige polish
 
-- **T3-01** (open) Narration panel rhythm (design D1/D2): body 14 px / 1.6, 12 px gap under the title, first
+- **T3-01** (done, round 2) Narration panel rhythm (design D1/D2): body 14 px / 1.6, 12 px gap under the title, first
   paragraph `--text`, second `--text-2`; stray bottom hairlines removed (hold bar into the panel border; scale
   note border hidden when the meter is hidden); stable panel height across stages 1–8. Files: index.html (CSS),
   js/ui.js. Done: the panel's bottom edge does not move between membrane stages; no double hairline.
@@ -262,6 +262,9 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 - Squid / mammalian preset; AIS-initiation + back-propagation close-up; place-your-own synapses.
 
 ## Later (nits logged, not scheduled)
+- Hyperkalemia buttons now read 5 / 7.5 / 10 / 15 / 20 (mM): digits on the main screen as a control label. Consider word labels (Normal / A bit more / Double / Triple / Four times) with the mM in Math.
+- Noise readout switches to digits above ten tries ("61 times"); cap the tally or spell larger numbers.
+- The T3-01 "stable panel height" idea was tried (624 px minimum) and dropped: short stages looked empty. Accept the height following the text.
 - A stock (non-Playwright) Firefox has not double-clicked index.html (C10); ask the user to try once.
 - Firefox-only three.js warning "Output of vertex shader ... not read by fragment shader" (C9): remove the unused varying if cheap.
 - Audit #42 time-warp badge (the per-stage slowdown varies 1,100–22,000×; "several thousand" is honest).
