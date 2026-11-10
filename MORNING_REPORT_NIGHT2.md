@@ -59,6 +59,27 @@ Round 1 ran five fresh-eyes reviews (bug hunter, compatibility, design, science,
 After every merge: `node tests/model.test.js` (66 at the end of round 2), `node tools/controls-test.js`, `node tools/explore-test.js`, `node tools/walkthrough.js` at 1440×900 and 1280×800 (auto-checks: labels off screen or over panels, NaN, narration overflow, console), `node tools/crossing-probe.js`. Console clean under file:// in headless Chrome throughout. Review screenshot sets at 1440×900 after each half-round are in `screenshots/night2/round2/`, `round2b/`, …; the discovery set at 1280/1440/1920 in `screenshots/night2/discovery/`. Before/after pairs for every visual change: `screenshots/night2/compare.html`.
 
 ## Reviewer scores, before → after (fresh-eyes reviewers, never the fixer)
+The second whole-app discovery pass at the end of the night (`reports/night2/discovery2_*.md`) scored every view again. Start of night → end of night:
+
+| View | Design clarity/calm/beauty/UI | Science | Education clarity |
+|---|---|---|---|
+| 1 Rest (overview / membrane) | 4/4/3/3, 4/3/4/3 → 4/4/4/4, 4/4/4/4 | 4 → 4 | 3 → 4 |
+| 2 Input | 4/4/4/3 → 4/4/4/4 | 4 → 4 | 3 → 4 |
+| 3 Tipping point | 4/3/4/3 → 4/3/3/4 | 4 → 4 | 3 → 4 |
+| 4 Rise | 5/3/4/3 → 5/4/4/4 | 5 → 5 | 4 → 4 |
+| 5 Peak | 4/3/4/3 → 4/4/4/4 | 4 → 4 | 2 → 3 |
+| 6 Fall | 4/3/4/3 → 4/3/4/4 | 3 → 4 | 3 → 4 |
+| 7 Undershoot | 4/3/4/3 → 4/4/4/4 | 5 → 5 | 4 → 4 |
+| 8 Recovery | 3/3/4/3 → 4/4/4/4 | 4 → 4 | 2 → 3 |
+| 9 Travel | 3/3/3/2 → 4/4/4/4 | 4 → 4 | 2 → 3 |
+| 10 Synapse (+ recap) | 4/3/4/3 → 4/3/4/4 (recap 4/3/3/3) | 4 → 4 | 3 → 4 |
+| Explore (nine scenarios) | mostly 3–4 → 4/4/4/4 (drugs 4/3/3/3, energy 4/4/3/4) | mean 3.3 → 3.8 (noise 2 → 4, race 3 → 4, kplus 3 → 4) | 3–4 → 3–5 |
+| UI (menu, settings, help, presenter, Math) | 4–5 → 4–5 (Math with trace 4/3/3/3) | – | – |
+
+Science means: tour 4.0 → 4.2, Explore 3.3 → 3.8. The audit's 50-item list: 41 done, 6 partly, 2 not done (the stage 8 → 9 bridge, done in round 8, and the optional demos).
+
+### Per-round detail (earlier tables)
+
 Clarity / calm / beauty / UI (design) and science and education clarity; full tables in `reports/night2/round*_*.md`.
 | View | Design before | Design after | Science | Education clarity |
 |---|---|---|---|---|
