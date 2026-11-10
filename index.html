@@ -464,6 +464,25 @@ body.explore #cPrev, body.explore #cNext, body.explore #cFire { display: none; }
   #math .gtrace { width: 100%; }
   #math .gtrace-plot { width: 100%; height: 160px; }
 }
+/* -- round 8: nits -- */
+/* prediction card: +160 px clears the soma glow at 1440; with Math open (side panel, >= 900 wide) it centres
+   left of the Math panel, and from 1184 wide (where it fits) in the free width between narration and Math */
+@media (min-width: 1280px) { #predict { left: calc(50% + 160px); } }
+@media (min-width: 900px) { body:has(#math.open) #predict { left: calc((100% - 382px) / 2); transform: translate(-50%, -50%); } }
+@media (min-width: 1184px) { body:has(#math.open) #predict { left: calc((100% - 56px) / 2); } }
+@media (min-width: 1361px) { body:has(#math.open) #predict { left: calc((100% - 24px) / 2); } }
+/* recap (design D4): centred in the free width right of the narration panel (right edge 328 px, 360 px above 1360) */
+@media (min-width: 1200px) { #recap { left: calc(50% + 164px); } }
+@media (min-width: 1361px) { #recap { left: calc(50% + 180px); } }
+/* gate trace legend (design D5): 12 px between items, 8 px above the note */
+#math .gtrace-legend { gap: 12px; }
+.gtrace-note { margin-top: 8px; }
+/* Explore open (round 6 R4): the scrim starts 40 ms before the menu fades and rises (display flips at once) */
+.menu.open { transition-delay: 40ms, 40ms, 0s; }
+#scrim.open { transition-delay: 0s; }
+/* meter (round 6 R5): the dot travels a track inset 13 px each side, so its edge stays >= 8 px inside the drawn line */
+#meterTrack { margin: 0 13px; }
+#meterTrack::before { left: -13px; right: -13px; }
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).

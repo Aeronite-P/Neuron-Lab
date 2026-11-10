@@ -451,7 +451,7 @@ NF.explore = (function () {
       },
       controls(b) {
         el.appendChild(segCtl('Myelin damage (3 stretches)', [['none', 'None'], ['mild', 'Mild'], ['moderate', 'Moderate'], ['severe', 'Severe']], b.damage, v => { b.damage = v; this.rebuild(); }));
-        el.appendChild(sliderCtl('Warmth (scaled: model runs 8 °C cooler)', 36, 40, 0.5, b.temp, v => v.toFixed(1) + ' °C', v => { b.temp = v; clearTimeout(b.tm); b.tm = setTimeout(() => this.rebuild(), 120); }));
+        el.appendChild(sliderCtl('Warmth (a hot bath or fever)', 36, 40, 0.5, b.temp, v => v.toFixed(1) + ' °C', v => { b.temp = v; clearTimeout(b.tm); b.tm = setTimeout(() => this.rebuild(), 120); }));
         el.appendChild(segCtl('4-AP (potassium channel blocker)', [[false, 'Off'], [true, 'On']], b.ap, v => { b.ap = v; this.rebuild(); }));
         el.appendChild(row(btn('Send a signal', () => this.fire(), true)));
         this.out = readout(); el.appendChild(this.out);
