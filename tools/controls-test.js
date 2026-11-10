@@ -543,7 +543,25 @@ const { chromium } = require(PW);
     ok('predict: the stage holds at 2 while pending, even playing through fastForward(30)', q.stage === 1 && q.pending && q.shown, q);
     await pp.keyboard.press('ArrowRight'); q = await PS();
     ok('predict: → again keeps the card (no double advance)', q.stage === 1 && q.pending, q);
-    await pp.keyboard.press('2'); q = await PS();
+    // T3-26: placement, dimmed narration, no ring on open (focus on the card itself), top edge recorded before the reveal
+    const t26 = await pp.evaluate(() => { const c = document.getElementById('predict'), r = c.getBoundingClientRect();
+      return { left: r.left, top: r.top, w: innerWidth, h: innerHeight, cy: (r.top + r.bottom) / 2, narr: +getComputedStyle(document.getElementById('narrBody')).opacity,
+        active: document.activeElement === c, fv: !!document.querySelector(':focus-visible') && getComputedStyle(document.querySelector(':focus-visible')).outlineStyle !== 'none' }; });
+    await pp.waitForTimeout(250);
+    const narrDim = +(await pp.evaluate(() => getComputedStyle(document.getElementById('narrBody')).opacity));
+    ok('predict (T3-26): card right of centre (left >= 50 % at 1440), centre near 40 % of the height', t26.left >= t26.w / 2 && Math.abs(t26.cy - 0.4 * t26.h) <= 2, t26);
+    ok('predict (T3-26): narration body dimmed below 0.3 while the question is open', narrDim < 0.3, { narrDim });
+    ok('predict (T3-26): focus on the card container on open, no focus ring shown', t26.active && !t26.fv, t26);
+    await pp.keyboard.press('Tab');
+    const tab = await pp.evaluate(() => { const e = document.activeElement; return { first: e === document.querySelector('#predictChoices .btn'), ring: e.matches(':focus-visible') && getComputedStyle(e).outlineStyle !== 'none' }; });
+    await pp.keyboard.press('Shift+Tab'); await pp.keyboard.press('Shift+Tab');
+    const back = await pp.evaluate(() => document.activeElement === document.querySelector('#predictChoices .btn:nth-child(3)'));   // first -> Skip -> third answer
+    ok('predict (T3-26): Tab reaches the first answer with a focus-visible ring; Shift+Tab wraps inside the card', tab.first && tab.ring && back, { tab, back });
+    await pp.keyboard.press('2');
+    await pp.waitForTimeout(220); q = await PS();   // the rows cross-fade out over 160 ms before .revealed
+    const t26r = await pp.evaluate(() => { const c = document.getElementById('predict'); return { top: c.getBoundingClientRect().top, pick: document.getElementById('predictPick').textContent,
+      pc: getComputedStyle(document.getElementById('predictPick')).color, pf: getComputedStyle(document.getElementById('predictPick')).fontSize, ao: getComputedStyle(document.getElementById('predictAnswer')).opacity }; });
+    ok('predict (T3-26): the top edge stays put through the reveal; "You chose: ..." line, 14 px --text-2', Math.abs(t26r.top - t26.top) < 0.5 && t26r.pick === 'You chose: A few sodium channels open, then more.' && t26r.pf === '14px' && t26r.pc === 'rgb(163, 162, 184)' && t26r.ao === '1', { t26, t26r });
     const rv = await pp.evaluate(() => ({ t: document.getElementById('predictReveal').textContent, f: getComputedStyle(document.getElementById('predictReveal')).fontSize, c: getComputedStyle(document.getElementById('predictReveal')).color, ch: getComputedStyle(document.getElementById('predictChoices')).display }));
     ok('predict: "2" shows the one-line reveal (14 px --text-2) in place of the answers, stage still 2', q.revealed && q.stage === 1 && rv.f === '14px' && rv.c === 'rgb(163, 162, 184)' && rv.ch === 'none' && rv.t === 'A few sodium channels open, then more.', { q, rv });
     const t0 = Date.now();
@@ -551,6 +569,8 @@ const { chromium } = require(PW);
     const dtR = Date.now() - t0; q = await PS();
     const foc = await pp.evaluate(() => document.activeElement && document.activeElement.classList.contains('step') && document.activeElement.classList.contains('current'));
     ok('predict: then enters stage 3 within ~3 s, card gone, focus back on the step', q.stage === 2 && !q.shown && !q.pending && dtR < 3200 && foc, { q, dtR, foc });
+    const narrBack = await pp.evaluate(() => new Promise(r => setTimeout(() => r(+getComputedStyle(document.getElementById('narrBody')).opacity), 250)));
+    ok('predict (T3-26): narration body back to full opacity after the card closes', narrBack === 1, { narrBack });
     await pp.click('.step[data-i="3"]'); await pp.click('#cNext'); q = await PS(); const escUp = q.shown && q.stage === 3;
     await pp.keyboard.press('Escape'); q = await PS();
     ok('predict: Esc skips straight into stage 5 with no reveal', escUp && q.stage === 4 && !q.shown && !q.pending, { escUp, q });
