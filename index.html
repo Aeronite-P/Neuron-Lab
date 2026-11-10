@@ -78,7 +78,6 @@ body.explore #scenarioTitle { display: flex; }
 #narr { position: fixed; top: calc(var(--bar-h) + 16px); left: 16px; width: 344px; max-height: calc(100% - var(--bar-h) - 88px);
         padding: 24px; z-index: 10; display: flex; flex-direction: column; gap: 16px; overflow: auto; transition: opacity .3s, transform .3s;
         scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
-body:not(.explore) #narr { min-height: min(624px, calc(100% - var(--bar-h) - 88px)); } /* tallest tour stage (8): the bottom edge stays still */
 #narr::-webkit-scrollbar { width: 6px; } #narr::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; } #narr::-webkit-scrollbar-track { background: transparent; }
 /* a fade (not decoration) that says there is more below; ui.js sets .more while scrolled short of the end */
 #narr.more::after { content: ""; flex: none; position: sticky; bottom: 0; height: 24px; margin: -40px -24px 0; pointer-events: none;
