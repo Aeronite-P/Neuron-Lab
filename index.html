@@ -259,14 +259,14 @@ body.presenter.explore #pPrev, body.presenter.explore #pNext { display: none; }
 #recapScrim.open, #recap.open { display: block; }
 #recapScrim.show, #recap.show { opacity: 1; }
 body.reduce-motion #recapScrim, body.reduce-motion #recap { transition: none; }
-#recap h2 { margin: 0 0 16px; font-size: 16px; font-weight: 500; text-align: center; }
+#recap h2 { margin: 0 0 16px; font-size: 18px; font-weight: 500; text-align: center; }
 #recapList { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px 8px; }
 #recapList li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
-#recapList svg { width: 28px; height: 28px; stroke: var(--struct); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; color: var(--struct); }
+#recapList svg { width: 28px; height: 28px; stroke: var(--struct); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; color: var(--struct); }
 #recapList .rl { font-size: 14px; color: var(--text); font-weight: 500; }
-#recapList .rt { font-size: 12px; color: var(--text-2); line-height: 1.5; }
+#recapList .rt { font-size: 13px; color: var(--text-2); line-height: 1.5; }
 body:has(#recap.open) #cFire, body:has(#recap.open) #endPrompt { visibility: hidden; }
-#recapClosing { margin: 24px 0 16px; font-size: 14px; color: var(--text-2); text-align: center; }
+#recapClosing { margin: 24px 0 16px; font-size: 15px; color: var(--text); text-align: center; }
 .recap-btns { display: flex; justify-content: center; gap: 8px; }
 .recap-btns .btn { border-color: var(--line-strong); }
 @media (max-width: 760px) { #recapList { grid-template-columns: repeat(2, 1fr); } }
@@ -362,6 +362,9 @@ body.presenter.p-idle #pStrip { opacity: 0.25; }
 body.presenter.explore #pControls, body.presenter.p-notes:not(.explore) #pNotes { bottom: 80px; }   /* clear of the taller strip */
 body.presenter.p-idle #pStrip:hover, body.presenter.p-idle #pStrip:focus-within { opacity: 1; }
 @media (pointer: coarse) { body.presenter #pStrip .btn { height: 44px; } body.presenter #pStrip .btn.icon { width: 44px; } }
+/* T3-22: recap presence. Neon line icons (2 px --struct stroke, a 1 px glow in the same colour at 40 %), solid panel */
+#recap { background: var(--panel-solid); }
+#recapList svg { filter: drop-shadow(0 0 1px rgba(185,178,255,0.4)); }
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).

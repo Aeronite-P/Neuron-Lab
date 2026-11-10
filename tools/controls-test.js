@@ -154,10 +154,10 @@ const { chromium } = require(PW);
   // T3-06: every font size in the stylesheet and on every rendered element is on the scale
   g = await page.evaluate(() => { const scale = new Set(['12px', '14px', '16px', '22px', '18px']), bad = [];
     for (const sh of document.styleSheets) { let rules; try { rules = sh.cssRules; } catch (e) { continue; }
-      const walk = (rs) => { for (const r of rs) { if (r.cssRules) walk(r.cssRules); if (r.style && r.style.fontSize && r.style.fontSize !== 'inherit' && !scale.has(r.style.fontSize) && !(/^body\.presenter /.test(r.selectorText) && /^clamp\(/.test(r.style.fontSize))) bad.push(r.selectorText + ' ' + r.style.fontSize); } }; walk(rules); }
+      const walk = (rs) => { for (const r of rs) { if (r.cssRules) walk(r.cssRules); if (r.style && r.style.fontSize && r.style.fontSize !== 'inherit' && !scale.has(r.style.fontSize) && !(/^body\.presenter /.test(r.selectorText) && /^clamp\(/.test(r.style.fontSize)) && !(r.selectorText === '#recapList .rt' && r.style.fontSize === '13px') && !(r.selectorText === '#recapClosing' && r.style.fontSize === '15px')) bad.push(r.selectorText + ' ' + r.style.fontSize); } }; walk(rules); }
     for (const el of document.body.querySelectorAll('*')) { if (el.closest('svg') || el.closest('#labels')) continue; const fs = getComputedStyle(el).fontSize; if (!scale.has(fs) && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden') bad.push(el.id || el.className || el.tagName, fs); }
     return bad; });
-  ok('type scale (T3-06): only 12/14/16/22 (+18 presenter; presenter title and caption clamp for the projector, T3-07) px', g.length === 0, g);
+  ok('type scale (T3-06): only 12/14/16/22 (+18 presenter; presenter title and caption clamp for the projector, T3-07; recap lines 13 and closing 15, T3-22) px', g.length === 0, g);
   // T3-12: small nits
   await page.evaluate(() => { const a = NF.appInstance; a.enterStage(3, { jump: true, instant: true }); });
   g = await page.evaluate(() => { const R = (id) => document.getElementById(id).getBoundingClientRect(), ey = R('narrStep'), ch = document.querySelector('#narrCollapse svg').getBoundingClientRect(), row = R('narrEyebrow');
@@ -435,6 +435,18 @@ const { chromium } = require(PW);
     await page.click('#backToTour'); await page.waitForTimeout(300); const e3 = await eb();
     ok('explore button (T3-21): off in the tour, on + aria-pressed while a scenario runs (also after its menu closes), cleared by Back to the tour',
       !e0.on && e0.pressed === 'false' && e1.mode === 'explore' && e1.on && e1.pressed === 'true' && !e1.menu && e2.on && e2.pressed === 'true' && !e3.on && e3.pressed === 'false' && e3.mode === 'tour', { e0, e1, e2, e3 });
+  }
+  // T3-22: recap presence: neon icons (2 px --struct stroke with a glow), 13 px lines, 15 px closing in --text, 18 px title, solid panel, 720 px
+  {
+    await page.evaluate(() => { const a = NF.appInstance; a.ui.togglePresenter(false); a.mode === 'explore' && a.exitScenario(); a.ui.closeMenus(); a.enterStage(1, { jump: true }); for (let k = 0; k < 9; k++) a.fastForward(30); });
+    await page.waitForTimeout(500);
+    const rc = await page.evaluate(() => { const cs = (sel) => getComputedStyle(document.querySelector(sel)), svg = cs('#recapList svg'), r = document.getElementById('recap');
+      const rows = new Set([...document.querySelectorAll('#recapList li')].map(li => Math.round(li.getBoundingClientRect().top)));
+      return { open: r.classList.contains('open'), stroke: svg.stroke, sw: svg.strokeWidth, filter: svg.filter, rt: cs('#recapList .rt').fontSize, rtc: cs('#recapList .rt').color,
+        cl: cs('#recapClosing').fontSize, clc: cs('#recapClosing').color, h2: cs('#recap h2').fontSize, bg: getComputedStyle(r).backgroundColor, w: Math.round(r.getBoundingClientRect().width), rows: rows.size }; });
+    ok('recap (T3-22): neon icons, 13 px lines in --text-2, 15 px closing in --text, 18 px title, --panel-solid, 720 px, two rows',
+      rc.open && rc.stroke === 'rgb(185, 178, 255)' && rc.sw === '2px' && /drop-shadow/.test(rc.filter) && rc.rt === '13px' && rc.rtc === 'rgb(163, 162, 184)' && rc.cl === '15px' && rc.clc === 'rgb(233, 232, 242)' && rc.h2 === '18px' && rc.bg === 'rgb(9, 10, 16)' && rc.w === 720 && rc.rows === 2, rc);
+    await page.evaluate(() => NF.appInstance.ui.closeMenus());
   }
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
