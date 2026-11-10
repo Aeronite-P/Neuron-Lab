@@ -324,3 +324,16 @@ NF.TEXT.myths = [
   { myth: 'Myelin is just insulation.', truth: 'It makes the stretches between gaps quick to charge, so the spike only needs rebuilding at the nodes.', target: { scenario: 'race' } },
   { myth: 'Inhibition always pushes the voltage down.', truth: 'Some inhibition hardly changes the voltage and just opens a leak.', target: { scenario: 'dendrite', control: 'Inhibition alone' } }
 ];
+// Presenter notes: one talking point per stage, shown with N in presenter mode only.
+NF.TEXT.notes = [
+  'Ask where the electricity comes from: ions moving at random and one leaky channel, so nothing is ever idle.',
+  'A single nudge fades, but the neuron adds many together; it is more like a vote than a switch.',
+  'The tipping point is not a fixed voltage; ask what would make it easier to reach.',
+  'Point at the meter: the voltage changes a lot while the ion counts barely change, so ions do not swap sides.',
+  'Name the two things that end the rise, the sodium plugs and potassium leaving; the pump is not one of them.',
+  'Charge leaving makes the inside negative again, and again only a tiny fraction of the ions cross.',
+  'Ask why it dips below rest: the potassium channels are slow to close.',
+  'Link to Explore, “Firing twice, quickly”; the pump works over minutes, not milliseconds.',
+  'Compare it to a relay race: the spike is rebuilt at each node, the same size, in one direction.',
+  'Close the loop: the next neuron is back at the input stage, and one synapse is rarely enough on its own.'
+];

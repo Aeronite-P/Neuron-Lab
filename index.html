@@ -278,6 +278,10 @@ body.reduce-motion #recapScrim, body.reduce-motion #recap { transition: none; }
 #mythList .mt { grid-column: 1; font-size: 12px; color: var(--text-2); }
 #mythList .btn { grid-column: 2; grid-row: 1 / span 2; height: 32px; border-color: var(--line-strong); font-size: 12px; }
 .scn.myths-row .n { font-size: 12px; }
+#pNotes { display: none; }
+body.presenter.p-notes:not(.explore) #pNotes { display: block; position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); z-index: 10;
+  width: max-content; max-width: min(720px, calc(100% - 32px)); padding: 8px 16px; font-size: 14px; color: var(--text-2); text-align: center; }
+body.presenter.explore #pNotesBtn { display: none; }
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).
@@ -367,6 +371,7 @@ window.addEventListener('load', function () {
     <tr><td><span class="kbd">L</span></td><td>Ion labels on or off</td></tr>
     <tr><td><span class="kbd">M</span></td><td>Math specifics</td></tr>
     <tr><td><span class="kbd">P</span></td><td>Presenter mode</td></tr>
+    <tr><td><span class="kbd">N</span></td><td>Presenter notes (in presenter mode)</td></tr>
     <tr><td><span class="kbd">?</span></td><td>This list</td></tr>
     <tr><td><span class="kbd">Esc</span></td><td>Close menus</td></tr>
     <tr><td><span class="kbd">Drag</span> <span class="kbd">Scroll</span></td><td>Orbit and zoom the view</td></tr>
@@ -393,11 +398,13 @@ window.addEventListener('load', function () {
 <!-- presenter mode -->
 <div id="pTitle"><span id="pStage"></span><div id="pName"></div></div>
 <div id="pControls" class="panel" aria-label="Scenario controls"></div>
+<div id="pNotes" class="panel" aria-live="polite" aria-label="Presenter notes"></div>
 <div id="pStrip" class="panel">
   <button class="btn icon" id="pPrev" aria-label="Previous stage" title="Previous stage (←)"><svg viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
   <button class="btn icon" id="pPlay" aria-label="Play or pause" title="Play or pause (Space)"><svg viewBox="0 0 16 16"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg></button>
   <button class="btn icon" id="pNext" aria-label="Next stage" title="Next stage (→)"><svg viewBox="0 0 16 16"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></button>
   <button class="btn" id="pBack" title="Back to the tour">Back to the tour</button>
+  <button class="btn" id="pNotesBtn" aria-pressed="false" title="Presenter notes (N)">Notes (N)</button>
   <button class="btn" id="pExit" title="Presenter mode (P)">Exit (P)</button>
 </div>
 

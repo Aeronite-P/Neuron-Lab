@@ -33,6 +33,7 @@ NF.ui = (function () {
         if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
       });
       ui.setEyebrow(`Stage ${i + 1} of ${stages.length}`);
+      ui.stageIndex = i; ui.updateNotes && ui.updateNotes();
     };
 
     // --- narration (soft fade between stages) -----------------------------------------
@@ -341,12 +342,23 @@ NF.ui = (function () {
     ui.togglePresenter = function (force) {
       const on = force != null ? force : !document.body.classList.contains('presenter');
       document.body.classList.toggle('presenter', on);
+      if (!on) ui.toggleNotes && ui.toggleNotes(false);
       hideGloss();
       syncControls();
       ui.closeMenus();
       h.layoutChanged && h.layoutChanged();
     };
     ui.isPresenter = () => document.body.classList.contains('presenter');
+    // presenter notes (T2-07): N toggles one talking point above the strip; presenter mode only, off by default
+    ui.updateNotes = function () { const n = NF.TEXT.notes, el = $('pNotes'); if (el && n) el.textContent = n[ui.stageIndex || 0] || ''; };
+    ui.toggleNotes = function (force) {
+      const on = !!(ui.isPresenter() && (force != null ? force : !document.body.classList.contains('p-notes')));
+      document.body.classList.toggle('p-notes', on);
+      $('pNotesBtn').classList.toggle('on', on); $('pNotesBtn').setAttribute('aria-pressed', on);
+      if (on) ui.updateNotes();
+    };
+    ui.notesOn = () => document.body.classList.contains('p-notes') && ui.isPresenter();
+    $('pNotesBtn').addEventListener('click', () => ui.toggleNotes());
 
     // --- keyboard shortcuts -------------------------------------------------------------------------
     document.addEventListener('keydown', (e) => {
@@ -368,6 +380,7 @@ NF.ui = (function () {
       else if (k === 'l' || k === 'L') h.toggleLabels();
       else if (k === 'p' || k === 'P') ui.togglePresenter();
       else if (k === 'm' || k === 'M') ui.toggleMath();
+      else if (k === 'n' || k === 'N') { if (ui.isPresenter()) ui.toggleNotes(); }
       else if (k === '?' || k === '/') ui.openMenu('help');
       else if (k === 'Escape') { if (glTerm) { hideGloss(); return; } ui.closeMenus(); if (ui.isPresenter()) ui.togglePresenter(false); }
     });
@@ -375,7 +388,7 @@ NF.ui = (function () {
     // rectangles the ion tags must avoid (in screen pixels)
     ui.panelRects = function () {
       const out = [];
-      for (const id of ['topbar', 'narr', 'controls', 'math', 'pTitle', 'pStrip', 'narrTab']) {
+      for (const id of ['topbar', 'narr', 'controls', 'math', 'pTitle', 'pStrip', 'narrTab', 'pNotes', 'recap']) {
         const el = $(id); if (!el) continue;
         const r = el.getBoundingClientRect();
         if (r.width > 0 && r.height > 0 && getComputedStyle(el).display !== 'none' && !el.classList.contains('collapsed')) out.push(r);

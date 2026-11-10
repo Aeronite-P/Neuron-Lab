@@ -247,6 +247,26 @@ const { chromium } = require(PW);
   g = await page.evaluate(() => { const a = NF.appInstance; a.fastForward(60); const r = document.querySelector('#scenarioControls .readout'); return { mode: a.mode, active: a.explore.active, readout: r && r.innerText }; });
   ok('myths (T2-06): Inhibition Show me opens Adding up inputs and runs "Inhibition alone"', g.mode === 'explore' && g.active === 'dendrite' && /Almost no change/.test(g.readout || ''), g);
   await page.evaluate(() => NF.appInstance.exitScenario());
+  // T2-07: presenter notes
+  const NS = () => page.evaluate(() => { const el = document.getElementById('pNotes'), r = el.getBoundingClientRect(), st = document.getElementById('pStrip').getBoundingClientRect();
+    return { stage: NF.appInstance.T.i, shown: getComputedStyle(el).display !== 'none' && r.height > 0, text: el.textContent, want: NF.TEXT.notes[NF.appInstance.T.i], above: r.bottom <= st.top, fs: getComputedStyle(el).fontSize, w: r.width,
+      btn: document.getElementById('pNotesBtn').getAttribute('aria-pressed') }; });
+  await page.evaluate(() => { const a = NF.appInstance; a.mode === 'explore' && a.exitScenario(); a.ui.closeMenus(); a.enterStage(2, { jump: true, instant: true }); });
+  await page.keyboard.press('n'); g = await NS();
+  ok('notes (T2-07): N does nothing outside presenter mode', !g.shown, g);
+  await page.keyboard.press('p'); g = await NS();
+  ok('notes (T2-07): off by default in presenter mode', !g.shown && g.btn === 'false', g);
+  await page.keyboard.press('n'); await page.waitForTimeout(250); g = await NS();
+  ok('notes (T2-07): P then N shows the current stage note above the strip', g.shown && g.text === g.want && g.text.length > 0 && g.above && g.fs === '14px' && g.w <= 720 && g.btn === 'true', g);
+  const t0 = g.text; await page.keyboard.press('ArrowRight'); await page.waitForTimeout(250); g = await NS();
+  ok('notes (T2-07): → changes the note with the stage', g.shown && g.stage === 3 && g.text === g.want && g.text !== t0, g);
+  await page.keyboard.press('n'); g = await NS();
+  ok('notes (T2-07): N hides it', !g.shown, g);
+  await page.click('#pNotesBtn'); g = await NS();
+  ok('notes (T2-07): the strip Notes button shows it too', g.shown && g.btn === 'true', g);
+  await page.keyboard.press('p'); g = await NS();
+  ok('notes (T2-07): P off hides it', !g.shown, g);
+  ok('notes (T2-07): ten notes, no digits; Help lists N', await page.evaluate(() => NF.TEXT.notes.length === 10 && NF.TEXT.notes.every(n => n && !/\d/.test(n)) && [...document.querySelectorAll('#help td')].some(td => td.textContent === 'Presenter notes (in presenter mode)')));
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();
