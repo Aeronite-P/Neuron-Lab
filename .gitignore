@@ -3,3 +3,4 @@ tools/node_modules/
 tools/package-lock.json
 .DS_Store
 screenshots/wip/
+.worktrees/
