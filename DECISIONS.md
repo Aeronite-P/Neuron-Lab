@@ -172,3 +172,6 @@ Source: `reports/Neuron sim science audit.md` (five research notes in `research_
 ### Round 6 (lead)
 - **Prediction moments ship off by default** with a settings toggle, exactly as the brief asked; the reveal timer runs on wall-clock time (2.5 s) rather than tour time, accepted because the card is a pause, not part of the stage.
 - **Menu and panel easing uses `@starting-style` + `display: allow-discrete`** (Chrome 117+, Safari 17.5+, Firefox 129+); older engines simply get an instant open, which is the reduce-motion behaviour anyway.
+- **Meter word "above zero"** instead of "positive" (education 6 E4: "positive" read oddly after "Inside of the cell"); the at-rest band is 4 mV so the end of stage 8 (about −69 mV, drifting) reads "at rest" rather than "recovering" for the whole stage.
+- **Prediction questions**: the stage 7 question no longer gives away its answer; the stage 5 choices use plain words and the reveal says a pump does clear the sodium later, only far too slowly.
+- **Bug hunt 6**: focus returns to the opener (or the current step) when a menu or the recap closes; a stored manual High disables the automatic Balanced switch after a reload; the recap centres in the free width beside an open Math panel; the trace loop stops while presenter mode hides the panel.
