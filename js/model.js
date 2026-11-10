@@ -225,7 +225,7 @@
 
   // Uniform unmyelinated axon
   function unmyelinated(opt) {
-    const o = Object.assign({ diam_um: 10, length_um: 10000, dx_um: 50, Ri: 35.4, T: 18.5 }, opt || {});
+    const o = Object.assign({ diam_um: 10, length_um: 10000, dx_um: 50, Ri: 70, T: 18.5 }, opt || {});
     const N = Math.round(o.length_um / o.dx_um);
     const c = new Cable(N);
     const d = o.diam_um * 1e-4, dx = o.dx_um * 1e-4;

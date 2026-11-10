@@ -197,7 +197,16 @@ NF.explore = (function () {
 
     // ======================================================================== SCENARIOS
     const S = {};
-    const fmtX = (r) => r >= 1.5 ? `about ${Math.round(r)} times` : 'a little';
+    function numWords(r) {
+      const n = Math.round(r);
+      if (n >= 95) return n < 150 ? 'a hundred' : 'several hundred';
+      const ones = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+      if (n < 20) return ones[n];
+      const tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'][Math.floor(n / 10)];
+      return n % 10 ? tens + '-' + ones[n % 10] : tens;
+    }
+    // ratios in plain words (readouts carry no digits)
+    const fmtX = (r) => r >= 1.5 ? `about ${numWords(r)} times` : 'a little';
     function words(n) { return ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] || String(n); }
 
     // ---------------------------------------------------------------- 15 myelin race
@@ -207,7 +216,7 @@ NF.explore = (function () {
         const my = M.myelinated({ nInternodes: 10, T: 18.5 });
         const myRun = M.runCable(my, { dt: 0.002, tEnd: 0.9, rec: 0.004, injDur: 0.05, injAmp: 0.02, injAt: 0.05 });
         const un = M.unmyelinated({ diam_um: 10, length_um: my.x_um[my.n - 1] + 0.5, dx_um: 50, T: 18.5 });
-        const unRun = M.runCable(un, { dt: 0.01, tEnd: 5.5, rec: 0.02, injDur: 0.3, injAmp: 40 * un.area[0] * 1000, injAt: 0.05 });
+        const unRun = M.runCable(un, { dt: 0.01, tEnd: 6, rec: 0.02, injDur: 0.3, injAmp: 40 * un.area[0] * 1000, injAt: 0.05 });
         const tMy = myRun.tSpike[my.nodeIdx[my.nodeIdx.length - 1]], tUn = unRun.tSpike[un.n - 1];
         const vMy = M.velocity(my, myRun.tSpike, my.nodeIdx[1], my.nodeIdx[9]), vUn = M.velocity(un, unRun.tSpike, 20, un.n - 20);
         const top = makeBenchAxon(2.1, true), bot = makeBenchAxon(-2.1, false);
@@ -225,11 +234,11 @@ NF.explore = (function () {
         const b = built.race; if (b.t < 0) { b.pTop(0); b.pBot(0); return; }
         // 4.6 ms of model time over 14 s
         b.t += dt * 4.6 / 14;
-        const t = Math.min(b.t, 4.9);
+        const t = Math.min(b.t, 5.6);   // the bare axon arrives at about 5.1 ms (same Ri as the myelinated one)
         b.pTop(Math.min(t, b.myRun.times[b.myRun.times.length - 1])); b.pBot(Math.min(t, b.unRun.times[b.unRun.times.length - 1]));
         const myDone = t >= b.tMy, unDone = t >= b.tUn;
         const msg = (myDone ? '<b>With myelin:</b> arrived.' : '<b>With myelin:</b> on its way…') + '<br>' +
-          (unDone ? `<b>Without myelin:</b> arrived, ${fmtX(b.tUn / b.tMy)} later.` : '<b>Without myelin:</b> still on its way…');
+          (unDone ? `<b>Without myelin:</b> arrived, ${fmtX(b.tUn / b.tMy)} later.<br>The wrap lets the spike skip ahead instead of rebuilding itself at every point.` : '<b>Without myelin:</b> still on its way…');
         if (this.out.innerHTML !== msg) this.out.innerHTML = msg;
       }
     };
@@ -264,12 +273,12 @@ NF.explore = (function () {
             b.reported = true;
             const n = L.spikes.length;
             const plugged = Math.round(Math.max(0, Math.min(1, b.inactAt2)) * 5);
-            let msg = '<b>Push 1:</b> spike.<br><b>Push 2:</b> ';
-            if (n < 2) msg += `no spike. When it came, ${words(plugged)} of the five sodium channels were still plugged.`;
+            let msg = '<b>First push:</b> spike.<br><b>Second push:</b> ';
+            if (n < 2) msg += `no spike. When it came, ${words(plugged)} of the five sodium channels were still plugged, and many potassium channels were still open, pulling the voltage back down.<br>So a neuron has a top speed, and signals cannot run back.`;
             else if (L.spikes[1].peak < L.spikes[0].peak - 3) msg += 'a smaller spike. Some plugs had let go, so a stronger push was just enough.';
             else msg += 'a full spike. The plugs had let go in time.';
             this.out.innerHTML = msg;
-          } else if (!b.reported && L.t > b.second - 0.2 && L.t < b.second + 6) this.out.innerHTML = '<b>Push 1:</b> spike.<br><b>Push 2:</b> …';
+          } else if (!b.reported && L.t > b.second - 0.2 && L.t < b.second + 6) this.out.innerHTML = '<b>First push:</b> spike.<br><b>Second push:</b> …';
         }
       }
     };
@@ -283,7 +292,7 @@ NF.explore = (function () {
         el.appendChild(h('div', 'ctl-label', '<span>Spikes leaving the axon (each mark = one spike; its height = that spike\'s peak)</span>'));
         b.ticks = tally(); el.appendChild(b.ticks);
         this.out = readout(); el.appendChild(this.out);
-        this.out.innerHTML = 'A stronger push mostly changes how often spikes come. Watch the mark heights too.';
+        this.out.innerHTML = 'Each mark is one spike. A stronger push brings them closer together; their height changes far less.';
         b.cell.reset(); b.cell.quiet = 4.5; b.cell.slow = 1.6;
         // mark height and pulse brightness follow the spike's real peak (+40 mV → full height)
         const rel = (pk) => Math.max(0.15, Math.min(1, (pk + 65) / 105));
@@ -381,7 +390,7 @@ NF.explore = (function () {
         let navK = 0;
         for (const c of b.caps) {
           let go = 0, gi = 0;
-          if (c.ch.type === 'nav') { if (b.drug === 'ttx') go = 1; if (b.drug === 'lido') { gi = (navK + 0.5) / 5 < D * 1.6 ? 1 : 0; } navK++; }
+          if (c.ch.type === 'nav') { if (b.drug === 'ttx') go = 1; if (b.drug === 'lido') { gi = (navK + 0.5) / 5 < D ? 1 : 0; /* caps = bound fraction, no visual gain */ } navK++; }
           if (c.ch.type === 'kv' && b.drug === 'tea') gi = 1;
           c.so += (go - c.so) * Math.min(1, dt * 3); c.si += (gi - c.si) * Math.min(1, dt * 3);
           c.out.scale.setScalar(Math.max(0.001, c.so)); c.inn.scale.setScalar(Math.max(0.001, c.si));
@@ -416,7 +425,7 @@ NF.explore = (function () {
         if (b.axon) b.axon.dispose();
         b.axon = makeBenchAxon(0, true, b.damage === 'none' ? null : new Set([4, 5, 6]));
         b.cable = M.myelinated({ nInternodes: 10, T: b.temp - 8, damage: dmg });
-        b.cable.f4AP = b.ap ? 1 : 0;
+        b.cable.f4AP = b.ap ? 0.5 : 0;   // partial block (half the Kv1 channels): the smallest that rescues
         b.run = M.runCable(b.cable, { dt: 0.001, tEnd: 2.4, rec: 0.004, injDur: 0.05, injAmp: 0.02, injAt: 0.05 });
         b.player = makePlayer(b.cable, b.run, b.axon);
         const ni = b.cable.nodeIdx; b.arrive = b.run.tSpike[ni[ni.length - 1]];
@@ -446,7 +455,7 @@ NF.explore = (function () {
         const done = isNaN(b.arrive) ? b.t > 1.3 : b.t > b.arrive;
         if (done) {
           const slow = !isNaN(b.arrive) ? b.arrive / b.arriveHealthy : 0;
-          const msg = isNaN(b.arrive) ? '<b>Blocked.</b> The signal died at the damaged stretch: the next node never reached threshold.' :
+          const msg = isNaN(b.arrive) ? '<b>Blocked.</b> The signal died at the damaged stretch: the node before the damage failed to bring the next node to threshold.<br>This is why MS symptoms come and go with heat.' :
             (b.damage === 'none' ? '<b>Arrived</b> at full speed.' : slow > 1.25 ? `<b>Arrived, but late</b>: ${fmtX(slow)} later than a healthy fiber.` : '<b>Arrived</b>, only slightly late.');
           if (this.out.innerHTML !== msg) this.out.innerHTML = msg;
         }
@@ -527,7 +536,7 @@ NF.explore = (function () {
         setMath('dendrite', `This run: soma peaked at ${b.maxS.toFixed(1)} mV (${rise} mV above rest); ${b.fired ? 'the AIS fired' : 'no spike'}.`);
         return {
           one: '<b>No spike.</b> One burst fades on its way and falls short of threshold.',
-          together: '<b>Fired!</b> Two bursts close together overlap and add up.',
+          together: '<b>Fired!</b> Two bursts close together overlap and add up.<br>This is how a neuron counts its inputs.',
           apart: '<b>No spike.</b> The first burst had faded before the second arrived.',
           inhib: '<b>No spike.</b> The inhibitory input opened a leak on the path that drained the excitation.',
           inhibOnly: '<b>Almost no change.</b> On its own, the inhibition barely moves the voltage: its effect only shows when excitation tries to pass.'
@@ -583,7 +592,7 @@ NF.explore = (function () {
           // a cell that fires on its own is judged by its own spikes: a push can land while it recovers
           this.out.innerHTML = own ? (b.probe.peak > 25 ? '<b>The cell keeps firing on its own</b>, push or no push: it is twitchy.' :
               '<b>Only small spikes</b>, push or no push. The inside never settles, and many sodium channels stay plugged.') :
-            got.length === 0 ? '<b>No spike.</b> The inside is held less negative, so most sodium channels stay plugged: there are too few left to fire.' :
+            got.length === 0 ? '<b>No spike.</b> The inside is held less negative, so most sodium channels stay plugged: there are too few left to fire.<br>This is why high blood potassium is dangerous for the heart.' :
             big ? '<b>A normal spike.</b>' : '<b>Only a weak, small spike.</b> Many sodium channels are already plugged at rest.';
         }
         if (own && b.pushAt == null && L.spikes.length && this.out.innerHTML.indexOf('own') < 0) {
@@ -664,7 +673,7 @@ NF.explore = (function () {
           const ok = L.spikes.some(s => s.t > b.pushAt - 0.2 && s.t < b.pushAt + 6);
           if (ok) b.fired++;
           addTick(b.ticks, ok ? '' : 'miss');
-          this.out.innerHTML = `Same push, ${words(b.tries)} ${b.tries === 1 ? 'try' : 'tries'}: fired <b>${words(b.fired)}</b> ${b.fired === 1 ? 'time' : 'times'}. Which channels happen to open first decides it.`;
+          this.out.innerHTML = `Same push, ${words(b.tries)} ${b.tries === 1 ? 'try' : 'tries'}: fired <b>${words(b.fired)}</b> ${b.fired === 1 ? 'time' : 'times'}. Which channels happen to open first decides it.<br>Many channels make a neuron reliable; few channels make it jumpy.`;
         }
       }
     };
