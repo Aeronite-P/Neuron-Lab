@@ -707,7 +707,10 @@ NF.explore = (function () {
     mgr.update = function (dt) {
       const id = mgr.active; if (!id) return;
       S[id].update(dt);
-      if (mgr.usesMembrane && app.membrane.fade > 0.01) app.updatePump(dt);
+      // the pump works while the cell is quiet and waits while it fires (see tour.js)
+      if (mgr.usesMembrane && app.membrane.fade > 0.01) {
+        if (mgr.MS && mgr.MS.V > -60) app.quietPump(dt); else app.updatePump(dt);
+      }
       if (mgr.MS) app.ui.setMeter(mgr.MS.V, -65);
       // neuron look while exploring
       const nGoal = mgr.usesNeuron ? { soma: 1, ais: 1, axon: 1, myelin: 1, terminal: 1, partner: 0.3, dendrite: 1, inputs: 1 } : {};

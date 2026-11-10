@@ -54,3 +54,8 @@ Found by `tools/walkthrough.js` (plays the whole tour as a viewer sees it, scree
 - **Pump:** binding is reversible: if it holds 1–2 Na⁺ (or 1 K⁺) and the next ion is slow to wander by, it lets go after ~7–8 s, so it never sits half-loaded.
 - **Opening flash:** a Na⁺ channel whose gate swings open flashes amber in its pore and ring (K⁺ channels: softer cyan); at most one flash per channel per 0.35 s (under 3 Hz).
 - **Cleaner crossings:** the ion curves in to a point in front of the mouth (never cutting through channel walls), goes straight down the pore axis (smaller hesitations), and glides out of the far mouth; the trail is sampled twice as densely so it reads as a streak, not beads.
+
+## 2026-11-09 (review fix 3): the pump waits during the spike
+- **Problem (user review):** during depolarization, Na⁺ was seen leaving the cell. It was the Na⁺/K⁺ pump carrying 3 Na⁺ out, which read as "sodium going outside during depolarization".
+- **Why that was also wrong in time:** one pump cycle takes ~10 ms of real time and the whole spike ~2 ms; the tour slows the spike enormously but the pump kept its tour-speed cycle. During a spike a pump barely moves.
+- **Now:** in stages 3–7 the pump lets go of anything it holds (back to the side it came from), eases to its resting pose and waits. It works in stage 1 (rest) and stage 8 (recovery), where the narration describes it. In Explore it waits while the cell is above −60 mV.

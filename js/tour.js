@@ -318,7 +318,7 @@ NF.app = (function () {
         // bound ones let go again (so the pump never sits half-loaded for long)
         else if (P.bound.length && P.bound.length < 3 && P.t > 7) { for (const idx of P.bound) ions.release(idx, -1); P.bound = []; P.t = 0; }
       } else if (P.phase === 1) {   // flip (uses one ATP): opens to the outside
-        const e = smooth(0, 2.2, P.t); membrane.setPumpPose(e);
+        const e = smooth(0, 2.2, P.t); membrane.setPumpPose(e); P.pose = e;
         P.bound.forEach((idx, k) => ions.setHoldPoint(idx, sitePos(k).add(V3(0, 0.7 * e, 0))));
         if (P.t > 2.4) { for (const idx of P.bound) ions.release(idx, 1); P.bound = []; P.phase = 2; P.t = 0; }
       } else if (P.phase === 2) {   // bind 2 K⁺ from outside
@@ -330,13 +330,26 @@ NF.app = (function () {
         if (P.bound.length === 2 && P.t > 3) { P.phase = 3; P.t = 0; pump.highlight = 0.6; }
         else if (P.bound.length === 1 && P.t > 8) { for (const idx of P.bound) ions.release(idx, 1); P.bound = []; P.t = 1; }
       } else if (P.phase === 3) {   // flip back, release K⁺ inside
-        const e = 1 - smooth(0, 2.2, P.t); membrane.setPumpPose(e);
+        const e = 1 - smooth(0, 2.2, P.t); membrane.setPumpPose(e); P.pose = e;
         P.bound.forEach((idx, k) => ions.setHoldPoint(idx, sitePos(3 + k).add(V3(0, 0.9 * e - 0.6 * (1 - e), 0))));
         if (P.t > 2.4) { for (const idx of P.bound) ions.release(idx, -1); P.bound = []; P.phase = 0; P.t = 0; }
       }
       pump.highlight = Math.max(0, pump.highlight - dt * 0.5);
     }
-    function resetPump() { for (const idx of PS.bound) ions.release(idx, ions.list[idx].home); PS.bound = []; PS.phase = 0; PS.t = 0; membrane.setPumpPose(0); }
+    // put back whatever the pump is holding, on the side it was picked up from
+    function letGo() { for (const idx of PS.bound) ions.release(idx, ions.typeOf(idx) === 'na' ? -1 : 1); PS.bound = []; }
+    function resetPump() { letGo(); PS.phase = 0; PS.t = 0; PS.pose = 0; membrane.setPumpPose(0); }
+    // During a spike the pump is effectively still: one pump cycle takes about
+    // 10 ms of real time, the whole spike about 2 ms, and the tour slows the
+    // spike down enormously. So while the cell is firing, the pump lets go of
+    // anything it holds, eases back to its resting pose, and waits.
+    function quietPump(dt) {
+      if (PS.bound.length) letGo();
+      PS.phase = 0; PS.t = 0;
+      PS.pose = (PS.pose || 0) * Math.exp(-dt * 3);
+      membrane.setPumpPose(PS.pose);
+    }
+    app.quietPump = quietPump;
     app.resetPump = resetPump;
     app.updatePump = updatePump;
 
@@ -492,7 +505,10 @@ NF.app = (function () {
       membrane.fade = mFade; ions.fade = mFade; synapse.fade = sFade;
       if (app.mode === 'tour' || app.explore.usesNeuron) neuron.fade = 1 - Math.max(smooth(16 * POSE.membrane.dist, 3.2 * POSE.membrane.dist, dMem), smooth(9 * POSE.synapse.dist, 2.6 * POSE.synapse.dist, dSyn));
       else neuron.fade = 0;
-      if (app.mode === 'tour' && mFade > 0.01) updatePump(dt);
+      if (app.mode === 'tour' && mFade > 0.01) {
+        const k = STAGES[T.i].key;
+        if (k === 'rest' || k === 'reset') updatePump(dt); else quietPump(dt);
+      }
       membrane.update(dtw * (app.playing ? app.speed : 0), app.mode === 'tour' ? MS : app.explore.MS || MS, memGoal, NF.settings.reduceMotion);
       decayFlow(dt);
       ions.update(dt, NF.settings.reduceMotion);
