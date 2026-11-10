@@ -425,6 +425,17 @@ const { chromium } = require(PW);
     ok('presenter (T3-07) strip: 40 px buttons, 0.7, fades to 0.25 after 3 s idle, back on mouse move', st0.h === 40 && st0.iw === 40 && Math.abs(st0.op - 0.7) < 0.01 && Math.abs(st1.op - 0.25) < 0.01 && Math.abs(st2.op - 0.7) < 0.01, { st0, st1, st2 });
     await pctx.close();
   }
+  // T3-21: the Explore button is lit (aria-pressed) while a scenario runs; Back to the tour clears it
+  {
+    const eb = () => page.evaluate(() => { const b = document.getElementById('btnExplore'); return { on: b.classList.contains('on'), pressed: b.getAttribute('aria-pressed'), menu: document.getElementById('explore').classList.contains('open'), mode: NF.appInstance.mode }; });
+    await page.evaluate(() => { const a = NF.appInstance; a.ui.togglePresenter(false); a.mode === 'explore' && a.exitScenario(); a.ui.closeMenus(); });
+    const e0 = await eb();
+    await page.click('#btnExplore'); await page.click('#scnList .scn >> nth=0'); await page.waitForTimeout(300); const e1 = await eb();
+    await page.click('#btnExplore'); await page.keyboard.press('Escape'); await page.waitForTimeout(100); const e2 = await eb();
+    await page.click('#backToTour'); await page.waitForTimeout(300); const e3 = await eb();
+    ok('explore button (T3-21): off in the tour, on + aria-pressed while a scenario runs (also after its menu closes), cleared by Back to the tour',
+      !e0.on && e0.pressed === 'false' && e1.mode === 'explore' && e1.on && e1.pressed === 'true' && !e1.menu && e2.on && e2.pressed === 'true' && !e3.on && e3.pressed === 'false' && e3.mode === 'tour', { e0, e1, e2, e3 });
+  }
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();

@@ -272,10 +272,16 @@ NF.ui = (function () {
       for (const m of menus) $(m).classList.toggle('open', m === name && !$(m).classList.contains('open'));
       const any = menus.some(m => $(m).classList.contains('open'));
       $('scrim').classList.toggle('open', any && name !== 'settings');
-      const ex = $('explore').classList.contains('open'); $('btnExplore').classList.toggle('on', ex); $('btnExplore').setAttribute('aria-expanded', ex);
+      const ex = $('explore').classList.contains('open'); $('btnExplore').setAttribute('aria-expanded', ex); syncExploreBtn();
       if (any) { const el = $(name); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
     };
-    ui.closeMenus = function () { ui.hideRecap && ui.hideRecap(); for (const m of menus) $(m).classList.remove('open'); $('scrim').classList.remove('open'); $('btnExplore').classList.remove('on'); $('btnExplore').setAttribute('aria-expanded', false); };
+    ui.closeMenus = function () { ui.hideRecap && ui.hideRecap(); for (const m of menus) $(m).classList.remove('open'); $('scrim').classList.remove('open'); $('btnExplore').setAttribute('aria-expanded', false); syncExploreBtn(); };
+    // T3-21: the Explore button stays lit (aria-pressed) while a scenario runs, not only while its menu is open
+    function syncExploreBtn() {
+      const b = $('btnExplore'), run = document.body.classList.contains('explore');
+      b.classList.toggle('on', run || $('explore').classList.contains('open')); b.setAttribute('aria-pressed', run);
+    }
+    syncExploreBtn();
     $('btnSettings').addEventListener('click', (e) => { e.stopPropagation(); ui.openMenu('settings'); });
     $('btnExplore').addEventListener('click', () => ui.openMenu('explore'));
     $('btnHelp').addEventListener('click', () => ui.openMenu('help'));
@@ -343,8 +349,8 @@ NF.ui = (function () {
       }
     }
     $('backToTour').addEventListener('click', () => h.exitScenario());
-    ui.enterExplore = function (name) { document.body.classList.add('explore'); $('scnName').textContent = name; $('pStage').textContent = 'Explore'; syncControls(); };
-    ui.exitExplore = function () { document.body.classList.remove('explore'); $('scenarioControls').innerHTML = ''; syncControls(); };
+    ui.enterExplore = function (name) { document.body.classList.add('explore'); $('scnName').textContent = name; $('pStage').textContent = 'Explore'; syncControls(); syncExploreBtn(); };
+    ui.exitExplore = function () { document.body.classList.remove('explore'); $('scenarioControls').innerHTML = ''; syncControls(); syncExploreBtn(); };
     ui.scenarioControls = $('scenarioControls');
     // scenario buttons are built by explore.js; give each a tooltip from its own text
     if (window.MutationObserver) new MutationObserver(() => {
