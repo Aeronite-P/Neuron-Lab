@@ -16,7 +16,7 @@ There are 10 stages. A Hodgkin–Huxley model runs quietly in the background and
 6. **Falling:** K⁺ crosses outward and the inside returns to negative.
 7. **Undershoot:** K⁺ gates close slowly, so the inside dips below rest.
 8. **Reset:** the plugs leave one by one, and the pump is brought into focus, working slowly in the background (3 Na⁺ out, 2 K⁺ in).
-9. **Travel:** a myelinated cable model (active nodes, passive internodes) plays back on the real 3D axon. The depolarizing front lingers at each node and sweeps across each internode, and the node rings flash as each node regenerates the spike.
+9. **Travel:** a myelinated cable model (soma + AIS + active nodes + passive internodes) plays back on the real 3D axon. Glow = voltage, so the spike shows as a long wave covering many nodes; node rings flash amber with the Na⁺ current at each node and turn grey while recovering. (Rebuilt 2026-11-09 after the science audit; see DECISIONS.md.)
 10. **Synapse:** the camera dives into a bouton:
     - Ca²⁺ channels open and Ca²⁺ wanders in.
     - Docked vesicles fuse according to a binomial draw, so the number differs on every run.
@@ -84,7 +84,7 @@ These are my own judgments from the final screenshots in `screenshots/tour` and 
 
 Why some scores are 4:
 - **Threshold science:** small open probabilities are visually lifted (see below).
-- **Travel science:** what is shown is the depolarizing front. A real myelinated spike spans many nodes at once, which is noted in the Math panel.
+- **Travel science:** the glow is the voltage, so the spike visibly spans many nodes at once (all 11 drawn nodes at the peak, as in the model); the Math panel says so.
 - **MS science:** it uses a shifted temperature scale (see below).
 
 ## Not finished, or not verified

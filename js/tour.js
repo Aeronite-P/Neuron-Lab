@@ -7,8 +7,11 @@
      - what to dim (one focal event per stage)
    The membrane close-up is driven by a single-compartment Hodgkin–Huxley run
    (precomputed when the page loads). The travel stage is driven by a
-   myelinated cable run. Nothing on screen moves without a model value behind
-   it, apart from thermal jiggle, which is real too.
+   myelinated cable run (soma + AIS + axon). Channel gates, crossing rates,
+   voltage glows and the travelling spike read model values. Choreographed
+   (timed by hand, for clarity): the dendritic input pulses, the ions' paths
+   to a pore, channel flicker dwell times, the pump cycle and the synapse's
+   time map; the narration says so where it matters.
    ========================================================================== */
 window.NF = window.NF || {};
 NF.app = (function () {
@@ -69,25 +72,46 @@ NF.app = (function () {
     const trace = NF.model.tourTrace({ amp: 8 });
     app.trace = trace;
     const ev = trace.events;
-    // myelinated axon run for the travel stage (10 internodes ↔ 11 drawn nodes)
-    const cable = NF.model.myelinated({ nInternodes: 10, T: 18.5 });
-    const crun = NF.model.runCable(cable, { dt: 0.002, tEnd: 1.4, rec: 0.004, injDur: 0.05, injAmp: 0.02, injAt: 0.05 });
+    // myelinated axon run for the travel stage (10 internodes ↔ 11 drawn nodes),
+    // with a soma and an axon initial segment (AIS) at its head: the push goes
+    // into the far end of the AIS, so the spike starts there and spreads both
+    // ways, back into the soma and forward down the axon
+    const cable = NF.model.myelinated({ nInternodes: 10, T: 18.5, head: {} });
+    const AIS_D = cable.headIdx.ais[cable.headIdx.ais.length - 1];
+    const crun = NF.model.runCable(cable, { dt: 0.002, tEnd: 3.0, rec: 0.004, injDur: 0.1, injAmp: 0.02, injAt: 0.05, inj: AIS_D, recNodes: true });
     app.cable = cable; app.crun = crun;
     // texel → compartment map
     const nodeU = neuron.nodes.map(n => n.u);
     const texComp = new Float32Array(neuron.VT);
     for (let i = 0; i < neuron.VT; i++) {
       const u = i / (neuron.VT - 1);
-      let c = 0;
-      if (u <= nodeU[0]) c = 0;
+      let c = cable.nodeIdx[0];
+      if (u <= nodeU[0]) c = cable.nodeIdx[0];
       else if (u >= nodeU[nodeU.length - 1]) c = cable.n - 1;
       else for (let k = 0; k < nodeU.length - 1; k++) if (u >= nodeU[k] && u <= nodeU[k + 1]) { c = cable.nodeIdx[k] + (u - nodeU[k]) / (nodeU[k + 1] - nodeU[k]) * (cable.nodeIdx[k + 1] - cable.nodeIdx[k]); break; }
       texComp[i] = c;
     }
-    const axonVals = new Float32Array(neuron.VT), nodeVals = new Float32Array(neuron.nodes.length);
-    const nodeFired = new Float32Array(neuron.nodes.length);
+    const axonVals = new Float32Array(neuron.VT), nodeVals = new Float32Array(neuron.nodes.length), nodeRefr = new Float32Array(neuron.nodes.length);
     const arrive = crun.tSpike[cable.nodeIdx[cable.nodeIdx.length - 1]];
+    const tStart = crun.tSpike[AIS_D];
     app.cableArrive = arrive;
+    let maxNodeINa = 1e-12; for (const a of crun.nodeINa) for (const v of a) maxNodeINa = Math.max(maxNodeINa, -v);
+    const hRest = NF.model.steady ? NF.model.steady(-65).h : 0.596;
+    // playback map for the travel stage: the first 60% of the stage shows the
+    // spike leaving the AIS and reaching the end of the axon (slowed about
+    // 13,000×); the last 40% shows the tail and the recovery behind it
+    const TRAVEL_T0 = Math.max(0, tStart - 0.06), TRAVEL_T1 = arrive + 0.08, TRAVEL_T2 = 2.8;
+    function travelTime(p) {
+      if (p <= 0.6) return TRAVEL_T0 + (TRAVEL_T1 - TRAVEL_T0) * p / 0.6;
+      return TRAVEL_T1 + (TRAVEL_T2 - TRAVEL_T1) * (p - 0.6) / 0.4;
+    }
+    // linear interpolation between recorded frames (no stepping)
+    function frameAt(arr, t, out) {
+      const x = Math.max(0, Math.min(arr.length - 1.001, t / 0.004)), i = Math.floor(x), u = x - i, a = arr[i], b = arr[i + 1];
+      for (let j = 0; j < a.length; j++) out[j] = a[j] * (1 - u) + b[j] * u;
+      return out;
+    }
+    const fV = new Float32Array(cable.n), fI = new Float32Array(cable.nodeIdx.length), fH = new Float32Array(cable.nodeIdx.length);
 
     // ---------------------------------------------------------------- camera poses
     const A = neuron.anchors;
@@ -137,13 +161,17 @@ NF.app = (function () {
       { key: 'peak', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.rise20, ev.fall10], dur: 7,
         mem: { nav: 1, kv: 0.95, kleak: 0.3, pump: 0.25, bilayer: 0.8, charge: 1 }, ion: { na: 0.7, k: 0.6 }, tagType: null },
       { key: 'falling', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.fall10, ev.crossRest], dur: 6,
-        mem: { nav: 0.5, kv: 1, kleak: 0.4, pump: 0.25, bilayer: 0.8, charge: 1 }, ion: { na: 0.4, k: 1 }, tagType: 'k' },
+        // in this squid model much of the Na⁺ enters during the fall, so Na⁺
+        // stays visible here (K⁺ outflow overtakes it; Na⁺ has not stopped)
+        mem: { nav: 0.9, kv: 1, kleak: 0.4, pump: 0.25, bilayer: 0.8, charge: 1 }, ion: { na: 0.8, k: 1 }, tagType: 'k' },
       { key: 'undershoot', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.crossRest, ev.trough + 2.5], dur: 6,
         mem: { nav: 0.4, kv: 1, kleak: 0.45, pump: 0.25, bilayer: 0.8, charge: 1 }, ion: { na: 0.4, k: 1 }, tagType: 'k' },
       { key: 'reset', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.trough + 2.5, ev.hRecovered + 1.2], dur: 8,
         mem: { nav: 1, kv: 0.45, kleak: 0.45, pump: 1, bilayer: 0.8, charge: 1 }, ion: { na: 0.7, k: 0.7 }, tagType: null,
-        parts: [[1.4, 'pump']] },
-      { key: 'travel', view: 'axon', cam: [['axon', 0, 4.2]], win: null, dur: 8, animDelay: 3.6,
+        // the gates reset first (the refractory period); the pump is named
+        // later, as a separate, much slower process
+        parts: [[6.5, 'pump']] },
+      { key: 'travel', view: 'axon', cam: [['axon', 0, 4.2]], win: null, dur: 10, animDelay: 3.6,
         nrn: { soma: 0.45, ais: 0.6, axon: 1, myelin: 1, terminal: 0.75, partner: 0.3, dendrite: 0.3, inputs: 0.2 } },
       { key: 'synapse', view: 'synapse', cam: [['terminal', 0, 2.6], ['synapse', 2.6, 3.4]], win: null, dur: 11, animDelay: 6.0,
         nrn: { soma: 0.3, ais: 0.3, axon: 0.5, myelin: 0.5, terminal: 1, partner: 1, dendrite: 0.3, inputs: 0.2 } }
@@ -201,7 +229,9 @@ NF.app = (function () {
       // non-sequential jumps: settle the ions (no half-finished crossings)
       if (opts.jump) { ions.resetAll(); ions.clearTags(); }
       if (st.key === 'input') { neuron.clearPulses(); }
-      if (st.key === 'travel') { nodeFired.fill(0); }
+      if (st.key === 'travel') { T.somaV = -65; }
+      app.ui.setClock('');
+      app.ui.setScale(NF.TEXT.stages[i].scale || NF.TEXT.scaleDefault);
       if (st.key === 'synapse') synapse.reset();
       app.ui.setStage(i);
       app.ui.setNarration(NF.TEXT.stages[i].title, stageText(i), opts.instant);
@@ -209,11 +239,9 @@ NF.app = (function () {
       app.ui.showEnd(false);
       app.ui.showMeter(st.view === 'membrane');
       app.ui.meterWord(null);
-      // Na⁺ that came in during the spike stays inside through the fall and
-      // the undershoot; in the recovery stage (or before a spike) it fades
-      // away gradually: the pump and diffusion restore the inside, slowly
-      if (st.key === 'reset') ions.fadeVisitors('na', 7);
-      else if (i <= 2) ions.fadeVisitors('na', 1.5);
+      // Na⁺ that came in spreads into the cell's interior and leaves the view
+      // by itself (ions.js); before a spike, clear any leftovers
+      if (i <= 2) ions.fadeVisitors('na', 1.5);
     }
     app.enterStage = enterStage;
 
@@ -255,7 +283,7 @@ NF.app = (function () {
         if (!ch) return false;
         const srcSide = inward ? 1 : -1;
         const mouthA = membrane.worldMouth(ch, srcSide), mouthB = membrane.worldMouth(ch, -srcSide);
-        const idx = ions.findNear(type, srcSide, mouthA, 4.6);
+        const idx = ions.findNear(type, srcSide, mouthA, 3.0);
         if (idx < 0) continue;
         const mid = ch.group.position.clone();
         ch.busy = (ch.busy || 0) + 1;
@@ -264,6 +292,9 @@ NF.app = (function () {
         const text = LABEL[type][inward ? 'in' : 'out'];
         ions.startTransit(idx, [mouthA, mid, mouthB], -srcSide, {
           onDone: () => { ch.busy = Math.max(0, ch.busy - 1); },
+          // the ion wandered off before reaching the pore: no crossing happened,
+          // so the event is still owed
+          onAbort: () => { ch.busy = Math.max(0, ch.busy - 1); if (type === 'na') T.budgetNa += 1; else if (inward) T.budgetKin += 1; else T.budgetK += 1; },
           onPore: () => {
             ch.flow = Math.min(1, ch.flow + 0.5);
             const tagsOn = app.mode !== 'tour' || STAGES[T.i].ionTags !== false;
@@ -447,7 +478,10 @@ NF.app = (function () {
         T.modelT = st.warp ? st.warp(prog) : st.win[0];
         sampleModel(T.modelT);
         if (st.key === 'rest') sampleModel(0);
-        if (membrane.fade > 0.6) updateCrossings(dt, MS);
+        // crossings follow the model only while its clock runs: during the
+        // reading pause at the end of a stage the model is frozen, so no net
+        // flow continues (the rest stage is a steady state, so it keeps going)
+        if (membrane.fade > 0.6 && (prog < 1 || st.key === 'rest')) updateCrossings(dt, MS);
         // the tipping point: the moment net ionic current turns inward
         if (st.key === 'threshold' && prevT < ev.threshold && T.modelT >= ev.threshold) {
           for (const ch of membrane.channels) if (ch.type === 'nav') ch.highlight = 1;
@@ -461,30 +495,34 @@ NF.app = (function () {
       }
       // stage-specific visuals
       if (st.key === 'travel') {
-        const tc = Math.min(arrive + 0.35, ta / st.dur * (arrive + 0.35));
-        const fi = Math.min(crun.frames.length - 2, Math.round(tc / 0.004));
-        const f = crun.frames[fi], f0 = crun.frames[Math.max(0, fi - 3)];
+        // three layers, all read from the cable model:
+        //   axon glow  = voltage (V − rest): a long wave covering many nodes
+        //   node spark = Na⁺ current flowing in at that node (where the spike is rebuilt)
+        //   node tint  = inactivation (h low): recovering, cannot fire yet
+        const tc = travelTime(prog);
+        frameAt(crun.frames, tc, fV); frameAt(crun.nodeINa, tc, fI); frameAt(crun.nodeH, tc, fH);
         for (let i = 0; i < neuron.VT; i++) {
           const c = texComp[i], j = Math.floor(c), u = c - j, j1 = Math.min(cable.n - 1, j + 1);
-          const v = f[j] * (1 - u) + f[j1] * u, v0 = f0[j] * (1 - u) + f0[j1] * u;
-          // glow = how fast this spot is depolarizing right now (the front),
-          // plus a faint trail for membrane that is still depolarized (the spike)
-          const rise = Math.sqrt(Math.max(0, (v - v0) / 0.012) / 4000);
-          const b = Math.max(0, (v + 62) / 105);
-          axonVals[i] = Math.min(1.2, rise) + 0.12 * b * b;
+          const v = fV[j] * (1 - u) + fV[j1] * u;
+          const b = Math.max(0, Math.min(1, (v + 65) / 105));
+          axonVals[i] = 0.7 * Math.pow(b, 0.8);
         }
         for (let k = 0; k < neuron.nodes.length; k++) {
-          // a node ring lights while it is regenerating the spike (fast rise)
-          const j = cable.nodeIdx[k], rate = (f[j] - f0[j]) / 0.012;
-          nodeVals[k] = Math.min(1, Math.sqrt(Math.max(0, rate) / 3000));
+          nodeVals[k] = Math.min(1, Math.pow(Math.max(0, -fI[k]) / maxNodeINa, 0.6));
+          nodeRefr[k] = Math.max(0, Math.min(1, 1 - fH[k] / hRest));
         }
         neuron.setAxonGlow(axonVals);
-        neuron.setNodeGlow(nodeVals);
-        const arrived = tc >= arrive;
-        termGlow += ((arrived ? 0.9 : 0) - termGlow) * Math.min(1, dt * 3);
-        aisGlow += (0 - aisGlow) * Math.min(1, dt * 1.5);
+        neuron.setNodeGlow(nodeVals, nodeRefr);
+        termGlow = 0.9 * Math.max(0, Math.min(1, (fV[cable.n - 1] + 65) / 105));
+        aisGlow = Math.max(0, Math.min(1, (fV[AIS_D] + 65) / 105));
+        T.somaV = fV[0];
+        app.ui.setClock(ta > 0 ? `model time ${tc.toFixed(2)} ms` : '');
       } else if (st.key === 'synapse') {
-        if (ta > 0 && !synapse.started) synapse.start();
+        // the first run in a visit releases exactly one vesicle (so the whole
+        // sequence is seen once); after that the real odds apply
+        if (ta > 0 && !synapse.started) { synapse.start({ forceOne: !T.synSeen }); T.synSeen = true; }
+        const tl = synapse.tally;
+        app.ui.setClock(synapse.clockText() + (tl.runs > 1 ? ` · runs: ${tl.runs}, no release on ${tl.none}` : ''));
         termGlow += ((ta > 0 && ta < 2.5 ? 0.9 : 0) - termGlow) * Math.min(1, dt * 3);
         if (synapse.result === 0 && ta > 3 && !T.noneShown) { T.noneShown = true; app.ui.setNarration(NF.TEXT.stages[T.i].title, NF.TEXT.stages[T.i].bodyNone); }
       } else {
@@ -508,7 +546,7 @@ NF.app = (function () {
       const nGoal = st.nrn || NEUTRAL_N;
       neuron.applyLook(dt, nGoal);
       for (const m of neuron.parts.ais) m.uniforms.uGlow.value = aisGlow * 0.9;
-      for (const m of neuron.parts.soma) m.uniforms.uGlow.value = (st.key === 'input' ? Math.min(0.7, neuron.somaInput * 0.22) : aisGlow * 0.4);
+      for (const m of neuron.parts.soma) m.uniforms.uGlow.value = (st.key === 'input' ? Math.min(0.7, neuron.somaInput * 0.22) : st.key === 'travel' ? 0.5 * Math.max(0, Math.min(1, (T.somaV + 65) / 105)) : aisGlow * 0.4);
       for (const m of neuron.parts.terminal) m.uniforms.uGlow.value = termGlow;
       if (st.mem) { for (const k in st.mem) memGoal[k] = st.mem[k]; }
       if (st.ion) { ions.typeDim.na = st.ion.na; ions.typeDim.k = st.ion.k; }

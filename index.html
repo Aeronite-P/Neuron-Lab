@@ -101,6 +101,11 @@ body.narr-collapsed #narrTab { display: block; }
 #meterZero { position: absolute; top: 3px; width: 1px; height: 9px; background: var(--line-strong); }
 #meterDot { position: absolute; top: 3px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--signal);
             box-shadow: 0 0 8px rgba(255,255,255,0.55); }
+/* what the model is and how it is scaled (always visible, small) */
+#scaleNote { font-size: 11px; line-height: 1.45; color: var(--text-3); padding-top: 10px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px; }
+#scaleNote:empty, #scaleText:empty { display: none; }
+#clock { color: var(--text-2); font-variant-numeric: tabular-nums; }
+#clock:empty { display: none; }
 #meterEnds { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-3); }
 #holdBar { height: 1px; background: var(--line); position: relative; overflow: hidden; }
 #holdFill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--text-3); }
@@ -241,6 +246,7 @@ body.presenter #pStrip:hover, body.presenter #pStrip:focus-within { opacity: 1; 
     <div id="meterTrack"><div id="meterZero"></div><div id="meterRest"></div><div id="meterDot"></div></div>
     <div id="meterEnds"><span>more negative</span><span>more positive</span></div>
   </div>
+  <div id="scaleNote"><span id="clock"></span><span id="scaleText"></span></div>
   <div id="endPrompt"><button class="btn outline primary" id="endFire">Fire again</button><button class="btn outline" id="endExplore">Explore</button></div>
   <div id="holdBar"><div id="holdFill"></div></div>
 </aside>

@@ -8,10 +8,13 @@
      axon           long output cable; myelin sheaths with nodes of Ranvier
      terminals      branching ends with boutons; one faces the next cell
      inputs         small boutons of OTHER neurons touching dendrite tips
-   Glow is never decorative:
-     - dendrite pulses = input voltage spreading toward the soma (fading)
-     - soma / AIS glow = their voltage
-     - axon glow       = voltage along the axon, sampled from the cable model
+   What the glow means:
+     - dendrite pulses = input voltage spreading toward the soma (fading);
+                         these are choreographed (timed by hand), not computed
+     - soma / AIS glow = their voltage (from the model in the tour stages)
+     - axon glow       = voltage along the axon, from the cable model
+     - node rings      = Na⁺ current flowing in at that node (bright), or
+                         recovering after firing (dim grey)
    ========================================================================== */
 window.NF = window.NF || {};
 NF.neuron = (function () {
@@ -259,11 +262,14 @@ NF.neuron = (function () {
     const axon = new THREE.Mesh(tube(axonPts, axonR, 10, 0, 1, axonX), axonMat);
     group.add(axon);
     // myelin: internodes with gaps (nodes of Ranvier)
-    const nInter = 10, nodeGap = 0.2 / axonLen;   // fraction of axon
+    // nodes are drawn ~0.08 units long (real nodes are ~1 µm, about 1/1000 of
+    // an internode; drawn true to scale they would be invisible)
+    const nInter = 10, nodeGap = 0.08 / axonLen;   // fraction of axon
     const startU = 0.035, endU = 0.985;
     const interU = (endU - startU - nodeGap * (nInter - 1)) / nInter;
     const sheaths = [], nodes = [];
-    const sheathMat = mat({ part: 'myelin', tex: vTex, texGain: 0.22, power: 1.8, rim: 0.55, fill: 0.012 });
+    // the sheath itself does not carry the signal, so it does not glow with the voltage
+    const sheathMat = mat({ part: 'myelin', power: 1.8, rim: 0.55, fill: 0.012 });
     for (let k = 0; k < nInter; k++) {
       const u0 = startU + k * (interU + nodeGap), u1 = u0 + interU;
       const pts = [], rad = [], xs = [];
@@ -272,7 +278,9 @@ NF.neuron = (function () {
         const u = u0 + (u1 - u0) * i / S;
         pts.push(axonCurve.getPointAt(u)); xs.push(u);
         const e = Math.min(i, S - i) / S;                // rounded ends (paranodes)
-        rad.push(0.15 + 0.2 * Math.min(1, Math.sqrt(e * 7)));
+        // outer radius ≈ 0.19 around an axon of radius ≈ 0.12–0.13: g-ratio
+        // (axon ÷ fibre diameter) about 0.65–0.7, as in real myelinated axons
+        rad.push(0.135 + 0.055 * Math.min(1, Math.sqrt(e * 7)));
       }
       const m = new THREE.Mesh(tube(pts, rad, 16, 0, 1, xs), sheathMat);
       group.add(m); sheaths.push({ mesh: m, u0, u1 });
@@ -285,7 +293,7 @@ NF.neuron = (function () {
       const p = axonCurve.getPointAt(Math.min(1, u)), t = axonCurve.getTangentAt(Math.min(1, u));
       const a = new THREE.Vector3(0, 1, 0).sub(t.clone().multiplyScalar(t.y)).normalize();
       const b = new THREE.Vector3().crossVectors(t, a);
-      const ring = ctx.line(ctx.circlePts(0.2, 40, a, b, p), { color: C.struct, width: 1.4, opacity: 0.5 });
+      const ring = ctx.line(ctx.circlePts(0.17, 40, a, b, p), { color: C.struct, width: 1.4, opacity: 0.5 });
       group.add(ring);
       nodes.push({ u, pos: p, ring });
     }
@@ -407,12 +415,16 @@ NF.neuron = (function () {
       }
       vTex.needsUpdate = true;
     };
-    api.setNodeGlow = function (vals) {   // per node 0..1
+    // per node: g = spark 0..1 (Na⁺ flowing in), refr = recovering 0..1 (Na⁺
+    // channels inactivated: this node cannot fire again yet), drawn as a dim,
+    // grey ring
+    const white = new THREE.Color(NF.COLORS.na).lerp(new THREE.Color(1, 1, 1), 0.25), grey = new THREE.Color('#4a4f63');   // spark = Na⁺ (amber) flowing in
+    api.setNodeGlow = function (vals, refr) {
       for (let k = 0; k < nodes.length; k++) {
-        const g = vals[k] || 0, ring = nodes[k].ring;
-        ring.material.color.copy(ring.userData.baseColor).lerp(new THREE.Color(1, 1, 1), Math.min(1, g));
-        ring.material.opacity = (0.5 + 0.5 * g) * api.fade * (0.25 + 0.75 * api.focus.myelin);
-        ring.material.linewidth = 1.4 + 1.6 * g;
+        const g = Math.min(1, vals[k] || 0), rf = refr ? Math.min(1, refr[k] || 0) : 0, ring = nodes[k].ring;
+        ring.material.color.copy(ring.userData.baseColor).lerp(grey, 0.75 * rf * (1 - g)).lerp(white, g);
+        ring.material.opacity = (0.5 + 0.5 * g - 0.2 * rf * (1 - g)) * api.fade * (0.25 + 0.75 * api.focus.myelin);
+        ring.material.linewidth = 1.4 + 2.2 * g;
       }
     };
     // dim + desaturate parts that are not the focus of the stage

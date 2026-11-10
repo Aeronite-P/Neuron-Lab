@@ -6,10 +6,13 @@
      Brownian motion). Net flow through a channel emerges only from random
      moves with a slight bias in the pore, and from how often an ion happens
      to wander near an open pore mouth.
+   - Ions are not steered. An ion near an open pore drifts toward its mouth
+     (the electric field near the pore) while still jiggling at random, and
+     some attempts give up and wander off again.
    - Concentrations barely change. An ion that crosses joins the other side
-     as a visitor: it stays lit for a few seconds while it wanders and is
-     carried along the axon with the spreading charge, then leaves the view
-     (it joins the huge bulk solution). The moment it crosses, a hidden
+     as a visitor: it wanders for a few seconds, slowly spreading away from
+     the membrane into the much larger bulk, and leaves the view. Ions do
+     NOT travel along the axon (only the voltage change does). The moment it crosses, a hidden
      "reserve" ion of the same kind drifts into view far out on its home
      side, so each side's density stays the same: what changes is voltage
      and channel state, not the gradient.
@@ -56,6 +59,8 @@ NF.ions = (function () {
     const baseCol = typeNames.map(t => new THREE.Color(TYPES[t].color));
     const tmpC = new THREE.Color(), m4 = new THREE.Matrix4();
     const yRange = (s) => s > 0 ? B.out : B.in;
+    // direction (±1 in y) pointing away from the membrane, into side s's bulk
+    const awayY = (s) => Math.sign((yRange(s)[0] + yRange(s)[1]) - (yRange(-s)[0] + yRange(-s)[1]));
     function randomPlace(i, s, edge) {
       const yr = yRange(s);
       pos[i * 3] = B.x[0] + Math.random() * (B.x[1] - B.x[0]);
@@ -72,7 +77,7 @@ NF.ions = (function () {
       side[i] = list[i].home; mode[i] = hid ? 5 : 0; alpha[i] = hid ? 0 : 1;
       randomPlace(i, side[i], false);
     }
-    const api = { keepInside: { na: true }, keepMax: 14, mesh, N, pos, side, mode, list, fade: 1, typeDim: { na: 1, k: 1, ca: 1 }, typeDimCur: { na: 1, k: 1, ca: 1 }, tags: [], labelsOn: true, lastTag: -10, time: 0 };
+    const api = { keepInside: { na: true }, keepMax: 6, mesh, N, pos, side, mode, list, fade: 1, typeDim: { na: 1, k: 1, ca: 1 }, typeDimCur: { na: 1, k: 1, ca: 1 }, tags: [], labelsOn: true, lastTag: -10, time: 0 };
     const TAU = 0.35, SIG = cfg.sigma || 1.1;   // velocity relaxation time, noise strength
 
     // --- per-frame update -------------------------------------------------------------
@@ -109,19 +114,17 @@ NF.ions = (function () {
           // along the axon with the spreading charge and leaves the view
           age[i] += dt;
           glow[i] *= Math.exp(-dt / 3.2);
+          // it wanders, slowly spreading away from the membrane into the
+          // much larger bulk of that side (deeper into the cell, or out into
+          // the surrounding fluid), and then leaves the view. Na⁺ that came in
+          // lingers longer (it is what made the inside positive).
           const stays = api.keepInside[typeNames[typeIdx[i]]] && side[i] < 0;
-          if (stays) {
-            // it is inside the cell now and stays there: it wanders like any
-            // other ion until the tour lets it fade (pump + diffusion, later)
-            if (pos[o] < B.x[0]) pos[o] = 2 * B.x[0] - pos[o];
-            if (pos[o] > B.x[1]) pos[o] = 2 * B.x[1] - pos[o];
-            if (fadeAt[i] > 0 && age[i] > fadeAt[i]) alpha[i] = Math.max(0, alpha[i] - dt / 1.5);
-          } else {
-            const ramp = Math.min(1, Math.max(0, (age[i] - 1.2) / 1.8));
-            pos[o] += drift[i] * 1.25 * ramp * dt;
-            const edge = B.x[1] - 0.6;
-            if (Math.abs(pos[o]) > edge || age[i] > 11 || (fadeAt[i] > 0 && age[i] > fadeAt[i])) alpha[i] = Math.max(0, alpha[i] - dt / 0.6);
-          }
+          if (pos[o] < B.x[0]) pos[o] = 2 * B.x[0] - pos[o];
+          if (pos[o] > B.x[1]) pos[o] = 2 * B.x[1] - pos[o];
+          const ramp = Math.min(1, Math.max(0, (age[i] - 1.5) / 2));
+          pos[o + 1] += awayY(side[i]) * 0.3 * ramp * dt;
+          const life = cfg.visitorLife || (stays ? 7 : 5);
+          if (age[i] > life || (fadeAt[i] > 0 && age[i] > fadeAt[i])) alpha[i] = Math.max(0, alpha[i] - dt / 1.5);
           if (alpha[i] <= 0) {
             side[i] = list[i].home; glow[i] = 0; fadeAt[i] = 0;
             if (owed[i]) { owed[i] = 0; randomPlace(i, side[i], true); mode[i] = 4; age[i] = 0; }
@@ -138,7 +141,7 @@ NF.ions = (function () {
       // write instances
       for (let i = 0; i < N; i++) {
         const o = i * 3;
-        const g = glow[i], sc = 1 + 0.45 * g;
+        const g = glow[i], sc = 1;   // ions keep their size; only their brightness rises while crossing
         m4.makeScale(sc, sc, sc).setPosition(pos[o], pos[o + 1], pos[o + 2]);
         mesh.setMatrixAt(i, m4);
         const t = typeNames[typeIdx[i]];
@@ -200,6 +203,7 @@ NF.ions = (function () {
     // can hesitate and even step back, like a real ion.
     api.startTransit = function (i, path, toSide, opts) {
       opts = opts || {};
+      const mode0 = mode[i];
       mode[i] = 1;
       const start = new THREE.Vector3(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]);
       // the ion was already wandering near the mouth: it covers the last short
@@ -211,8 +215,10 @@ NF.ions = (function () {
       const funnel = path[0].clone().addScaledVector(axisIn, 1.1);
       const axisOut = path[2].clone().sub(path[1]).normalize();
       const exit = path[2].clone().addScaledVector(axisOut, 0.9);
-      const appDur = 0.22 + 0.08 * start.distanceTo(funnel);
-      transit[i] = { path, s: 0, toSide, bias: opts.bias || 1.9, onDone: opts.onDone, onPore: opts.onPore, start, funnel, exit, approach: 0, appRate: 1 / appDur, inPore: false, out: 0 };
+      // about 1 attempt in 5 gives up on the way and wanders off (diffusion
+      // can carry an ion away from a pore as easily as toward it)
+      const abortAt = opts.noAbort ? Infinity : (Math.random() < 0.2 ? 0.15 + Math.random() * 0.35 : Infinity);
+      transit[i] = { path, s: 0, toSide, bias: opts.bias || 1.9, onDone: opts.onDone, onPore: opts.onPore, onAbort: opts.onAbort, start, funnel, exit, approach: 0, tApp: 0, abortAt, prevMode: mode0, passedFunnel: false, inPore: false, out: 0 };
       glow[i] = 1;
       trails.set(i, { pts: [], acc: 0, life: 1 });
       return i;
@@ -223,11 +229,25 @@ NF.ions = (function () {
       // first drift the last short way into the mouth (it was already close)
       glow[i] = 1;
       if (tr.approach < 1) {
-        // quadratic curve: start -> (funnel) -> mouth
-        tr.approach = Math.min(1, tr.approach + dt * tr.appRate);
-        const u = tr.approach * tr.approach * (3 - 2 * tr.approach), w = 1 - u;
-        tv.copy(tr.start).multiplyScalar(w * w).addScaledVector(tr.funnel, 2 * w * u).addScaledVector(tr.path[0], u * u);
-        pos[o] = tv.x; pos[o + 1] = tv.y; pos[o + 2] = tv.z;
+        // drift toward the mouth (via a point in front of it, so it never cuts
+        // through the channel walls) plus random jiggle: a biased random walk
+        tr.tApp += dt;
+        if (tr.tApp > tr.abortAt) {
+          // gave up: back to free random motion where it is
+          transit[i] = null; mode[i] = tr.prevMode === 2 ? 2 : 0; glow[i] = 0.3;
+          const trl = trails.get(i); if (trl) trl.life = Math.min(trl.life, 0.4);
+          if (tr.onAbort) tr.onAbort(i);
+          return;
+        }
+        const target = tr.passedFunnel ? tr.path[0] : tr.funnel;
+        tv.set(target.x - pos[o], target.y - pos[o + 1], target.z - pos[o + 2]);
+        const d = tv.length();
+        if (!tr.passedFunnel && d < 0.35) tr.passedFunnel = true;
+        if (tr.passedFunnel && d < 0.12 || tr.tApp > 2.0) { pos[o] = tr.path[0].x; pos[o + 1] = tr.path[0].y; pos[o + 2] = tr.path[0].z; tr.approach = 1; return; }
+        const sp = Math.min(d / dt, 3.2), jig = 0.55 * Math.sqrt(dt) * (rm ? 0.4 : 1);
+        pos[o] += tv.x / d * sp * dt + jig * gauss();
+        pos[o + 1] += tv.y / d * sp * dt + jig * gauss();
+        pos[o + 2] += tv.z / d * sp * dt + jig * gauss();
         return;
       }
       if (tr.s < 1) {
@@ -294,7 +314,6 @@ NF.ions = (function () {
         fadeAt[i] = 0;
         capVisitors(typeIdx[i], s, i);
         owed[i] = refill(typeIdx[i], list[i].home) ? 0 : 1;
-        drift[i] = pos[i * 3] > 0.3 ? 1 : pos[i * 3] < -0.3 ? -1 : (Math.random() < 0.5 ? -1 : 1);
       }
       // a gentle push away from the membrane, then pure random motion
       vel[i * 3] = vel[i * 3 + 2] = 0; vel[i * 3 + 1] = 0.9 * s;

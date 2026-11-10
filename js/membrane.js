@@ -7,8 +7,10 @@
    Channel states can be read from SHAPE, not just color:
      closed       the four subunits pinch together at the inner end
      open         the subunits splay apart and the pore is clear
-     inactivated  (Na⁺ channels only) the ball-and-chain plug sits in the
-                  inner mouth of the pore
+     inactivated  (Na⁺ channels only) a short inactivation loop on the inner
+                  side docks beside the gate and squeezes it partly shut
+                  (the real IFM loop docks in a side pocket; the drawn
+                  ball on a short tether is a simplified stand-in)
    A small ring at the outer mouth (the selectivity filter) shows which ion
    the channel passes: amber means Na⁺, cyan means K⁺. A faint glow inside the
    pore shows that ions are actually flowing through it.
@@ -103,11 +105,13 @@ NF.membrane = (function () {
     // ----------------------------------------------------------------- proteins
     const staveGeoBig = new THREE.CapsuleGeometry(0.22, 1.5, 4, 14);
     const staveGeoThin = new THREE.CapsuleGeometry(0.16, 1.4, 4, 12);
-    const plugGeo = new THREE.SphereGeometry(0.24, 20, 14);
+    const plugGeo = new THREE.SphereGeometry(0.17, 18, 12);
     const poreGeo = new THREE.CapsuleGeometry(0.08, 1.8, 3, 8);
     const channels = [];
-    // inactivation thresholds (on 1 − h/h_rest), one per Na⁺ channel
-    const thresholds = { plug: [0.1, 0.22, 0.34, 0.46, 0.58] };
+    // inactivation thresholds (on 1 − h/h_rest), one per Na⁺ channel, spread
+    // over the model's range (it peaks near 0.87), so at the end of the peak
+    // stage one channel still conducts, as in the model (~16% still open)
+    const thresholds = { plug: [0.15, 0.32, 0.49, 0.66, 0.83] };
     const counters = { nav: 0, kv: 0, kleak: 0 };
     const plugOrder = [2, 0, 4, 1, 3];  // so neighbours don't plug in lockstep
 
@@ -150,7 +154,7 @@ NF.membrane = (function () {
         ch.tether = ctx.line([0, 0, 0, 0, 0, 0, 0, 0, 0], { color: '#' + tint.getHexString(), width: 1.3, opacity: 0.7 });
         ch.tether.userData.pts = new Float32Array(9 * 3);
         ch.group.add(ch.tether); lines.push(ch.tether);
-        ch.dangle = new THREE.Vector3(0.9, -1.85, 0.3);
+        ch.dangle = new THREE.Vector3(0.75, -1.6, 0.3);
         ch.jig = new THREE.Vector3(); ch.jigV = new THREE.Vector3();
       } else if (p.type === 'kv') {
         counters.kv++;
@@ -239,24 +243,26 @@ NF.membrane = (function () {
         ch.conduct = ch.type === 'kleak' ? 1 : ch.open * (1 - ch.plug);
         // stave pose: closed pinches the inner ends together, open splays them
         // closed: a clear V (inner ends meet); open: parallel with a visible gap
-        const tilt = ch.type === 'kleak' ? 0.0 : (-0.3 + 0.34 * ch.open);
+        // an inactivated Na⁺ channel: the docked loop squeezes the inner gate
+        // partly shut from the side (allosteric), even if activated
+        const tilt = ch.type === 'kleak' ? 0.0 : (-0.3 + 0.34 * ch.open * (1 - 0.65 * ch.plug));
         for (const piv of ch.staves) {
           const a = piv.userData.ang;
           // tilt about the pivot so the inner (bottom) end moves radially:
           // positive tilt = outward (open), negative = inward (pinched shut)
           piv.rotation.set(-Math.sin(a) * tilt, 0, Math.cos(a) * tilt);
         }
-        // ball-and-chain plug
+        // inactivation loop (drawn as a small ball on a short tether)
         if (ch.plugMesh) {
-          // the dangling ball jiggles (thermal motion); it swings into the mouth when inactivated
+          // it jiggles (thermal motion); on inactivation it docks BESIDE the inner gate, not in the hole
           ch.jigV.multiplyScalar(Math.exp(-dt * 1.5)).add(new THREE.Vector3(gauss(), gauss() * 0.6, gauss()).multiplyScalar(0.35 * Math.sqrt(dt) * (rm ? 0.4 : 1)));
           ch.jig.addScaledVector(ch.jigV, dt).multiplyScalar(Math.exp(-dt * 0.8));
           const dang = ch.dangle.clone().add(ch.jig);
-          const plugged = new THREE.Vector3(0, -1.08, 0);
+          const plugged = new THREE.Vector3(0.36, -1.15, 0.12);
           const e = ch.plug * ch.plug * (3 - 2 * ch.plug);
           ch.plugMesh.position.copy(dang).lerp(plugged, e);
           // tether: from the base of one subunit to the ball, gently curved
-          const a = new THREE.Vector3(0.42, -1.25, 0.3), b = ch.plugMesh.position;
+          const a = new THREE.Vector3(0.42, -1.35, 0.3), b = ch.plugMesh.position;
           const mid = a.clone().lerp(b, 0.5).add(new THREE.Vector3(0.25 * (1 - e), -0.25 * (1 - e), 0));
           const pts = [];
           for (let i = 0; i <= 8; i++) { const t = i / 8; const p = a.clone().multiplyScalar((1 - t) * (1 - t)).addScaledVector(mid, 2 * t * (1 - t)).addScaledVector(b, t * t); pts.push(p.x, p.y, p.z); }

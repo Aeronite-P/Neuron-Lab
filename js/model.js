@@ -243,17 +243,33 @@
     const o = Object.assign({
       diam_um: 10, nInternodes: 12, node_um: 1, internode_um: 1000, segs: 10,
       Ri: 70, nWraps: 150, T: 18.5, nodeGNa: 2500, nodeGK: 80, nodeGL: 10,
-      gKv1: 30, damage: {}, nodeExtra: {}
+      gKv1: 30, damage: {}, nodeExtra: {}, head: null
     }, opt || {});
     const per = 1 + o.segs;
-    const N = o.nInternodes * per + 1;
+    // optional head: a soma and an axon initial segment (AIS) in front of the
+    // first node, so a spike can start in the AIS and spread both ways
+    // (forward down the axon, backward into the soma)
+    const hd = o.head ? Object.assign({ soma_um: 20, segs: 4, seg_um: 10, gNa: 600, gK: 100 }, o.head) : null;
+    const H = hd ? 1 + hd.segs : 0;
+    const N = H + o.nInternodes * per + 1;
     const c = new Cable(N);
     const d = o.diam_um * 1e-4;
     c.nodeIdx = []; c.x_um = []; c.internodeOf = new Int32Array(N).fill(-1);
     let x = 0;
     const segL = o.internode_um / o.segs;
-    for (let j = 0; j < N; j++) {
-      const k = j % per;
+    if (hd) {
+      // soma (sphere) at index 0, AIS segments 1..segs (distal end last)
+      c.area[0] = 4 * Math.PI * Math.pow(hd.soma_um / 2 * 1e-4, 2); fillHH(c, 0);
+      c.x_um.push(-(hd.segs * hd.seg_um + hd.soma_um / 2));
+      for (let s = 1; s <= hd.segs; s++) {
+        c.area[s] = Math.PI * d * hd.seg_um * 1e-4; fillHH(c, s);
+        c.gNa[s] = hd.gNa; c.gK[s] = hd.gK;
+        c.x_um.push(-(hd.segs - s + 0.5) * hd.seg_um);
+      }
+      c.headIdx = { soma: 0, ais: Array.from({ length: hd.segs }, (_, s) => s + 1) };
+    }
+    for (let j = H; j < N; j++) {
+      const k = (j - H) % per;
       if (k === 0) {                         // node of Ranvier: dense Na⁺ channels
         c.nodeIdx.push(j);
         c.area[j] = Math.PI * d * o.node_um * 1e-4;
@@ -262,7 +278,7 @@
         c.EL[j] = -65;                       // leak reversal chosen so the node rests near −65
         x += o.node_um / 2; c.x_um.push(x); x += o.node_um / 2;
       } else {                               // internode under myelin: passive
-        const idx = Math.floor(j / per);
+        const idx = Math.floor((j - H) / per);
         c.internodeOf[j] = idx;
         const wraps = (o.damage[idx] != null) ? o.damage[idx] : o.nWraps;
         c.area[j] = Math.PI * d * segL * 1e-4;
@@ -283,7 +299,7 @@
       c.gax[j] = axial(d, L, o.Ri);
     }
     c.setTemperature(o.T); balanceRest(c, -65); c.rest(-65); c.relax(20, 0.01);
-    c.kind = 'myelinated'; c.opt = o;
+    c.kind = 'myelinated'; c.opt = o; c.H = H;
     return c;
   }
 
@@ -316,7 +332,7 @@
     o = Object.assign({ dt: 0.005, tEnd: 5, rec: 0.01, inj: 0, injAmp: null, injDur: 0.2, injAt: 0.1, pulses: null }, o || {});
     const n = cab.n, I = new Float64Array(n);
     const amp = o.injAmp != null ? o.injAmp : 40 * cab.area[o.inj] * 1000; // generous default
-    const frames = [], times = [];
+    const frames = [], times = [], nodeINa = [], nodeH = [];
     const tSpike = new Float64Array(n).fill(NaN);
     const pulses = o.pulses || [o.injAt];
     let nextRec = 0;
@@ -326,14 +342,21 @@
       let on = false;
       for (const p of pulses) if (t >= p && t < p + o.injDur) on = true;
       I[o.inj] = on ? amp : 0;
-      if (t >= nextRec - 1e-9) {
+      const recNow = t >= nextRec - 1e-9;
+      if (recNow) {
         frames.push(Float32Array.from(cab.V)); times.push(t); nextRec += o.rec;
       }
-      const Vold = cab.V[0];
       cab.step(o.dt, I);
+      // optional: Na⁺ current (µA, inward negative) and the inactivation gate h at
+      // each node, taken from the same step (for drawing where the spike is rebuilt)
+      if (recNow && o.recNodes && cab.nodeIdx) {
+        const ni = cab.nodeIdx, a = new Float32Array(ni.length), hh = new Float32Array(ni.length);
+        for (let k = 0; k < ni.length; k++) { a[k] = cab.INa[ni[k]]; hh[k] = cab.h[ni[k]]; }
+        nodeINa.push(a); nodeH.push(hh);
+      }
       for (let j = 0; j < n; j++) if (isNaN(tSpike[j]) && cab.V[j] > 0) tSpike[j] = t;
     }
-    return { frames, times, tSpike };
+    return { frames, times, tSpike, nodeINa, nodeH };
   }
   // conduction velocity (m/s) between two compartments using first-spike times
   function velocity(cab, tSpike, j0, j1) {

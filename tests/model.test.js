@@ -170,5 +170,36 @@ function pulseRun(c, pulses, tEnd, hold) {
   check('random channels: the same near-threshold push sometimes fires, sometimes not', fired > 3 && fired < 21, fired + '/24');
 }
 
+// Audit fixes (Nov 2026): numbers the narration now quotes
+{
+  // travel stage: the spike starts in the far end of the AIS and spreads both ways
+  const cab = M.myelinated({ nInternodes: 10, T: 18.5, head: {} });
+  const aisD = cab.headIdx.ais[cab.headIdx.ais.length - 1];
+  const r = M.runCable(cab, { dt: 0.002, tEnd: 3, rec: 0.004, injDur: 0.1, injAmp: 0.02, injAt: 0.05, inj: aisD, recNodes: true });
+  const tA = r.tSpike[aisD], tS = r.tSpike[0], t0 = r.tSpike[cab.nodeIdx[0]], tL = r.tSpike[cab.nodeIdx[10]];
+  check('travel: spike starts in the distal AIS', tA <= tS && tA <= t0, `AIS ${tA.toFixed(3)} soma ${tS.toFixed(3)} node0 ${t0.toFixed(3)} ms`);
+  check('travel: spike spreads back into the soma', tS > 0 && !isNaN(tS));
+  const v = M.velocity(cab, r.tSpike, cab.nodeIdx[1], cab.nodeIdx[9]);
+  check('travel: about 30 m/s (narrated)', v > 24 && v < 36, v.toFixed(1) + ' m/s');
+  const fi = Math.round(tL / 0.004);
+  const lit = cab.nodeIdx.filter(j => r.frames[fi][j] > -12.5).length;   // above half the spike height
+  check('travel: all 11 nodes depolarized at once (narrated)', lit === 11, lit + '/11');
+  check('travel: node Na⁺ current recorded', r.nodeINa.length === r.frames.length);
+  // recovery: by the end of the run every node is back near rest
+  check('travel: axon recovers by 3 ms', cab.nodeIdx.every(j => r.frames[r.frames.length - 1][j] < -60));
+}
+{
+  // stronger input: one spike only between ~2.3 and ~6 µA/cm², repetitive above ~6.3
+  const count = (I) => { const c = M.single(); const a = new Float64Array(1); let n = 0, up = false; for (let t = 0; t < 200; t += 0.01) { a[0] = I; c.step(0.01, a); if (!up && c.V[0] > 0) { up = true; n++; } if (up && c.V[0] < -30) up = false; } return n; };
+  check('rate: 4 µA/cm² gives one spike then nothing', count(4) === 1, count(4) + ' spikes');
+  check('rate: 6.5 µA/cm² fires repeatedly', count(6.5) > 5, count(6.5) + ' spikes in 200 ms');
+}
+{
+  // rise and fall rates quoted in the narration (~300 and ~70 mV/ms)
+  let up = 0, dn = 0; for (let i = 1; i < tr.t.length; i++) { const d = (tr.V[i] - tr.V[i - 1]) / (tr.t[i] - tr.t[i - 1]); up = Math.max(up, d); dn = Math.min(dn, d); }
+  check('rising: max dV/dt about 300 mV/ms', up > 240 && up < 360, up.toFixed(0));
+  check('falling: max fall about 70 mV/ms', -dn > 55 && -dn < 85, (-dn).toFixed(0));
+}
+
 console.log('\n' + passes + ' passed, ' + fails + ' failed');
 process.exit(fails ? 1 : 0);

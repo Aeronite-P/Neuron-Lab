@@ -14,7 +14,7 @@ The goal is a calm, premium, accurate 3D walkthrough of one action potential, wi
 | 6 | Falling | membrane | K⁺ gates open, K⁺ crosses out, inside darkens | peak to −65 mV, falling |
 | 7 | Undershoot | membrane | K⁺ gates close slowly; inside darker than at rest | −65 mV, down to the minimum, and back |
 | 8 | Reset | membrane | plugs release one by one; pump visible in the background | until h has recovered to about 90% |
-| 9 | Travel | overview, following the axon | white pulse jumps node to node (cable model) | myelinated chain simulation |
+| 9 | Travel | overview, following the axon | voltage wave many nodes long; amber node sparks = Na⁺ entering at each node in turn; grey = recovering (cable model, soma + AIS head) | myelinated chain simulation |
 | 10 | Synapse | dive into the terminal bouton | Ca²⁺ enters, a few vesicles fuse (randomly), transmitter crosses | Ca²⁺ and vesicle release (a binomial draw) |
 
 ## Palette (one meaning per color, used in both the scene and the UI)

@@ -90,6 +90,9 @@ NF.ui = (function () {
       else if (V < r - 4) w = 'extra negative';
       if (w !== lastWord) { $('meterWord').textContent = w; lastWord = w; }
     };
+    // model + scale disclosure under the narration, and a model-time clock
+    ui.setScale = function (html) { $('scaleText').innerHTML = html || ''; };
+    ui.setClock = function (t) { const c = $('clock'); if (c.textContent !== t) c.textContent = t; };
     ui.showMeter = function (on) { $('meter').style.display = on ? '' : 'none'; };
     ui.setHold = function (f) { $('holdFill').style.width = (Math.max(0, Math.min(1, f)) * 100) + '%'; };
     ui.showEnd = function (on) { $('endPrompt').classList.toggle('show', !!on); };

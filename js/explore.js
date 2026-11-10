@@ -66,7 +66,7 @@ NF.explore = (function () {
     function row(...kids) { const r = h('div', 'ctl-row'); for (const k of kids) r.appendChild(k); return r; }
     function readout() { const r = h('div', 'readout'); r.setAttribute('aria-live', 'polite'); return r; }
     function tally() { const t = h('div', 'tally'); t.setAttribute('aria-hidden', 'true'); return t; }
-    function addTick(t, kind) { const k = h('span', 'tick' + (kind ? ' ' + kind : '')); t.appendChild(k); while (t.children.length > 24) t.removeChild(t.firstChild); }
+    function addTick(t, kind, hpx) { const k = h('span', 'tick' + (kind ? ' ' + kind : '')); if (hpx) k.style.height = hpx + 'px'; t.appendChild(k); while (t.children.length > 24) t.removeChild(t.firstChild); }
     function benchLabel(text, pos) {
       const d = h('div', 'benchlbl', text);
       const o = new NF.addons.CSS2DObject(d); o.position.copy(pos); o.center.set(0, 0.5);
@@ -133,18 +133,19 @@ NF.explore = (function () {
         } else comp[i] = Math.max(0, Math.min(cable.n - 1, (x + 12) / 24 * cable.n - 0.5));
       }
       const rec = run.times[1] - run.times[0];
+      const f = new Float32Array(cable.n);
+      // glow = voltage (as in the tour), interpolated between recorded frames
       return function show(t) {
-        const fi = Math.max(3, Math.min(run.frames.length - 1, Math.round(t / rec)));
-        const f = run.frames[fi], f0 = run.frames[fi - 3], span = 3 * rec;
+        const x = Math.max(0, Math.min(run.frames.length - 1.001, t / rec)), fi = Math.floor(x), w = x - fi;
+        const fa = run.frames[fi], fb = run.frames[fi + 1];
+        for (let j = 0; j < cable.n; j++) f[j] = fa[j] * (1 - w) + fb[j] * w;
         for (let i = 0; i < VT; i++) {
           const c = comp[i], j = Math.floor(c), u = c - j, j1 = Math.min(cable.n - 1, j + 1);
-          const v = f[j] * (1 - u) + f[j1] * u, v0 = f0[j] * (1 - u) + f0[j1] * u;
-          const rise = Math.sqrt(Math.max(0, (v - v0) / span) / 4000);
-          const b = Math.max(0, (v + 62) / 105);
-          vals[i] = Math.min(1.2, rise) + 0.12 * b * b;
+          const v = f[j] * (1 - u) + f[j1] * u;
+          vals[i] = 0.95 * Math.pow(Math.max(0, Math.min(1, (v + 65) / 105)), 0.8);
         }
         axon.setVals(vals);
-        if (cable.nodeIdx) for (let k = 0; k < nodeVals.length; k++) { const j = cable.nodeIdx[k]; nodeVals[k] = Math.min(1, Math.sqrt(Math.max(0, (f[j] - f0[j]) / span) / 3000)); }
+        if (cable.nodeIdx) for (let k = 0; k < nodeVals.length; k++) { const j = cable.nodeIdx[k]; nodeVals[k] = Math.max(0, Math.min(1, (f[j] + 40) / 80)); }
         axon.setNodes(nodeVals);
       };
     }
@@ -278,18 +279,23 @@ NF.explore = (function () {
       build() { return { cell: LiveCell(), strength: 0.35, pulses: [], ticks: null }; },
       controls(b) {
         el.appendChild(sliderCtl('Input strength', 0, 1, 0.01, b.strength, v => v < 0.06 ? 'too weak' : v < 0.4 ? 'gentle' : v < 0.75 ? 'strong' : 'very strong', v => { b.strength = v; }));
-        el.appendChild(h('div', 'ctl-label', '<span>Spikes leaving the axon (each mark = one spike)</span>'));
+        el.appendChild(h('div', 'ctl-label', '<span>Spikes leaving the axon (each mark = one spike; its height = that spike\'s peak)</span>'));
         b.ticks = tally(); el.appendChild(b.ticks);
         this.out = readout(); el.appendChild(this.out);
-        this.out.innerHTML = 'Every mark is the same size, because every spike is.';
+        this.out.innerHTML = 'A stronger push mostly changes how often spikes come. Watch the mark heights too.';
         b.cell.reset(); b.cell.quiet = 4.5; b.cell.slow = 1.6;
-        b.cell.onSpike = (s) => { addTick(b.ticks); b.pulses.push({ u: 0, amp: 1 }); app.neuron && 0; };
+        // mark height and pulse brightness follow the spike's real peak (+40 mV → full height)
+        const rel = (pk) => Math.max(0.15, Math.min(1, (pk + 65) / 105));
+        b.cell.onSpike = (s) => { addTick(b.ticks, null, Math.round(22 * rel(s.peak))); b.pulses.push({ u: 0, amp: rel(s.peak) }); };
       },
       fire() { },
       update(dt) {
         const b = built.rate, L = b.cell;
-        // steady input: 0 → 40 µA/cm² (rheobase ≈ 2.3)
-        L.bias = b.strength < 0.06 ? b.strength * 30 : 2.5 + (b.strength - 0.06) / 0.94 * 37.5;
+        // steady input. In this squid model, 2.3–6 µA/cm² gives one spike and
+        // then nothing; repetitive firing starts abruptly near 6.3 µA/cm²
+        // (about 50 Hz). So "too weak" stays below that, and the slider's
+        // firing range runs 6.5 → 40 µA/cm².
+        L.bias = b.strength < 0.06 ? b.strength * 30 : 6.5 + (b.strength - 0.06) / 0.94 * 33.5;
         L.step(dt);
         const ms = L.ms();
         app.ui.setMeter(ms.V, -65);
@@ -301,13 +307,13 @@ NF.explore = (function () {
         // each spike travels down the axon as an identical pulse
         const vals = b.vals || (b.vals = new Float32Array(64));
         vals.fill(0);
-        for (const p of b.pulses) { p.u += dt / 2.2; for (let i = 0; i < 64; i++) { const d = (i / 63 - p.u) / 0.035; vals[i] += Math.exp(-d * d) * 1.1; } }
+        for (const p of b.pulses) { p.u += dt / 2.2; for (let i = 0; i < 64; i++) { const d = (i / 63 - p.u) / 0.035; vals[i] += Math.exp(-d * d) * 1.1 * p.amp; } }
         b.pulses = b.pulses.filter(p => p.u < 1.08);
         N.setAxonGlow(vals);
         const nv = N.nodes.map(nd => { let v = 0; for (const p of b.pulses) { const d = (nd.u - p.u) / 0.03; v += Math.exp(-d * d); } return Math.min(1, v); });
         N.setNodeGlow(nv);
         let tg = 0; for (const p of b.pulses) tg += Math.exp(-Math.pow((p.u - 1.0) / 0.04, 2)); for (const m of N.parts.terminal) m.uniforms.uGlow.value = Math.min(1, tg);
-        setMathOnce('rate', b.strength < 0.06 ? 'Below rheobase: no spikes.' : `Input ${L.bias.toFixed(1)} µA/cm². Spikes so far: ${L.spikes.length}${L.spikes.length > 1 ? `, latest interval ${(L.spikes[L.spikes.length - 1].t - L.spikes[L.spikes.length - 2].t).toFixed(1)} ms (${(1000 / (L.spikes[L.spikes.length - 1].t - L.spikes[L.spikes.length - 2].t)).toFixed(0)} Hz)` : ''}. Latest peak ${L.spikes.length ? L.spikes[L.spikes.length - 1].peak.toFixed(1) + ' mV' : '—'}.`);
+        setMathOnce('rate', b.strength < 0.06 ? 'Too weak for repeated firing (below about 6.3 µA/cm²).' : `Input ${L.bias.toFixed(1)} µA/cm². Spikes so far: ${L.spikes.length}${L.spikes.length > 1 ? `, latest interval ${(L.spikes[L.spikes.length - 1].t - L.spikes[L.spikes.length - 2].t).toFixed(1)} ms (${(1000 / (L.spikes[L.spikes.length - 1].t - L.spikes[L.spikes.length - 2].t)).toFixed(0)} Hz)` : ''}. Latest peak ${L.spikes.length ? L.spikes[L.spikes.length - 1].peak.toFixed(1) + ' mV' : '—'}.`);
       },
       exit() { const N = app.neuron; for (const br of N.branches) br.mat.uniforms.uGlow.value = 0; for (const m of N.parts.soma) m.uniforms.uGlow.value = 0; }
     };
@@ -422,7 +428,7 @@ NF.explore = (function () {
       },
       controls(b) {
         el.appendChild(segCtl('Myelin damage (3 stretches)', [['none', 'None'], ['mild', 'Mild'], ['moderate', 'Moderate'], ['severe', 'Severe']], b.damage, v => { b.damage = v; this.rebuild(); }));
-        el.appendChild(sliderCtl('Body temperature', 36, 40, 0.5, b.temp, v => v.toFixed(1) + ' °C', v => { b.temp = v; clearTimeout(b.tm); b.tm = setTimeout(() => this.rebuild(), 120); }));
+        el.appendChild(sliderCtl('Warmth (scaled: model runs 8 °C cooler)', 36, 40, 0.5, b.temp, v => v.toFixed(1) + ' °C', v => { b.temp = v; clearTimeout(b.tm); b.tm = setTimeout(() => this.rebuild(), 120); }));
         el.appendChild(segCtl('4-AP (potassium channel blocker)', [[false, 'Off'], [true, 'On']], b.ap, v => { b.ap = v; this.rebuild(); }));
         el.appendChild(row(btn('Send a signal', () => this.fire(), true)));
         this.out = readout(); el.appendChild(this.out);
@@ -666,6 +672,7 @@ NF.explore = (function () {
       ui.enterExplore(T.title);
       ui.setNarration(T.title, T.body);
       setMath(id, '—');
+      ui.setScale(T.scale || NF.TEXT.scaleExplore); ui.setClock('');
       ui.showEnd(false); ui.setHold(0); ui.meterWord(null);
       ui.setEyebrow('Explore');
       el = ui.scenarioControls; el.innerHTML = '';
