@@ -38,17 +38,20 @@ Round 1 ran five fresh-eyes reviews (bug hunter, compatibility, design, science,
 - Hover glossary: 25 terms underlined at first use, a one-line card on hover/focus/tap, and a "Words" list in Help from the same data (`js/glossary.js`).
 - Explore: a clear question in each menu line and a "so what" sentence on every final readout; readouts in words only.
 - Round 4: an end-of-tour recap (ten neon icons, one line each, a closing line, Fire again / Explore; shown once per full run), a Common myths screen from the Explore menu (eight myths, each with a one-line truth and a "Show me" that jumps to the disproving moment), and presenter notes (N in presenter mode: one talking point per stage).
-- Not built: prediction moments and the gate trace in the Math panel (T2-08, T2-09).
+- Round 5: a live gate trace (voltage, sodium gate m, sodium plug h, potassium gate n) inside the Math panel, with plain-word labels, that costs nothing while the panel is closed.
+- Not built: prediction moments (T2-08).
 
 ### T3 Prestige polish
 - Narration panel: 14 px body, brighter first paragraph, 12 px under the title, no stray hairlines, the auto-advance line on the panel's bottom edge.
 - Membrane scene: bath ions as crisp dots below the bloom threshold, per-view bloom (0.35/0.22/0.5 in the close-up), only crossing ions glow; charge layer on both faces (round 3 redraws it as thin lines).
 - White signal tone-mapped so nothing clips to flat white (stage 2, race, energy); stage 9 camera and replay.
+- Round 5: neon recap icons, the pump moved clear of the narration panel in stage 8, calmer vesicle dots, a synapse orbit limit so the camera cannot go edge-on, Explore button lit while a scenario runs.
 - Round 4: favicon and a self-drawing line-art load mark; Labels toggle with clear on/off states; charge lines hugging the membrane faces; ATP mark with an outline and label; a gentle input every ~4 s so stage 2 never goes still; Explore panels tightened so every scenario fits at 1440×900.
 - Round 3: charge layer as two thin lines (white positive face, violet negative), violet dendrite pulses, soft bench pulse; glossary card beside the panel; Help overlay fits and scrolls; top bar states and labels down to 1181 px; type scale 12/14/16/22; tooltips with shortcuts on every control; icon Labels toggle; meter in one row.
 
 ### T4 Reliability
 - Done in round 3: `vendor/three-bundle.js` (one classic script built by `tools/vendor-three.js` from the pinned three.js 0.160.0 modules) and self-hosted Inter, so double-click works offline; a watchdog message if the 3D view cannot start; `tools/engines-test.js` runs Chrome, WebKit and Firefox with the network blocked.
+- Round 5: tablet layouts (the Math panel becomes a bottom sheet under 900 px and collapses the narration while open; current-step-only step row on touch; no system tap highlight; portrait-aware camera fit) and presenter mode sized for a projector (title 28–44 px, a one-sentence caption, a strip that fades when idle).
 - Round 4: Graphics setting (High / Balanced) in settings with an automatic switch to Balanced when a real fps measure stays under 50 for 3 s (with a one-line note); 44 px touch targets under a coarse pointer and the Math panel as a bottom sheet under 900 px wide; tablet 1024×768 and 768×1024 checked with touch taps, orbit and pinch.
 
 ## Verified, and how
