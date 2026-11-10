@@ -179,3 +179,7 @@ Source: `reports/Neuron sim science audit.md` (five research notes in `research_
 ### Round 7 (lead)
 - **Second discovery pass** found no T0 in design or education and three wording T0s in science, all fixed the same round (trace note on blockers, hyperkalemia glossary line, "cannot run back"). The remaining reviewer notes are nits under Later; by the brief's review-cycle cap they do not reopen items.
 - **Screenshot tools wait 1.6 s after the app starts** so they never capture the 1.2 s title card (the "blank myelin race" in the discovery-2 set was that).
+
+### Round 8 (lead)
+- **The tiered queue is empty**; round 8 took the cheap Later nits as one batch and the handoff documents (README, morning report scores table, compare page). The T5 extras (mammalian preset, AIS close-up, place-your-own synapses) are left for another night: the audit asked for the preset only after the fixes, and an honest mammalian kinetics set needs its own narration pass.
+- **Stage 8 body trimmed to 80 words** to fit the bridge sentence ("Meanwhile the spike has already left down the axon."), which also removes the audit's Reset → Travel order complaint (#3).
