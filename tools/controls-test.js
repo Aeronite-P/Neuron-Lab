@@ -237,6 +237,22 @@ const { chromium } = require(PW);
     ok('graphics (T4-02): DPR 2 context: 2 at High, 1 after the fallback, 2 again after setGraphics("high") and a resize', pr0 === 2 && r2.pr === 1 && pr2 === 2, { pr0, r2, pr2 });
     await p2.close();
   }
+  // T3-18: the charge lines hug the faces and no ion label's text sits on them
+  g = await page.evaluate(() => new Promise(res => {
+    const a = NF.appInstance; a.ui.closeMenus(); a.enterStage(3, { jump: true, fromAfar: true, instant: true }); a.fastForward(2.5); a.setPlaying(true);
+    const L = a.ctx.chargeLines, cam = a.ctx.camera, V = (x, y, z, l) => { const v = new THREE.Vector3(x, y, z).applyMatrix4(l.matrixWorld).project(cam); return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight }; };
+    let seen = 0, hits = 0; const t0 = performance.now();
+    const iv = setInterval(() => {
+      for (const el of document.querySelectorAll('.iontag:not(.parttag) .lbl')) {
+        if (+getComputedStyle(el.parentElement).opacity < 0.5) continue;
+        const r = el.getBoundingClientRect(); seen++;
+        for (const l of L) { if (l.material.opacity < 0.04) continue; const g = l.userData.seg, A = V(g[0], g[1], g[2], l), B = V(g[3], g[4], g[5], l);
+          const xm = (r.left + r.right) / 2, y = A.y + (B.y - A.y) * (xm - A.x) / (B.x - A.x); if (y > r.top + 2 && y < r.bottom - 2) hits++; }
+      }
+      if (performance.now() - t0 > 9000) { clearInterval(iv); const g = L.map(l => l.userData.seg[1]); res({ seen, hits, ys: g, ht: a.membrane ? a.membrane.HT : 0.8, w: L[0].material.linewidth }); }
+    }, 150);
+  }));
+  ok('charge lines (T3-18): lines at ±(HT + 0.08), 2.5 px, no ion label text on a line', Math.abs(g.ys[0] + 0.88) < 1e-6 && Math.abs(g.ys[1] - 0.88) < 1e-6 && g.w === 2.5 && g.hits === 0, g);
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();
