@@ -77,12 +77,16 @@ NF.synapse = (function () {
     for (const x of dockX) makeVesicle(x, preY(x) + 0.38 + VR + 0.08, true);
     for (const [x, y] of reserve) makeVesicle(x, y, false);
 
-    // transmitter molecules: each dot ≈ 25 molecules (a vesicle holds a few thousand)
-    const NT_PER = 120;
+    // transmitter molecules: each dot stands for many molecules (a vesicle
+    // holds a few thousand). 60 dots per vesicle, small and dim while packed,
+    // so a full vesicle reads as a fill, not as static noise (T3-11); each dot
+    // has twice the capture area of the old 120-dot fill, so the expected
+    // binding per vesicle is unchanged
+    const NT_PER = 60, CAPTURE2 = 0.18, PACKED = 0.45 * 0.7;
     const NT = vesicles.length * NT_PER;
     const ntPos = new Float32Array(NT * 3), ntState = new Uint8Array(NT), ntAlpha = new Float32Array(NT), ntOwner = new Int16Array(NT), ntT = new Float32Array(NT), ntB = new Float32Array(NT), ntRec = new Int16Array(NT).fill(-1);
     const ntOff = [];
-    const ntMesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.055, 1), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), NT);
+    const ntMesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.044, 1), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), NT);
     ntMesh.frustumCulled = false;
     group.add(ntMesh);
     vesicles.forEach((v, vi) => {
@@ -289,7 +293,7 @@ NF.synapse = (function () {
             const rc = receptors[r];
             if (rc.bound >= 4 || Math.abs(ntPos[o] - rc.x) > 0.7) continue;
             let hit = false;
-            for (const s of rc.sites) { const dx = ntPos[o] - s.x, dy = ntPos[o + 1] - s.y; if (dx * dx + dy * dy < 0.09) { hit = true; break; } }
+            for (const s of rc.sites) { const dx = ntPos[o] - s.x, dy = ntPos[o + 1] - s.y; if (dx * dx + dy * dy < CAPTURE2) { hit = true; break; } }
             if (hit) { ntState[i] = 2; ntRec[i] = r; rc.bound++; ntB[i] = -Math.log(1 - Math.random()) * 0.8; break; }
           }
           // taken up at the cleft edge (astrocyte transporters), or slowly
@@ -306,7 +310,7 @@ NF.synapse = (function () {
         }
         m4.makeTranslation(ntPos[o], ntPos[o + 1], ntPos[o + 2]);
         ntMesh.setMatrixAt(i, m4);
-        tmp.copy(col).multiplyScalar(ntAlpha[i] * api.fade * (ntState[i] === 0 ? 0.45 : ntState[i] === 2 ? 1.3 : 0.9));
+        tmp.copy(col).multiplyScalar(ntAlpha[i] * api.fade * (ntState[i] === 0 ? PACKED : ntState[i] === 2 ? 1.3 : 0.9));
         ntMesh.setColorAt(i, tmp);
       }
       ntMesh.instanceMatrix.needsUpdate = true; if (ntMesh.instanceColor) ntMesh.instanceColor.needsUpdate = true;

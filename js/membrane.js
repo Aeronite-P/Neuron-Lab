@@ -28,8 +28,9 @@ NF.membrane = (function () {
     // front row
     { type: 'nav', x: -8, z: 2.75 }, { type: 'kv', x: -5, z: 2.75 }, { type: 'nav', x: -2, z: 2.75 },
     { type: 'kv', x: 1, z: 2.75 }, { type: 'nav', x: 4, z: 2.75 }, { type: 'kv', x: 7, z: 2.75 },
-    // back row
-    { type: 'kleak', x: -9.6, z: -0.9 }, { type: 'pump', x: -6.4, z: -1.1 }, { type: 'nav', x: -3.5, z: -0.9 },
+    // back row (the pump sits one slot in from the left, so in stage 8 it stays
+    // clear of the narration panel's edge at 1280 and 1440 px wide)
+    { type: 'kleak', x: -9.6, z: -0.9 }, { type: 'nav', x: -6.4, z: -0.9 }, { type: 'pump', x: -3.5, z: -1.1 },
     { type: 'kleak', x: -0.4, z: -0.9 }, { type: 'kv', x: 2.6, z: -0.9 }, { type: 'nav', x: 5.6, z: -0.9 },
     { type: 'kleak', x: 9.4, z: -0.9 }
   ];
@@ -65,7 +66,10 @@ NF.membrane = (function () {
     const m4 = new THREE.Matrix4(), cc = new THREE.Color();
     heads.forEach((hd, i) => {
       m4.makeTranslation(hd[0], hd[1], hd[2]); headMesh.setMatrixAt(i, m4);
-      headMesh.setColorAt(i, cc.copy(structCol).multiplyScalar(hd[3] ? 0.5 : 0.075));
+      // the inside leaflet's surface is drawn 40 % dimmer: seen through the
+      // outer one it read as a grey floor slab, and the charge lines now carry
+      // the inside/outside reading (front cut edge unchanged)
+      headMesh.setColorAt(i, cc.copy(structCol).multiplyScalar(hd[3] ? 0.5 : hd[1] < 0 ? 0.045 : 0.075));
     });
     group.add(headMesh);
     // lipid tails on the cut front face (two short wavy strands per head)
