@@ -134,8 +134,8 @@ NF.TEXT = {
       label: 'Recovery',
       caption: 'Until the sodium plugs let go, a new spike is hard or impossible.',
       title: 'A short recovery',
-      body: `<p>Now the plugs on the sodium channels let go, one by one. Until enough have, this stretch of membrane cannot fire again at all; for a while after that it fires only with a stronger push, because the tipping point has moved. This quiet time is the refractory period (the time when firing again is hard or impossible).</p>
-             <p>The sodium–potassium pump (a protein that burns fuel to carry Na⁺ out and K⁺ back in) works far more slowly, over seconds to minutes. It tops up the supplies; it does not make the spike.</p>`,
+      body: `<p>Now the sodium plugs let go, one by one. Until enough have, this patch cannot fire again; for a while after, only a stronger push works. This quiet time is the refractory period (when firing again is hard or impossible).</p>
+             <p>The sodium–potassium pump (a protein that burns fuel to carry Na⁺ out and K⁺ back in) only tops up the supplies, over seconds to minutes; it does not make the spike. Meanwhile the spike has already left down the axon.</p>`,
       math: { trace: true,
         title: 'Refractory period',
         sections: [
@@ -153,7 +153,7 @@ NF.TEXT = {
       title: 'Racing down the axon',
       scale: 'Spacing is not to scale: the gaps are drawn far longer, and the wrapped stretches far shorter, than real. The clock shows model time; the Math panel gives the speeds.',
       body: `<p>Watch the spike (the brief surge of voltage) race down the axon (the long output cable). Most of the axon is wrapped in myelin (a fatty sleeve made by helper cells), with small bare gaps called nodes.</p>
-             <p>A wrapped stretch passes the voltage on very fast, so the spike is rebuilt only at the nodes (the bright rings), back to full size each time. That is what makes it quick. The nodes just behind it are still recovering, so it does not turn back.</p>`,
+             <p>A wrapped stretch passes the voltage on very fast, so the spike is rebuilt at each node in turn (the bright rings), back to full size each time. That is what makes it quick. The nodes just behind it are still recovering, so it does not turn back.</p>`,
       math: {
         title: 'Saltatory conduction',
         sections: [
@@ -250,8 +250,8 @@ NF.TEXT.scn = {
   },
   ms: {
     title: 'Multiple sclerosis',
-    body: `<p>In multiple sclerosis (MS) the immune system damages myelin. The bared stretch soaks up charge, so the next node charges slowly: the signal slows and, if the damage is bad enough, stops.</p>
-           <p>Warmth makes sodium channels shut sooner, so less charge reaches the next node: a hot bath can tip a weak fiber into failure (Uhthoff's phenomenon). The drug 4-AP blocks the exposed potassium channels and can rescue it.</p>`,
+    body: `<p>In multiple sclerosis (MS) the immune system damages myelin. The bared stretch soaks up charge, so the signal slows and, if the damage is bad enough, stops.</p>
+           <p>Warmth makes sodium channels shut sooner: a hot bath can tip a weak fiber into failure (Uhthoff's phenomenon). The drug 4-AP blocks the exposed potassium channels and can rescue it.</p>`,
     math: { title: 'Demyelination', sections: [
       { h: 'Damage', p: 'Three internodes lose wraps: mild 20, moderate 8, severe 3 (healthy 150). The internode capacitance rises as C<sub>m</sub>/wraps.' },
       { h: 'Exposed Kv1 channels', p: 'Kv1 potassium channels near each node are normally hidden under the myelin. Exposed, they let charge leak out. 4-AP blocks them (dalfampridine is used clinically in MS). Here the block is partial (half the Kv1 channels): enough to rescue the moderately damaged fiber over the whole warmth range, while a 40% block fails at the warmest settings. How 4-AP helps people with MS is not settled: it may act on exposed axonal channels, on synapses, or both.' },
@@ -262,7 +262,7 @@ NF.TEXT.scn = {
   dendrite: {
     title: 'Adding up inputs',
     body: `<p>Inputs arrive far out on a dendrite; each burst stands for a group of synapses firing together. One burst fades before it reaches the axon initial segment; two arriving close together add up and fire the neuron. Two far apart in time do not.</p>
-           <p>An inhibitory input (one that makes firing less likely) can work in a surprising way: it hardly changes the voltage, yet it opens a leak that drains the excitation (a shunt). Other inhibition does push the voltage down.</p>`,
+           <p>An inhibitory input (one that makes firing less likely) may hardly change the voltage, yet open a leak that drains the excitation (a shunt). Other inhibition does push the voltage down.</p>`,
     math: { title: 'Dendritic integration', sections: [
       { h: 'Model', p: 'A passive dendrite (24 × 15 µm, 2 µm wide), an HH soma and an AIS with 5× the Na⁺ conductance, at 20 °C.' },
       { h: 'Excitation', eq: 'I = g<sub>E</sub>(t) · (V − 0 mV)', p: 'AMPA-like: 6 nS per burst, decaying with τ = 2 ms. One burst gives about 9 mV at the soma. A single synapse gives roughly 0.2–1 nS, so a burst stands for roughly 6–30 synapses active together.' },
@@ -331,7 +331,7 @@ NF.TEXT.myths = [
   { myth: 'Ions are drawn to where they belong.', truth: 'Every ion moves at random; more happen to cross one way. Watch the dots.', target: { stage: 1 } },
   { myth: 'A neuron is an on/off switch for its input.', truth: 'Inputs add up and can cancel; only the final spike is all-or-nothing.', target: { scenario: 'dendrite' } },
   { myth: 'Threshold is one fixed voltage.', truth: 'It moves with recent history: soon after a spike, only a stronger push works.', target: { scenario: 'refract' } },
-  { myth: 'A stronger input makes a bigger spike.', truth: 'It makes more spikes, not bigger ones (each comes out full size unless the input is extreme).', target: { scenario: 'rate' } },
+  { myth: 'A stronger input makes a bigger spike.', truth: 'It makes more spikes, not bigger ones (each comes out close to full size; only extreme input shrinks them).', target: { scenario: 'rate' } },
   { myth: 'Myelin is just insulation.', truth: 'It also makes the stretches between gaps charge up quickly, so the spike only has to be rebuilt at the gaps.', target: { scenario: 'race' } },
   { myth: 'Inhibition always pushes the voltage down.', truth: 'Some inhibition hardly changes the voltage and just opens a leak.', target: { scenario: 'dendrite', control: 'Inhibition alone' } },
   { myth: 'The same input always gives the same result.', truth: 'Channels open and close by chance, so near the tipping point the same push sometimes fires and sometimes does not.', target: { scenario: 'noise' } },
