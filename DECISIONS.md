@@ -59,3 +59,9 @@ Found by `tools/walkthrough.js` (plays the whole tour as a viewer sees it, scree
 - **Problem (user review):** during depolarization, Na⁺ was seen leaving the cell. It was the Na⁺/K⁺ pump carrying 3 Na⁺ out, which read as "sodium going outside during depolarization".
 - **Why that was also wrong in time:** one pump cycle takes ~10 ms of real time and the whole spike ~2 ms; the tour slows the spike enormously but the pump kept its tour-speed cycle. During a spike a pump barely moves.
 - **Now:** in stages 3–7 the pump lets go of anything it holds (back to the side it came from), eases to its resting pose and waits. It works in stage 1 (rest) and stage 8 (recovery), where the narration describes it. In Explore it waits while the cell is above −60 mV.
+
+## 2026-11-09 (review fix 4): parts are named and color-coded
+- **Color code:** each channel is tinted with the ion it passes (Na⁺ channels and their plugs amber, K⁺ voltage-gated and leak channels cyan); the pump keeps the neutral structure violet. No new colors.
+- **Structure labels** (same look as ion tags: leader line + bordered label in the part's color), one at a time, ~4 s each, max 2 on screen, anchored on the protein's top; front-row channels preferred; the named part lights up while labeled. Placed only where the whole label fits on screen and clear of panels.
+- **When:** stage 1 names the pump, Na⁺ channel, K⁺ channel and K⁺ leak channel in turn (no ion labels in stage 1); ion labels from stage 3 on; stage 8 names the pump again (where it works). The Labels toggle (L) hides both kinds.
+- Stage 1 channels are a little less dimmed (0.7) so their color shows while named.

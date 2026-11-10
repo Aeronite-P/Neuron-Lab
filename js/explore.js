@@ -670,7 +670,8 @@ NF.explore = (function () {
       ui.setEyebrow('Explore');
       el = ui.scenarioControls; el.innerHTML = '';
       app.ions.resetAll(); app.ions.clearTags(); app.resetPump(); app.clearCrossings();
-      app.ions.keepInside.na = false;   // scenarios fire many spikes: arrivals drift away instead of piling up
+      app.ions.keepInside.na = false;
+      app.clearPartTags();   // scenarios fire many spikes: arrivals drift away instead of piling up
       app.neuron.clearPulses();
       mgr.usesMembrane = sc.view === 'membrane';
       mgr.usesNeuron = sc.view === 'neuron';

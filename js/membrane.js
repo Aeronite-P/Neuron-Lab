@@ -118,7 +118,10 @@ NF.membrane = (function () {
       ch.group.position.set(p.x, 0, p.z);
       const thin = p.type === 'kleak';
       const geo = thin ? staveGeoThin : staveGeoBig;
-      const mat = ctx.fresnelSolid({ color: col.struct, rim: 1.05, power: 2.8, fill: 0.012 });
+      // color code: each channel is tinted with the ion it lets through
+      // (Na⁺ amber, K⁺ cyan); the pump keeps the neutral structure violet
+      const tint = new THREE.Color(col.struct).lerp(new THREE.Color(p.type === 'nav' ? col.na : col.k), p.type === 'kleak' ? 0.42 : 0.55);
+      const mat = ctx.fresnelSolid({ color: tint, rim: 1.05, power: 2.8, fill: 0.012 });
       solids.push(mat);
       ch.mat = mat;
       const R = thin ? 0.3 : 0.42;
@@ -141,10 +144,10 @@ NF.membrane = (function () {
       ch.group.add(ch.pore);
       if (p.type === 'nav') {
         ch.v = thresholds.plug[plugOrder[counters.nav]]; counters.nav++;
-        ch.plugMat = ctx.fresnelSolid({ color: col.struct, rim: 1.1, power: 2.4, fill: 0.015 }); solids.push(ch.plugMat);
+        ch.plugMat = ctx.fresnelSolid({ color: tint, rim: 1.1, power: 2.4, fill: 0.015 }); solids.push(ch.plugMat);
         ch.plugMesh = new THREE.Mesh(plugGeo, ch.plugMat);
         ch.group.add(ch.plugMesh);
-        ch.tether = ctx.line([0, 0, 0, 0, 0, 0, 0, 0, 0], { color: col.struct, width: 1.3, opacity: 0.7 });
+        ch.tether = ctx.line([0, 0, 0, 0, 0, 0, 0, 0, 0], { color: '#' + tint.getHexString(), width: 1.3, opacity: 0.7 });
         ch.tether.userData.pts = new Float32Array(9 * 3);
         ch.group.add(ch.tether); lines.push(ch.tether);
         ch.dangle = new THREE.Vector3(0.9, -1.85, 0.3);
@@ -163,7 +166,7 @@ NF.membrane = (function () {
     const pumpSpec = LAYOUT.find(p => p.type === 'pump');
     const pump = { x: pumpSpec.x, z: pumpSpec.z, group: new THREE.Group(), phase: 0, t: 0, held: [], highlight: 0 };
     pump.group.position.set(pump.x, 0, pump.z);
-    const pumpMat = ctx.fresnelSolid({ color: col.struct, rim: 0.8, power: 2.6, fill: 0.012 });
+    const pumpMat = ctx.fresnelSolid({ color: col.struct, rim: 1.0, power: 2.4, fill: 0.02 });
     solids.push(pumpMat); pump.mat = pumpMat;
     const lobeGeo = new THREE.CapsuleGeometry(0.48, 1.9, 4, 16);
     pump.lobes = [];

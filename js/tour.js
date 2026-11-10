@@ -125,7 +125,9 @@ NF.app = (function () {
     const NEUTRAL_N = { soma: 1, ais: 1, axon: 1, myelin: 1, terminal: 1, partner: 0.6, dendrite: 1, inputs: 1 };
     const STAGES = [
       { key: 'rest', view: 'membrane', cam: [['overview', 0, 0.0], ['membrane', 2.4, 4.6]], win: [0, 0], restRate: 0.55, dur: 9,
-        mem: { nav: 0.45, kv: 0.45, kleak: 1, pump: 0.55, bilayer: 1, charge: 1 }, ion: { na: 1, k: 1 }, tagType: 'k' },
+        mem: { nav: 0.7, kv: 0.7, kleak: 1, pump: 0.8, bilayer: 1, charge: 1 }, ion: { na: 1, k: 1 }, tagType: 'k',
+        // stage 1 names the parts; the ions get their labels from stage 3 on
+        ionTags: false, parts: [[7.4, 'pump'], [9.4, 'nav'], [11.6, 'kv'], [13.6, 'kleak']] },
       { key: 'input', view: 'overview', cam: [['dendrites', 0, 3.6]], win: null, dur: 9,
         nrn: { soma: 1, ais: 0.75, axon: 0.25, myelin: 0.25, terminal: 0.25, partner: 0.15, dendrite: 1, inputs: 1 } },
       { key: 'threshold', view: 'membrane', cam: [['aisNear', 0, 2.0], ['membrane', 2.0, 3.6]], win: [0.9, ev.threshold + 0.3], dur: 7, animDelay: 5.4,
@@ -139,7 +141,8 @@ NF.app = (function () {
       { key: 'undershoot', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.crossRest, ev.trough + 2.5], dur: 6,
         mem: { nav: 0.4, kv: 1, kleak: 0.45, pump: 0.25, bilayer: 0.8, charge: 1 }, ion: { na: 0.4, k: 1 }, tagType: 'k' },
       { key: 'reset', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.trough + 2.5, ev.hRecovered + 1.2], dur: 8,
-        mem: { nav: 1, kv: 0.45, kleak: 0.45, pump: 1, bilayer: 0.8, charge: 1 }, ion: { na: 0.7, k: 0.7 }, tagType: null },
+        mem: { nav: 1, kv: 0.45, kleak: 0.45, pump: 1, bilayer: 0.8, charge: 1 }, ion: { na: 0.7, k: 0.7 }, tagType: null,
+        parts: [[1.4, 'pump']] },
       { key: 'travel', view: 'axon', cam: [['axon', 0, 4.2]], win: null, dur: 8, animDelay: 3.6,
         nrn: { soma: 0.45, ais: 0.6, axon: 1, myelin: 1, terminal: 0.75, partner: 0.3, dendrite: 0.3, inputs: 0.2 } },
       { key: 'synapse', view: 'synapse', cam: [['terminal', 0, 2.6], ['synapse', 2.6, 3.4]], win: null, dur: 11, animDelay: 6.0,
@@ -183,7 +186,8 @@ NF.app = (function () {
       opts = opts || {};
       i = Math.max(0, Math.min(STAGES.length - 1, i));
       const prev = T.i;
-      T.i = i; T.t = 0; T.hold = 0; T.done = false; T.inputsFired = 0; T.noneShown = false;
+      T.i = i; T.t = 0; T.hold = 0; T.done = false; T.inputsFired = 0; T.noneShown = false; T.partsDone = 0;
+      clearPartTags();
       const st = STAGES[i];
       // camera sequence (skip the "approach" leg if we are already in the close-up)
       T.camQueue = st.cam.map(c => ({ pose: POSE[c[0]], at: c[1], dur: c[2], done: false }));
@@ -262,7 +266,8 @@ NF.app = (function () {
           onDone: () => { ch.busy = Math.max(0, ch.busy - 1); },
           onPore: () => {
             ch.flow = Math.min(1, ch.flow + 0.5);
-            if (text && NF.settings.labels && ions.typeDim[type] >= 0.6) ions.tag(idx, text);
+            const tagsOn = app.mode !== 'tour' || STAGES[T.i].ionTags !== false;
+            if (text && tagsOn && NF.settings.labels && ions.typeDim[type] >= 0.6) ions.tag(idx, text);
           }
         });
         ch.flow = Math.min(1, ch.flow + 0.6);
@@ -294,6 +299,70 @@ NF.app = (function () {
     // (dt = real seconds of playback)
     app.driveMembrane = function (dt, ms) { updateCrossings(dt, ms); };
     app.clearCrossings = function () { T.budgetNa = 0; T.budgetK = 0; T.budgetKin = 0; for (const ch of membrane.channels) ch.busy = 0; };
+
+    // ---------------------------------------------------------------- structure labels (pump, channels)
+    // Same look as the ion tags (leader line + label in the part's color),
+    // one part at a time, each for ~4 s, placed where it fits on screen.
+    const PART = {
+      pump: { text: 'Sodium–potassium pump', color: NF.COLORS.struct, y: 1.25 },
+      nav: { text: 'Sodium channel (voltage-gated)', color: NF.COLORS.na, y: 1.05 },
+      kv: { text: 'Potassium channel (voltage-gated)', color: NF.COLORS.k, y: 1.05 },
+      kleak: { text: 'Potassium leak channel (always open)', color: NF.COLORS.k, y: 0.95 }
+    };
+    let partTags = [];
+    function scr(v) { const p = v.clone().project(ctx.camera); if (p.z > 1 || p.z < -1) return null; return { x: (p.x + 1) / 2 * innerWidth, y: (1 - p.y) / 2 * innerHeight }; }
+    function boxFor(s, dirX, w) { const x0 = dirX > 0 ? s.x + 54 : s.x - 58 - w; return { l: x0 - 4, r: x0 + w + 4, t: s.y - 60, b: s.y - 32 }; }
+    function boxFree(b, others) {
+      if (b.l < 8 || b.r > innerWidth - 8 || b.t < 64) return false;
+      for (const r of app.ui.panelRects()) if (b.r > r.left && b.l < r.right && b.b > r.top && b.t < r.bottom) return false;
+      for (const o of others) if (b.r > o.l && b.l < o.r && b.b > o.t - 8 && b.t < o.b + 8) return false;
+      return true;
+    }
+    function labelPart(kind) {
+      if (!NF.settings.labels || membrane.fade < 0.6) return false;
+      const spec = PART[kind];
+      const w = spec.text.length * 6.7 + 18;
+      const others = partTags.filter(t => !t.fading).map(t => t.box);
+      const cands = kind === 'pump' ? [membrane.pump] : membrane.channels.filter(c => c.type === kind);
+      membrane.group.updateMatrixWorld();
+      let best = null;
+      for (const c of cands) {
+        const local = c.group.position.clone().add(V3(0, spec.y, 0));
+        const s = scr(local.clone().applyMatrix4(membrane.group.matrixWorld));
+        if (!s) continue;
+        for (const dirX of [1, -1]) {
+          const b = boxFor(s, dirX, w);
+          if (!boxFree(b, others)) continue;
+          // near the middle of the view, and front-row channels (fully visible) first
+          const d = Math.abs(s.x - innerWidth * 0.58) + Math.abs(s.y - innerHeight * 0.45) + (c.group.position.z < 0 && kind !== 'kleak' && kind !== 'pump' ? 500 : 0);
+          if (!best || d < best.d) best = { c, local, dirX, b, d };
+        }
+      }
+      if (!best) return false;
+      const el = document.createElement('div');
+      el.className = 'iontag parttag'; el.style.color = spec.color; el.style.opacity = '0';
+      const dx = 54 * best.dirX, dy = -46;
+      el.innerHTML = `<svg width="1" height="1"><line x1="0" y1="0" x2="${dx}" y2="${dy}" stroke="${spec.color}" stroke-width="1" stroke-opacity="0.85"/><circle cx="0" cy="0" r="2.5" fill="none" stroke="${spec.color}" stroke-opacity="0.9"/></svg><span class="lbl">${spec.text}</span>`;
+      const lbl = el.querySelector('.lbl'); lbl.style.top = (dy - 11) + 'px';
+      if (best.dirX > 0) lbl.style.left = (dx + 4) + 'px'; else lbl.style.right = (-dx + 4) + 'px';
+      const obj = new NF.addons.CSS2DObject(el); obj.center.set(0, 0); obj.position.copy(best.local);
+      membrane.group.add(obj);
+      requestAnimationFrame(() => { el.style.opacity = '1'; });
+      best.c.highlight = 1;      // the part being named lights up while its label shows
+      partTags.push({ el, obj, t: 0, box: best.b, fading: false, part: best.c });
+      return true;
+    }
+    function updatePartTags(dt) {
+      for (const t of partTags) {
+        t.t += dt;
+        if (!t.fading && t.part) t.part.highlight = Math.max(t.part.highlight, 0.6);
+        if (!t.fading && (t.t > 4.2 || !NF.settings.labels || membrane.fade < 0.5)) { t.fading = true; t.el.style.opacity = '0'; t.fadeAt = t.t; }
+        if (t.fading && t.t - t.fadeAt > 0.6) { membrane.group.remove(t.obj); t.el.remove(); t.dead = true; }
+      }
+      partTags = partTags.filter(t => !t.dead);
+    }
+    function clearPartTags() { for (const t of partTags) { membrane.group.remove(t.obj); t.el.remove(); } partTags = []; }
+    app.clearPartTags = clearPartTags;
 
     // ---------------------------------------------------------------- the pump (slow, background)
     const pump = membrane.pump;
@@ -365,6 +434,13 @@ NF.app = (function () {
       }
       const ta = Math.max(0, T.t - T.animDelay);
       const prog = Math.min(1, ta / st.dur);
+      // name the parts, one at a time (retry for up to 2 s if one does not fit yet)
+      if (st.parts) st.parts.forEach(([at, kind], n) => {
+        if (T.partsDone & (1 << n)) return;
+        if (T.t >= at && T.t < at + 2 && labelPart(kind)) T.partsDone |= 1 << n;
+        else if (T.t >= at + 2) T.partsDone |= 1 << n;
+      });
+      updatePartTags(dt);
       // membrane model time
       if (st.win) {
         const prevT = T.modelT;
