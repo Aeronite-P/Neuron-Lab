@@ -180,9 +180,9 @@ NF.TEXT = {
     { id: 'race',     t: 'Myelin race',               d: 'Two axons of the same width. One is wrapped in myelin. Which signal arrives first?' },
     { id: 'refract',  t: 'Firing twice, quickly',     d: 'Try to fire again too soon and see why the second spike fails.' },
     { id: 'rate',     t: 'Stronger input',            d: 'A stronger push gives more spikes, not bigger ones.' },
-    { id: 'drugs',    t: 'Toxins and drugs',          d: 'Pufferfish toxin, a potassium blocker, and a numbing drug.' },
+    { id: 'drugs',    t: 'Toxins and drugs',          d: 'Block one kind of channel and watch what the spike loses.' },
     { id: 'ms',       t: 'Multiple sclerosis',        d: 'Damaged myelin slows and then blocks the signal; warmth makes it worse.' },
-    { id: 'dendrite', t: 'Adding up inputs',          d: 'Timing matters, and inhibition can quietly short-circuit excitation.' },
+    { id: 'dendrite', t: 'Adding up inputs',          d: 'Inputs add up if they arrive together, and one kind of inhibition can quietly cancel them.' },
     { id: 'kplus',    t: 'Too much potassium',        d: 'Raise outside potassium: the neuron first fires on its own, then cannot fire at all.' },
     { id: 'energy',   t: 'The energy bill',           d: 'How much fuel each spike costs, with and without myelin.' },
     { id: 'noise',    t: 'Random channels',           d: 'Near threshold, the same input sometimes fires and sometimes does not.' }
@@ -198,8 +198,10 @@ NF.TEXT.scn = {
     math: { title: 'Conduction velocity', sections: [
       { h: 'This run (model)', p: '{{race}}' },
       { h: 'Real fibers', p: 'Myelinated: v ≈ 6 m/s per µm of fiber diameter (Hursh 1939), so about 60 m/s for 10 µm. Unmyelinated: v grows only with √d, about 0.5–2 m/s for a 1 µm C-fiber.' },
-      { h: 'Why', p: 'Myelin cuts the internode capacitance by about the number of wraps, so a node can charge the next node quickly. The unmyelinated axon has to charge every patch of full-capacitance membrane.' }
-    ], note: 'Both axons run the same Hodgkin–Huxley channels at 18.5 °C (squid kinetics), 10 µm wide and 10 mm long. Real mammalian fibers at 37 °C are faster; the ratio is what to compare.' }
+      { h: 'Why', p: 'Myelin cuts the internode capacitance by about the number of wraps, so a node can charge the next node quickly. The unmyelinated axon has to charge every patch of full-capacitance membrane.' },
+      { h: 'What is the same, what differs', p: 'Both axons are 10 µm wide and 10 mm long, with the same Hodgkin–Huxley channel kinetics at 18.5 °C (squid) and the same axoplasm resistivity (70 Ω·cm). The nodes are packed with Na⁺ channels: ḡ<sub>Na</sub> 2500 mS/cm² at a node against 120 along the bare axon (about 20×), as in real fibers, where the Na⁺ channels gather at the nodes.' },
+      { h: 'Model vs real', p: 'Here myelin wins by about 14×. Real myelinated fibers of 10 µm are about 20–50× faster than a bare axon of the same width, and mammalian fibers at 37 °C are faster overall.' }
+    ] }
   },
   refract: {
     title: 'Firing twice, quickly',
@@ -207,9 +209,10 @@ NF.TEXT.scn = {
            <p>Right after a spike most sodium channels are still plugged (inactivated), so a second push cannot open enough of them. Watch the plugs: the longer you wait, the more of them have let go.</p>`,
     math: { title: 'Refractory periods', sections: [
       { h: 'Protocol', p: 'Two 0.5 ms current pulses (20 µA/cm², or 80 µA/cm² for the stronger push) separated by 5, 10 or 20 ms. HH squid model at 6.3 °C.' },
-      { h: 'Absolute refractory period', p: 'h is near zero: no push of any size works (here, the 5 ms gap).' },
+      { h: 'Absolute refractory period', p: 'h is near zero and many K⁺ channels are still open: almost no push works. Here the 5 ms gap needs about 30× the normal push (about 560 µA/cm² against 20 for a barely-there second spike); at a 3 ms gap nothing up to 6,000 µA/cm² fires.' },
       { h: 'Relative refractory period', p: 'h is partly recovered and n is still raised: a stronger push can fire a slightly smaller spike (the 10 ms gap).' },
-      { h: 'Body temperature', p: 'This squid model cannot make a normal spike at 37 °C. Warm mammalian neurons have an absolute refractory period of about 1 ms. Here the 5 ms gap is effectively absolute: only an enormous push (hundreds of µA/cm²) would fire.' }
+      { h: 'Body temperature', p: 'This squid model cannot make a normal spike at 37 °C. Warm mammalian neurons have an absolute refractory period of about 1 ms. Here the 5 ms gap is effectively absolute: only an enormous push (hundreds of µA/cm²) would fire.' },
+      { h: 'Two causes', p: 'Plugged Na⁺ channels (h low) mean fewer channels can open; open K⁺ channels (n still high) let K⁺ leave and pull the voltage back down, so any Na⁺ that does enter has to fight a strong outward current.' }
     ] }
   },
   rate: {
@@ -225,12 +228,12 @@ NF.TEXT.scn = {
   drugs: {
     title: 'Toxins and drugs',
     body: `<p><b>TTX</b> (pufferfish toxin) caps the outside of sodium channels: no spike at all. <b>TEA</b> blocks potassium channels, so the inside stays positive longer and the spike gets wide.</p>
-           <p><b>Lidocaine</b> (a numbing drug) slips into sodium channels from the inside, mostly into ones that keep opening. So it blocks a busy nerve more than a quiet one.</p>`,
+           <p><b>Lidocaine</b> (a numbing drug) slips into sodium channels from the inside, mostly into ones that are open or plugged (inactivated). A busy nerve has more of those, so it is blocked more than a quiet one.</p>`,
     math: { title: 'Channel blockers', sections: [
       { h: 'TTX', eq: 'g<sub>Na</sub> = ḡ<sub>Na</sub> m³h · (1 − f<sub>TTX</sub>)', p: 'Blocks the outer pore, regardless of voltage. Here f = 1.' },
       { h: 'TEA', eq: 'g<sub>K</sub> = ḡ<sub>K</sub> n⁴ · (1 − f<sub>TEA</sub>)', p: 'Here f = 0.75, with a small holding current (−3.3 µA/cm², as experimenters use) so the cell rests at −65 mV instead of firing on its own. Spike width (above −20 mV) goes from about 1.7 ms to about 2.7 ms, and one push gives one spike (a stronger block, f = 0.9, keeps firing even with the holding current). TEA acts from the inside in squid axons (from the outside in many mammalian neurons).' },
-      { h: 'Lidocaine (use-dependent)', eq: 'g<sub>Na</sub> = ḡ<sub>Na</sub> m³h · (1 − D)', p: 'D binds open and inactivated channels and unbinds slowly. Fast pushes (every 25 ms) leave no time to unbind, so D builds up; slow pushes (every 150 ms) give it time to leave.' }
-    ] }
+      { h: 'Lidocaine (use-dependent)', eq: 'g<sub>Na</sub> = ḡ<sub>Na</sub> m³h · (1 − D)', p: 'D binds open and inactivated channels and unbinds slowly. Fast pushes (every 25 ms) leave no time to unbind, so D builds up; slow pushes (every 150 ms) give it time to leave. The caps drawn on the channels follow D directly (one of five capped ≈ 20% bound).' }
+    ], note: 'Unbinding is sped up here (k<sub>off</sub> 0.006/ms, τ ≈ 170 ms at 6.3 °C) so the effect shows within seconds; at this temperature real lidocaine unbinds over seconds.' }
   },
   ms: {
     title: 'Multiple sclerosis',
@@ -238,26 +241,26 @@ NF.TEXT.scn = {
            <p>Warmth makes sodium channels shut sooner, so less charge reaches the next node: a hot bath can tip a weak fiber into failure (Uhthoff's phenomenon). The drug 4-AP blocks the exposed potassium channels and can rescue it.</p>`,
     math: { title: 'Demyelination', sections: [
       { h: 'Damage', p: 'Three internodes lose wraps: mild 20, moderate 8, severe 3 (healthy 150). The internode capacitance rises as C<sub>m</sub>/wraps.' },
-      { h: 'Exposed Kv1 channels', p: 'Kv1 potassium channels near each node are normally hidden under the myelin. Exposed, they let charge leak out. 4-AP blocks them (dalfampridine is used clinically in MS).' },
+      { h: 'Exposed Kv1 channels', p: 'Kv1 potassium channels near each node are normally hidden under the myelin. Exposed, they let charge leak out. 4-AP blocks them (dalfampridine is used clinically in MS). Here the block is partial (half the Kv1 channels): enough to rescue the moderately damaged fiber over the whole warmth range, while a 40% block fails at the warmest settings. How 4-AP helps people with MS is not settled: it may act on exposed axonal channels, on synapses, or both.' },
       { h: 'Temperature', eq: 'φ = 3<sup>(T − 6.3)/10</sup>', p: 'All gates speed up with warmth (Q10 = 3). The Na⁺ current becomes briefer and delivers less charge, so the safety factor falls.' },
       { h: 'This run', p: '{{ms}}' }
     ], note: 'The squid kinetics only show heat block in a cooler range, so the temperature shown is the model temperature + 8 °C. The direction and mechanism are real.' }
   },
   dendrite: {
     title: 'Adding up inputs',
-    body: `<p>Inputs arrive far out on a dendrite. One burst fades before it reaches the axon initial segment; two arriving close together add up and fire the neuron. Two far apart in time do not.</p>
-           <p>An inhibitory input on the path barely changes the voltage at all, yet it cancels the excitation: it opens a leak that short-circuits (shunts) the current.</p>`,
+    body: `<p>Inputs arrive far out on a dendrite; each burst stands for a group of synapses firing together. One burst fades before it reaches the axon initial segment; two arriving close together add up and fire the neuron. Two far apart in time do not.</p>
+           <p>An inhibitory input (one that makes firing less likely) can work in a surprising way: it hardly changes the voltage, yet it opens a leak that drains the excitation (a shunt). Other inhibition does push the voltage down.</p>`,
     math: { title: 'Dendritic integration', sections: [
       { h: 'Model', p: 'A passive dendrite (24 × 15 µm, 2 µm wide), an HH soma and an AIS with 5× the Na⁺ conductance, at 20 °C.' },
-      { h: 'Excitation', eq: 'I = g<sub>E</sub>(t) · (V − 0 mV)', p: 'AMPA-like: 6 nS per burst, decaying with τ = 2 ms. One burst gives about 9 mV at the soma.' },
-      { h: 'Shunting inhibition', eq: 'I = g<sub>I</sub>(t) · (V − (−65 mV))', p: 'GABA_A-like, 40 nS, τ = 8 ms. Its reversal equals rest, so alone it moves V by about 0 mV, but its conductance drains the excitatory current on its way to the soma.' },
+      { h: 'Excitation', eq: 'I = g<sub>E</sub>(t) · (V − 0 mV)', p: 'AMPA-like: 6 nS per burst, decaying with τ = 2 ms. One burst gives about 9 mV at the soma. A single synapse gives roughly 0.2–1 nS, so a burst stands for roughly 10–40 synapses active together.' },
+      { h: 'Shunting inhibition', eq: 'I = g<sub>I</sub>(t) · (V − (−65 mV))', p: 'GABA_A-like, 40 nS, τ = 8 ms. Its reversal equals rest, so alone it moves V by about 0 mV, but its conductance drains the excitatory current on its way to the soma. E<sub>GABA</sub> was set exactly at rest on purpose, to show pure shunting. Real E<sub>Cl</sub> varies between cells and over development; often it sits a little below rest, and then inhibition also hyperpolarizes.' },
       { h: 'Temporal summation', p: '1 ms apart the two EPSPs overlap and sum; 15 ms apart the first has decayed (τ<sub>m</sub> ≈ 10 ms) before the second arrives.' }
     ] }
   },
   kplus: {
     title: 'Too much potassium',
     body: `<p>In hyperkalemia (high blood potassium) there is more K⁺ outside, so less K⁺ leaks out and the resting inside becomes less negative.</p>
-           <p>A little more makes the neuron twitchy: it fires on its own. More still, and it fires only small spikes on its own, because many sodium channels stay plugged. A lot more holds the inside up so far that the neuron can no longer fire.</p>`,
+           <p>Raise it a little and the neuron turns twitchy: in this model it fires on its own. Raise it further and it fires only small spikes on its own, because many sodium channels stay plugged (shut by their inner plug). Raise it a lot and the inside is held up so far that the neuron can no longer fire.</p>`,
     math: { title: 'Hyperkalemia', sections: [
       { h: 'Nernst', eq: 'E<sub>K</sub> = (RT/F) · ln([K]<sub>out</sub> / [K]<sub>in</sub>)', p: '{{kplus}}' },
       { h: 'The levels', p: 'The model only uses the ratio to normal outside K⁺: E<sub>K</sub> = −77 mV + (RT/F) · ln(ratio), at 6.3 °C. The buttons label the ratios ×1, 1.5, 2, 3 and 4 as blood K⁺ with 5 mM as normal (5, 7.5, 10, 15, 20 mM). The squid model\'s own normal outside K⁺ is about 16 mM (E<sub>K</sub> = −77 mV against about 400 mM inside), so in squid terms the same ratios are about 16, 24, 33, 49 and 65 mM.' },
@@ -272,6 +275,7 @@ NF.TEXT.scn = {
     math: { title: 'ATP cost', sections: [
       { h: 'Ledger', eq: 'ATP = Q<sub>Na</sub> / (3e)', p: 'Q<sub>Na</sub> is the Na⁺ charge that entered (∫ I<sub>Na</sub> dt), e = 1.602 × 10⁻¹⁹ C.' },
       { h: 'This run (10 mm of 10 µm axon)', p: '{{energy}}' },
+      { h: 'Real savings are smaller', p: 'This squid-type axon wastes Na⁺: its Na⁺ and K⁺ currents overlap, so about 4× the minimum charge enters per spike at 18.5 °C (the minimum is just what charges the membrane). Mammalian axons waste far less (about 1.3×), so the real saving from myelin is smaller than this run\'s ratio. Myelin also has its own upkeep: the oligodendrocytes (glial cells) that make and maintain it spend energy too.' },
       { h: 'The brain\'s budget', p: 'About 20% of the body\'s resting energy at about 2% of its mass. Most signaling energy goes to synapses and spikes (Attwell & Laughlin 2001; Harris & Attwell 2012).' }
     ] }
   },
@@ -282,7 +286,7 @@ NF.TEXT.scn = {
     math: { title: 'Channel noise', sections: [
       { h: 'Model', p: 'Each Na⁺ channel is an 8-state Markov chain (m0–m3 × h), each K⁺ channel a 5-state chain (n0–n4); transitions are binomial draws every 0.01 ms.' },
       { h: 'Channel counts', p: 'Many: 30,000 Na⁺ and 9,000 K⁺ channels. Few: 3,000 and 900. Noise in the open count scales as 1/√N.' },
-      { h: 'Patch size', p: 'ḡ<sub>Na</sub> = 120 mS/cm² is 1,200 pS/µm². At about 18 pS per channel that is about 67 Na⁺ channels per µm², so 30,000 channels fill about 450 µm² of membrane (a patch about 21 µm across). The K⁺ count gives the same area (360 pS/µm² ÷ 18 pS ≈ 20 per µm²). The Few patch is ten times smaller, about 45 µm².' },
+      { h: 'Patch size', p: 'ḡ<sub>Na</sub> = 120 mS/cm² is 1,200 pS/µm². At about 18 pS per channel that is about 67 Na⁺ channels per µm², so 30,000 channels fill about 450 µm² of membrane (a patch about 21 µm on a side). The K⁺ count gives the same area (360 pS/µm² ÷ 18 pS ≈ 20 per µm²). The Few patch is ten times smaller, about 45 µm².' },
       { h: 'The push', p: 'A 1 ms pulse of 6.9 µA/cm², just below the deterministic HH threshold (about 7). With the Many patch it fires about half the time (measured 51–52% over 1,000 runs).' }
     ], note: 'Reliability is an achievement of large numbers, not a built-in property (spec §13).' }
   }

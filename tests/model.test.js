@@ -89,6 +89,11 @@ let vMy, vUn;
   r = M.runCable(my, { dt: 0.001, tEnd: 2.5, injDur: 0.05, injAmp: 0.02, injAt: 0.05 });
   vMy = M.velocity(my, r.tSpike, my.nodeIdx[1], my.nodeIdx[11]);
   check('myelinated 10 µm is several times faster than unmyelinated 10 µm', vMy > 4 * vUn, vMy.toFixed(1) + ' vs ' + vUn.toFixed(1) + ' m/s');
+  // Night 2 (T1-05): both axons use Ri 70; the race readout and Math say "about 14x"
+  const myR = M.myelinated({ nInternodes: 10, T: 18.5 }); const rMy = M.runCable(myR, { dt: 0.002, tEnd: 0.9, rec: 0.004, injDur: 0.05, injAmp: 0.02, injAt: 0.05 });
+  const unR = M.unmyelinated({ diam_um: 10, length_um: myR.x_um[myR.n - 1] + 0.5, dx_um: 50, T: 18.5 }); const rUn = M.runCable(unR, { dt: 0.01, tEnd: 6, rec: 0.02, injDur: 0.3, injAmp: 40 * unR.area[0] * 1000, injAt: 0.05 });
+  const ratio = rUn.tSpike[unR.n - 1] / rMy.tSpike[myR.nodeIdx[myR.nodeIdx.length - 1]];
+  check('race: same Ri (70) on both axons, arrival ratio about 14x', unR.opt.Ri === 70 && myR.opt.Ri === 70 && ratio > 13 && ratio < 15, ratio.toFixed(1) + 'x');
 }
 
 // 9. Demyelination + temperature (Uhthoff) + 4-AP rescue (spec §14)
@@ -101,6 +106,8 @@ let vMy, vUn;
   check('damaged fiber conducts at model 29 °C (shown as 37 °C)', conducts(29));
   check('the same fiber blocks after warming 1.5 °C (Uhthoff)', !conducts(30.5));
   check('4-AP restores conduction in the blocked fiber', conducts(30.5, 1));
+  // Night 2 (T1-13): the scenario uses a partial block, f 0.5
+  check('partial 4-AP (half the Kv1 channels) still rescues at model 30.5 and 32 °C', conducts(30.5, 0.5) && conducts(32, 0.5));
   const healthyOk = [28, 30, 32].every(T => { const my = M.myelinated({ T }); const r = M.runCable(my, { dt: 0.001, tEnd: 2.5, injDur: 0.05, injAmp: 0.02, injAt: 0.05 }); return !isNaN(r.tSpike[my.nodeIdx[11]]); });
   check('a healthy fiber conducts across the whole temperature range', healthyOk);
 }
@@ -126,6 +133,10 @@ function pulseRun(c, pulses, tEnd, hold) {
   check('refractory: 10 ms gap, normal second push fails', med === 1);
   check('refractory: 10 ms gap, strong second push gives a smaller spike', medStrong.peaks.length === 2 && medStrong.peaks[1] < medStrong.peaks[0], medStrong.peaks.map(x => x.toFixed(0)).join(','));
   check('refractory: 20 ms gap, second spike works', long === 2);
+  // Night 2 (T1-07): "almost no push works": the 5 ms gap needs about 30x the normal 20 uA/cm2 push
+  const at5 = (amp) => pulseRun(M.single(), [[0.5, 0.5, 20], [5.5, 0.5, amp]], 30).peaks.length;
+  check('refractory: 5 ms gap fires only with about 30x the normal push (~560 uA/cm2)', at5(500) === 1 && at5(640) === 2, '500 -> ' + at5(500) + ', 640 -> ' + at5(640));
+  check('refractory: 3 ms gap, nothing up to 6000 uA/cm2 fires', pulseRun(M.single(), [[0.5, 0.5, 20], [3.5, 0.5, 6000]], 30).peaks.length === 1);
 }
 {
   const c = M.single(); c.fTTX = 1;
