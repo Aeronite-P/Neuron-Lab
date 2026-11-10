@@ -460,11 +460,18 @@ NF.app = (function () {
     // the pump's inner side while it binds Na⁺, docks, and is used at the
     // first flip (it dims and shrinks: ATP → ADP, then drifts off and fades).
     // Choreographed, like the pump itself; named once per cycle.
-    const atpMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.19, 0),
+    // Drawn as a dim fill with a 1 px outline in the structure colour, named
+    // ("ATP (fuel) used") when it first docks in each stage, and bath ions are
+    // gently kept out of a small zone around it while it docks and is used.
+    const atpGeo = new THREE.OctahedronGeometry(0.24, 0);
+    const atpMesh = new THREE.Mesh(atpGeo,
       new THREE.MeshBasicMaterial({ color: NF.COLORS.struct, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+    const atpEdge = new THREE.LineSegments(new THREE.EdgesGeometry(atpGeo),
+      new THREE.LineBasicMaterial({ color: NF.COLORS.struct, transparent: true, opacity: 0, depthWrite: false }));
+    atpMesh.add(atpEdge);
     atpMesh.visible = false;
     membrane.group.add(atpMesh);
-    const atpMark = { group: atpMesh, highlight: 0, state: 'none', t: 0, a: 0, from: V3(0, 0, 0), labelled: false };
+    const atpMark = { group: atpMesh, highlight: 0, state: 'none', t: 0, a: 0, from: V3(0, 0, 0), labelled: false, namedIn: -1, lastT: 0 };
     const ATP_DOCK = V3(-0.5, -1.6, 0.75);    // pump-local: just below the inner face
     function updateAtp(dt) {
       const A = atpMark, base = pump.group.position;
@@ -488,7 +495,15 @@ NF.app = (function () {
       }
       A.a += (goalA - A.a) * Math.min(1, dt * 3);
       atpMesh.scale.setScalar(scale * (1 + 0.3 * A.highlight));
-      atpMesh.material.opacity = 0.8 * A.a * membrane.fade;
+      atpMesh.material.opacity = 0.45 * A.a * membrane.fade;
+      atpEdge.material.opacity = 0.95 * A.a * membrane.fade;
+      // keep bath ions off the mark while it is up (soft, see ions.js)
+      ions.repel = A.state !== 'none' && A.a > 0.05 ? { p: atpMesh.position, r: 0.75 } : null;
+      // name it on its first docking in each stage (once per cycle); retried
+      // each frame while docked until the label fits beside the other labels
+      if (T.t < A.lastT) A.namedIn = -1;   // the stage was entered again
+      A.lastT = T.t;
+      if (A.state === 'docking' && A.t > 2.4 && A.namedIn !== T.i && app.mode === 'tour' && labelPart('atp')) { A.labelled = true; A.namedIn = T.i; }
       atpMesh.visible = A.a * membrane.fade > 0.01;
       atpMesh.rotation.y += dt * 0.6;
       A.highlight = Math.max(0, A.highlight - dt * 0.5);
@@ -500,7 +515,7 @@ NF.app = (function () {
       // name it at most once per cycle, and only when no other part label is up
       if (!A.labelled && !partTags.some(t => !t.fading)) A.labelled = labelPart('atp');
     }
-    function hideAtp() { atpMark.state = 'none'; atpMark.t = 0; atpMark.a = 0; atpMesh.visible = false; }
+    function hideAtp() { atpMark.state = 'none'; atpMark.t = 0; atpMark.a = 0; atpMesh.visible = false; ions.repel = null; }
     // flip with an occluded pause: the lobes close on the bound ions (pose
     // halfway, both sides shut), hold ~0.6 s, then open to the other side
     const OCC_IN = 1.1, OCC_HOLD = 0.6, OCC_OUT = 1.1;

@@ -253,6 +253,26 @@ const { chromium } = require(PW);
     }, 150);
   }));
   ok('charge lines (T3-18): lines at ±(HT + 0.08), 2.5 px, no ion label text on a line', Math.abs(g.ys[0] + 0.88) < 1e-6 && Math.abs(g.ys[1] - 0.88) < 1e-6 && g.w === 2.5 && g.hits === 0, g);
+  // T3-19: the ATP mark is outlined, named on its first docking in a stage, and bath ions keep off it
+  g = await page.evaluate(() => {
+    const a = NF.appInstance, I = a.ions; const au = NF.settings.autoAdvance; NF.settings.autoAdvance = false;
+    a.enterStage(7, { jump: true, fromAfar: true, instant: true });
+    let named = false, docked = 0, near = 0, edge = false;
+    for (let i = 0; i < 300; i++) {
+      a.fastForward(0.1); const s = a.pumpState();
+      if (s.atp === 'docking' && s.atpAlpha > 0.95) {
+        docked++;
+        const mark = a.membrane.group.children.find(c => c.isMesh && c.children.some(k => k.isLineSegments));
+        edge = !!mark;
+        if (mark) for (let k = 0; k < I.N; k++) if ((I.mode[k] === 0 || I.mode[k] === 2) && I.position(k).distanceTo(mark.position) < 0.45) near++;
+        if ([...document.querySelectorAll('.parttag .lbl')].some(e => e.textContent === 'ATP (fuel) used')) named = true;
+      }
+      if (s.atp === 'used') break;
+    }
+    NF.settings.autoAdvance = au;
+    return { named, docked, near, edge };
+  });
+  ok('ATP mark (T3-19): outlined, named while docking in stage 8, no bath ion on it', g.edge && g.named && g.docked > 5 && g.near === 0, g);
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();

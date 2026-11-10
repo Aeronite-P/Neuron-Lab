@@ -108,6 +108,13 @@ NF.ions = (function () {
         reflect(o, 2, B.z);
         reflect(o, 1, yRange(side[i]));
         if (cfg.avoid) cfg.avoid(pos, o, side[i]);
+        // a small keep-clear zone (the pump's inner mouth while its ATP mark
+        // docks, set by tour.js): a soft push out of a sphere, choreography
+        const R = api.repel;
+        if (R && R.r > 0) {
+          const dx = pos[o] - R.p.x, dy = pos[o + 1] - R.p.y, dz = pos[o + 2] - R.p.z, d = Math.hypot(dx, dy, dz);
+          if (d < R.r && d > 1e-4) { const k = (R.r - d) * Math.min(1, dt * 4) / d; pos[o] += dx * k; pos[o + 1] += dy * k; pos[o + 2] += dz * k; }
+        }
         // visitors wander for a while, then leave the view; then the slot
         // drifts back in on its home side
         if (mode[i] === 2) {
