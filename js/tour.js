@@ -198,7 +198,11 @@ NF.app = (function () {
         mem: { nav: 1, kv: 0.3, kleak: 0.3, pump: 0.25, bilayer: 0.8, charge: 1 }, ion: { na: 1, k: 0.35 }, tagType: 'na' },
       { key: 'peak', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.rise20, ev.fall10], dur: 7,
         mem: { nav: 1, kv: 0.95, kleak: 0.3, pump: 0.25, bilayer: 0.8, charge: 1 }, ion: { na: 0.7, k: 0.6 }, tagType: null },
-      { key: 'falling', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.fall10, ev.crossRest], dur: 6,
+      // the fall plays over most of the stage (16 s, same warp) so the meter
+      // reaches "at rest" about 4 s before the stage ends, while the text is
+      // still about K⁺ leaving; the reading hold is capped at 3 s because the
+      // text is read while the picture plays
+      { key: 'falling', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.fall10, ev.crossRest], dur: 16, holdMax: 3,
         // in this squid model much of the Na⁺ enters during the fall, so Na⁺
         // stays visible here (K⁺ outflow overtakes it; Na⁺ has not stopped)
         mem: { nav: 0.9, kv: 1, kleak: 0.4, pump: 0.25, bilayer: 0.8, charge: 1 }, ion: { na: 0.8, k: 1 }, tagType: 'k' },
@@ -578,7 +582,7 @@ NF.app = (function () {
       if (prog >= 1) {
         if (!T.done) { T.done = true; }
         const words = (NF.TEXT.stages[T.i].body.replace(/<[^>]+>/g, '').split(/\s+/).length);
-        const holdNeed = Math.max(4, words * 0.24 - (st.dur + T.animDelay) * 0.6);   // reading starts when the stage does
+        const holdNeed = Math.min(st.holdMax || Infinity, Math.max(4, words * 0.24 - (st.dur + T.animDelay) * 0.6));   // reading starts when the stage does
         T.hold += dt;
         // nothing follows the last stage, so it has no hold bar
         app.ui.setHold(NF.settings.autoAdvance && T.i < STAGES.length - 1 ? T.hold / holdNeed : 0);
