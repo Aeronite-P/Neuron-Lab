@@ -660,6 +660,24 @@ const { chromium } = require(PW);
     ok('meter words (T2-10): "past the tipping point" still shows in stage 3', g, g);
     await rp.close();
   }
+  // T3-27: tablet Math sheet at 768 wide (touch): opaque background, the gate trace spans the sheet's content width
+  {
+    const tctx = await browser.newContext({ viewport: { width: 768, height: 1024 }, hasTouch: true, isMobile: true });
+    const tp = await tctx.newPage(); tp.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.text()); }); tp.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    await tp.goto('file://' + path.join(__dirname, '..', 'index.html'));
+    await tp.waitForFunction(() => window.NF && NF.appInstance && NF.appInstance.T); await tp.waitForTimeout(400);
+    const g = await tp.evaluate(async () => { const a = NF.appInstance; a.enterStage(4, { jump: true, fromAfar: true, instant: true }); a.ui.toggleMath(true); a.fastForward(3);
+      for (let k = 0; k < 120; k++) NF.trace.sample(1 / 60, true); NF.trace.drawNow(); await new Promise(r => setTimeout(r, 300));
+      const m = document.getElementById('math'), cs = getComputedStyle(m), c = m.querySelector('.gtrace-plot');
+      const inner = m.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), r = c.getBoundingClientRect();
+      const al = /rgba\([^)]*,\s*([\d.]+)\)/.exec(cs.backgroundColor);
+      return { bg: cs.backgroundColor, alpha: al ? +al[1] : 1, img: cs.backgroundImage, inner, cw: r.width, ch: r.height, store: c.width / (window.devicePixelRatio || 1) }; });
+    ok('tablet sheet (T3-27) 768: background alpha 1, gate trace >= 90 % of the sheet content width, 160 px tall, crisp backing store', g.alpha === 1 && g.img === 'none' && g.cw >= 0.9 * g.inner && Math.abs(g.ch - 160) < 1 && Math.abs(g.store - g.cw) <= 1, g);
+    await tp.setViewportSize({ width: 1440, height: 900 }); await tp.waitForTimeout(300);
+    const d = await tp.evaluate(() => { NF.trace.drawNow(); const c = document.querySelector('#math .gtrace-plot'), r = c.getBoundingClientRect(); return { w: r.width, h: r.height, store: c.width / (window.devicePixelRatio || 1) }; });
+    ok('tablet sheet (T3-27): at 1440 the gate trace stays 296 x 160', d.w === 296 && Math.abs(d.h - 160) < 1 && d.store === 296, d);
+    await tctx.close();
+  }
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();

@@ -456,6 +456,14 @@ body.reduce-motion .menu, body.reduce-motion #math, body.reduce-motion #scrim, b
 body.reduce-motion #narrTab, body.reduce-motion .step { transition: none; }
 /* T3-05: in Explore the scenarios have their own controls; the bar keeps restart, play, speed, camera, labels */
 body.explore #cPrev, body.explore #cNext, body.explore #cFire { display: none; }
+/* -- round 7 -- */
+/* T3-27: under 900 px the Math sheet is fully opaque and the gate trace spans its content width
+   (trace.js sizes the canvas backing store to the laid-out width; the height stays 160 px) */
+@media (max-width: 899px) {
+  #math { background: var(--panel-solid); }
+  #math .gtrace { width: 100%; }
+  #math .gtrace-plot { width: 100%; height: 160px; }
+}
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).

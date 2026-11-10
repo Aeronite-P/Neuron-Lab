@@ -8,8 +8,9 @@
    ========================================================================== */
 window.NF = window.NF || {};
 NF.trace = (function () {
-  const W = 296, H = 160, WINDOW = 8;           // css px; seconds of slowed time kept
-  const X0 = 46, X1 = W - 6;                    // plot area (left room for tick labels, right for the dot)
+  const H = 160, WINDOW = 8;                    // css px; seconds of slowed time kept
+  let W = 296, X1 = W - 6;                      // css px: 296 on desktop; the tablet sheet's content width under 900 px (T3-27)
+  const X0 = 46;                                // plot area (left room for tick labels, right for the dot)
   const VS = { y0: 6, y1: 70, lo: -90, hi: 50 };   // voltage strip
   const GS = { y0: 90, y1: 154, lo: 0, hi: 1 };    // gate strip
   const LABELS = [['v', 'voltage (V)'], ['m', 'sodium gate open (m)'], ['h', 'sodium unplugged (h)'], ['n', 'potassium gate open (n)']];
@@ -47,13 +48,18 @@ NF.trace = (function () {
     canvas = document.createElement('canvas'); canvas.className = 'gtrace-plot';
     canvas.setAttribute('role', 'img');
     canvas.setAttribute('aria-label', 'Live trace: voltage above; sodium gate, sodium plug and potassium gate below');
-    const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g = canvas.getContext('2d'); fit(W);
     const lg = document.createElement('ul'); lg.className = 'gtrace-legend';
     for (const [k, t] of LABELS) { const li = document.createElement('li'); li.className = 'gl-' + k; li.innerHTML = `<i></i>${t}`; lg.appendChild(li); }
     wrap.appendChild(canvas); wrap.appendChild(lg);
     note = document.createElement('p'); note.className = 'gtrace-note'; wrap.appendChild(note);
+  }
+  // size the backing store to the canvas's laid-out CSS width (crisp at any sheet width, same 160 px height)
+  function fit(w) {
+    W = Math.max(X0 + 64, Math.round(w)); X1 = W - 6;
+    const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); dirty = true;
   }
   function clear() { api.samples.length = 0; lastModelT = null; last = null; dirty = true; }
 
@@ -82,6 +88,7 @@ NF.trace = (function () {
 
   api.drawNow = function () {
     if (!g) return;
+    const cw = canvas.clientWidth; if (cw > 0 && Math.round(cw) !== W) fit(cw);
     col = col || colors();
     g.clearRect(0, 0, W, H);
     g.font = '11px ' + (getComputedStyle(document.body).fontFamily || 'sans-serif');
