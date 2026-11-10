@@ -80,7 +80,7 @@ const { chromium } = require(PW);
   ok('glossary: stage 1 body has terms (ion, membrane, channel)', g.n >= 3 && ['membrane', 'ions', 'channels'].every(w => g.words.includes(w)) && g.focusable, g);
   await page.hover('#narrBody .gl'); await page.waitForTimeout(200);
   g = await page.evaluate(() => { const t = document.querySelector('#narrBody .gl'), c = document.getElementById('glCard'), r = c.getBoundingClientRect(), tr = t.getBoundingClientRect(), bar = document.getElementById('topbar').getBoundingClientRect();
-    return { shown: !c.hidden && getComputedStyle(c).opacity === '1', text: c.textContent, def: t.dataset.def, entry: NF.GLOSSARY.find(e => e.match.includes(t.textContent.toLowerCase())).def, inView: r.left >= 0 && r.right <= innerWidth && r.top >= bar.bottom && r.bottom <= innerHeight, overlapsTerm: r.top < tr.bottom && r.bottom > tr.top, desc: t.getAttribute('aria-describedby') }; });
+    return { shown: !c.hidden && getComputedStyle(c).opacity === '1', text: c.textContent, def: t.dataset.def, entry: NF.GLOSSARY.find(e => e.match.includes(t.textContent.toLowerCase())).def, inView: r.left >= 0 && r.right <= innerWidth && r.top >= bar.bottom && r.bottom <= innerHeight, overlapsTerm: r.top < tr.bottom && r.bottom > tr.top && r.left < tr.right && r.right > tr.left, desc: t.getAttribute('aria-describedby') }; });
   ok('glossary: hover shows the card with the right text', g.shown && g.text === g.entry && g.text === g.def && g.desc === 'glCard', g);
   ok('glossary: card inside the viewport, off the top bar, not over the term', g.inView && !g.overlapsTerm, g);
   await page.mouse.move(900, 450); await page.waitForTimeout(50);
@@ -91,6 +91,13 @@ const { chromium } = require(PW);
   ok('glossary: Esc hides the card', await page.evaluate(() => document.getElementById('glCard').hidden));
   await page.focus('#narrBody .gl'); await page.evaluate(() => document.activeElement.blur());
   ok('glossary: blur hides the card', await page.evaluate(() => document.getElementById('glCard').hidden));
+  // T0-12: the card sits outside the panel, level with the term, never over #narrBody (every stage-1 term)
+  g = await page.evaluate(() => { const nb = document.getElementById('narrBody').getBoundingClientRect(), nr = document.getElementById('narr').getBoundingClientRect(), c = document.getElementById('glCard'), out = [];
+    for (const t of document.querySelectorAll('#narrBody .gl')) { t.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true })); const r = c.getBoundingClientRect(), tr = t.getBoundingClientRect();
+      out.push({ w: t.textContent, hits: r.left < nb.right && r.right > nb.left && r.top < nb.bottom && r.bottom > nb.top, outside: r.left >= nr.right + 7, dy: Math.round(Math.abs(r.top + 17 - (tr.top + tr.height / 2))), lines: Math.round((r.height - 16) / 18) }); }
+    NF.appInstance.ui.hideGlossary(); return out; });
+  ok('glossary (T0-12): card never intersects #narrBody, sits right of the panel', g.length && g.every(x => !x.hits && x.outside), g);
+  ok('glossary (T0-12): card level with the term line, at most two lines', g.every(x => x.dy <= 2 && x.lines <= 2), g);
   g = await page.evaluate(() => { const nb = document.getElementById('narrBody'); const before = nb.innerHTML; const added = NF.glossary.decorate(nb); NF.glossary.decorate(nb);
     const res = { added, same: nb.innerHTML === before, nested: nb.querySelectorAll('.gl .gl').length, inB: nb.querySelectorAll('b .gl').length, stages: [] };
     const host = document.createElement('div');

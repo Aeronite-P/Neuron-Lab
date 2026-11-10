@@ -83,13 +83,21 @@ NF.ui = (function () {
       if (glTerm && glTerm !== t) glTerm.removeAttribute('aria-describedby');
       glTerm = t; card.textContent = t.dataset.def; card.hidden = false; card.classList.remove('show');
       t.setAttribute('aria-describedby', 'glCard');
-      // under the term, or above it when there is no room; kept inside the viewport and off the top bar
-      const r = t.getBoundingClientRect(), w = card.offsetWidth, ch = card.offsetHeight, M = 16;
+      // Outside the narration panel (panel right + 8 px), level with the term's line, so it never hides the
+      // sentence being read; clamped inside the viewport and below the top bar. If there is no room to the
+      // right (narrow screens), it sits inside the panel just above its bottom edge.
+      const r = t.getBoundingClientRect(), nr = narrEl.getBoundingClientRect(), M = 16;
       const bar = $('topbar').getBoundingClientRect().bottom || 0;
-      let top = r.bottom + 8;
-      if (top + ch > innerHeight - M) top = r.top - 8 - ch;
+      card.style.left = (nr.right + 8) + 'px'; card.style.top = '0px';
+      const w = card.offsetWidth, ch = card.offsetHeight;
+      let left = nr.right + 8, top;
+      if (left + w <= innerWidth - M) {
+        // the card's first text line (8 px padding + half of an 18 px line) centred on the term's line
+        top = r.top + r.height / 2 - 17;
+      } else {
+        left = Math.max(M, nr.left + 8); top = nr.bottom - 8 - ch;
+      }
       top = Math.max(bar + 8, Math.min(top, innerHeight - M - ch));
-      const left = Math.max(M, Math.min(r.left, innerWidth - M - w));
       card.style.top = top + 'px'; card.style.left = left + 'px';
       void card.offsetWidth; card.classList.add('show');
     }
