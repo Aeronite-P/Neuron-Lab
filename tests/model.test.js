@@ -170,6 +170,17 @@ function pulseRun(c, pulses, tEnd, hold) {
   check('random channels: the same near-threshold push sometimes fires, sometimes not', fired > 3 && fired < 21, fired + '/24');
 }
 
+{
+  // binom: exact Poisson draw for rare events (Night 2, T1-01); the clamped normal gave 0.37 here
+  const rnd = M.mulberry32(3); let sum = 0; for (let i = 0; i < 20000; i++) sum += M.binom(300, 0.001, rnd);
+  check('binom: rare-event mean for n=300, p=0.001 is 0.27-0.33', sum / 20000 > 0.27 && sum / 20000 < 0.33, (sum / 20000).toFixed(3));
+  // the noise scenario push (explore.js S.noise, narration "about half the time")
+  const r2 = M.mulberry32(5); let fired = 0;
+  for (let k = 0; k < 150; k++) { const c = M.single(); M.enableStochastic(c, 30000, 9000, r2); const I = new Float64Array(1); let f = false;
+    for (let t = 0; t < 20; t += 0.01) { I[0] = (t >= 1 && t < 2) ? 6.9 : 0; c.step(0.01, I); if (c.V[0] > 0) f = true; } if (f) fired++; }
+  check('random channels: a 1 ms 6.9 µA/cm² push fires about half the time', fired / 150 > 0.35 && fired / 150 < 0.65, fired + '/150');
+}
+
 // Audit fixes (Nov 2026): numbers the narration now quotes
 {
   // travel stage: the spike starts in the far end of the AIS and spreads both ways

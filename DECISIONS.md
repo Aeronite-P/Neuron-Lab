@@ -90,3 +90,6 @@ Source: `reports/Neuron sim science audit.md` (five research notes in `research_
 - **Narration length cap.** Each stage body ≤ ~75 words (≤ 30 s aloud) so it can be read in the time the stage is up (measured 12–32 s). The education reviewer's rewrites are the drafts; the science reviewer's findings (S2, S5, S8, S12) are folded into them before they ship, and the model, not the prose, decides any conflict.
 - **Stage 9 wave replays** while the stage is up (one calm replay about every 12 s, clock restarting), because the picture went still after ~8 s with ~25 s of narration left. Still reads the cable model; nothing is choreographed beyond the replay timing.
 - **Review-cycle cap** (from the brief): each view gets at most two review→fix cycles tonight; a score of 4 or more is then accepted and remaining notes go under "Later" in QUEUE.md.
+
+### Round 2 (fixer B)
+- **Noise push is 6.9 µA/cm² for 1 ms** (code and Math panel agree). After the exact Poisson draw for rare transitions (`binom`, N·p < 12), the Many patch (30,000 Na⁺ / 9,000 K⁺ ≈ 450 µm² at 18 pS per channel) fires 47.5% at 6.8, 51–52% at 6.9 and 52–55% at 7.0 (1,000–1,200 runs each); 6.9 is closest to "about half". The Few count stays 3,000 / 900: it still fires on its own (about 11 spikes per 500 ms model time, first spike after a median ~28 ms model time, every seed).

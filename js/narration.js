@@ -281,7 +281,8 @@ NF.TEXT.scn = {
     math: { title: 'Channel noise', sections: [
       { h: 'Model', p: 'Each Na⁺ channel is an 8-state Markov chain (m0–m3 × h), each K⁺ channel a 5-state chain (n0–n4); transitions are binomial draws every 0.01 ms.' },
       { h: 'Channel counts', p: 'Many: 30,000 Na⁺ and 9,000 K⁺ channels. Few: 3,000 and 900. Noise in the open count scales as 1/√N.' },
-      { h: 'The push', p: 'A 1 ms pulse of 6.8 µA/cm². Deterministic HH needs about 7; with noise it succeeds about half the time.' }
+      { h: 'Patch size', p: 'ḡ<sub>Na</sub> = 120 mS/cm² is 1,200 pS/µm². At about 18 pS per channel that is about 67 Na⁺ channels per µm², so 30,000 channels fill about 450 µm² of membrane (a patch about 21 µm across). The K⁺ count gives the same area (360 pS/µm² ÷ 18 pS ≈ 20 per µm²). The Few patch is ten times smaller, about 45 µm².' },
+      { h: 'The push', p: 'A 1 ms pulse of 6.9 µA/cm², just below the deterministic HH threshold (about 7). With the Many patch it fires about half the time (measured 51–52% over 1,000 runs).' }
     ], note: 'Reliability is an achievement of large numbers, not a built-in property (spec §13).' }
   }
 };

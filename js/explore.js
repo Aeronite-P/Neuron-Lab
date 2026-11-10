@@ -632,7 +632,7 @@ NF.explore = (function () {
         this.out = readout(); el.appendChild(this.out);
         this.setN(true);
       },
-      fire() { const b = built.noise; if (b.pushAt != null && b.cell.t < b.pushAt + 8) return; b.pushAt = b.cell.t + 0.5; b.cell.push(0.5, 1, 7.0); b.judged = false; },
+      fire() { const b = built.noise; if (b.pushAt != null && b.cell.t < b.pushAt + 8) return; b.pushAt = b.cell.t + 0.5; b.cell.push(0.5, 1, 6.9); b.judged = false; },   // 6.9 µA/cm² for 1 ms fires about half the time (tests/model.test.js)
       update(dt) {
         const b = built.noise, L = b.cell;
         const dModel = L.step(dt);
