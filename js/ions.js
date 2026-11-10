@@ -79,6 +79,7 @@ NF.ions = (function () {
     }
     const api = { keepInside: { na: true }, keepMax: 6, mesh, N, pos, side, mode, list, fade: 1, typeDim: { na: 1, k: 1, ca: 1 }, typeDimCur: { na: 1, k: 1, ca: 1 }, tags: [], labelsOn: true, lastTag: -10, time: 0 };
     const TAU = 0.35, SIG = cfg.sigma || 1.1;   // velocity relaxation time, noise strength
+    const IDLE = cfg.idleBright != null ? cfg.idleBright : 1;   // brightness of ions not crossing (1 = as bright as the base color)
 
     // --- per-frame update -------------------------------------------------------------
     api.update = function (dt, rm) {
@@ -146,7 +147,11 @@ NF.ions = (function () {
         mesh.setMatrixAt(i, m4);
         const t = typeNames[typeIdx[i]];
         const dimT = 0.06 + 0.68 * api.typeDimCur[t];
-        tmpC.copy(baseCol[typeIdx[i]]).multiplyScalar(alpha[i] * api.fade * dimT * (1 + 0.45 * g));   // brighter, but keeps its color
+        // bath ions sit at IDLE brightness (below the bloom threshold in the
+        // membrane view, so they read as small dots, not a field of halos);
+        // an ion in or at a pore (glow 1) rises to the full crossing glow
+        const lit = IDLE + (1.45 - IDLE) * g;
+        tmpC.copy(baseCol[typeIdx[i]]).multiplyScalar(alpha[i] * api.fade * dimT * lit);   // brighter, but keeps its color
         mesh.setColorAt(i, tmpC);
       }
       mesh.instanceMatrix.needsUpdate = true;

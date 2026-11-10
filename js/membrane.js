@@ -87,20 +87,31 @@ NF.membrane = (function () {
       group.userData.tails = tails;
     }
 
-    // inside charge layer: brightness tracks how positive the inside is.
-    // (The excess charge really does sit in a thin layer at the membrane.)
-    const chargeMat = new THREE.ShaderMaterial({
-      uniforms: { uLevel: { value: 0.1 }, uFade: { value: 1 } },
-      vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-      fragmentShader: `uniform float uLevel; uniform float uFade; varying vec2 vUv;
-        void main(){ float y = 1.0 - vUv.y; float a = exp(-y * 7.0) * uLevel;
-          float edge = smoothstep(0.0, 0.08, vUv.x) * smoothstep(1.0, 0.92, vUv.x);
-          gl_FragColor = vec4(vec3(1.0) * a * edge * uFade, 1.0); }`,
-      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
-    });
-    const charge = new THREE.Mesh(new THREE.PlaneGeometry(W * 2, 2.4), chargeMat);
-    charge.position.set(0, -HT - 1.2, 0);
-    group.add(charge);
+    // charge layers: the excess charge sits in a thin double layer, one sheet
+    // on each face of the membrane with opposite signs (negative inside /
+    // positive outside at rest, reversed at the peak). Brightness follows |V|,
+    // so rest is visibly charged, the undershoot a little more, and the zero
+    // crossing is dark on both sides. Sign: the positive sheet is signal
+    // white, the negative sheet a dimmer structure violet (Na⁺ amber and K⁺
+    // cyan are not used here; they mean the ions).
+    const chargeLayer = (side) => {
+      const mat = new THREE.ShaderMaterial({
+        uniforms: { uLevel: { value: 0.1 }, uFade: { value: 1 }, uColor: { value: new THREE.Color(1, 1, 1) }, uOut: { value: side > 0 ? 1 : 0 } },
+        vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+        fragmentShader: `uniform float uLevel; uniform float uFade; uniform vec3 uColor; uniform float uOut; varying vec2 vUv;
+          void main(){ float y = mix(1.0 - vUv.y, vUv.y, uOut); float a = exp(-y * 10.0) * uLevel;
+            float edge = smoothstep(0.0, 0.08, vUv.x) * smoothstep(1.0, 0.92, vUv.x);
+            gl_FragColor = vec4(uColor * a * edge * uFade, 1.0); }`,
+        transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(W * 2, 2.4), mat);
+      m.position.set(0, side * (HT + 1.2), 0);
+      group.add(m);
+      return m;
+    };
+    const charge = chargeLayer(-1), chargeOut = chargeLayer(1);
+    const chargeMat = charge.material, chargeOutMat = chargeOut.material;
+    const POS_COL = new THREE.Color(col.signal), NEG_COL = new THREE.Color(col.struct).multiplyScalar(0.75);
 
     // ----------------------------------------------------------------- proteins
     const staveGeoBig = new THREE.CapsuleGeometry(0.22, 1.5, 4, 14);
@@ -191,7 +202,7 @@ NF.membrane = (function () {
     pump.mouthIn = new THREE.Vector3(0, -1.9, 0.3); pump.mouthOut = new THREE.Vector3(0, 1.9, 0.3);
 
     // ----------------------------------------------------------------- update
-    const api = { group, channels, pump, solids, lines, charge, chargeMat, headMesh, W, D, HT, fade: 1,
+    const api = { group, channels, pump, solids, lines, charge, chargeMat, chargeOut, chargeOutMat, headMesh, W, D, HT, fade: 1,
                   focus: { nav: 1, kv: 1, kleak: 1, pump: 1, bilayer: 1, charge: 1 }, cur: {} };
     for (const k in api.focus) api.cur[k] = 1;
 
@@ -293,10 +304,14 @@ NF.membrane = (function () {
       for (const l of [lines[0], lines[1]]) l.material.opacity = 0.45 * bf;
       headMesh.material.color.setScalar(bf);
       group.userData.tails.material.color.copy(structCol).multiplyScalar(0.32 * bf);
-      // inside charge layer: 0 at the undershoot, ~0.12 at rest, up to 1 when positive
-      const lvl = Math.max(0, Math.min(1, (st.V + 78) / 118));
-      chargeMat.uniforms.uLevel.value = (0.035 + 0.3 * lvl * lvl) * (0.4 + 0.6 * api.cur.charge);
-      chargeMat.uniforms.uFade.value = api.fade;
+      // charge layers: brightness ~ |V| (dark at 0 mV); the inside sheet takes
+      // the sign of V, the outside sheet the opposite sign
+      const mag = Math.pow(Math.min(1, Math.abs(st.V) / 76), 0.7);   // 0 at 0 mV, ~0.9 at rest, 1 at the undershoot
+      const lvlC = 0.2 * mag * (0.4 + 0.6 * api.cur.charge);
+      const pos = smoothstep(-4, 4, st.V);        // 1: the inside is positive
+      chargeMat.uniforms.uColor.value.copy(NEG_COL).lerp(POS_COL, pos);
+      chargeOutMat.uniforms.uColor.value.copy(POS_COL).lerp(NEG_COL, pos);
+      for (const m of [chargeMat, chargeOutMat]) { m.uniforms.uLevel.value = lvlC; m.uniforms.uFade.value = api.fade; }
       group.visible = api.fade > 0.003;
     };
     // pump rocking: 0 = open to the inside, 1 = open to the outside
@@ -311,6 +326,7 @@ NF.membrane = (function () {
     };
     return api;
   }
+  function smoothstep(e0, e1, x) { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); }
   function gauss() { let u = 0; while (u === 0) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()); }
   return { build, gauss, W, D, HT };
 })();

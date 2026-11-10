@@ -44,12 +44,17 @@ NF.app = (function () {
     const membrane = NF.membrane.build(ctx);
     memHolder.add(membrane.group);
     app.membrane = membrane;
+    // the outside bath stops at y = 4.5: in the membrane pose an ion above
+    // ~4.65 (front row, 1280×800) is drawn under the 56 px top bar
+    // (4.86 / 4.96 / 5.06 at 1280 / 1440 / 1920 wide, measured; 4.5 leaves
+    // room for the ion's radius and a small margin)
     const ions = NF.ions.create(ctx, membrane.group, {
-      bounds: { x: [-11.4, 11.4], z: [-2.9, 2.9], out: [1.5, 5.6], in: [-5.6, -1.5] },
+      bounds: { x: [-11.4, 11.4], z: [-2.9, 2.9], out: [1.5, 4.5], in: [-5.6, -1.5] },
       pops: [{ type: 'na', side: 1, n: 26 }, { type: 'na', side: -1, n: 4 }, { type: 'k', side: -1, n: 24 }, { type: 'k', side: 1, n: 4 }, { type: 'k', side: 1, n: 12, hidden: true },
         // hidden reserves: they drift into view on the home side whenever an ion crosses away,
         // so each side's density stays the same while the crossed ions linger
         { type: 'na', side: 1, n: 45, reserve: true }, { type: 'k', side: -1, n: 50, reserve: true }, { type: 'na', side: -1, n: 4, reserve: true }, { type: 'k', side: 1, n: 6, reserve: true }],
+      idleBright: 0.6,     // bath ions dimmer than an ion crossing a pore (design D4)
       panelRects: () => app.ui ? app.ui.panelRects() : []
     });
     app.ions = ions;
@@ -193,7 +198,11 @@ NF.app = (function () {
         mem: { nav: 1, kv: 0.3, kleak: 0.3, pump: 0.25, bilayer: 0.8, charge: 1 }, ion: { na: 1, k: 0.35 }, tagType: 'na' },
       { key: 'peak', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.rise20, ev.fall10], dur: 7,
         mem: { nav: 1, kv: 0.95, kleak: 0.3, pump: 0.25, bilayer: 0.8, charge: 1 }, ion: { na: 0.7, k: 0.6 }, tagType: null },
-      { key: 'falling', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.fall10, ev.crossRest], dur: 6,
+      // the fall plays over most of the stage (16 s, same warp) so the meter
+      // reaches "at rest" about 4 s before the stage ends, while the text is
+      // still about K⁺ leaving; the reading hold is capped at 3 s because the
+      // text is read while the picture plays
+      { key: 'falling', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.fall10, ev.crossRest], dur: 16, holdMax: 3,
         // in this squid model much of the Na⁺ enters during the fall, so Na⁺
         // stays visible here (K⁺ outflow overtakes it; Na⁺ has not stopped)
         mem: { nav: 0.9, kv: 1, kleak: 0.4, pump: 0.25, bilayer: 0.8, charge: 1 }, ion: { na: 0.8, k: 1 }, tagType: 'k' },
@@ -573,7 +582,7 @@ NF.app = (function () {
       if (prog >= 1) {
         if (!T.done) { T.done = true; }
         const words = (NF.TEXT.stages[T.i].body.replace(/<[^>]+>/g, '').split(/\s+/).length);
-        const holdNeed = Math.max(4, words * 0.24 - (st.dur + T.animDelay) * 0.6);   // reading starts when the stage does
+        const holdNeed = Math.min(st.holdMax || Infinity, Math.max(4, words * 0.24 - (st.dur + T.animDelay) * 0.6));   // reading starts when the stage does
         T.hold += dt;
         // nothing follows the last stage, so it has no hold bar
         app.ui.setHold(NF.settings.autoAdvance && T.i < STAGES.length - 1 ? T.hold / holdNeed : 0);
@@ -655,6 +664,7 @@ NF.app = (function () {
       const mFade = app.mode === 'tour' || app.explore.usesMembrane ? smooth(6 * POSE.membrane.dist, 1.8 * POSE.membrane.dist, dMem) : 0;
       const sFade = app.mode === 'tour' ? smooth(4.2 * POSE.synapse.dist, 1.5 * POSE.synapse.dist, dSyn) : 0;
       membrane.fade = mFade; ions.fade = mFade; synapse.fade = sFade;
+      ctx.setBloom('membrane', mFade);   // the close-up's own (lower) bloom, see scene.js
       if (app.mode === 'tour' || app.explore.usesNeuron) neuron.fade = 1 - Math.max(smooth(16 * POSE.membrane.dist, 3.2 * POSE.membrane.dist, dMem), smooth(9 * POSE.synapse.dist, 2.6 * POSE.synapse.dist, dSyn));
       else neuron.fade = 0;
       if (app.mode === 'tour' && mFade > 0.01) {
