@@ -297,6 +297,11 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 ## Done in round 8 (from Later)
 - Stage 8 → 9 bridge sentence (audit #3); MS slider label "Warmth (a hot bath or fever)"; prediction card at +160 px and centred between panels when Math is open; recap centred in the free width (180 px of air at 1440, 116 at 1280); MS and adding-inputs panels no longer clip at 1440×900; trace legend spacing; scrim 40 ms ahead of the menu; meter thumb 8 px inside the track ends; stage 9 "rebuilt at each node in turn"; spike-size myth "close to full size; only extreme input shrinks them".
 
+## Discovery pass 3 (round 9): no T0 in design, science or education
+- Design: tour and UI 4–5; stage 3 dive wash, Toxins-and-drugs panel density, Math panel trace at a stage start, and the 1280×800 outcome scroll (fixed in round 9) are the remaining 3s (`reports/night2/discovery3_design.md`).
+- Science: tour mean 4.3, Explore 4.0; six Later nits (`discovery3_science.md`): kplus readout's heart sentence over-reaches; MS "blocked" readout's heat line at any temperature; stage 9 "in turn" vs nodes lit together; two small universals and a 0.2–1 vs 0.3–1.7 mV mismatch; the trace's m/n are per-gate shares; stage 8 omits the K⁺ half of the refractory period.
+- Education: stages 3–5, scenarios 4–5; two T2 stage-6 wordings fixed in round 9; the rest Later (`discovery3_education.md`).
+
 ## Later (nits logged, not scheduled)
 - Discovery 2 science (T0s fixed on main): stage 8 → 9 bridge sentence still missing (audit #3, S4); the recap's "forward only" and the spike-size myth's "unless extreme" are firmer than the model, whose peaks fall to about +30 mV at the lowest firing input (S5); blood-K⁺ button label, stage 9 body wording, "same width" drawing, one late outward-Na⁺ label in stage 6 (S6–S9). Audit list: 41 done, 6 partly (14, 20, 33, 42, 43, 47), 2 not done (3, 50).
 - Discovery 2 education Later: gate-trace legend without the letters; refractory readout "a spike cannot run backwards into the patch it has just left"; MS slider label "Warmth (a hot bath or fever)"; stage 6 "trickling"; stage 8 pump sentence shorter; hide the pump part label in Explore scenarios that do not involve it.

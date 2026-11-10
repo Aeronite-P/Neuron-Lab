@@ -183,3 +183,7 @@ Source: `reports/Neuron sim science audit.md` (five research notes in `research_
 ### Round 8 (lead)
 - **The tiered queue is empty**; round 8 took the cheap Later nits as one batch and the handoff documents (README, morning report scores table, compare page). The T5 extras (mammalian preset, AIS close-up, place-your-own synapses) are left for another night: the audit asked for the preset only after the fixes, and an honest mammalian kinetics set needs its own narration pass.
 - **Stage 8 body trimmed to 80 words** to fit the bridge sentence ("Meanwhile the spike has already left down the axon."), which also removes the audit's Reset → Travel order complaint (#3).
+
+### Round 9 (lead)
+- **Handoff from round 9.** Three discovery passes have run; the third found no T0 in any dimension and only nits the review-cycle cap keeps under "Later". The brief says to hand off "when you truly run out of improvements", which is now; the remaining hours would only reopen capped items.
+- **Stage 6 wording** keeps the model's truth (most Na⁺ enters after the peak) while answering the learner's objection that stage 5 said the plugs stop it: "still coming in through the channels not yet plugged".
