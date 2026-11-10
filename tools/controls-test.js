@@ -154,10 +154,10 @@ const { chromium } = require(PW);
   // T3-06: every font size in the stylesheet and on every rendered element is on the scale
   g = await page.evaluate(() => { const scale = new Set(['12px', '14px', '16px', '22px', '18px']), bad = [];
     for (const sh of document.styleSheets) { let rules; try { rules = sh.cssRules; } catch (e) { continue; }
-      const walk = (rs) => { for (const r of rs) { if (r.cssRules) walk(r.cssRules); if (r.style && r.style.fontSize && r.style.fontSize !== 'inherit' && !scale.has(r.style.fontSize)) bad.push(r.selectorText + ' ' + r.style.fontSize); } }; walk(rules); }
+      const walk = (rs) => { for (const r of rs) { if (r.cssRules) walk(r.cssRules); if (r.style && r.style.fontSize && r.style.fontSize !== 'inherit' && !scale.has(r.style.fontSize) && !(/^body\.presenter /.test(r.selectorText) && /^clamp\(/.test(r.style.fontSize)) && !(r.selectorText === '#recapList .rt' && r.style.fontSize === '13px') && !(r.selectorText === '#recapClosing' && r.style.fontSize === '15px')) bad.push(r.selectorText + ' ' + r.style.fontSize); } }; walk(rules); }
     for (const el of document.body.querySelectorAll('*')) { if (el.closest('svg') || el.closest('#labels')) continue; const fs = getComputedStyle(el).fontSize; if (!scale.has(fs) && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden') bad.push(el.id || el.className || el.tagName, fs); }
     return bad; });
-  ok('type scale (T3-06): only 12/14/16/22 (+18 presenter) px', g.length === 0, g);
+  ok('type scale (T3-06): only 12/14/16/22 (+18 presenter; presenter title and caption clamp for the projector, T3-07; recap lines 13 and closing 15, T3-22) px', g.length === 0, g);
   // T3-12: small nits
   await page.evaluate(() => { const a = NF.appInstance; a.enterStage(3, { jump: true, instant: true }); });
   g = await page.evaluate(() => { const R = (id) => document.getElementById(id).getBoundingClientRect(), ey = R('narrStep'), ch = document.querySelector('#narrCollapse svg').getBoundingClientRect(), row = R('narrEyebrow');
@@ -257,7 +257,7 @@ const { chromium } = require(PW);
   await page.keyboard.press('p'); g = await NS();
   ok('notes (T2-07): off by default in presenter mode', !g.shown && g.btn === 'false', g);
   await page.keyboard.press('n'); await page.waitForTimeout(250); g = await NS();
-  ok('notes (T2-07): P then N shows the current stage note above the strip', g.shown && g.text === g.want && g.text.length > 0 && g.above && g.fs === '14px' && g.w <= 720 && g.btn === 'true', g);
+  ok('notes (T2-07): P then N shows the current stage note above the strip', g.shown && g.text === g.want && g.text.length > 0 && g.above && g.fs === '16px' && g.w <= 720 && g.btn === 'true', g);
   const t0 = g.text; await page.keyboard.press('ArrowRight'); await page.waitForTimeout(250); g = await NS();
   ok('notes (T2-07): → changes the note with the stage', g.shown && g.stage === 3 && g.text === g.want && g.text !== t0, g);
   await page.keyboard.press('n'); g = await NS();
@@ -425,6 +425,54 @@ const { chromium } = require(PW);
     tr = await page.evaluate(() => { const a = NF.appInstance; a.exitScenario(); a.enterStage(1, { jump: true, fromAfar: true, instant: true }); return { canvas: !!document.querySelector('#math .gtrace'), running: NF.trace.running }; });
     ok('gate trace: absent on stage 2 (no trace there)', !tr.canvas && !tr.running, tr);
     await page.evaluate(() => NF.appInstance.ui.toggleMath(false));
+  }
+  // T3-07: presenter on a projector. At 1920 wide the title is at least 28 px and the caption is the body's first sentence
+  {
+    const pctx = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
+    const pp = await pctx.newPage(); pp.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.text()); }); pp.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    await pp.goto('file://' + path.join(__dirname, '..', 'index.html'));
+    await pp.waitForFunction(() => window.NF && NF.appInstance && NF.appInstance.T); await pp.waitForTimeout(600);
+    await pp.keyboard.press('p');
+    const pres = [];
+    for (const i of [0, 5, 8]) {
+      await pp.evaluate(i => NF.appInstance.enterStage(i, { jump: true, instant: true }), i); await pp.waitForTimeout(100);
+      pres.push(await pp.evaluate(i => { const want = NF.TEXT.stages[i].body.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().match(/^.*?[.!?](?=\s|$)/)[0];
+        const cap = document.getElementById('pCaption'); return { i, title: parseFloat(getComputedStyle(document.getElementById('pName')).fontSize), eyebrow: parseFloat(getComputedStyle(document.getElementById('pStage')).fontSize),
+          cap: cap.textContent, want, capPx: parseFloat(getComputedStyle(cap).fontSize), digits: /\d/.test(cap.textContent), shown: cap.getBoundingClientRect().height > 0 }; }, i));
+    }
+    ok('presenter (T3-07) 1920: title >= 28 px, eyebrow 16 px, caption 20-28 px equals the body\'s first sentence, no digits', pres.every(p => p.title >= 28 && p.eyebrow === 16 && p.capPx >= 20 && p.capPx <= 28 && p.cap === p.want && !p.digits && p.shown), pres);
+    await pp.evaluate(() => NF.appInstance.enterScenario('race')); await pp.waitForTimeout(400);
+    const pe = await pp.evaluate(() => ({ cap: document.getElementById('pCaption').textContent, want: NF.TEXT.scn.race.body.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().match(/^.*?[.!?](?=\s|$)/)[0], eye: document.getElementById('pStage').textContent }));
+    ok('presenter (T3-07) Explore: caption is the scenario\'s first sentence', pe.cap === pe.want && pe.eye === 'Explore', pe);
+    const strip = () => pp.evaluate(() => { const s = document.getElementById('pStrip'); return { op: +getComputedStyle(s).opacity, h: Math.round(document.getElementById('pExit').getBoundingClientRect().height), iw: Math.round(document.getElementById('pPlay').getBoundingClientRect().width) }; });
+    await pp.mouse.move(100, 500); await pp.waitForTimeout(600); const st0 = await strip();
+    await pp.waitForTimeout(3200); const st1 = await strip();
+    await pp.mouse.move(120, 520); await pp.waitForTimeout(600); const st2 = await strip();
+    ok('presenter (T3-07) strip: 40 px buttons, 0.7, fades to 0.25 after 3 s idle, back on mouse move', st0.h === 40 && st0.iw === 40 && Math.abs(st0.op - 0.7) < 0.01 && Math.abs(st1.op - 0.25) < 0.01 && Math.abs(st2.op - 0.7) < 0.01, { st0, st1, st2 });
+    await pctx.close();
+  }
+  // T3-21: the Explore button is lit (aria-pressed) while a scenario runs; Back to the tour clears it
+  {
+    const eb = () => page.evaluate(() => { const b = document.getElementById('btnExplore'); return { on: b.classList.contains('on'), pressed: b.getAttribute('aria-pressed'), menu: document.getElementById('explore').classList.contains('open'), mode: NF.appInstance.mode }; });
+    await page.evaluate(() => { const a = NF.appInstance; a.ui.togglePresenter(false); a.mode === 'explore' && a.exitScenario(); a.ui.closeMenus(); });
+    const e0 = await eb();
+    await page.click('#btnExplore'); await page.click('#scnList .scn >> nth=0'); await page.waitForTimeout(300); const e1 = await eb();
+    await page.click('#btnExplore'); await page.keyboard.press('Escape'); await page.waitForTimeout(100); const e2 = await eb();
+    await page.click('#backToTour'); await page.waitForTimeout(300); const e3 = await eb();
+    ok('explore button (T3-21): off in the tour, on + aria-pressed while a scenario runs (also after its menu closes), cleared by Back to the tour',
+      !e0.on && e0.pressed === 'false' && e1.mode === 'explore' && e1.on && e1.pressed === 'true' && !e1.menu && e2.on && e2.pressed === 'true' && !e3.on && e3.pressed === 'false' && e3.mode === 'tour', { e0, e1, e2, e3 });
+  }
+  // T3-22: recap presence: neon icons (2 px --struct stroke with a glow), 13 px lines, 15 px closing in --text, 18 px title, solid panel, 720 px
+  {
+    await page.evaluate(() => { const a = NF.appInstance; a.ui.togglePresenter(false); a.mode === 'explore' && a.exitScenario(); a.ui.closeMenus(); a.enterStage(1, { jump: true }); for (let k = 0; k < 9; k++) a.fastForward(30); });
+    await page.waitForTimeout(500);
+    const rc = await page.evaluate(() => { const cs = (sel) => getComputedStyle(document.querySelector(sel)), svg = cs('#recapList svg'), r = document.getElementById('recap');
+      const rows = new Set([...document.querySelectorAll('#recapList li')].map(li => Math.round(li.getBoundingClientRect().top)));
+      return { open: r.classList.contains('open'), stroke: svg.stroke, sw: svg.strokeWidth, filter: svg.filter, rt: cs('#recapList .rt').fontSize, rtc: cs('#recapList .rt').color,
+        cl: cs('#recapClosing').fontSize, clc: cs('#recapClosing').color, h2: cs('#recap h2').fontSize, bg: getComputedStyle(r).backgroundColor, w: Math.round(r.getBoundingClientRect().width), rows: rows.size }; });
+    ok('recap (T3-22): neon icons, 13 px lines in --text-2, 15 px closing in --text, 18 px title, --panel-solid, 720 px, two rows',
+      rc.open && rc.stroke === 'rgb(185, 178, 255)' && rc.sw === '2px' && /drop-shadow/.test(rc.filter) && rc.rt === '13px' && rc.rtc === 'rgb(163, 162, 184)' && rc.cl === '15px' && rc.clc === 'rgb(233, 232, 242)' && rc.h2 === '18px' && rc.bg === 'rgb(9, 10, 16)' && rc.w === 720 && rc.rows === 2, rc);
+    await page.evaluate(() => NF.appInstance.ui.closeMenus());
   }
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
