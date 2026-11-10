@@ -3,6 +3,8 @@
 // conducting Na/K channels, Na/K ions mid-crossing, crossings started
 // (naOut = Na⁺ crossings outward, Ussing efflux). Then it counts outward Na⁺
 // over 30 s of stage 1 (rest), which should be essentially zero.
+// Last: how often one Na⁺ channel carries more than two crossings at once
+// (outward Na⁺ is spread to a free pore; should be ~0).
 // Usage: node tools/crossing-probe.js
 const path = require('path');
 const PW = process.env.PW || path.join(__dirname, 'node_modules', 'playwright-core');
@@ -74,6 +76,34 @@ const { chromium } = require(PW);
     a.enterStage(2, { jump: true, instant: true }); a.fastForward(2);
     let busy = 0; for (let k = 0; k < 200 && a.T.i <= 6; k++) { a.fastForward(0.1); const p = a.pumpState(); if (p.phase !== 0 || p.bound || p.atpAlpha > 0.02) busy++; }
     out.push((busy === 0 ? 'PASS' : 'FAIL') + ' pump waits in stages 3-7 (' + busy + ' busy frames)');
+    // T3-21b: crossings sharing one pore. Stages 3–7 sampled every 0.05 s,
+    // three runs: moments when one Na⁺ channel carries more than two ions at
+    // once, and moments when an outward Na⁺ shares a pore with an inward one.
+    let samples = 0, over2 = 0, over2out = 0, mixed = 0, maxBusy = 0, outStarted = 0;
+    NF.settings.autoAdvance = true;
+    for (let run = 0; run < 3; run++) {
+      const o0 = started.naOut;
+      a.enterStage(2, { jump: true, instant: true }); a.fastForward(5.4);
+      for (let k = 0; k < 2000 && a.T.i <= 6; k++) {
+        a.fastForward(0.05); samples++;
+        if (a.refreshBusy) a.refreshBusy();
+        let o = false, oo = false, m = false;
+        for (const c of mem.channels) {
+          if (c.type !== 'nav') continue;
+          const b = c.busy || 0, bo = c.busyOut || 0;
+          maxBusy = Math.max(maxBusy, b);
+          if (b > 2) { o = true; if (bo > 0) oo = true; }
+          if (bo > 0 && b > bo) m = true;
+        }
+        if (o) over2++; if (oo) over2out++; if (m) mixed++;
+      }
+      outStarted += started.naOut - o0;
+    }
+    // (an "event" runs from the start of the approach to the far mouth, so
+    // ions on opposite sides of the membrane count as sharing the pore; near
+    // the peak usually only one Na⁺ channel is unplugged, so the inward
+    // stream alone can stack there: reported, not a pass/fail check)
+    out.push('POREs (stages 3-7, 3 runs, ' + samples + ' samples at 0.05 s): >2 events on one Na channel ' + over2 + ' (with an outward one ' + over2out + '), outward sharing with inward ' + mixed + ', most on one pore ' + maxBusy + ', outward Na started ' + outStarted);
     NF.settings.autoAdvance = true;
     return out;
   });

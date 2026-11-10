@@ -157,7 +157,7 @@ NF.scene = (function () {
     // --- camera rig ---------------------------------------------------------------
     const rig = {
       flying: null, target: new THREE.Vector3(), viewOffset: 0, viewOffsetGoal: 0, home: null,
-      // pose: { target:Vector3, dir:Vector3 (unit, target → camera), dist, minD, maxD }
+      // pose: { target:Vector3, dir:Vector3 (unit, target → camera), dist, minD, maxD, maxTilt? }
       set(pose) {
         this.target.copy(pose.target);
         camera.position.copy(pose.target).addScaledVector(pose.dir.clone().normalize(), pose.dist);
@@ -219,6 +219,20 @@ NF.scene = (function () {
           }
         } else {
           controls.update();
+          // a pose may keep the orbit inside a cone around its view direction
+          // (maxTilt, radians): the synapse is drawn in one plane with additive
+          // lines, so seen edge-on they pile up into a white glare (bughunter B7)
+          const h = this.home;
+          if (h && h.maxTilt) {
+            _q2.copy(camera.position).sub(controls.target);
+            const len = _q2.length(); _q2.divideScalar(len || 1);
+            _q3.copy(h.dir).normalize();
+            const ang = Math.acos(Math.max(-1, Math.min(1, _q2.dot(_q3))));
+            if (ang > h.maxTilt) {
+              camera.position.copy(controls.target).addScaledVector(slerpDir(_q3, _q2, h.maxTilt / ang), len);
+              camera.lookAt(controls.target);
+            }
+          }
         }
         // keep near/far sensible across the big change in scale
         const dist = camera.position.distanceTo(controls.target);
@@ -232,7 +246,7 @@ NF.scene = (function () {
       },
       reset(duration) { if (this.home) this.flyTo(this.home, duration == null ? 1.4 : duration); }
     };
-    const _q1 = new THREE.Vector3();
+    const _q1 = new THREE.Vector3(), _q2 = new THREE.Vector3(), _q3 = new THREE.Vector3();
     function slerpDir(a, b, t) {
       const dot = Math.max(-1, Math.min(1, a.dot(b)));
       const ang = Math.acos(dot);

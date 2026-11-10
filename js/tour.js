@@ -144,7 +144,7 @@ NF.app = (function () {
       membrane: { target: memT, dir: memDir, dist: 19.5 * S_MEM, minD: 11 * S_MEM, maxD: 34 * S_MEM },
       axon: { target: V3(14.2, 0.2, 0), dir: V3(-0.16, 0.3, 1).normalize(), dist: 31, minD: 12, maxD: 48 },
       terminal: { target: A.synBouton.clone(), dir: V3(0.05, 0.12, 1).normalize(), dist: 5.5, minD: 2, maxD: 12 },
-      synapse: { target: synT, dir: synDir, dist: 30 * S_SYN, minD: 15 * S_SYN, maxD: 42 * S_SYN }
+      synapse: { target: synT, dir: synDir, dist: 30 * S_SYN, minD: 15 * S_SYN, maxD: 42 * S_SYN, maxTilt: 0.6 }   // orbit cone: never edge-on (T0-11)
     };
     app.POSE = POSE;
     // fit the wide views to the visible area (screen minus the narration panel)
@@ -312,38 +312,57 @@ NF.app = (function () {
     const RTF = NF.model.rtf(6.3);
     const RMAX = 8.0, I50 = 300;            // crossings/s at most; µA/cm² for half rate
     const crossRate = (I) => { const a = Math.abs(I); return RMAX * a / (a + I50); };
-    function pickChannel(types) {
+    function pickChannel(types, maxBusy, avoidOut) {
       // prefer open pores that are not already carrying an ion: crossings
       // spread over the open channels instead of piling into one
-      const cands = membrane.channels.filter(c => types.includes(c.type) && c.conduct > 0.5 && !c.blocked);
+      // (maxBusy: only pores carrying at most that many ions right now;
+      // avoidOut: an inward ion keeps out of a pore an ion is leaving by,
+      // unless no other pore is open)
+      const cands = membrane.channels.filter(c => types.includes(c.type) && c.conduct > 0.5 && !c.blocked && (maxBusy == null || (c.busy || 0) <= maxBusy));
       if (!cands.length) return null;
-      const w = (c) => (c.type === 'kleak' ? 0.5 : 1) * (c.busy > 0 ? 0.15 : 1);
+      const w = (c) => (c.type === 'kleak' ? 0.5 : 1) * (c.busy > 0 ? 0.15 : 1) * (avoidOut && c.busyOut > 0 ? 0.02 : 1);
       let tot = 0; for (const c of cands) tot += w(c);
       let r = Math.random() * tot;
       for (const c of cands) { r -= w(c); if (r <= 0) return c; }
       return cands[cands.length - 1];
     }
     const LABEL = { na: { in: 'Sodium (Na⁺) entering the cell', out: 'Sodium (Na⁺) leaving the cell' }, k: { out: 'Potassium (K⁺) leaving the cell' } };
-    function tryCross(type, inward) {
+    // which ions each pore is carrying right now (ion index → outward?). Read
+    // live from the ions, so a transit dropped without a callback (a jump
+    // resets the ions) cannot leave a pore marked busy for good
+    function refreshBusy() {
+      for (const c of membrane.channels) {
+        if (!c.riders) c.riders = new Map();
+        let n = 0, nOut = 0;
+        for (const [idx, out] of c.riders) { if (ions.mode[idx] !== 1) c.riders.delete(idx); else { n++; if (out) nOut++; } }
+        c.busy = n; c.busyOut = nOut;
+      }
+    }
+    app.refreshBusy = refreshBusy;
+    function tryCross(type, inward, maxBusy) {
       const types = type === 'na' ? ['nav'] : ['kv', 'kleak'];
+      refreshBusy();
       for (let attempt = 0; attempt < 3; attempt++) {
-        const ch = pickChannel(types);
+        const ch = pickChannel(types, maxBusy, inward);
         if (!ch) return false;
         const srcSide = inward ? 1 : -1;
         const mouthA = membrane.worldMouth(ch, srcSide), mouthB = membrane.worldMouth(ch, -srcSide);
         const idx = ions.findNear(type, srcSide, mouthA, 3.0);
         if (idx < 0) continue;
         const mid = ch.group.position.clone();
-        ch.busy = (ch.busy || 0) + 1;
+        for (const c of membrane.channels) c.riders.delete(idx);
+        ch.riders.set(idx, !inward);
+        ch.busy++; if (!inward) ch.busyOut++;
+        const free = () => { if (ch.riders.delete(idx)) { ch.busy = Math.max(0, ch.busy - 1); if (!inward) ch.busyOut = Math.max(0, ch.busyOut - 1); } };
         // label ions that follow their gradient (Na⁺ in, K⁺ out) and the rare
         // Na⁺ leaving, if that ion type is in focus; the tag attaches as the
         // ion enters the pore
         const text = LABEL[type][inward ? 'in' : 'out'];
         ions.startTransit(idx, [mouthA, mid, mouthB], -srcSide, {
-          onDone: () => { ch.busy = Math.max(0, ch.busy - 1); },
+          onDone: free,
           // the ion wandered off before reaching the pore: no crossing happened,
           // so the event is still owed
-          onAbort: () => { ch.busy = Math.max(0, ch.busy - 1); if (type === 'na') { if (inward) T.budgetNa += 1; else T.budgetNaOut += 1; } else if (inward) T.budgetKin += 1; else T.budgetK += 1; },
+          onAbort: () => { free(); if (type === 'na') { if (inward) T.budgetNa += 1; else T.budgetNaOut += 1; } else if (inward) T.budgetKin += 1; else T.budgetK += 1; },
           onPore: () => {
             ch.flow = Math.min(1, ch.flow + 0.5);
             const tagsOn = app.mode !== 'tour' || STAGES[T.i].ionTags !== false;
@@ -376,7 +395,15 @@ NF.app = (function () {
       // if no pore is open (or no ion is near one) the event waits a little:
       // the moment a gate opens, a waiting ion goes through
       if (T.budgetNa >= 1) { if (tryCross('na', true)) T.budgetNa -= 1; else T.budgetNa = Math.min(T.budgetNa, 1.5); }
-      if (T.budgetNaOut >= 1) { if (tryCross('na', false)) T.budgetNaOut -= 1; else T.budgetNaOut = Math.min(T.budgetNaOut, 1.5); }
+      // an outward Na⁺ takes a free open pore (none carrying an ion), so near
+      // the peak it does not share a pore with the inward stream; if none is
+      // free it waits up to 0.3 s, then shares one (the owed events are kept
+      // while it waits, so the Ussing ratio of drawn crossings holds)
+      if (T.budgetNaOut >= 1) {
+        T.naOutWait = (T.naOutWait || 0) + dt;
+        if (tryCross('na', false, 0) || (T.naOutWait >= 0.3 && tryCross('na', false))) { T.budgetNaOut -= 1; T.naOutWait = 0; }
+        else T.budgetNaOut = Math.min(T.budgetNaOut, 2.5);
+      } else T.naOutWait = 0;
       if (T.budgetK >= 1) { if (tryCross('k', false)) T.budgetK -= 1; else T.budgetK = Math.min(T.budgetK, 1.5); }
       if (T.budgetKin >= 1) { if (tryCross('k', true)) T.budgetKin -= 1; else T.budgetKin = Math.min(T.budgetKin, 1.5); }
     }
@@ -385,7 +412,7 @@ NF.app = (function () {
     // Explore scenarios reuse the same crossing logic with their own model state
     // (dt = real seconds of playback)
     app.driveMembrane = function (dt, ms) { updateCrossings(dt, ms); };
-    app.clearCrossings = function () { T.budgetNa = 0; T.budgetNaOut = 0; T.budgetK = 0; T.budgetKin = 0; for (const ch of membrane.channels) ch.busy = 0; };
+    app.clearCrossings = function () { T.budgetNa = 0; T.budgetNaOut = 0; T.budgetK = 0; T.budgetKin = 0; for (const ch of membrane.channels) { ch.busy = 0; ch.busyOut = 0; if (ch.riders) ch.riders.clear(); } T.naOutWait = 0; };
 
     // ---------------------------------------------------------------- structure labels (pump, channels)
     // Same look as the ion tags (leader line + label in the part's color),
