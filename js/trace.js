@@ -49,7 +49,6 @@ NF.trace = (function () {
     canvas.setAttribute('aria-label', 'Live trace: voltage above; sodium gate, sodium plug and potassium gate below');
     const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
     g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     const lg = document.createElement('ul'); lg.className = 'gtrace-legend';
     for (const [k, t] of LABELS) { const li = document.createElement('li'); li.className = 'gl-' + k; li.innerHTML = `<i></i>${t}`; lg.appendChild(li); }
@@ -99,16 +98,16 @@ NF.trace = (function () {
     // a short buffer fills from the left axis at the same time scale; a full window scrolls right-anchored
     const tEnd = s[s.length - 1].t, t0 = s[0].t, full = tEnd - t0 >= WINDOW;
     const xOf = (t) => full ? X1 - (tEnd - t) / WINDOW * (X1 - X0) : X0 + (t - t0) / WINDOW * (X1 - X0);
-    const line = (S, f, c, dash) => {
-      g.strokeStyle = c; g.setLineDash(dash || []); g.beginPath();
+    const line = (S, f, c, dash, lw) => {
+      g.lineWidth = lw || 1; g.strokeStyle = c; g.setLineDash(dash || []); g.beginPath();
       for (let i = 0; i < s.length; i++) { const x = xOf(s[i].t), y = yOf(S, s[i][f]); i ? g.lineTo(x, y) : g.moveTo(x, y); }
       g.stroke(); g.setLineDash([]);
-      const e = s[s.length - 1]; g.fillStyle = c; g.beginPath(); g.arc(xOf(e.t), yOf(S, e[f]), 1.5, 0, Math.PI * 2); g.fill();
+      const e = s[s.length - 1]; g.fillStyle = c; g.beginPath(); g.arc(xOf(e.t), yOf(S, e[f]), (lw || 1) + 0.5, 0, Math.PI * 2); g.fill();
     };
     line(GS, 'h', hexA(col.na, 0.6), [3, 3]);
     line(GS, 'n', col.k);
     line(GS, 'm', col.na);
-    line(VS, 'V', col.v);
+    line(VS, 'V', col.v, null, 2);
     dirty = false;
   };
   function hexA(hex, a) {
