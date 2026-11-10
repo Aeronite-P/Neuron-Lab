@@ -10,12 +10,12 @@ The goal is a calm, premium, accurate 3D walkthrough of one action potential, wi
 | 2 | Input | overview (dendrites) | input pulses spread toward the soma and fade | (visual only, input summation) |
 | 3 | Threshold | membrane at the AIS | the first few Na⁺ gates flicker open; point of no return | stimulus onset to the moment net ionic current turns inward |
 | 4 | Rising | membrane | Na⁺ gates open, Na⁺ crosses in, inside brightens | threshold to about +20 mV, rising |
-| 5 | Peak | membrane | inactivation plugs swing in; K⁺ gates start to open | around the peak |
+| 5 | Peak | membrane | inactivation loops dock beside the inner gate (drawn as a short tethered plug); K⁺ gates start to open | around the peak |
 | 6 | Falling | membrane | K⁺ gates open, K⁺ crosses out, inside darkens | peak to −65 mV, falling |
 | 7 | Undershoot | membrane | K⁺ gates close slowly; inside darker than at rest | −65 mV, down to the minimum, and back |
-| 8 | Reset | membrane | plugs release one by one; pump visible in the background | until h has recovered to about 90% |
+| 8 | Reset | membrane | plugs release one by one (refractory period); the pump is named later as a separate, much slower process | until h has recovered to about 90% |
 | 9 | Travel | overview, following the axon | voltage wave many nodes long; amber node sparks = Na⁺ entering at each node in turn; grey = recovering (cable model, soma + AIS head) | myelinated chain simulation |
-| 10 | Synapse | dive into the terminal bouton | Ca²⁺ enters, a few vesicles fuse (randomly), transmitter crosses | Ca²⁺ and vesicle release (a binomial draw) |
+| 10 | Synapse | dive into the terminal bouton | Ca²⁺ channels open at random and form nanodomain clouds; a docked vesicle next to an open channel may fuse (usually none or one); transmitter spreads across the cleft in under a microsecond (visible clock) | Ca²⁺ and vesicle release (per-channel open draw, neighbour rule) |
 
 ## Palette (one meaning per color, used in both the scene and the UI)
 

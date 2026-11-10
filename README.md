@@ -1,6 +1,6 @@
 # Neuron Firing
 
-An interactive 3D walkthrough of one action potential, from rest to the synapse, plus nine "what if" experiments. The visuals are driven by a Hodgkin–Huxley model running quietly in the background.
+An interactive 3D walkthrough of one action potential, from rest to the synapse, plus nine "what if" experiments. The visuals are driven by a Hodgkin–Huxley model running quietly in the background: the classic squid giant axon at 6.3 °C, slowed thousands of times (the app says so on screen, and the Math panel gives the mammalian values alongside).
 
 ## Opening it
 
@@ -60,7 +60,7 @@ js/synapse.js       the synapse close-up (stage 10)
 js/tour.js          the stage controller and the app's main loop
 js/explore.js       the nine Explore scenarios
 js/ui.js            panels, menus, keyboard shortcuts, presenter mode
-tests/model.test.js 45 model checks
+tests/model.test.js 55 model checks
 tools/              test and screenshot scripts (see below)
 screenshots/        tour/, explore/ and ui/ screenshots from the final run
 PLAN.md, PROGRESS.md, DECISIONS.md, MORNING_REPORT.md
@@ -74,7 +74,7 @@ The JS files are plain scripts, not modules. That is what lets `index.html` work
 node tests/model.test.js
 ```
 
-This runs 45 checks. They cover:
+This runs 55 checks. They cover:
 - the rate functions against the spec's tabulated values
 - rest at −65 mV, a +40 mV peak and a −76 mV undershoot
 - rheobase and all-or-none firing

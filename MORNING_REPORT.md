@@ -116,3 +116,21 @@ Why some scores are 4:
    - an optional live trace of m, h and n inside the Math panel (the spec calls it "the single most important teaching graphic", but the brief kept graphs off the main screen)
    - an AIS-initiation and back-propagation view
    - a clickable dendrite for placing your own synapses
+
+
+## Corrections (added Night 2, 2026-11-10; the text above is kept as written)
+
+The science audit (`reports/Neuron sim science audit.md`) and the Night 2 science review found these sentences above out of date or wrong:
+- Stage 5: the inactivation is now drawn as a short loop docking beside the inner gate, not a ball-and-chain plug (the Shaker K⁺ mechanism).
+- Stage 10: Ca²⁺ channels open at random and form nanodomain clouds; a docked vesicle next to an open channel may fuse. The usual outcome is no release or one vesicle, not "a few vesicles" from a binomial draw.
+- Explore "Stronger input": every spike is NOT an identical pulse. In this model the peaks shrink at strong input (about +40 mV down to about +13 mV), and the marks follow each spike's real peak; the narration says so.
+- Explore "Lidocaine fails on 6 fast pushes": in the model 2 of 6 fast pushes fire, 6 of 6 slow ones.
+- Explore "Random channels fires about half the time": with the old binomial draw it fired about 80 %; the Night 2 fix (exact Poisson draw for rare events) makes "about half" true.
+- "The Math panel is the only place numbers appear" was not true (stage 1 body said "65 mV"; the stage 9 and 10 scale lines carried numbers; the clock shows model time). Night 2 removes digits from the narration and scale lines; the small model-time clock in stages 9–10 stays.
+- "45/45" model checks: 55 at the start of Night 2 (more are added as narrated numbers are pinned).
+- "about 0.5 % in reality" (threshold open fraction): the model gives 0.1–0.2 %, and the narration now says so.
+- TEA "without the holding current it oscillates": with f_TEA 0.9 it still self-fired after one push; Night 2 lowers the block fraction so one push gives one wide spike.
+- "An AIS-initiation view" under next steps is largely built: stage 9's cable has a soma and an AIS head, and the spike starts at the distal AIS and spreads back into the soma.
+- My own scores in the table above are superseded by the fresh-eyes reviews in `reports/night2/` and the Night 2 morning report.
+
+Spec sentences the user may want to update in `~/Downloads/NEURON_FIRING_SPEC.md` (not edited by the night shift): line 244 "nearly instantaneous" internode charging (it takes about 20–35 µs); line 252 the spike "jumping" node to node (it is a long wave covering many nodes at once); line 290 glutamate reaching receptors in ~10 µs and 2,000–5,000 molecules (under 1 µs across 20 nm; 3,600–8,000 molecules); line 296 Binomial(N_docked, p) (a simplification; release follows the nearest open Ca²⁺ channel).
