@@ -1,10 +1,10 @@
 # Morning report, Night 2
 
-(Updated during round 8 at about 04:05; finalised at handoff. Everything below is on `main`, committed after every verified change; `git log` shows the checkpoints.)
+(Written at handoff, round 9, about 04:30 on 2026-11-10. Everything below is on `main`, committed after every verified change; `git log` shows the checkpoints. Nine rounds ran; the night stopped early because three fresh-eyes discovery passes found nothing left above a nit.)
 
 ## In one paragraph
 
-Round 1 ran five fresh-eyes reviews (bug hunter, compatibility, design, science, education) across the whole app at three screen sizes and turned them into a 57-item tiered queue. Rounds 2 to 7 then worked it top-down with parallel fixers in git worktrees, merged one branch at a time, and re-ran every test after each merge. The biggest changes: every stage's narration rewritten to one idea with no numbers on the main screen; a hover glossary; stage 9 reframed and replaying; a calmer membrane scene; the science audit finished for the noise, TEA, hyperkalemia, race, refractory, energy, lidocaine, MS and dendrite scenarios; and (round 3) an offline bundle so double-click works with no internet.
+Round 1 ran five fresh-eyes reviews (bug hunter, compatibility, design, science, education) across the whole app at three screen sizes and turned them into a 57-item tiered queue. Rounds 2 to 8 then worked it top-down with parallel fixers in git worktrees, merged one branch at a time, and re-ran every test after each merge. The biggest changes: every stage's narration rewritten to one idea with no numbers on the main screen; a hover glossary; stage 9 reframed and replaying; a calmer membrane scene; the science audit finished for the noise, TEA, hyperkalemia, race, refractory, energy, lidocaine, MS and dendrite scenarios; and (round 3) an offline bundle so double-click works with no internet.
 
 ## What changed, by tier
 
@@ -56,27 +56,27 @@ Round 1 ran five fresh-eyes reviews (bug hunter, compatibility, design, science,
 - Round 4: Graphics setting (High / Balanced) in settings with an automatic switch to Balanced when a real fps measure stays under 50 for 3 s (with a one-line note); 44 px touch targets under a coarse pointer and the Math panel as a bottom sheet under 900 px wide; tablet 1024×768 and 768×1024 checked with touch taps, orbit and pinch.
 
 ## Verified, and how
-After every merge: `node tests/model.test.js` (66 at the end of round 2), `node tools/controls-test.js`, `node tools/explore-test.js`, `node tools/walkthrough.js` at 1440×900 and 1280×800 (auto-checks: labels off screen or over panels, NaN, narration overflow, console), `node tools/crossing-probe.js`. Console clean under file:// in headless Chrome throughout. Review screenshot sets at 1440×900 after each half-round are in `screenshots/night2/round2/`, `round2b/`, …; the discovery set at 1280/1440/1920 in `screenshots/night2/discovery/`. Before/after pairs for every visual change: `screenshots/night2/compare.html`.
+Final state: `node tests/model.test.js` 83/83; `node tools/controls-test.js` 165 checks, all pass; `node tools/explore-test.js` clean; `node tools/walkthrough.js` at 1440×900 and 1280×800 clean; `node tools/engines-test.js` Chrome, WebKit and Firefox start offline with zero network requests and a clean console; `node tools/crossing-probe.js` pump cycles and crossings pass. Frame rate 60 fps headless at DPR 1 and 2 (display-capped in the app's browser). After every merge: `node tests/model.test.js` (66 at the end of round 2), `node tools/controls-test.js`, `node tools/explore-test.js`, `node tools/walkthrough.js` at 1440×900 and 1280×800 (auto-checks: labels off screen or over panels, NaN, narration overflow, console), `node tools/crossing-probe.js`. Console clean under file:// in headless Chrome throughout. Review screenshot sets at 1440×900 after each half-round are in `screenshots/night2/round2/`, `round2b/`, …; the discovery set at 1280/1440/1920 in `screenshots/night2/discovery/`. Before/after pairs for every visual change: `screenshots/night2/compare.html`.
 
 ## Reviewer scores, before → after (fresh-eyes reviewers, never the fixer)
-The second whole-app discovery pass at the end of the night (`reports/night2/discovery2_*.md`) scored every view again. Start of night → end of night:
+Three whole-app discovery passes scored every view (`reports/night2/round1_*.md`, `discovery2_*.md`, `discovery3_*.md`). Start of night → end of night (discovery 3):
 
 | View | Design clarity/calm/beauty/UI | Science | Education clarity |
 |---|---|---|---|
-| 1 Rest (overview / membrane) | 4/4/3/3, 4/3/4/3 → 4/4/4/4, 4/4/4/4 | 4 → 4 | 3 → 4 |
+| 1 Rest (overview / membrane) | 4/4/3/3, 4/3/4/3 → 4/4/4/4, 4/4/4/4 | 4 → 4 | 3 → 5 |
 | 2 Input | 4/4/4/3 → 4/4/4/4 | 4 → 4 | 3 → 4 |
 | 3 Tipping point | 4/3/4/3 → 4/3/3/4 | 4 → 4 | 3 → 4 |
-| 4 Rise | 5/3/4/3 → 5/4/4/4 | 5 → 5 | 4 → 4 |
-| 5 Peak | 4/3/4/3 → 4/4/4/4 | 4 → 4 | 2 → 3 |
-| 6 Fall | 4/3/4/3 → 4/3/4/4 | 3 → 4 | 3 → 4 |
+| 4 Rise | 5/3/4/3 → 5/4/4/4 | 5 → 5 | 4 → 5 |
+| 5 Peak | 4/3/4/3 → 4/4/4/4 | 4 → 5 | 2 → 4 |
+| 6 Fall | 4/3/4/3 → 4/4/4/4 | 3 → 4 | 3 → 3 (two wordings fixed after scoring) |
 | 7 Undershoot | 4/3/4/3 → 4/4/4/4 | 5 → 5 | 4 → 4 |
-| 8 Recovery | 3/3/4/3 → 4/4/4/4 | 4 → 4 | 2 → 3 |
+| 8 Recovery | 3/3/4/3 → 4/4/4/4 | 4 → 4 | 2 → 4 |
 | 9 Travel | 3/3/3/2 → 4/4/4/4 | 4 → 4 | 2 → 3 |
-| 10 Synapse (+ recap) | 4/3/4/3 → 4/3/4/4 (recap 4/3/3/3) | 4 → 4 | 3 → 4 |
-| Explore (nine scenarios) | mostly 3–4 → 4/4/4/4 (drugs 4/3/3/3, energy 4/4/3/4) | mean 3.3 → 3.8 (noise 2 → 4, race 3 → 4, kplus 3 → 4) | 3–4 → 3–5 |
+| 10 Synapse (+ recap) | 4/3/4/3 → 4/4/4/4 (recap 4/4/4/4) | 4 → 4 | 3 → 4 |
+| Explore (nine scenarios) | mostly 3–4 → 4/4/4/4 (drugs 4/3/3/3, energy 4/4/3/4) | mean 3.3 → 4.0 (every scenario 4; noise was 2) | 3–4 → 4–5 |
 | UI (menu, settings, help, presenter, Math) | 4–5 → 4–5 (Math with trace 4/3/3/3) | – | – |
 
-Science means: tour 4.0 → 4.2, Explore 3.3 → 3.8. The audit's 50-item list: 41 done, 6 partly, 2 not done (the stage 8 → 9 bridge, done in round 8, and the optional demos).
+Science means: tour 4.0 → 4.3, Explore 3.3 → 4.0. The audit's 50-item list: 42 done, 6 partly, 1 not done (the optional demos, #50). Three bug hunts (rounds 1, 4, 6, 9) ended with nothing above severity 2 and everything found fixed.
 
 ### Per-round detail (earlier tables)
 
