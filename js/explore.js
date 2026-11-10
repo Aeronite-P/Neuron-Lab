@@ -339,10 +339,10 @@ NF.explore = (function () {
         const b = built.drugs; b.drug = d;
         b.cell.reset(null, (c) => {
           if (d === 'ttx') c.fTTX = 1;
-          if (d === 'tea') c.fTEA = 0.9;
+          if (d === 'tea') c.fTEA = 0.75;   // 0.9 self-fires with the holding current (spikes every ~95 ms)
           if (d === 'lido') c.lido = 0.3;
         });
-        b.cell.bias = d === 'tea' ? -4.4 * 0.9 : 0;   // holding current keeps rest at −65 mV under TEA
+        b.cell.bias = d === 'tea' ? -4.4 * 0.75 : 0;   // holding current keeps rest at −65 mV under TEA
         if (d === 'tea') { const I = new Float64Array([b.cell.bias]); for (let k = 0; k < 4000; k++) b.cell.c.step(0.02, I); }
         if (this.out) this.out.innerHTML = { none: 'No drug. Try a push.', ttx: 'TTX caps every sodium channel from outside. Try a push.', tea: 'TEA blocks most potassium channels. Try a push.', lido: 'Lidocaine is in the cell. Compare fast and slow pushes.' }[d];
         if (b.ticks) b.ticks.innerHTML = '';
@@ -375,13 +375,13 @@ NF.explore = (function () {
           b.ticks.appendChild(k); b.marked++;
           if (b.marked === b.pushT.length) this.out.innerHTML = this.summary(b);
         }
-        // caps: TTX outside Na, TEA outside K, lidocaine inside Na (∝ bound fraction)
+        // caps: TTX outside Na, TEA inside K (squid), lidocaine inside Na (∝ bound fraction)
         const D = L.c.D[0];
         let navK = 0;
         for (const c of b.caps) {
           let go = 0, gi = 0;
           if (c.ch.type === 'nav') { if (b.drug === 'ttx') go = 1; if (b.drug === 'lido') { gi = (navK + 0.5) / 5 < D * 1.6 ? 1 : 0; } navK++; }
-          if (c.ch.type === 'kv' && b.drug === 'tea') go = 1;
+          if (c.ch.type === 'kv' && b.drug === 'tea') gi = 1;
           c.so += (go - c.so) * Math.min(1, dt * 3); c.si += (gi - c.si) * Math.min(1, dt * 3);
           c.out.scale.setScalar(Math.max(0.001, c.so)); c.inn.scale.setScalar(Math.max(0.001, c.si));
           c.ch.blocked = go || gi;          // a capped pore lets nothing through

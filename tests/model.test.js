@@ -131,9 +131,14 @@ function pulseRun(c, pulses, tEnd, hold) {
   const c = M.single(); c.fTTX = 1;
   check('TTX: no spike', pulseRun(c, [[1, 0.5, 20]], 30).peaks.length === 0);
   const base = pulseRun(M.single(), [[1, 0.5, 20]], 30).wTot;
-  const t = M.single(); t.fTEA = 0.9; const hold = -4.4 * 0.9; { const I = new Float64Array([hold]); for (let k = 0; k < 4000; k++) t.step(0.02, I); }
+  const teaCell = () => { const t = M.single(); t.fTEA = 0.75; const I = new Float64Array([-4.4 * 0.75]); for (let k = 0; k < 4000; k++) t.step(0.02, I); return t; };
+  const hold = -4.4 * 0.75, t = teaCell();
+  check('TEA: holding current keeps rest at -65 mV', near(t.V[0], -65, 0.3), t.V[0].toFixed(2) + ' mV');
   const r = pulseRun(t, [[1, 0.5, 20]], 60, hold);
-  check('TEA: one spike, about twice as wide', r.peaks.length === 1 && r.wTot > 1.8 * base, r.wTot.toFixed(2) + ' vs ' + base.toFixed(2) + ' ms');
+  check('TEA: one spike, clearly wider (narrated 1.7 -> 2.7 ms)', r.peaks.length === 1 && r.wTot > 1.45 * base && near(r.wTot, 2.7, 0.15), r.wTot.toFixed(2) + ' vs ' + base.toFixed(2) + ' ms');
+  const r1 = pulseRun(teaCell(), [[1, 0.5, 20]], 300, hold);
+  const r3 = pulseRun(teaCell(), [[1, 0.5, 20], [101, 0.5, 20], [201, 0.5, 20]], 400, hold);
+  check('TEA: exactly one spike per push, none on its own', r1.peaks.length === 1 && r3.peaks.length === 3, r1.peaks.length + ' in 300 ms after one push; ' + r3.peaks.length + ' for three pushes');
   const fast = M.single(); fast.lido = 0.3; const slow = M.single(); slow.lido = 0.3;
   const pf = [], ps = []; for (let k = 0; k < 6; k++) { pf.push([1 + k * 25, 0.5, 20]); ps.push([1 + k * 150, 0.5, 20]); }
   const nf = pulseRun(fast, pf, 170).peaks.length, ns = pulseRun(slow, ps, 920).peaks.length;

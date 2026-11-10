@@ -228,7 +228,7 @@ NF.TEXT.scn = {
            <p><b>Lidocaine</b> (a numbing drug) slips into sodium channels from the inside, mostly into ones that keep opening. So it blocks a busy nerve more than a quiet one.</p>`,
     math: { title: 'Channel blockers', sections: [
       { h: 'TTX', eq: 'g<sub>Na</sub> = ḡ<sub>Na</sub> m³h · (1 − f<sub>TTX</sub>)', p: 'Blocks the outer pore, regardless of voltage. Here f = 1.' },
-      { h: 'TEA', eq: 'g<sub>K</sub> = ḡ<sub>K</sub> n⁴ · (1 − f<sub>TEA</sub>)', p: 'Here f = 0.9, with a small holding current so the cell stays at −65 mV. Spike width (above −20 mV) goes from about 1.7 ms to about 3.6 ms.' },
+      { h: 'TEA', eq: 'g<sub>K</sub> = ḡ<sub>K</sub> n⁴ · (1 − f<sub>TEA</sub>)', p: 'Here f = 0.75, with a small holding current (−3.3 µA/cm², as experimenters use) so the cell rests at −65 mV instead of firing on its own. Spike width (above −20 mV) goes from about 1.7 ms to about 2.7 ms, and one push gives one spike (a stronger block, f = 0.9, keeps firing even with the holding current). TEA acts from the inside in squid axons (from the outside in many mammalian neurons).' },
       { h: 'Lidocaine (use-dependent)', eq: 'g<sub>Na</sub> = ḡ<sub>Na</sub> m³h · (1 − D)', p: 'D binds open and inactivated channels and unbinds slowly. Fast pushes (every 25 ms) leave no time to unbind, so D builds up; slow pushes (every 150 ms) give it time to leave.' }
     ] }
   },
