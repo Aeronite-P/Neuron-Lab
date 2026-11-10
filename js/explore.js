@@ -638,7 +638,7 @@ NF.explore = (function () {
         const bm = document.getElementById('barMy'), bu = document.getElementById('barUn');
         if (bm) bm.style.width = (Math.max(0.006, fMy) * 100) + '%';
         if (bu) bu.style.width = (fUn * 100) + '%';
-        if (t > b.tUn) { const msg = `Same distance, same spike: without myelin it costs <b>${fmtX(b.atpUn / b.atpMy)} as much fuel</b>, because sodium enters all along the axon instead of only at the nodes.`; if (this.out.innerHTML !== msg) this.out.innerHTML = msg; }
+        if (t > b.tUn) { const msg = `Same distance, same spike: without myelin it costs <b>${fmtX(b.atpUn / b.atpMy)} as much fuel</b>, because sodium enters all along the axon instead of only at the nodes (in this squid-type model; real savings are smaller, see the Math note).`; if (this.out.innerHTML !== msg) this.out.innerHTML = msg; }
       }
     };
 

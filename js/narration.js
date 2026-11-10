@@ -209,7 +209,7 @@ NF.TEXT.scn = {
            <p>Right after a spike most sodium channels are still plugged (inactivated), so a second push cannot open enough of them. Watch the plugs: the longer you wait, the more of them have let go.</p>`,
     math: { title: 'Refractory periods', sections: [
       { h: 'Protocol', p: 'Two 0.5 ms current pulses (20 µA/cm², or 80 µA/cm² for the stronger push) separated by 5, 10 or 20 ms. HH squid model at 6.3 °C.' },
-      { h: 'Absolute refractory period', p: 'h is near zero and many K⁺ channels are still open: almost no push works. Here the 5 ms gap needs about 30× the normal push (about 560 µA/cm² against 20 for a barely-there second spike); at a 3 ms gap nothing up to 6,000 µA/cm² fires.' },
+      { h: 'Absolute refractory period', p: 'h is near zero and many K⁺ channels are still open: almost no push works. Here the 5 ms gap needs about 30× the usual push (about 560 µA/cm² against the 20 used for the first push), and even then only a stub that peaks near 0 mV; at a 3 ms gap nothing up to 6,000 µA/cm² fires.' },
       { h: 'Relative refractory period', p: 'h is partly recovered and n is still raised: a stronger push can fire a slightly smaller spike (the 10 ms gap).' },
       { h: 'Body temperature', p: 'This squid model cannot make a normal spike at 37 °C. Warm mammalian neurons have an absolute refractory period of about 1 ms. Here the 5 ms gap is effectively absolute: only an enormous push (hundreds of µA/cm²) would fire.' },
       { h: 'Two causes', p: 'Plugged Na⁺ channels (h low) mean fewer channels can open; open K⁺ channels (n still high) let K⁺ leave and pull the voltage back down, so any Na⁺ that does enter has to fight a strong outward current.' }
@@ -252,7 +252,7 @@ NF.TEXT.scn = {
            <p>An inhibitory input (one that makes firing less likely) can work in a surprising way: it hardly changes the voltage, yet it opens a leak that drains the excitation (a shunt). Other inhibition does push the voltage down.</p>`,
     math: { title: 'Dendritic integration', sections: [
       { h: 'Model', p: 'A passive dendrite (24 × 15 µm, 2 µm wide), an HH soma and an AIS with 5× the Na⁺ conductance, at 20 °C.' },
-      { h: 'Excitation', eq: 'I = g<sub>E</sub>(t) · (V − 0 mV)', p: 'AMPA-like: 6 nS per burst, decaying with τ = 2 ms. One burst gives about 9 mV at the soma. A single synapse gives roughly 0.2–1 nS, so a burst stands for roughly 10–40 synapses active together.' },
+      { h: 'Excitation', eq: 'I = g<sub>E</sub>(t) · (V − 0 mV)', p: 'AMPA-like: 6 nS per burst, decaying with τ = 2 ms. One burst gives about 9 mV at the soma. A single synapse gives roughly 0.2–1 nS, so a burst stands for roughly 6–30 synapses active together.' },
       { h: 'Shunting inhibition', eq: 'I = g<sub>I</sub>(t) · (V − (−65 mV))', p: 'GABA_A-like, 40 nS, τ = 8 ms. Its reversal equals rest, so alone it moves V by about 0 mV, but its conductance drains the excitatory current on its way to the soma. E<sub>GABA</sub> was set exactly at rest on purpose, to show pure shunting. Real E<sub>Cl</sub> varies between cells and over development; often it sits a little below rest, and then inhibition also hyperpolarizes.' },
       { h: 'Temporal summation', p: '1 ms apart the two EPSPs overlap and sum; 15 ms apart the first has decayed (τ<sub>m</sub> ≈ 10 ms) before the second arrives.' }
     ] }

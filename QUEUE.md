@@ -136,7 +136,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 - **T0-13** (open) Help overlay at 800 px tall runs over the top bar and the toolbar; the scrim is weak so bright ions show through (design 2b R4). Fix: scrim ~0.75 black, overlay `max-height: calc(100vh - 96px); overflow: auto` starting below the bar; title "Help"; glossary term "spike" (short form) in the Words column. Files: index.html, js/ui.js. Done: 1440×800 and 1280×800 screenshots.
 
 ## T1 (added in round 2)
-- **T1-19** (open) Stage 6: the drawn Na⁺ channels are all plugged after ~5 s (membrane.js plug thresholds on 1 − h/h_rest), so no Na⁺ crossings are drawn for the rest of the 16 s stage while the model's I_Na is still about −700 µA/cm² and the narration says Na⁺ is "still pouring in" (fixer D's note; audit #9 asked for the conducting count to follow m³h). Fix: keep the number of conducting Na⁺ channels tied to m³h·|V − E_Na| (at least one channel conducting while the model's Na⁺ current is large), and let crossings continue. Files: js/membrane.js, js/tour.js (updateCrossings). Done: the crossing probe shows Na⁺ crossings through stage 6; the plug count still follows 1 − h/h_rest for the rest.
+- **T1-19** (done, round 2: top plug threshold 0.83 → 0.90; the probe shows Na⁺ crossings through stage 6) Stage 6: the drawn Na⁺ channels are all plugged after ~5 s (membrane.js plug thresholds on 1 − h/h_rest), so no Na⁺ crossings are drawn for the rest of the 16 s stage while the model's I_Na is still about −700 µA/cm² and the narration says Na⁺ is "still pouring in" (fixer D's note; audit #9 asked for the conducting count to follow m³h). Fix: keep the number of conducting Na⁺ channels tied to m³h·|V − E_Na| (at least one channel conducting while the model's Na⁺ current is large), and let crossings continue. Files: js/membrane.js, js/tour.js (updateCrossings). Done: the crossing probe shows Na⁺ crossings through stage 6; the plug count still follows 1 − h/h_rest for the rest.
 
 ## T2 — Educational upgrades
 
@@ -274,6 +274,9 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 - Squid / mammalian preset; AIS-initiation + back-propagation close-up; place-your-own synapses.
 
 ## Later (nits logged, not scheduled)
+- Charge layer: the |V|^0.7 exponent lifts small voltages so they stay visible (science 2b S6); say so in the Rest Math note when T3-14 redraws the layer.
+- MS Math: optional "Severe damage is not rescued." (science 2b S5).
+- Glossary "pump" could add "restoring the balance" (science 2b S7).
 - Glossary underlines repeat for terms already met in an earlier stage (design 2b nit); consider underlining each term once per session, max two per paragraph.
 - Stage 6/7 ion labels fade to near-invisible dark teal at partial alpha; fade background and border with the text.
 - Panel fill ~0.92 so channel silhouettes do not show faintly behind the narration text.

@@ -120,9 +120,11 @@ NF.membrane = (function () {
     const poreGeo = new THREE.CapsuleGeometry(0.08, 1.8, 3, 8);
     const channels = [];
     // inactivation thresholds (on 1 − h/h_rest), one per Na⁺ channel, spread
-    // over the model's range (it peaks near 0.87), so at the end of the peak
-    // stage one channel still conducts, as in the model (~16% still open)
-    const thresholds = { plug: [0.15, 0.32, 0.49, 0.66, 0.83] };
+    // over the model's range (it peaks near 0.87). The top one sits above that
+    // peak, so through the peak and the fall one channel stays unplugged and
+    // flickers with m: in the model Na⁺ keeps pouring in after the peak (57% of
+    // the spike's Na⁺ enters during the fall), and the picture must agree.
+    const thresholds = { plug: [0.15, 0.32, 0.49, 0.66, 0.90] };
     const counters = { nav: 0, kv: 0, kleak: 0 };
     const plugOrder = [2, 0, 4, 1, 3];  // so neighbours don't plug in lockstep
 
