@@ -38,6 +38,7 @@ NF.neuron = (function () {
     uniform vec4 uPulse[4];          // x = centre (path distance), y = amplitude, z = width
     uniform sampler2D uVtex;         // voltage along the axon (0..1 brightness)
     uniform float uUseTex; uniform float uTexGain;
+    uniform float uTint;             // 1: the glow takes the part's own hue (dendrite inputs), 0: signal white
     varying float vFres; varying float vS; varying float vX;
     void main() {
       float rim = pow(vFres, uPower);
@@ -51,9 +52,19 @@ NF.neuron = (function () {
       // soft knee: linear up to 0.6, then eases toward 0.9 so a strong signal
       // never clips to a flat white blob (the structure under it stays readable)
       float gk = g < 0.6 ? g : 0.6 + 0.3 * (1.0 - exp(-(g - 0.6) / 0.3));
-      col += vec3(1.0) * gk * (0.18 + 0.82 * pow(vFres, 1.1));
+      // tinted parts glow in their own hue (normalized, saturation +15 %) and
+      // peak at 0.85 of white, so a lit dendrite reads as neon, not chalk
+      vec3 gc = vec3(1.0); float core = 0.18;
+      if (uTint > 0.5) {
+        core = 0.45;
+        vec3 c = uColor / max(max(uColor.r, uColor.g), max(uColor.b, 1e-3));
+        float cl = dot(c, vec3(0.299, 0.587, 0.114));
+        gc = clamp(vec3(cl) + (c - vec3(cl)) * 1.15, 0.0, 1.0);
+      }
+      col += gc * gk * (core + (1.0 - core) * pow(vFres, 1.1)) * (uTint > 0.5 ? 1.8 : 1.0);
       float l = dot(col, vec3(0.299, 0.587, 0.114));
       col = mix(vec3(l), col, uSat) * uBright;
+      if (uTint > 0.5) col = min(col, vec3(0.85));
       gl_FragColor = vec4(col * uFade, 1.0);
     }`;
 
@@ -137,7 +148,8 @@ NF.neuron = (function () {
           uFill: { value: o.fill != null ? o.fill * 0.5 : 0.012 },
           uFade: { value: 1 }, uSat: { value: 1 }, uBright: { value: 1 }, uGlow: { value: 0 },
           uPulse: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] },
-          uVtex: { value: o.tex || dummyTex }, uUseTex: { value: o.tex ? 1 : 0 }, uTexGain: { value: o.texGain || 1 }
+          uVtex: { value: o.tex || dummyTex }, uUseTex: { value: o.tex ? 1 : 0 }, uTexGain: { value: o.texGain || 1 },
+          uTint: { value: o.tint ? 1 : 0 }
         },
         vertexShader: VERT, fragmentShader: FRAG,
         transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
@@ -197,7 +209,7 @@ NF.neuron = (function () {
         return rr;
       });
       const g = tube(pts, radii, 10, s0, 1);
-      const m = mat({ part: 'dendrite', power: 2.2 });
+      const m = mat({ part: 'dendrite', power: 2.2, tint: true });
       const mesh = new THREE.Mesh(g, m);
       group.add(mesh);
       const sEnd = g.attributes.aS.array[g.attributes.aS.count - 1];

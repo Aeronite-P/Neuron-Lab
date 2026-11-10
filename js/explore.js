@@ -24,7 +24,7 @@ NF.explore = (function () {
     uniform sampler2D uVtex; uniform float uTexGain; varying float vFres; varying float vX;
     void main(){ float rim = pow(vFres, uPower); vec3 col = uColor * (uFill + uRim * rim);
       float g = texture2D(uVtex, vec2(vX, 0.5)).r * uTexGain; float gk = g < 0.6 ? g : 0.6 + 0.3 * (1.0 - exp(-(g - 0.6) / 0.3));
-      col += vec3(1.0) * gk * (0.18 + 0.82 * pow(vFres, 1.1));
+      col += vec3(1.0) * gk * (0.45 + 0.55 * pow(vFres, 1.1));   // body-weighted: the thin faceted rim alone drew the pulse as a hard-ended strip
       gl_FragColor = vec4(col * uFade, 1.0); }`;
   function glowMat(tex, o) {
     o = o || {};
@@ -83,7 +83,7 @@ NF.explore = (function () {
       const pts = [], rad = [], xs = [];
       for (let i = 0; i <= 200; i++) { const u = i / 200; pts.push(V3(-12 + 24 * u, y + 0.04 * Math.sin(u * 9), 0)); rad.push(0.22); xs.push(u); }
       // capped ends
-      const core = new THREE.Mesh(NF.neuron.tube(pts, rad, 12, 0, 1, xs), glowMat(tex, myelinated ? { texGain: 0.9 } : { texGain: 0.9, rim: 1.4, fill: 0.05 }));   // bare axon: brighter structure line so it stays visible
+      const core = new THREE.Mesh(NF.neuron.tube(pts, rad, 12, 0, 1, xs), glowMat(tex, myelinated ? { texGain: 0.4 } : { texGain: 0.9, rim: 1.4, fill: 0.05 }));   // bare axon: brighter structure line so it stays visible; myelinated core dimmer so its bloom halo stays small
       g.add(core);
       const api = { group: g, tex, data, VT, mats: [core.material], nodes: [], nodeX: [], sheaths: [], myelinated };
       if (myelinated) {
@@ -104,7 +104,7 @@ NF.explore = (function () {
               if (dmg) r *= 0.85 + 0.15 * Math.sin(i * 1.7);        // frayed, thin
               sr.push(r);
             }
-            const m = glowMat(tex, { texGain: 0.12, rim: dmg ? 0.28 : 0.55, power: 3.0 });
+            const m = glowMat(tex, { texGain: 0.08, rim: dmg ? 0.28 : 0.55, power: 3.0 });
             const mesh = new THREE.Mesh(NF.neuron.tube(sp, sr, 16, 0, 1, sx), m);
             g.add(mesh); api.sheaths.push(mesh); api.mats.push(m);
           }
@@ -116,7 +116,7 @@ NF.explore = (function () {
         tex.needsUpdate = true;
       };
       api.setNodes = function (vals) {
-        api.nodes.forEach((r, k) => { const v = vals[k] || 0; r.material.color.copy(r.userData.baseColor).lerp(new THREE.Color(1, 1, 1), v); r.material.opacity = 0.55 + 0.45 * v; r.material.linewidth = 1.4 + 1.6 * v; });
+        api.nodes.forEach((r, k) => { const v = vals[k] || 0; r.material.color.copy(r.userData.baseColor).lerp(new THREE.Color(1, 1, 1), 0.6 * v); r.material.opacity = 0.55 + 0.25 * v; r.material.linewidth = 1.4 + 0.6 * v; });
       };
       api.dispose = function () { root.remove(g); };
       return api;
@@ -135,6 +135,13 @@ NF.explore = (function () {
       }
       const rec = run.times[1] - run.times[0];
       const f = new Float32Array(cable.n);
+      // bare axon: brightness rises faster than linearly with V (exponent 1.2),
+      // so the depolarized stretch shows a narrow bright core at the peak and a
+      // fading tail, and a small gaussian (sigma 4 texels, ~0.4 of the axon's
+      // width) softens the steep front so it is not drawn as a hard block
+      const bare = cable.kind !== 'myelinated', EXP = bare ? 1.2 : 0.8;
+      const KR = 8, ker = new Float32Array(2 * KR + 1), tmp = new Float32Array(VT);
+      { let s = 0; for (let k = -KR; k <= KR; k++) { ker[k + KR] = Math.exp(-(k * k) / (2 * 16)); s += ker[k + KR]; } for (let k = 0; k < ker.length; k++) ker[k] /= s; }
       // glow = voltage (as in the tour), interpolated between recorded frames
       return function show(t) {
         const x = Math.max(0, Math.min(run.frames.length - 1.001, t / rec)), fi = Math.floor(x), w = x - fi;
@@ -143,7 +150,11 @@ NF.explore = (function () {
         for (let i = 0; i < VT; i++) {
           const c = comp[i], j = Math.floor(c), u = c - j, j1 = Math.min(cable.n - 1, j + 1);
           const v = f[j] * (1 - u) + f[j1] * u;
-          vals[i] = 0.95 * Math.pow(Math.max(0, Math.min(1, (v + 65) / 105)), 0.8);
+          vals[i] = 0.95 * Math.pow(Math.max(0, Math.min(1, (v + 65) / 105)), EXP);
+        }
+        if (bare) {
+          tmp.set(vals);
+          for (let i = 0; i < VT; i++) { let a = 0; for (let k = -KR; k <= KR; k++) a += tmp[Math.max(0, Math.min(VT - 1, i + k))] * ker[k + KR]; vals[i] = a; }
         }
         axon.setVals(vals);
         if (cable.nodeIdx) for (let k = 0; k < nodeVals.length; k++) { const j = cable.nodeIdx[k]; nodeVals[k] = Math.max(0, Math.min(1, (f[j] + 40) / 80)); }
