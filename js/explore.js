@@ -286,7 +286,7 @@ NF.explore = (function () {
             const n = L.spikes.length;
             const plugged = Math.round(Math.max(0, Math.min(1, b.inactAt2)) * 5);
             let msg = '<b>First push:</b> spike.<br><b>Second push:</b> ';
-            if (n < 2) msg += `no spike. When it came, ${words(plugged)} of the five sodium channels were still plugged, and many potassium channels were still open, pulling the voltage back down.<br>So a neuron has a top speed, and signals cannot run back.`;
+            if (n < 2) msg += `no spike. When it came, ${words(plugged)} of the five sodium channels were still plugged, and many potassium channels were still open, pulling the voltage back down.<br>So a neuron has a top firing rate.`;
             else if (L.spikes[1].peak < L.spikes[0].peak - 3) msg += 'a smaller spike. Some plugs had let go, so a stronger push was just enough.';
             else msg += 'a full spike. The plugs had let go in time.';
             this.out.innerHTML = msg;
@@ -417,7 +417,7 @@ NF.explore = (function () {
         if (b.drug === 'lido') {
           if (b.nPush === 1) return sp.length ? 'One push works almost normally: a quiet nerve is barely blocked.' : 'No spike.';
           const fails = b.nPush - sp.length;
-          return b.pushT[1] - b.pushT[0] < 50 ? `<b>Fast pushes:</b> ${words(sp.length)} of six fired. Each opening lets more drug in, and it has no time to leave.` : `<b>Slow pushes:</b> ${words(sp.length)} of six fired${fails ? '' : ', a little smaller each time'}. Between pushes, the drug has time to leave.`;
+          return b.pushT[1] - b.pushT[0] < 50 ? `<b>Fast pushes:</b> ${words(sp.length)} of six fired. Each opening lets more drug bind, and it has no time to let go.` : `<b>Slow pushes:</b> ${words(sp.length)} of six fired${fails ? '' : ', a little smaller each time'}. Between pushes, the drug has time to leave.`;
         }
         return sp.length ? 'A normal spike.' : 'No spike.';
       },
@@ -650,7 +650,7 @@ NF.explore = (function () {
         const bm = document.getElementById('barMy'), bu = document.getElementById('barUn');
         if (bm) bm.style.width = (Math.max(0.006, fMy) * 100) + '%';
         if (bu) bu.style.width = (fUn * 100) + '%';
-        if (t > b.tUn) { const msg = `Same distance, same spike: without myelin it costs <b>${fmtX(b.atpUn / b.atpMy)} as much fuel</b>, because sodium enters all along the axon instead of only at the nodes (in this squid-type model; real savings are smaller, see the Math note).`; if (this.out.innerHTML !== msg) this.out.innerHTML = msg; }
+        if (t > b.tUn) { const msg = `Same distance, same spike: in this model the bare axon costs <b>${fmtX(b.atpUn / b.atpMy)} as much fuel</b>, because sodium enters all along it instead of only at the nodes. Real nerves save far less; this squid-type model wastes a lot of sodium.`; if (this.out.innerHTML !== msg) this.out.innerHTML = msg; }
       }
     };
 

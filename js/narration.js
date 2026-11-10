@@ -21,7 +21,7 @@ NF.TEXT = {
       label: 'Rest',
       caption: 'At rest, the inside of a nerve cell is slightly more negative than the outside.',
       title: 'A neuron at rest',
-      body: `<p>Everything you think, feel or do runs on signals in cells like this one: a neuron (a nerve cell). Its thin skin, the membrane, separates two salty liquids, with lots of <b class="na">sodium (Na⁺)</b> outside and lots of <b class="k">potassium (K⁺)</b> inside.</p>
+      body: `<p>Everything you think, feel or do runs on signals in cells like this one: a neuron (a nerve cell). Its thin skin, the membrane, separates two salty liquids; the electrical difference between them is the voltage. There is lots of <b class="na">sodium (Na⁺)</b> outside and lots of <b class="k">potassium (K⁺)</b> inside.</p>
              <p>Ions (atoms carrying an electric charge) jiggle at random. A few always-open potassium channels (tiny tunnels through the membrane) let K⁺ wander out now and then. That leaves the inside slightly more negative than the outside, and it stays that way.</p>`,
       math: { trace: true,
         title: 'Resting potential',
@@ -54,10 +54,10 @@ NF.TEXT = {
     },
     {
       label: 'Tipping point',
-      caption: 'Past the tipping point, sodium entering opens more sodium channels, and a spike is under way.',
+      caption: 'Past the tipping point, each sodium ion that enters makes the inside less negative, which opens more sodium channels.',
       title: 'The tipping point',
       body: `<p>The added-up nudges reach the axon initial segment (the start of the output cable). It is packed with sodium channels (tunnels for Na⁺, the sodium ion) whose gates (little doors) swing open when the inside becomes less negative.</p>
-             <p>A few open and let Na⁺ in, which opens more. Past the tipping point, the threshold, this feeds itself and runs to completion: a spike (one brief, full-size surge of voltage, also called an action potential). Under normal conditions a spike comes out full size, or not at all.</p>`,
+             <p>A few open and let Na⁺ in. That makes the inside less negative, which opens more. Past the tipping point, the threshold, this feeds itself and runs to completion: a spike (one brief, full-size surge of voltage, also called an action potential). Under normal conditions a spike comes out full size, or not at all.</p>`,
       math: { trace: true,
         title: 'Threshold',
         sections: [
@@ -74,7 +74,7 @@ NF.TEXT = {
       caption: 'Sodium rushes in and the inside of the cell turns positive.',
       title: 'The rise (depolarization)',
       body: `<p>Now many more sodium channels open. Na⁺ is crowded outside and the inside is negative, so its random steps carry it in through the open channels far more often than out.</p>
-             <p>The Na⁺ that gets in spreads into the cell, and its positive charge flips the inside to positive: depolarization (the inside turning positive). Only a tiny fraction of the ions cross, so the amounts on each side barely change; what changes is the voltage.</p>`,
+             <p>The Na⁺ that gets in spreads into the cell, and its positive charge flips the inside to positive: depolarization (the inside becoming less negative, here even positive). Only a tiny fraction of the ions cross, so the amounts on each side barely change; what changes is the voltage.</p>`,
       math: { trace: true,
         title: 'Rising phase',
         sections: [
@@ -89,7 +89,7 @@ NF.TEXT = {
       caption: 'Sodium channels plug themselves, so the rise stops.',
       title: 'The peak',
       body: `<p>The rise stops. Each sodium channel has a second gate: a short loop on its inner side that swings in and plugs the channel shortly after it opens. This is inactivation (a channel shutting itself even though it is still switched on).</p>
-             <p>As the plugs go in one by one, less Na⁺ gets through. Near the top a few Na⁺ ions even slip back out, because the inside is now so positive that the pull inward has almost gone; still more come in than go out, so the net flow is inward but small. At the same time, the slower potassium channels begin to open.</p>`,
+             <p>As the plugs go in one by one, less Na⁺ gets through. At the same time, the slower potassium channels begin to open.</p>`,
       math: { trace: true,
         title: 'Peak',
         sections: [
@@ -153,7 +153,7 @@ NF.TEXT = {
       title: 'Racing down the axon',
       scale: 'Spacing is not to scale: the gaps are drawn far longer, and the wrapped stretches far shorter, than real. The clock shows model time; the Math panel gives the speeds.',
       body: `<p>Watch the spike (the brief surge of voltage) race down the axon (the long output cable). Most of the axon is wrapped in myelin (a fatty sleeve made by helper cells), with small bare gaps called nodes.</p>
-             <p>A wrapped stretch passes the voltage on very fast, so the spike is rebuilt only at the nodes (the bright rings), back to full size each time. That is what makes it quick. The nodes just behind it are still recovering (grey), so it does not turn back.</p>`,
+             <p>A wrapped stretch passes the voltage on very fast, so the spike is rebuilt only at the nodes (the bright rings), back to full size each time. That is what makes it quick. The nodes just behind it are still recovering, so it does not turn back.</p>`,
       math: {
         title: 'Saltatory conduction',
         sections: [
@@ -312,7 +312,7 @@ NF.TEXT.recap = {
   lines: [
     'Potassium drifts out, leaving the inside slightly negative.',
     'Small nudges arrive and add up as they travel in.',
-    'Past the tipping point, sodium coming in lets in even more sodium.',
+    'Past the tipping point, sodium coming in makes the inside less negative, which lets in even more sodium.',
     'Sodium floods in and the inside turns positive.',
     'Sodium channels plug themselves; potassium channels open.',
     'Potassium leaves and the inside goes negative again.',
@@ -359,7 +359,7 @@ NF.TEXT.predict = {
   items: [
     { before: 3, q: 'The nudges have added up. What happens next?',
       choices: ['The voltage drifts back to rest.', 'A few sodium channels open, then more.', 'Nothing changes.'],
-      reveal: 'A few sodium channels open, then more.' },
+      reveal: 'Yes: a few sodium channels open, and the sodium they let in opens more. The spike is under way.' },
     { before: 5, q: 'The inside is now positive. What stops the rise?',
       choices: ['A pump pushes the sodium out.', 'The sodium channels shut themselves.', 'The sodium runs out.'],
       reveal: 'The sodium channels shut themselves. A pump does clear the sodium later, but far too slowly for this.' },

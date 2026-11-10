@@ -16,7 +16,7 @@ const out = process.argv[2] || path.join(__dirname, '..', 'screenshots', 'wip', 
   await page.waitForTimeout(1600);   // past the 1.2 s load mark
   const plan = JSON.parse(process.env.SCN || 'null') || [
     ['race', [['fire', 0], ['ff', 4], ['shot', 'a'], ['ff', 12], ['shot', 'b'], ['expect', 'about fourteen times as long'], ['expect', 'skip ahead'], ['expectMath', 'about 14×']]],
-    ['refract', [['click', 'Short'], ['click', 'Push twice'], ['ff', 4], ['shot', 'a'], ['ff', 25], ['shot', 'b'], ['expect', 'potassium channels were still open'], ['expect', 'top speed'], ['click', 'Medium'], ['click', 'Stronger'], ['click', 'Push twice'], ['ff', 30], ['shot', 'c'], ['click', 'Long'], ['click', 'Same'], ['click', 'Push twice'], ['ff', 30], ['shot', 'd']]],
+    ['refract', [['click', 'Short'], ['click', 'Push twice'], ['ff', 4], ['shot', 'a'], ['ff', 25], ['shot', 'b'], ['expect', 'potassium channels were still open'], ['expect', 'top firing rate'], ['click', 'Medium'], ['click', 'Stronger'], ['click', 'Push twice'], ['ff', 30], ['shot', 'c'], ['click', 'Long'], ['click', 'Same'], ['click', 'Push twice'], ['ff', 30], ['shot', 'd']]],
     ['rate', [['ff', 10], ['shot', 'a'], ['slider', 0.95], ['ff', 12], ['shot', 'b']]],
     ['drugs', [['click', 'TTX'], ['click', 'Push once'], ['ff', 14], ['shot', 'ttx'], ['click', 'TEA'], ['click', 'Push once'], ['ff', 16], ['shot', 'tea'], ['click', 'Lidocaine'], ['click', '6 fast pushes'], ['ff', 45], ['shot', 'lidofast'], ['click', 'Lidocaine'], ['click', '6 slow pushes'], ['ff', 90], ['shot', 'lidoslow']]],
     // slider then leave / switch at once: the pending rebuild must not throw (T0-01)

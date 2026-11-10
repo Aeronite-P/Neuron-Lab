@@ -1,0 +1,17 @@
+const ROOT='/Users/aeronite/Personal Projects/neuron-firing';
+const pw=require(ROOT+'/tools/node_modules/playwright-core');
+const name=process.argv[2];
+(async()=>{const b=await pw[name].launch({headless:true});const p=await (await b.newContext({viewport:{width:1440,height:900}})).newPage();const msgs=[];
+p.on('console',m=>{if(m.type()==='error'||m.type()==='warning')msgs.push(m.text())});p.on('pageerror',e=>msgs.push('PE '+e.message));
+await p.route('**/*',r=>r.request().url().startsWith('file:')?r.continue():r.abort());
+await p.goto('file://'+ROOT+'/index.html');await p.waitForFunction(()=>window.NF&&NF.appInstance&&NF.appInstance.T);await p.waitForTimeout(2500);
+await p.evaluate(()=>{NF.settings.predict=true;NF.appInstance.enterStage(1,{jump:true,fromAfar:true,instant:true})});await p.waitForTimeout(1200);
+await p.evaluate(()=>NF.appInstance.enterStage(NF.appInstance.T.i+1));await p.waitForTimeout(900);
+console.log(name,'card',JSON.stringify(await p.evaluate(()=>({pending:!!NF.predict.pending,disp:getComputedStyle(document.getElementById('predict')).display,op:getComputedStyle(document.getElementById('predict')).opacity,q:document.getElementById('predictQ').textContent,n:document.getElementById('predictChoices').children.length,i:NF.appInstance.T.i,focus:document.activeElement.textContent}))));
+await p.screenshot({path:'./'+name+'_predict_card.png'});
+await p.keyboard.press('2');await p.waitForTimeout(700);await p.screenshot({path:'./'+name+'_predict_reveal.png'});
+console.log(name,'reveal',JSON.stringify(await p.evaluate(()=>({revealed:NF.predict.revealed,cls:document.getElementById('predict').className,rev:document.getElementById('predictReveal').textContent.slice(0,50),revOp:getComputedStyle(document.getElementById('predictReveal')).opacity,i:NF.appInstance.T.i}))));
+await p.waitForTimeout(3500);
+console.log(name,'after',JSON.stringify(await p.evaluate(()=>({i:NF.appInstance.T.i,pending:!!NF.predict.pending,disp:getComputedStyle(document.getElementById('predict')).display,scrim:getComputedStyle(document.getElementById('predictScrim')).display}))));
+await p.screenshot({path:'./'+name+'_predict_after.png'});
+console.log(name,'msgs',JSON.stringify(msgs));await b.close()})();

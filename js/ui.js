@@ -183,7 +183,7 @@ NF.ui = (function () {
     ui.meterWord = function (w, sec) { holdWord = w; holdLeft = w ? sec : 0; if (w) { $('meterWord').textContent = w; lastWord = w; } };
     // T2-10 (education E18): the state word says where V is AND which way it is going, from the sign of
     // dV/dt over the sample history (a smoothed rate with a small dead band, so it never flickers):
-    // at rest / rising / above zero / at its highest (peak stage) / falling / dipping below rest / recovering.
+    // at rest / rising / above zero / at its highest (peak stage) / falling / dipping below rest / drifting back to rest.
     // The rate only updates while V moves, so a frozen model (paused, or the reading pause at a stage's end)
     // keeps its direction; in Explore (no dt) a membrane that has settled for 1.5 s is at rest. No numbers.
     const MT = { V: null, rate: 0, dir: 0, age: 9, still: 0, last: 0 };
@@ -208,7 +208,7 @@ NF.ui = (function () {
       else if (V > 0) w = 'above zero';
       else if ((Math.abs(d) < 4 && (Math.abs(MT.rate) < 1 || MT.still >= 0.5)) || (dt == null && MT.still >= 1.5)) w = 'at rest';
       else if (d > 0) w = MT.dir < 0 ? 'falling' : 'rising';
-      else w = MT.dir > 0 ? 'recovering' : 'dipping below rest';
+      else w = MT.dir > 0 ? 'drifting back to rest' : 'dipping below rest';
       // at most one word change every 0.35 s (nothing flashes faster than 3/s)
       if (w !== lastWord && (jump || MT.age >= 0.35 || !lastWord)) { $('meterWord').textContent = w; lastWord = w; MT.age = 0; }
     };

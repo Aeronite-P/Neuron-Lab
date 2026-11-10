@@ -1,0 +1,29 @@
+firefox 1_loading_early {"op":"1","dash":"0px","anim":"ld-draw"}
+firefox 1_icon {"href":"file:///Users/aeronite/Personal%20Projects/neuron-firing/favicon.svg","loads":true}
+firefox 1_loading_after {"op":"0","disp":"flex","pe":"none"}
+firefox 2_gloss {"n":3,"op":"1","show":true,"text":"A tiny tunnel through the membrane that lets certain ions pa","r":[368,164,300,54]}
+firefox 2_words {"dt":26,"vis":746,"op":"1"}
+firefox 6_help_close {"disp":"none","op":"0","vis":"visible","cls":"menu panel","scrim":"none"}
+firefox 6_menu_explore {"open":{"disp":"block","op":"1","tr":"0px","h":739,"scrim":"block"},"closed":{"disp":"none","op":"0","scrim":"none","active":""}}
+firefox 6_menu_help {"open":{"disp":"block","op":"1","tr":"0px","h":746,"scrim":"block"},"closed":{"disp":"none","op":"0","scrim":"none","active":""}}
+firefox 6_menu_settings {"open":{"disp":"block","op":"1","tr":"0px","h":178,"scrim":"none"},"closed":{"disp":"none","op":"0","scrim":"none","active":""}}
+firefox 6_support {"startingStyle":true,"allowDiscrete":true,"display":true,"translate":true,"pathLength":true}
+firefox 6_startingstyle_rule 3
+firefox 6_math {"o":{"disp":"block","op":"1","w":368},"c":{"disp":"none","op":"0"}}
+firefox 4_trace {"running":true,"samples":284,"w":296,"h":160,"nz":2540,"frames":164}
+firefox 4_trace_running_later {"running":true,"frames":351,"samples":428}
+firefox 4_tea {"nz":2123,"running":true,"samples":181}
+firefox 3_recap {"op":"1","disp":"block","items":10,"box":[360,176,720,538]}
+firefox 3_recap_closed {"disp":"none","op":"0","body":""}
+firefox 3_myths {"n":10,"mode":"tour","mythsDisp":"none","mythsOp":"0","body":""}
+firefox 3_presenter {"body":"presenter p-notes","cap":"Sodium channels plug themselves, so the rise stops.","capDisp":"block","notes":"Name the two things that end the rise, the sodium plugs and ","notesDisp":"block"}
+firefox 3_presenter_exit ""
+firefox 5_predict {"a":{"pending":false,"disp":"none","op":"0","q":"","choices":0,"i":3},"b":{"revealed":false,"reveal":"","i":3,"pending":false},"btn":[]}
+firefox 5_predict_after {"i":3,"pending":false,"disp":"none"}
+firefox 7_gfx_balanced {"s4":120.00158679784215,"s9":119.99920661681634}
+firefox 7_gfx_high_fps {"s4":{"fps":119.82505541908834,"lvl":"high","note":""},"s10":{"fps":120.00634744317082,"lvl":"high","note":""}}
+firefox 8_persist {"s":{"ls":["nf.reduceMotion=true","nf.collapsed=false","nf.predict=false","nf.graphics=\"balanced\"","nf.autoAdvance=true"]},"a":{"reduce":true,"gfx":"balanced","body":true,"loading":"flex"}}
+firefox console_main ["warning: THREE.WebGLProgram: Program Info Log: WARNING: Output of vertex shader 'webgl_f0bdc2a24cde8ef' not read by fragment shader"]
+firefox blocked_main []
+firefox 8_rm {"l":{"disp":"flex","op":"0","rm":true},"helpOpen50ms":{"op":"1","disp":"block"},"helpClosed50ms":"none","tr":{"nz":2183,"running":true},"recap50ms":{"op":"1","disp":"block"}}
+firefox console_rm ["warning: THREE.WebGLProgram: Program Info Log: WARNING: Output of vertex shader 'webgl_f0bdc2a24cde8ef' not read by fragment shader"]

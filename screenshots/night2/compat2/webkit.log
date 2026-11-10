@@ -1,0 +1,29 @@
+webkit 1_loading_early {"op":"1","dash":"0px","anim":"ld-draw"}
+webkit 1_icon {"href":"file:///Users/aeronite/Personal%20Projects/neuron-firing/favicon.svg","loads":true}
+webkit 1_loading_after {"op":"0","disp":"flex","pe":"none"}
+webkit 2_gloss {"n":3,"op":"1","show":true,"text":"A tiny tunnel through the membrane that lets certain ions pa","r":[368,163,300,54]}
+webkit 2_words {"dt":26,"vis":746,"op":"1"}
+webkit 6_help_close {"disp":"none","op":"0","vis":"visible","cls":"menu panel","scrim":"none"}
+webkit 6_menu_explore {"open":{"disp":"block","op":"1","tr":"0px","h":739,"scrim":"block"},"closed":{"disp":"none","op":"0","scrim":"none","active":""}}
+webkit 6_menu_help {"open":{"disp":"block","op":"1","tr":"0px","h":746,"scrim":"block"},"closed":{"disp":"none","op":"0","scrim":"none","active":""}}
+webkit 6_menu_settings {"open":{"disp":"block","op":"1","tr":"0px","h":178,"scrim":"none"},"closed":{"disp":"none","op":"0","scrim":"none","active":""}}
+webkit 6_support {"startingStyle":true,"allowDiscrete":true,"display":true,"translate":true,"pathLength":true}
+webkit 6_startingstyle_rule 3
+webkit 6_math {"o":{"disp":"block","op":"1","w":368},"c":{"disp":"none","op":"0"}}
+webkit 4_trace {"running":true,"samples":201,"w":296,"h":160,"nz":2561,"frames":81}
+webkit 4_trace_running_later {"running":true,"frames":176,"samples":275}
+webkit 4_tea {"nz":2128,"running":true,"samples":91}
+webkit 3_recap {"op":"1","disp":"block","items":10,"box":[360,179,720,532]}
+webkit 3_recap_closed {"disp":"none","op":"0","body":""}
+webkit 3_myths {"n":10,"mode":"tour","mythsDisp":"none","mythsOp":"0","body":""}
+webkit 3_presenter {"body":"presenter p-notes","cap":"Sodium channels plug themselves, so the rise stops.","capDisp":"block","notes":"Name the two things that end the rise, the sodium plugs and ","notesDisp":"block"}
+webkit 3_presenter_exit ""
+webkit 5_predict {"a":{"pending":false,"disp":"none","op":"0","q":"","choices":0,"i":3},"b":{"revealed":false,"reveal":"","i":3,"pending":false},"btn":[]}
+webkit 5_predict_after {"i":3,"pending":false,"disp":"none"}
+webkit 7_gfx_balanced {"s4":59.99999999999996,"s9":59.99999999999996}
+webkit 7_gfx_high_fps {"s4":{"fps":59.99999999999996,"lvl":"high","note":""},"s10":{"fps":59.940059940059896,"lvl":"high","note":""}}
+webkit 8_persist {"s":{"ls":["nf.collapsed=false","nf.autoAdvance=true","nf.reduceMotion=true","nf.graphics=\"balanced\"","nf.predict=false"]},"a":{"reduce":true,"gfx":"balanced","body":true,"loading":"flex"}}
+webkit console_main []
+webkit blocked_main []
+webkit 8_rm {"l":{"disp":"flex","op":"0","rm":true},"helpOpen50ms":{"op":"1","disp":"block"},"helpClosed50ms":"none","tr":{"nz":2188,"running":true},"recap50ms":{"op":"1","disp":"block"}}
+webkit console_rm []
