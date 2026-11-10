@@ -84,7 +84,7 @@ body.explore #scenarioTitle { display: flex; }
 
 /* -- narration panel (left) ---------------------------------------------------- */
 #narr { position: fixed; top: calc(var(--bar-h) + 16px); left: 16px; width: 344px; max-height: calc(100% - var(--bar-h) - 88px);
-        padding: 24px; z-index: 10; display: flex; flex-direction: column; gap: 16px; overflow: auto; transition: opacity .3s, transform .3s;
+        padding: 24px; z-index: 10; display: flex; flex-direction: column; gap: 16px; overflow: auto; transition: opacity .24s ease, transform .24s ease;
         scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 #narr::-webkit-scrollbar { width: 6px; } #narr::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; } #narr::-webkit-scrollbar-track { background: transparent; }
 /* a fade (not decoration) that says there is more below; ui.js sets .more while scrolled short of the end */
@@ -392,6 +392,24 @@ body.presenter.p-idle #pStrip:hover, body.presenter.p-idle #pStrip:focus-within 
   .btn:active, .seg button:active { background: rgba(185,178,255,0.08); border-color: var(--line-strong); }
 }
 @media (hover: none) { .btn:hover:not(.on):not(:active) { background: transparent; } }
+/* -- round 6: motion, explore bar -- */
+/* T3-09: menus, panels and the scrim fade in over 160 ms with a 4 px rise and fade out over 120 ms;
+   display is held until the close fade ends (allow-discrete), so nothing pops. `translate` (not transform)
+   keeps the centring transforms on #explore / #help / #myths intact. */
+.menu, #math { opacity: 0; translate: 0 4px; pointer-events: none;
+  transition: opacity .12s ease, translate .12s ease, display .12s allow-discrete; }
+.menu.open, #math.open { opacity: 1; translate: 0 0; pointer-events: auto; transition-duration: .16s; }
+@starting-style { .menu.open, #math.open { opacity: 0; translate: 0 4px; } }
+#scrim { opacity: 0; transition: opacity .12s ease, display .12s allow-discrete; }
+#scrim.open { opacity: 1; transition-duration: .16s; }
+@starting-style { #scrim.open { opacity: 0; } }
+/* the narration tab cross-fades with the panel it stands in for */
+#narrTab { opacity: 0; transition: opacity .24s ease, display .24s allow-discrete; }
+body.narr-collapsed #narrTab { opacity: 1; }
+@starting-style { body.narr-collapsed #narrTab { opacity: 0; } }
+.step { transition: color .2s ease, border-color .2s ease, background-color .2s ease; }
+body.reduce-motion .menu, body.reduce-motion #math, body.reduce-motion #scrim, body.reduce-motion #narr,
+body.reduce-motion #narrTab, body.reduce-motion .step { transition: none; }
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).
