@@ -20,7 +20,7 @@ const W = +(process.env.W || 1440), H = +(process.env.H || 900);
   const url = 'file://' + path.join(__dirname, '..', 'index.html');
   await page.goto(url);
   await page.waitForFunction(() => window.NF && NF.appInstance && NF.appInstance.T, null, { timeout: 30000 });
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(1600);   // past the 1.2 s load mark
   const extra = process.env.EVAL;
   if (extra) await page.evaluate(extra);
   if (mode === 'tour') {

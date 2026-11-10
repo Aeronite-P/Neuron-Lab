@@ -295,6 +295,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
 - **T3-25** (done, round 6) Gate trace: band labels now read "all"/"none"; a 160 px canvas and a note line were added. Remaining from design 5 R1: start the traces at the axis (done for short buffers), consider a 2 px V line. Files: js/trace.js.
 
 ## Later (nits logged, not scheduled)
+- Discovery 2 design (all views 4–5 except): stage 3 dive passes through a full-frame lavender wash for ~1 s (D2); Toxins and drugs is the densest panel (D3); the recap card sits flush against the narration panel at 1440 (D4); Math panel legend spacing cramped and the trace looks empty at a stage start (D5); myths screen is a wall of equal cards (D7); MS and adding-inputs panels clip their footnote at 1440×900 (D8). The myelin-race "loading mark" frames (D1) were the screenshot tools firing inside the 1.2 s title card; the tools now wait 1.6 s.
 - Explore open: start the scrim ~40 ms before the panel so the scene art never crosses the list rows (design 6 R4); meter thumb at least 8 px inside the track ends (R5).
 - Prediction Q4 (before stage 9) asks about something not yet shown (education 6 E3); "Back to the tour" sits in the top bar, far from the bottom bar (E6).
 - Energy myth truth line tweak (education 5 E4); Help Words list scrolls inside its card without a cue (E5); recap line 8's "plugs" leans on stage 5 (E6).

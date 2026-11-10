@@ -20,7 +20,7 @@ const W = +(process.env.W || 1440), H = +(process.env.H || 900), STEP = +(proces
   page.on('pageerror', e => errs.push('pageerror: ' + e.message));
   await page.goto('file://' + path.join(__dirname, '..', 'index.html'));
   await page.waitForFunction(() => window.NF && NF.appInstance && NF.appInstance.T);
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(1600);   // past the 1.2 s load mark
   const problems = [];
   const files = [];
   for (let k = 0; k < 120; k++) {
