@@ -273,6 +273,21 @@ const { chromium } = require(PW);
     return { named, docked, near, edge };
   });
   ok('ATP mark (T3-19): outlined, named while docking in stage 8, no bath ion on it', g.edge && g.named && g.docked > 5 && g.near === 0, g);
+  // T3-20: stage 2 keeps one gentle input about every 4 s after the burst, never two at once
+  g = await page.evaluate(() => {
+    const a = NF.appInstance, n = a.neuron, au = NF.settings.autoAdvance; NF.settings.autoAdvance = false;
+    a.enterStage(1, { jump: true, fromAfar: true, instant: true });
+    let maxG = 0, starts = [], seen = new Set(), quiet = 0, minGap = 99, last = -99;
+    for (let i = 0; i < 200; i++) {
+      a.fastForward(0.1); const t = (i + 1) * 0.1, gs = n.pulses.filter(p => p.gentle);
+      maxG = Math.max(maxG, gs.length);
+      for (const p of gs) if (!seen.has(p)) { seen.add(p); starts.push(Math.round(t * 10) / 10); minGap = Math.min(minGap, t - last); last = t; }
+      if (t > 10 && !n.pulses.length) quiet++;
+    }
+    NF.settings.autoAdvance = au;
+    return { maxG, starts, quiet, minGap, amp: n.pulses.length ? n.pulses[n.pulses.length - 1].amp : null };
+  });
+  ok('stage 2 (T3-20): gentle inputs from ~9 s, about every 4 s, one at a time, never pulse-free after 10 s', g.maxG === 1 && g.starts.length >= 2 && g.starts[0] > 8 && g.starts[0] < 10 && g.minGap >= 3.9 && g.quiet === 0, g);
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');
   await browser.close();

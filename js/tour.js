@@ -648,6 +648,13 @@ NF.app = (function () {
         // four inputs arrive close together on different dendrites
         const times = [0.6, 1.3, 1.7, 2.4].map(x => x + T.animDelay + 2.4);
         while (T.inputsFired < 4 && T.t > times[T.inputsFired]) { neuron.fireInput(T.inputsFired, 1); T.inputsFired++; }
+        // after the burst, one gentle input about every 4 s until the stage
+        // ends, so the picture stays alive (choreographed, like the burst):
+        // dimmer, on the next dendrite in turn, never two at once
+        const nextGentle = times[3] + 4 * (T.inputsFired - 3);
+        if (T.inputsFired >= 4 && T.t > nextGentle && !neuron.pulses.some(p => p.gentle)) {
+          neuron.fireInput((T.inputsFired - 4) % neuron.inputs.length, 0.7, { gentle: true }); T.inputsFired++;
+        }
         sampleModel(0.9 + Math.min(1, neuron.somaInput * 0.25) * 0.6);
       }
       // stage-specific visuals

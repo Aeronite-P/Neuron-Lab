@@ -391,10 +391,11 @@ NF.neuron = (function () {
     };
 
     // fire an input at tip i: a pulse travels toward the soma and fades
-    api.fireInput = function (i, amp) {
-      const inp = inputs[i];
-      api.pulses.push({ inp, s: inp.branch.sEnd + 0.15, amp: amp || 1, s0: inp.branch.sEnd, t: 0, delivered: false });
-      inp.flash = 1;
+    // (opts.gentle: a dimmer keep-alive input, see tour.js stage 2)
+    api.fireInput = function (i, amp, opts) {
+      const inp = inputs[i], gentle = !!(opts && opts.gentle);
+      api.pulses.push({ inp, s: inp.branch.sEnd + 0.15, amp: amp || 1, s0: inp.branch.sEnd, t: 0, delivered: false, gentle });
+      inp.flash = gentle ? 0.5 : 1;
     };
     const SPEED = 1.5, LAMBDA = 4.0;
     api.tick = function (dt) {
