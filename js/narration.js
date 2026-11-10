@@ -105,8 +105,8 @@ NF.TEXT = {
       label: 'Falling',
       caption: 'Potassium rushes out, so the inside goes negative again.',
       title: 'The fall (repolarization)',
-      body: `<p>The potassium (K⁺) channels are open now. Sodium (Na⁺) is still pouring in (in this model most of it enters after the peak), but K⁺ leaves even faster, so the inside loses positive charge.</p>
-             <p>That pulls the voltage back down: repolarization (the inside returning to negative). Again only a tiny share of the K⁺ crosses, so the amounts on each side barely change.</p>`,
+      body: `<p>The potassium (K⁺) channels are open now. Sodium (Na⁺) is still coming in through the channels not yet plugged (in this model most of it enters after the peak), but K⁺ leaves even faster, so the inside loses positive charge.</p>
+             <p>That pulls the voltage back down: repolarization (the voltage returning toward its resting level). Again only a tiny share of the K⁺ crosses, so the amounts on each side barely change.</p>`,
       math: { trace: true,
         title: 'Falling phase',
         sections: [
