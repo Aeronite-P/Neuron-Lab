@@ -72,7 +72,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   fire" (true only from 3×). Fix: "No stable rest: fires on its own at ~X Hz" when firing without a push; a 2×
   message; mM labels on the buttons (5, 7.5, 10, 15, 20); the blood–brain-barrier note. Files: js/explore.js
   (548, 567–570), js/narration.js (kplus). Done: explore test checks the 1.5× and 2× readouts.
-- **T1-03** (open) Stage 6 body says Na⁺ is "still trickling in" at the peak of Na⁺ entry (S2: I_Na −773 vs
+- **T1-03** (done, round 2, in the T2-01 rewrite) Stage 6 body says Na⁺ is "still trickling in" at the peak of Na⁺ entry (S2: I_Na −773 vs
   I_K +816 µA/cm² at the stage start; 59 % of the spike's Na⁺ enters in this stage). Fix: "still pouring in …
   but K⁺ now leaves a little faster still" (fold into the T2-01 rewrite). Files: js/narration.js:101. Done:
   wording matches the Math panel and the crossing rates.
@@ -86,7 +86,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   10 µm fibres ~20–50×). Fix: equal Ri (70) for both, or disclose; Math note with the real ratio range and the
   nodal density. Files: js/model.js (builders), js/narration.js:202, tests (race ratio). Done: note and model
   agree; the race test still passes with the new ratio.
-- **T1-06** (open) "About 30× faster" (S5) in the stage 1 Math note is Q10 arithmetic that contradicts the
+- **T1-06** (done, round 2) "About 30× faster" (S5) in the stage 1 Math note is Q10 arithmetic that contradicts the
   stage 8 note (mammal 1 ms vs 3–4 ms). Fix: "several times faster (real mammalian spikes are 2–5× briefer,
   with different channels)". Files: js/narration.js:34. Done.
 - **T1-07** (open) Refractory Math contradicts itself (audit #18; S10): "no push of any size works (5 ms gap)"
@@ -126,14 +126,14 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   72–83, 102, 105, 116–118, README.md:63/77 ("45 checks") and no mention of the squid model; the spec lines
   (244, 252, 290, 296) go in the morning report for the user. Files: PLAN.md, MORNING_REPORT.md (append a
   correction section; never delete), README.md. Done.
-- **T1-18** (open) Small text truths (S8, S12): "does not turn back along the axon" (not "cannot"); node spike
+- **T1-18** (part done, round 2: turn-back wording, 0.7 ms, AIS injection note, millivolt, shrink, τ ranges; remaining: none) Small text truths (S8, S12): "does not turn back along the axon" (not "cannot"); node spike
   ~0.7 ms; Math note that the push is injected at the distal AIS (600 vs 120 mS/cm²); "about a millivolt or
   less" (stage 10 body vs Math 0.3–1.7); rate body "shrink noticeably"; τh "about 1–8 ms", τn "about 1–5.5 ms".
   Files: js/narration.js. Done.
 
 ## T2 — Educational upgrades
 
-- **T2-01** (open) Narration rewrite: every stage makes ONE idea land in ≤ ~70 words (≤ 28 s aloud), defines
+- **T2-01** (done, round 2; reviewers to score) Narration rewrite: every stage makes ONE idea land in ≤ ~70 words (≤ 28 s aloud), defines
   its terms inline, uses the same word in tour and Explore ("plug"), defines "spike (action potential)" once in
   stage 3 and then uses "spike", and removes every number from the main screen (65 mV, 3:2, 20 nm, millisecond,
   millivolt). Rewrites for stages 1, 2, 3, 5, 6, 8, 9, 10 are drafted in education §3 (science must check
@@ -141,7 +141,7 @@ Shared discovery screenshots: `screenshots/night2/discovery/{walk,explore,ui}_{1
   js/narration.js (stage bodies, stage 1 part labels), js/membrane.js or js/tour.js (stage-1 label text
   "Potassium channel (always open)"). Done: word counts ≤ 75 per stage; no digits in any `body` or `scale`
   string; a test asserts both.
-- **T2-02** (open) Scale line in plain words: "A computer model based on a squid's giant nerve fibre (the first
+- **T2-02** (done, round 2) Scale line in plain words: "A computer model based on a squid's giant nerve fibre (the first
   ever measured), run cold and in slow motion. One dot stands for many ions." with stage 9/10 variants; no
   "Hodgkin–Huxley 1952, 6.3 °C" on the main screen (it stays in the Math note). Evidence: education E9, design
   nits. Files: js/narration.js (scaleDefault, per-stage `scale`). Done: no digits in scale lines; the Math
