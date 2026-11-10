@@ -52,6 +52,25 @@ const { chromium } = require(PW);
   // let it auto-advance through everything at full speed
   await page.evaluate(() => { const a = NF.appInstance; a.enterStage(0, { jump: true }); for (let k = 0; k < 10; k++) a.fastForward(30); });
   s = await S(); ok('auto-advance reaches the last stage', s.stage === 9, s);
+  // T0-02: presenter + Explore keeps the scenario controls reachable
+  await page.evaluate(() => { const a = NF.appInstance; a.ui.togglePresenter(true); a.enterScenario('race'); });
+  await page.waitForTimeout(400);
+  let pc = await page.evaluate(() => { const b = [...document.querySelectorAll('#scenarioControls button')].find(x => x.textContent.trim().startsWith('Fire')); const r = b && b.getBoundingClientRect(); const back = document.getElementById('pBack'); const br = back.getBoundingClientRect(); return { fire: !!(r && r.width > 0 && r.height > 0), inP: !!document.querySelector('#pControls #scenarioControls'), back: br.width > 0 && back.textContent.trim() === 'Back to the tour', prev: document.getElementById('pPrev').getBoundingClientRect().width === 0 }; });
+  ok('presenter+Explore: a visible Fire button is in the strip area', pc.fire && pc.inP, pc);
+  ok('presenter+Explore: strip shows Back to the tour, no prev/next', pc.back && pc.prev, pc);
+  await page.keyboard.press('p'); await page.waitForTimeout(100);
+  pc = await page.evaluate(() => ({ inNarr: !!document.querySelector('#narr #scenarioControls'), pBackHidden: document.getElementById('pBack').getBoundingClientRect().width === 0 }));
+  ok('leaving presenter puts the controls back inside #narr', pc.inNarr, pc);
+  await page.evaluate(() => NF.appInstance.ui.togglePresenter(true)); await page.click('#pBack'); await page.waitForTimeout(300);
+  s = await S(); ok('Back to the tour from the presenter strip', s.mode !== 'explore' && await page.evaluate(() => !document.body.classList.contains('explore')), s);
+  await page.keyboard.press('p');
+  // T0-08: the eyebrow and the title change together (never "Stage N+1" over the old title)
+  const sw = await page.evaluate(() => new Promise(res => { const a = NF.appInstance; a.enterStage(0, { jump: true, instant: true }); a.enterStage(1, { jump: true }); const t0 = document.getElementById('narrTitle').textContent, e0 = document.getElementById('narrStep').textContent; setTimeout(() => res({ t0, e0, t1: document.getElementById('narrTitle').textContent, e1: document.getElementById('narrStep').textContent, expect: NF.TEXT.stages[1].title }), 700); }));
+  ok('stage swap: eyebrow stays with old title until the swap', sw.e0 === 'Stage 1 of 10', sw);
+  ok('stage swap: eyebrow and title both updated afterwards', sw.e1 === 'Stage 2 of 10' && sw.t1 === sw.expect, sw);
+  // T0-03: narration scroll resets to the top on a stage change
+  await page.evaluate(() => { const n = document.getElementById('narr'); n.scrollTop = 40; NF.appInstance.enterStage(2, { jump: true, instant: true }); });
+  ok('narration scroll resets to top on stage change', await page.evaluate(() => document.getElementById('narr').scrollTop === 0));
   const nan = await page.evaluate(() => { const a = NF.appInstance; return [a.MS.V, a.ctx.camera.position.x, a.ctx.camera.position.y].some(v => !isFinite(v)); });
   ok('no NaN in model/camera after a full run', !nan);
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
