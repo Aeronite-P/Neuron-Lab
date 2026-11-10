@@ -403,6 +403,7 @@ const { chromium } = require(PW);
   // T0-14: tablet touch layouts with Math open and closed, narration expanded and collapsed: the card never reaches the
   // playback bar, every visible step is a 44 x 44 target (a narrow bar shows the current step only), the Math sheet
   // takes at most 45 % of the height and never covers an open card, and closing the sheet brings back a card it collapsed
+  // T0-15: a tap leaves no hover fill and no system tap colour on "Push once"
   for (const [W, H] of [[1024, 768], [768, 1024]]) {
     const tctx = await browser.newContext({ viewport: { width: W, height: H }, hasTouch: true, isMobile: true });
     const tp = await tctx.newPage(); tp.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.text()); }); tp.on('pageerror', e => errs.push('pageerror: ' + e.message));
@@ -432,6 +433,10 @@ const { chromium } = require(PW);
     const auto = res.find(r => r.step === 'open' && !r.startColl), back = res.find(r => r.step === 'reclosed' && !r.startColl), keep = res.find(r => r.step === 'reclosed' && r.startColl);
     const autoOk = W < 900 ? (auto.coll && !back.coll && keep.coll) : (!auto.coll && !back.coll);
     ok(`tablet (T0-14) ${W}x${H}: card clear of the bar and the Math panel, steps 44 x 44, ${W < 900 ? 'sheet <= 45 % high, ' : ''}${W < 900 ? 'sheet collapses and restores the card' : 'card stays'}`, !bad.length && autoOk, { bad, auto, back, keep });
+    await tp.evaluate(() => { NF.appInstance.ui.setCollapsed(false); NF.appInstance.enterScenario('drugs'); }); await tp.waitForTimeout(600);
+    await tp.tap('#scenarioControls button:text-is("Push once")'); await tp.waitForTimeout(300);
+    const push = await tp.evaluate(() => { const b = [...document.querySelectorAll('#scenarioControls button')].find(x => x.textContent.trim() === 'Push once'); const s = getComputedStyle(b); return { bg: s.backgroundColor, tap: s.webkitTapHighlightColor }; });
+    ok(`tablet (T0-15) ${W}x${H}: "Push once" after a tap has no fill and no system tap colour`, /, 0\)$/.test(push.bg) && push.tap === 'rgba(0, 0, 0, 0)', push);
     await tctx.close();
   }
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');

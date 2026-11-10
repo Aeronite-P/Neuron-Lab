@@ -359,6 +359,12 @@ body.reduce-motion #loading { transition: none; }
   .step:not(.current) { display: none; }
   .step.current { min-width: 44px; justify-content: center; }
 }
+/* T0-15: no system tap flash (teal on Android); a pressed button takes the panel's own tint, and a tap leaves no hover fill */
+@media (pointer: coarse) {
+  button, .scn, .gl { -webkit-tap-highlight-color: transparent; }
+  .btn:active, .seg button:active { background: rgba(185,178,255,0.08); border-color: var(--line-strong); }
+}
+@media (hover: none) { .btn:hover:not(.on):not(:active) { background: transparent; } }
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).
