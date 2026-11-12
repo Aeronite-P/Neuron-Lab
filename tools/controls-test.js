@@ -692,7 +692,7 @@ const { chromium } = require(PW);
     ok('explore outcome (R9): the result sentence is inside the visible panel at 1280x800', vis.visible && vis.text.length > 0, vis);
     await sctx.close();
   }
-  // read first, then play: the card is magnified at the start of a stage, then shrinks and the stage plays
+  // read first, then play: the card stays at the left, its text eases in, a click on it (or Enter) plays the stage
   {
     const rctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     await rctx.addInitScript(() => { try { if (!sessionStorage.getItem('rf')) { localStorage.setItem('nf.readFirst', 'true'); sessionStorage.setItem('rf', '1'); } } catch (e) {} });
@@ -702,24 +702,35 @@ const { chromium } = require(PW);
     const R = () => rp.evaluate(() => { const a = NF.appInstance, n = document.getElementById('narr'), r = n.getBoundingClientRect(), b = document.getElementById('narrBody');
       return { stage: a.T.i, reading: a.T.reading, t: a.T.t, cls: n.classList.contains('reading'), body: document.body.classList.contains('reading'), left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), bottom: Math.round(r.bottom),
         px: Math.round(parseFloat(getComputedStyle(b).fontSize) * (r.width / n.offsetWidth) * 10) / 10, docked: parseFloat(getComputedStyle(b).fontSize), go: document.getElementById('readGo').getBoundingClientRect().width > 0,
-        meter: document.getElementById('meter').getBoundingClientRect().height, offset: Math.round(a.ui.sceneOffset()), transit: [...a.ions.mode].filter(m => m === 1).length, hold: parseFloat(document.getElementById('holdFill').style.width) || 0 }; });
+        meter: document.getElementById('meter').getBoundingClientRect().height, reveal: n.classList.contains('reveal') && document.getElementById('narrTitle').classList.contains('rv'), offset: Math.round(a.ui.sceneOffset()), transit: [...a.ions.mode].filter(m => m === 1).length, hold: parseFloat(document.getElementById('holdFill').style.width) || 0 }; });
     let r = await R();
-    ok('read first: the tour opens with stage 1 as a large card in the middle (body text ≥ 24 px, inside the screen, Continue shown, nothing playing yet)',
-      r.reading && r.cls && r.body && r.px >= 24 && r.left > 200 && r.right < 1440 - 200 && r.top >= 56 && r.bottom <= 900 - 80 && r.go && r.meter === 0, r);
-    ok('read first: the camera framing uses the docked card, not the magnified one', r.offset === Math.round((16 + 344) / 2), r);
+    ok('read first: the tour opens with stage 1 as a reading card in its own place at the left (16 px text, Play shown, text eased in, nothing playing yet)',
+      r.reading && r.cls && r.body && r.px === 16 && r.left === 16 && r.right === 360 && r.go && r.meter === 0 && r.reveal, r);
+    ok('read first: the camera framing is unchanged by reading', r.offset === Math.round((16 + 344) / 2), r);
     const t0 = r.t; await rp.waitForTimeout(700); r = await R();
     ok('read first: the stage clock waits and the reading bar fills', r.reading && r.t === t0 && r.hold > 0, { t0, r });
     await rp.keyboard.press('Enter'); await rp.waitForTimeout(1100); r = await R();
-    ok('read first: Enter shrinks the card back to its place (16 px text, meter back) and the stage plays', !r.reading && !r.cls && !r.body && r.left === 16 && r.right === 360 && r.docked === 16 && r.px === 16 && r.meter > 0 && r.t > t0, r);
+    ok('read first: Enter plays the stage (card in place, 16 px text, meter back)', !r.reading && !r.cls && !r.body && r.left === 16 && r.right === 360 && r.docked === 16 && r.px === 16 && r.meter > 0 && r.t > t0, r);
     await rp.keyboard.press('ArrowRight'); await rp.waitForTimeout(900); r = await R();
     ok('read first: the next stage opens as a reading card too', r.stage === 1 && r.reading && r.cls, r);
     await rp.keyboard.press('ArrowRight'); await rp.waitForTimeout(300); r = await R();
     ok('read first: → during reading starts the stage instead of skipping it', r.stage === 1 && !r.reading, r);
+    await rp.click('#steps .step[data-i="2"]'); await rp.waitForTimeout(900);
+    const b2 = await R(); await rp.click('#narrBody', { position: { x: 40, y: 10 } }); await rp.waitForTimeout(300); r = await R();
+    ok('read first: a click on the card itself plays the stage', b2.stage === 2 && b2.reading && !r.reading, { b2, r });
     await rp.click('#steps .step[data-i="3"]'); await rp.waitForTimeout(900); r = await R();
     const before = r; await rp.click('#readScrim', { position: { x: 1380, y: 450 } }); await rp.waitForTimeout(300); r = await R();
     ok('read first: a click on the dimmed scene continues', before.stage === 3 && before.reading && !r.reading, { before, r });
     await rp.evaluate(() => NF.appInstance.fastForward(5)); r = await R();
     ok('read first: once stage 4 plays, sodium is crossing (ions in the pores)', r.transit >= 3, r);
+    // labels take turns: every new label (ion, part or synapse step) arrives at least ~2.4 s after the one before
+    const gaps = await rp.evaluate(() => new Promise(res => {
+      const a = NF.appInstance; NF.settings.readFirst = false; a.enterStage(4, { jump: true }); a.setPlaying(true);
+      const times = []; const o = new MutationObserver(ms => { for (const m of ms) for (const nd of m.addedNodes) if (nd.nodeType === 1 && (nd.classList.contains('iontag') || (nd.querySelector && nd.querySelector('.iontag')))) times.push(performance.now()); });
+      o.observe(document.body, { childList: true, subtree: true });
+      setTimeout(() => { o.disconnect(); NF.settings.readFirst = true; res(times.slice(1).map((t, k) => Math.round(t - times[k]))); }, 10000);
+    }));
+    ok('labels: in stage 5 (sodium in, potassium out) the labels come up one after another (each ≥ 2.3 s after the last)', gaps.length >= 1 && gaps.every(g => g >= 2300), gaps);
     // the reading time runs out on its own, then the stage plays and (auto-advance) the next card comes up
     await rp.click('#steps .step[data-i="6"]'); await rp.waitForTimeout(400);
     r = await rp.evaluate(() => { const a = NF.appInstance; const need = a.T.readNeed; a.fastForward(need + 0.2); const afterRead = a.T.reading; a.fastForward(14); return { need, afterRead, stage: a.T.i, reading: a.T.reading }; });
@@ -738,10 +749,10 @@ const { chromium } = require(PW);
     const mp = await mctx.newPage(); mp.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.text()); }); mp.on('pageerror', e => errs.push('pageerror: ' + e.message));
     await mp.goto('file://' + path.join(__dirname, '..', 'index.html'));
     await mp.waitForFunction(() => window.NF && NF.appInstance && NF.appInstance.T); await mp.waitForTimeout(800);
-    const m1 = await mp.evaluate(() => { const n = document.getElementById('narr'); return { reading: NF.appInstance.T.reading, w: Math.round(n.getBoundingClientRect().width) }; });
+    const m1 = await mp.evaluate(() => { const n = document.getElementById('narr'); return { reading: NF.appInstance.T.reading, w: Math.round(n.getBoundingClientRect().width), anim: getComputedStyle(document.getElementById('narrTitle')).animationName }; });
     await mp.keyboard.press('Enter');
     const m2 = await mp.evaluate(() => { const n = document.getElementById('narr'), r = n.getBoundingClientRect(); return { reading: NF.appInstance.T.reading, cls: n.classList.contains('reading'), left: Math.round(r.left), w: Math.round(r.width) }; });
-    ok('read first: under reduce motion the card is placed and returned at once (no animation)', m1.reading && m1.w > 600 && !m2.reading && !m2.cls && m2.left === 16 && m2.w === 344, { m1, m2 });
+    ok('read first: under reduce motion the text appears at once (no easing in) and Enter plays the stage', m1.reading && m1.w === 344 && m1.anim === 'none' && !m2.reading && !m2.cls && m2.left === 16 && m2.w === 344, { m1, m2 });
     await mctx.close();
   }
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');

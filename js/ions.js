@@ -18,6 +18,19 @@
      and channel state, not the gradient.
    ========================================================================== */
 window.NF = window.NF || {};
+// One shared pace for every on-screen label (ion tags, part names, synapse steps): a new label waits
+// until the last one has been up for a moment, so labels arrive one after another instead of all at
+// once and the viewer is not racing to read them. Seconds of the app's frame clock (tour.js tick), which
+// follows the wall clock while playing at any speed, so the pace is a reading pace.
+NF.labelPace = NF.labelPace || {
+  gap: 2.4, last: -1e9, clock: 0,
+  now() { return this.clock; },
+  ready(gap) { return this.now() - this.last >= (gap != null ? gap : this.gap); },
+  mark() { this.last = this.now(); },
+  reset() { this.last = -1e9; },
+  // how long a label stays up: long enough to read its words calmly
+  life(text, min) { const words = String(text || '').trim().split(/\s+/).length; return Math.max(min || 3.4, 1.6 + words * 0.42); }
+};
 NF.ions = (function () {
   const TYPES = {
     na: { color: '#ffb44a', label: 'Sodium (Na⁺)' },
@@ -367,7 +380,7 @@ NF.ions = (function () {
     api.tag = function (i, text) {
       if (!api.labelsOn || api.fade < 0.6) return false;
       const live = api.tags.filter(t => !t.dead);
-      if (live.length >= 2 || api.time - api.lastTag < 1.6) return false;
+      if (live.length >= 2 || api.time - api.lastTag < 1.6 || !NF.labelPace.ready()) return false;
       if (live.some(t => api.typeOf(t.i) === api.typeOf(i))) return false;   // one label per ion type
       const p = api.position(i).applyMatrix4(parent.matrixWorld);
       const scr = toScreen(p);
@@ -392,8 +405,8 @@ NF.ions = (function () {
       // the label stays where the ion entered the pore (it marks the place of the crossing and holds
       // still to be read) instead of riding the ion through the membrane and across the charge lines
       t.fix = [pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]];
-      t.scr = scr;
-      api.tags.push(t); api.lastTag = api.time;
+      t.scr = scr; t.life = NF.labelPace.life(text);
+      api.tags.push(t); api.lastTag = api.time; NF.labelPace.mark();
       return true;
     };
     // the label text's box (screen px) against the charge lines (ctx.chargeLines,
@@ -438,7 +451,7 @@ NF.ions = (function () {
         // the ion keeps moving: if its label runs into a panel, let it go early
         // (same if its text drifts onto a charge line)
         const hitsPanel = s && (labelHitsPanel(t, s) || labelHitsLines(t.dirX, t.dy, t.w || (t.el.querySelector('.lbl').offsetWidth || 200), s));
-        if ((t.t > 2.4 || !s || hitsPanel || !api.labelsOn || api.fade < 0.5) && !t.fading) {
+        if ((t.t > (t.life || 3.4) || !s|| hitsPanel || !api.labelsOn || api.fade < 0.5) && !t.fading) {
           t.fading = true; t.fadeAt = t.t;
           if (hitsPanel) t.el.style.transition = 'opacity .15s';   // get out of the way quickly
           t.el.style.opacity = '0';

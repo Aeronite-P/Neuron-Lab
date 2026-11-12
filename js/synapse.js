@@ -171,9 +171,14 @@ NF.synapse = (function () {
 
     // step labels: one short tag per beat of the story, at the place it happens
     // (same look as the membrane's part labels)
-    let stepTags = [];
+    // Beats that come close together wait their turn (NF.labelPace), so each label gets its moment.
+    let stepTags = [], stepQueue = [];
     function stepTag(pos, text, color, dirX, dirY) {
       if (!NF.settings.labels || api.fade < 0.6) return false;
+      if (stepQueue.length || !NF.labelPace.ready()) { stepQueue.push({ args: [pos, text, color, dirX, dirY], at: NF.labelPace.now() }); return true; }
+      return showStepTag(pos, text, color, dirX, dirY);
+    }
+    function showStepTag(pos, text, color, dirX, dirY) {
       // keep the text on screen and off the panels: try the asked side, then the other
       group.updateMatrixWorld();
       const sp = pos.clone().applyMatrix4(group.matrixWorld).project(ctx.camera);
@@ -195,18 +200,22 @@ NF.synapse = (function () {
       const obj = new NF.addons.CSS2DObject(el); obj.center.set(0, 0); obj.position.copy(pos);
       group.add(obj);
       requestAnimationFrame(() => { el.style.opacity = '1'; });
-      stepTags.push({ el, obj, t: 0, fading: false });
+      stepTags.push({ el, obj, t: 0, fading: false, life: NF.labelPace.life(text, 4.2) });
+      NF.labelPace.mark();
       return true;
     }
     function updateStepTags(dt) {
+      // the next waiting beat, once the last label has had its moment (a beat older than 6 s has passed)
+      while (stepQueue.length && NF.labelPace.now() - stepQueue[0].at > 6) stepQueue.shift();
+      if (stepQueue.length && NF.labelPace.ready() && NF.settings.labels && api.fade >= 0.6) showStepTag(...stepQueue.shift().args);
       for (const t of stepTags) {
         t.t += dt;
-        if (!t.fading && (t.t > 4.2 || !NF.settings.labels || api.fade < 0.5)) { t.fading = true; t.el.style.opacity = '0'; t.fadeAt = t.t; }
+        if (!t.fading && (t.t > t.life || !NF.settings.labels || api.fade < 0.5)) { t.fading = true; t.el.style.opacity = '0'; t.fadeAt = t.t; }
         if (t.fading && t.t - t.fadeAt > 0.6) { group.remove(t.obj); t.el.remove(); t.dead = true; }
       }
       stepTags = stepTags.filter(t => !t.dead);
     }
-    function clearStepTags() { for (const t of stepTags) { group.remove(t.obj); t.el.remove(); } stepTags = []; }
+    function clearStepTags() { for (const t of stepTags) { group.remove(t.obj); t.el.remove(); } stepTags = []; stepQueue = []; }
 
     // ----------------------------------------------------------------- run state
     const api = { group, fade: 0, result: null, started: false, ions, naIons, vesicles, receptors, caCh, t: 0, modelUs: 0, phase: 'idle', SLOW,

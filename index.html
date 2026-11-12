@@ -84,8 +84,8 @@ body.explore #scenarioTitle { display: flex; }
 
 /* -- narration panel (left) ---------------------------------------------------- */
 #narr { position: fixed; top: calc(var(--bar-h) + 16px); left: 16px; width: 344px; max-height: calc(100% - var(--bar-h) - 88px);
-        padding: 24px; z-index: 10; display: flex; flex-direction: column; gap: 16px; overflow: auto; transition: opacity .24s ease, transform .55s cubic-bezier(.3,.1,.2,1);
-        transform-origin: 0 0; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+        padding: 24px; z-index: 10; display: flex; flex-direction: column; gap: 16px; overflow: auto; transition: opacity .24s ease, transform .24s ease;
+        scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 #narr::-webkit-scrollbar { width: 6px; } #narr::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; } #narr::-webkit-scrollbar-track { background: transparent; }
 /* a fade (not decoration) that says there is more below; ui.js sets .more while scrolled short of the end */
 #narr.more::after { content: ""; flex: none; position: sticky; bottom: 0; height: 24px; margin: -40px -24px 0; pointer-events: none;
@@ -484,21 +484,31 @@ body.explore #cPrev, body.explore #cNext, body.explore #cFire { display: none; }
 #meterTrack { margin: 0 13px; }
 #meterTrack::before { left: -13px; right: -13px; }
 /* -- read first ------------------------------------------------------------------------------
-   On entering a stage the narration card grows to the middle of the screen over a dimmed scene, is read
-   (a thin bar counts the reading time; Continue, Enter, the right arrow or a click on the scene ends it),
-   then shrinks back to its place and the stage plays. ui.js sets the three variables from the card's
-   own size; Settings has the switch. */
-#readScrim { position: fixed; inset: 0; background: rgba(5,6,10,0.62); z-index: 9; opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+   On entering a stage the narration card stays in its place at the left and its text eases in, a line
+   group at a time, while the scene waits under a light dim. The whole card is the button: a click on it
+   (or Play, Enter, the right arrow, or a click on the scene) starts the stage. A thin bar counts the
+   reading time and starts it by itself. ui.js staggers the pieces with --rv; Settings has the switch. */
+#readScrim { position: fixed; inset: 0; background: rgba(5,6,10,0.34); z-index: 9; opacity: 0; pointer-events: none; transition: opacity .7s ease; }
 body.reading #readScrim { opacity: 1; pointer-events: auto; cursor: pointer; }
-#narr.reading { width: var(--read-w, 520px); max-height: none; overflow: hidden; transform: translate(var(--read-x, 0px), var(--read-y, 0px)) scale(var(--read-s, 1)); background: var(--panel-solid); border-color: var(--line-strong); }
-#narr.reading.more::after { display: none; }
-#narr.read-leave .fade-swap, #narr.read-leave #readRow { opacity: 0; transition: opacity .2s ease .3s; }
-#narr.reading #meter, #narr.reading #scaleNote, #narr.reading #endPrompt, #narr.reading #narrCollapse, #narr.reading #scenarioControls { display: none; }
+#narr.reading { cursor: pointer; border-color: var(--line-strong); background: var(--panel-solid);
+                transition: opacity .24s ease, border-color .3s ease, box-shadow .3s ease; }
+#narr.reading:hover { border-color: rgba(185,178,255,0.55); box-shadow: 0 0 0 1px rgba(185,178,255,0.18); }
+#narr.reading #meter, #narr.reading #scaleNote, #narr.reading #endPrompt, #narr.reading #scenarioControls { display: none; }
 #readRow { display: none; align-items: center; gap: 12px; font-size: 12px; color: var(--text-3); }
 #narr.reading #readRow { display: flex; }
-#readGo { border-color: var(--line-strong); color: var(--text); }
+#readGo { border-color: var(--line-strong); color: var(--text); gap: 6px; }
+#readGo svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+#narr.reading:hover #readGo { border-color: rgba(185,178,255,0.7); }
 #narr.reading #holdBar { height: 2px; }
 #narr.reading #holdFill { opacity: 0.7; }
+/* the text arrives: title, then each paragraph, then the Play row, each rising a few pixels into place */
+@keyframes rvIn { from { opacity: 0; transform: translateY(10px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes rvFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+#narr.reveal .rv { animation: rvIn .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--rv, 0) * 1s); }
+/* after reading, the meter and the scale line settle in instead of popping */
+#narr.read-after #meter, #narr.read-after #scaleNote, #narr.read-after #scenarioControls { animation: rvFade .6s ease both; }
+.iontag .lbl { animation: rvFade .6s cubic-bezier(.2,.7,.2,1) both; }
+body.reduce-motion #narr.reveal .rv, body.reduce-motion #narr.read-after *, body.reduce-motion .iontag .lbl { animation: none; }
 body.reduce-motion #readScrim { transition: none; }
 /* the larger narration text needs the height: from 1180 px wide the playback bar sits clear of the card
    (it is centred, the card is at the left), so the card may run down to the bottom margin */
@@ -551,7 +561,7 @@ window.addEventListener('load', function () {
     <div id="meterRow"><span>negative</span><div id="meterTrack"><div id="meterZero"></div><div id="meterRest"></div><div id="meterDot"></div></div><span>positive</span></div>
   </div>
   <div id="scaleNote" class="fade-swap"><span id="clock"></span><span id="scaleText"></span></div>
-  <div id="readRow"><button class="btn" id="readGo" title="Shrink the text and play this stage">Continue</button><span>or press Enter</span></div>
+  <div id="readRow"><button class="btn" id="readGo" title="Play this stage (Enter)"><svg viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5z"/></svg>Play this stage</button><span>or click anywhere</span></div>
   <div id="endPrompt"><button class="btn" id="endExplore" title="Explore: what-if experiments">Explore</button></div>
   <div id="holdBar"><div id="holdFill"></div></div>
 </aside>
@@ -578,7 +588,7 @@ window.addEventListener('load', function () {
 <div id="scrim"></div>
 <div id="settings" class="menu panel" role="menu" aria-label="Settings">
   <button class="toggle-row" role="menuitemcheckbox" id="tAuto" aria-checked="true" title="Move to the next stage on its own">Auto-advance stages<span class="switch"></span></button>
-  <button class="toggle-row" role="menuitemcheckbox" id="tRead" aria-checked="true" title="Show each stage's text large first, then play the stage">Read first, then play<span class="switch"></span></button>
+  <button class="toggle-row" role="menuitemcheckbox" id="tRead" aria-checked="true" title="Show each stage's text first, then play the stage">Read first, then play<span class="switch"></span></button>
   <button class="toggle-row" role="menuitemcheckbox" id="tMotion" aria-checked="false" title="Fewer camera moves and fades">Reduce motion<span class="switch"></span></button>
   <div class="gfx-row" id="gfxRow"><span class="gfx-lbl">Graphics</span><div class="seg" id="segGfx" role="group" aria-label="Graphics"><button type="button" data-v="high" title="Sharpest picture and full glow">High</button><button type="button" data-v="balanced" title="Fewer pixels and a softer glow, for slow screens">Balanced</button></div><div class="gfx-note" id="gfxNote" role="status" hidden></div></div>
   <button class="toggle-row" role="menuitemcheckbox" id="tPredict" aria-checked="false" title="A short question before four key stages">Ask me before key moments<span class="switch"></span></button>
@@ -593,7 +603,7 @@ window.addEventListener('load', function () {
   <table>
     <tr><td><span class="kbd">Space</span></td><td>Play or pause</td></tr>
     <tr><td><span class="kbd">←</span> <span class="kbd">→</span></td><td>Previous or next stage</td></tr>
-    <tr><td><span class="kbd">Enter</span></td><td>Continue after reading a stage’s text</td></tr>
+    <tr><td><span class="kbd">Enter</span></td><td>Play the stage after reading its text</td></tr>
     <tr><td><span class="kbd">R</span></td><td>Restart the tour</td></tr>
     <tr><td><span class="kbd">L</span></td><td>Ion labels on or off</td></tr>
     <tr><td><span class="kbd">M</span></td><td>Math specifics</td></tr>

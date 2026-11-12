@@ -194,7 +194,7 @@ NF.app = (function () {
       { key: 'rest', view: 'membrane', cam: [['overview', 0, 0.0], ['membrane', 2.4, 4.6]], win: [0, 0], restRate: 0.55, dur: 18, tail: 1.5,
         mem: { nav: 0.7, kv: 0.7, kleak: 1, pump: 0.8, bilayer: 1, charge: 1 }, ion: { na: 1, k: 1 }, tagType: 'k',
         // stage 1 names the parts; the ions get their labels from stage 3 on
-        ionTags: false, parts: [[7.4, 'pump'], [9.4, 'nav'], [11.6, 'kv'], [13.6, 'kleak']] },
+        ionTags: false, parts: [[6.8, 'pump'], [9.6, 'nav'], [12.4, 'kv'], [15.2, 'kleak']] },
       { key: 'input', view: 'overview', cam: [['dendrites', 0, 3.6]], win: null, dur: 10,
         nrn: { soma: 1, ais: 0.75, axon: 0.25, myelin: 0.25, terminal: 0.25, partner: 0.15, dendrite: 1, inputs: 1 } },
       { key: 'threshold', view: 'membrane', cam: [['aisNear', 0, 2.0], ['membrane', 2.0, 3.6]], win: [0.9, ev.threshold + 0.3], dur: 7, animDelay: 5.4,
@@ -399,7 +399,8 @@ NF.app = (function () {
           onAbort: () => { free(); if (type === 'na') { if (inward) T.budgetNa += 1; else T.budgetNaOut += 1; } else if (inward) T.budgetKin += 1; else T.budgetK += 1; },
           onPore: () => {
             ch.flow = Math.min(1, ch.flow + 0.5);
-            const tagsOn = app.mode !== 'tour' || STAGES[T.i].ionTags !== false;
+            // no ion labels while the stage's text is being read: one thing to read at a time
+            const tagsOn = app.mode !== 'tour' || (STAGES[T.i].ionTags !== false && !T.reading);
             if (text && tagsOn && NF.settings.labels && ions.typeDim[type] >= 0.6) ions.tag(idx, text);
           }
         });
@@ -461,7 +462,7 @@ NF.app = (function () {
       return true;
     }
     function labelPart(kind) {
-      if (!NF.settings.labels || membrane.fade < 0.6) return false;
+      if (!NF.settings.labels || membrane.fade < 0.6 || !NF.labelPace.ready()) return false;
       const spec = PART[kind];
       const w = spec.text.length * 7.8 + 18;   // 14 px label text
       const others = partTags.filter(t => !t.fading).map(t => t.box);
@@ -491,14 +492,15 @@ NF.app = (function () {
       membrane.group.add(obj);
       requestAnimationFrame(() => { el.style.opacity = '1'; });
       best.c.highlight = 1;      // the part being named lights up while its label shows
-      partTags.push({ el, obj, t: 0, box: best.b, fading: false, part: best.c });
+      partTags.push({ el, obj, t: 0, box: best.b, fading: false, part: best.c, life: NF.labelPace.life(spec.text, 4.2) });
+      NF.labelPace.mark();
       return true;
     }
     function updatePartTags(dt) {
       for (const t of partTags) {
         t.t += dt;
         if (!t.fading && t.part) t.part.highlight = Math.max(t.part.highlight, 0.6);
-        if (!t.fading && (t.t > 4.2 || !NF.settings.labels || membrane.fade < 0.5)) { t.fading = true; t.el.style.opacity = '0'; t.fadeAt = t.t; }
+        if (!t.fading && (t.t > t.life || !NF.settings.labels || membrane.fade < 0.5)) { t.fading = true; t.el.style.opacity = '0'; t.fadeAt = t.t; }
         if (t.fading && t.t - t.fadeAt > 0.6) { membrane.group.remove(t.obj); t.el.remove(); t.dead = true; }
       }
       partTags = partTags.filter(t => !t.dead);
@@ -692,11 +694,11 @@ NF.app = (function () {
       }
       const ta = Math.max(0, T.t - T.animDelay);
       const prog = Math.min(1, ta / st.dur);
-      // name the parts, one at a time (retry for up to 2 s if one does not fit yet)
+      // name the parts, one at a time (retry for up to 3 s if one does not fit yet or another label is still new)
       if (st.parts) st.parts.forEach(([at, kind], n) => {
         if (T.partsDone & (1 << n)) return;
-        if (T.t >= at && T.t < at + 2 && labelPart(kind)) T.partsDone |= 1 << n;
-        else if (T.t >= at + 2) T.partsDone |= 1 << n;
+        if (T.t >= at && T.t < at + 3 && labelPart(kind)) T.partsDone |= 1 << n;
+        else if (T.t >= at + 3) T.partsDone |= 1 << n;
       });
       updatePartTags(dt);
       // membrane model time
@@ -890,6 +892,7 @@ NF.app = (function () {
     // test hook: advance the whole app by `sec` seconds without waiting
     app.fastForward = function (sec) { ffBusy = true; const n = Math.round(sec * 60); for (let i = 0; i < n; i++) tick(1 / 60); ctx.render(); fps.frames = 0; fps.t = 0; fps.slowFor = 0; last = performance.now(); ffBusy = false; };
     function tick(dtw) {
+      NF.labelPace.clock += dtw;   // the labels' pace runs on the app's own clock (fast-forward included)
       const dt = app.playing ? dtw * app.speed : 0;
       ctx.rig.viewOffsetGoal = ui.sceneOffset();
       ctx.rig.update(app.playing ? dtw * app.speed : dtw);

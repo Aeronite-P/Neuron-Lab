@@ -66,53 +66,50 @@ NF.ui = (function () {
       updateMore();
       if (reading) layoutRead();
     };
-    // --- read first: the card grows to the middle of the screen, is read, then shrinks back ---------
-    // tour.js decides when (enterStage / endReading); this only places the card. The card keeps its own
-    // layout box (offset*), so the camera framing does not move while it is magnified.
-    let reading = false, readOn = false, dockW = 0, leaveTimer = 0;
-    const READ_W = 520;                               // the reading card's own width: a comfortable line length
-    function readVars(n, s, x, y) { n.style.setProperty('--read-s', s.toFixed(3)); n.style.setProperty('--read-x', x.toFixed(1) + 'px'); n.style.setProperty('--read-y', y.toFixed(1) + 'px'); }
-    function readDock(n) { n.classList.remove('reading', 'read-leave'); document.body.classList.remove('reading'); readOn = false; }
+    // --- read first: the card stays at the left, its text eases in, and the card is the Play button -----
+    // tour.js decides when (enterStage / endReading); this only marks the card and staggers its text in.
+    let reading = false, readOn = false, afterTimer = 0;
+    function revealText(n) {
+      if (NF.settings.reduceMotion) return;
+      // title first, then each paragraph a little later (longer paragraphs give the next one more time),
+      // then the Play row
+      const parts = [$('narrTitle'), ...$('narrBody').children, $('readRow')];
+      let at = 0.15;
+      parts.forEach((el, k) => {
+        el.classList.add('rv'); el.style.setProperty('--rv', at.toFixed(2));
+        const words = (el.textContent || '').trim().split(/\s+/).length;
+        at += k === 0 ? 0.45 : Math.min(1.4, 0.45 + words * 0.012);
+      });
+      n.classList.remove('reveal'); void n.offsetWidth; n.classList.add('reveal');
+    }
     function layoutRead() {
       const n = $('narr');
-      if (!reading) {
-        if (!readOn) return;                          // docked already
-        const atOnce = NF.settings.reduceMotion || ui.isPresenter() || ui.isCollapsed();
-        if (leaveTimer && !atOnce) return;            // on its way
-        clearTimeout(leaveTimer); leaveTimer = 0;
-        document.body.classList.remove('reading');
-        if (atOnce) { readDock(n); updateMore(); return; }
-        // shrink back to the card's place at the same line breaks, fade the text for a moment, then
-        // hand over to the docked layout (the text re-wraps while it is invisible)
-        n.classList.add('read-leave'); readVars(n, dockW / READ_W, 0, 0);
-        leaveTimer = setTimeout(() => {
-          leaveTimer = 0; n.style.transition = 'none'; readDock(n); void n.offsetHeight; n.style.transition = ''; updateMore();
-          h.layoutChanged && h.layoutChanged();
-        }, 560);
+      if (reading) {
+        clearTimeout(afterTimer); n.classList.remove('read-after');
+        n.classList.add('reading'); document.body.classList.add('reading');
+        readOn = true; n.scrollTop = 0; revealText(n); updateMore();
         return;
       }
-      clearTimeout(leaveTimer); leaveTimer = 0;
-      const fresh = !readOn;
-      if (fresh) { dockW = n.offsetWidth; n.style.transition = 'none'; }
-      n.style.setProperty('--read-w', READ_W + 'px');
-      n.classList.add('reading'); n.classList.remove('read-leave'); document.body.classList.add('reading'); readOn = true;
-      const W = window.innerWidth, H = window.innerHeight, w = n.offsetWidth, hh = n.offsetHeight, top = n.offsetTop, left = n.offsetLeft;
-      const mOpen = $('math').classList.contains('open') && !layoutForWidth().sheet;
-      const freeW = W - (mOpen ? $('math').getBoundingClientRect().width + 16 : 0);
-      const availH = H - top - 88;                    // between the top bar and the playback bar
-      const s = Math.max(dockW / READ_W, Math.min(1.75, (freeW - 48) / w, availH / hh));
-      const x = Math.max(16, (freeW - w * s) / 2), y = top + Math.max(0, (availH - hh * s) / 2);
-      if (fresh) { readVars(n, dockW / READ_W, 0, 0); void n.offsetHeight; n.style.transition = ''; }   // grow from the card's place
-      readVars(n, s, x - left, y - top);
+      if (!readOn) return;
+      readOn = false;
+      n.classList.remove('reading', 'reveal'); document.body.classList.remove('reading');
+      if (!NF.settings.reduceMotion) { n.classList.add('read-after'); afterTimer = setTimeout(() => n.classList.remove('read-after'), 700); }
+      updateMore(); h.layoutChanged && h.layoutChanged();
     }
-    // the docked card's right edge (its own box; the magnified reading card does not move the camera framing)
-    ui.narrRight = () => { const n = $('narr'); return n.offsetLeft + (readOn ? dockW : n.offsetWidth); };
+    // the card's right edge (it keeps its place and size while reading, so the camera framing does not move)
+    ui.narrRight = () => { const n = $('narr'); return n.offsetLeft + n.offsetWidth; };
     ui.canRead = () => !ui.isPresenter() && !ui.isCollapsed() && !document.body.classList.contains('explore') && window.innerWidth >= 900 && window.innerHeight >= 560;
     ui.isReading = () => reading;
     ui.setReading = function (on) { reading = !!on; if (!reading || !swapTimer) layoutRead(); /* mid-swap: flush() places it with the new text */ };
     $('readGo').addEventListener('click', () => h.continueReading && h.continueReading());
     $('readScrim').addEventListener('click', () => h.continueReading && h.continueReading());
-    window.addEventListener('resize', () => { if (reading) layoutRead(); });
+    // the whole card is the Play button while reading (a dotted word still shows its definition)
+    $('narr').addEventListener('click', (e) => {
+      if (!reading || !h.continueReading) return;
+      if (e.target.closest && e.target.closest('button, a, .gl, #narrCollapse')) return;
+      if (window.getSelection && String(window.getSelection()).length) return;   // selecting text is not a click to play
+      h.continueReading();
+    });
     ui.setNarration = function (title, html, instant) {
       pend.title = title; pend.html = html;
       clearTimeout(eyeTimer); eyeTimer = null;
