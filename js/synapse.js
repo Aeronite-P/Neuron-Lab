@@ -161,7 +161,7 @@ NF.synapse = (function () {
     const naIons = NF.ions.create(ctx, group, {
       bounds: { x: [-7.5, 7.5], z: [-0.5, 0.5], out: [-0.32, 0.32], in: [-5.2, -1.6] },
       pops: [{ type: 'na', side: 1, n: 9 }, { type: 'na', side: 1, n: 40, reserve: true }],
-      radius: 0.13, sigma: 0.9, visitorLife: 3.4, idleBright: 0.7,
+      radius: 0.13, sigma: 0.9, visitorLife: 3.4, idleBright: 0.78,
       panelRects: () => app.ui ? app.ui.panelRects() : []
     });
     naIons.typeDim.na = 0.3;

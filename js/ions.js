@@ -170,7 +170,7 @@ NF.ions = (function () {
         // bath ions sit at IDLE brightness (below the bloom threshold in the
         // membrane view, so they read as small dots, not a field of halos);
         // an ion in or at a pore (glow 1) rises to the full crossing glow
-        const lit = IDLE + (1.45 - IDLE) * g;
+        const lit = IDLE + (1.6 - IDLE) * g;
         tmpC.copy(baseCol[typeIdx[i]]).multiplyScalar(alpha[i] * api.fade * dimT * lit);   // brighter, but keeps its color
         mesh.setColorAt(i, tmpC);
       }

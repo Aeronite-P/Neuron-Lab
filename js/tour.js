@@ -54,7 +54,7 @@ NF.app = (function () {
         // hidden reserves: they drift into view on the home side whenever an ion crosses away,
         // so each side's density stays the same while the crossed ions linger
         { type: 'na', side: 1, n: 90, reserve: true }, { type: 'k', side: -1, n: 90, reserve: true }, { type: 'na', side: -1, n: 4, reserve: true }, { type: 'k', side: 1, n: 6, reserve: true }],
-      idleBright: 0.6,     // bath ions dimmer than an ion crossing a pore (design D4)
+      idleBright: 0.65,     // bath ions dimmer than an ion crossing a pore (design D4)
       panelRects: () => app.ui ? app.ui.panelRects() : []
     });
     app.ions = ions;
@@ -447,7 +447,7 @@ NF.app = (function () {
     // one part at a time, each for ~4 s, placed where it fits on screen.
     const PART = {
       pump: { text: 'Sodium–potassium pump', color: NF.COLORS.struct, y: 1.25 },
-      atp: { text: 'ATP (fuel) used', color: NF.COLORS.struct, y: 0 },
+      atp: { text: 'ATP (fuel) used', color: NF.COLORS.atp, y: 0 },
       nav: { text: 'Sodium channel (voltage-gated)', color: NF.COLORS.na, y: 1.05 },
       kv: { text: 'Potassium channel (voltage-gated)', color: NF.COLORS.k, y: 1.05 },
       kleak: { text: 'Potassium leak channel (always open)', color: NF.COLORS.k, y: 0.95 }
@@ -461,8 +461,10 @@ NF.app = (function () {
       for (const o of others) if (b.r > o.l && b.l < o.r && b.b > o.t - 8 && b.t < o.b + 8) return false;
       return true;
     }
+    // a part's name has a short window (the ATP mark is docked only a few seconds), so it may follow
+    // the last label sooner than an ion label would (1.2 s, ATP 1 s); ion labels wait the full gap
     function labelPart(kind) {
-      if (!NF.settings.labels || membrane.fade < 0.6 || !NF.labelPace.ready()) return false;
+      if (!NF.settings.labels || membrane.fade < 0.6 || !NF.labelPace.ready(kind === 'atp' ? 1.0 : 1.2)) return false;
       const spec = PART[kind];
       const w = spec.text.length * 7.8 + 18;   // 14 px label text
       const others = partTags.filter(t => !t.fading).map(t => t.box);
@@ -515,18 +517,18 @@ NF.app = (function () {
       const sites = [V3(-0.28, 0.3, 0.62), V3(0, 0.42, 0.62), V3(0.28, 0.3, 0.62), V3(-0.16, -0.32, 0.62), V3(0.16, -0.32, 0.62)];
       return sites[k].clone().add(pump.group.position);
     }
-    // ATP mark (Post–Albers): a small structure-coloured diamond drifts up to
+    // ATP mark (Post–Albers): a neon-red diamond (the one red thing on screen: the cell's fuel) drifts up to
     // the pump's inner side while it binds Na⁺, docks, and is used at the
     // first flip (it dims and shrinks: ATP → ADP, then drifts off and fades).
     // Choreographed, like the pump itself; named once per cycle.
-    // Drawn as a dim fill with a 1 px outline in the structure colour, named
+    // Drawn as a red fill with a 1 px outline, pulsing slowly while it waits, named
     // ("ATP (fuel) used") when it first docks in each stage, and bath ions are
     // gently kept out of a small zone around it while it docks and is used.
-    const atpGeo = new THREE.OctahedronGeometry(0.24, 0);
+    const atpGeo = new THREE.OctahedronGeometry(0.34, 0);
     const atpMesh = new THREE.Mesh(atpGeo,
-      new THREE.MeshBasicMaterial({ color: NF.COLORS.struct, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+      new THREE.MeshBasicMaterial({ color: NF.COLORS.atp, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
     const atpEdge = new THREE.LineSegments(new THREE.EdgesGeometry(atpGeo),
-      new THREE.LineBasicMaterial({ color: NF.COLORS.struct, transparent: true, opacity: 0, depthWrite: false }));
+      new THREE.LineBasicMaterial({ color: NF.COLORS.atp, transparent: true, opacity: 0, depthWrite: false }));
     atpMesh.add(atpEdge);
     atpMesh.visible = false;
     membrane.group.add(atpMesh);
@@ -553,11 +555,13 @@ NF.app = (function () {
         if (A.t > 3.0) { A.state = 'none'; A.t = 0; }
       }
       A.a += (goalA - A.a) * Math.min(1, dt * 3);
-      atpMesh.scale.setScalar(scale * (1 + 0.3 * A.highlight));
-      atpMesh.material.opacity = 0.45 * A.a * membrane.fade;
-      atpEdge.material.opacity = 0.95 * A.a * membrane.fade;
+      // a slow breath while it waits to be used (0.6 Hz, well under the 3/s limit)
+      const breath = A.state === 'docking' && !NF.settings.reduceMotion ? 1 + 0.07 * Math.sin(A.t * 2 * Math.PI * 0.6) : 1;
+      atpMesh.scale.setScalar(scale * breath * (1 + 0.3 * A.highlight));
+      atpMesh.material.opacity = 0.7 * A.a * membrane.fade;
+      atpEdge.material.opacity = 1.0 * A.a * membrane.fade;
       // keep bath ions off the mark while it is up (soft, see ions.js)
-      ions.repel = A.state !== 'none' && A.a > 0.05 ? { p: atpMesh.position, r: 0.75 } : null;
+      ions.repel = A.state !== 'none' && A.a > 0.05 ? { p: atpMesh.position, r: 0.9 } : null;
       // name it on its first docking in each stage (once per cycle); retried
       // each frame while docked until the label fits beside the other labels
       if (T.t < A.lastT) A.namedIn = -1;   // the stage was entered again

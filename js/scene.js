@@ -11,7 +11,8 @@
    ========================================================================== */
 window.NF = window.NF || {};
 NF.COLORS = {
-  na: '#ffb44a', k: '#38e1ff', struct: '#b9b2ff', signal: '#ffffff', ca: '#8df5b4', bg: '#05060a'
+  na: '#ffb44a', k: '#38e1ff', struct: '#b9b2ff', signal: '#ffffff', ca: '#8df5b4', bg: '#05060a',
+  atp: '#ff2e4d'   // neon red: the cell's fuel, used only for the ATP mark (owner's request, 2026-11-11)
 };
 
 NF.scene = (function () {
@@ -73,7 +74,7 @@ NF.scene = (function () {
     // overview, axon and synapse views keep the default.
     const BLOOM = {
       default: { strength: 0.5, radius: 0.22, threshold: 0.36 },
-      membrane: { strength: 0.35, radius: 0.22, threshold: 0.5 }
+      membrane: { strength: 0.35, radius: 0.22, threshold: 0.46 }   // 0.46 (was 0.5): bath ions just reach a faint halo, crossing ions glow well past it
     };
     // blend from the default toward a view's setting (w = 0..1, e.g. the
     // close-up's fade, so the change rides along with the zoom)
