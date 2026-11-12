@@ -122,12 +122,15 @@ NF.membrane = (function () {
     const plugGeo = new THREE.SphereGeometry(0.17, 18, 12);
     const poreGeo = new THREE.CapsuleGeometry(0.08, 1.8, 3, 8);
     const channels = [];
-    // inactivation thresholds (on 1 − h/h_rest), one per Na⁺ channel, spread
-    // over the model's range (it peaks near 0.87). The top one sits above that
-    // peak, so through the peak and the fall one channel stays unplugged and
-    // flickers with m: in the model Na⁺ keeps pouring in after the peak (57% of
-    // the spike's Na⁺ enters during the fall), and the picture must agree.
-    const thresholds = { plug: [0.15, 0.32, 0.49, 0.66, 0.90] };
+    // inactivation thresholds (on 1 − h/h_rest), one per Na⁺ channel. The plugs go in
+    // one by one from the top of the rise through the peak (plug), and let go one by one
+    // during the recovery (free): through the rise itself (inactivation up to about a
+    // third) every drawn channel stays unplugged, so the picture shows what the stage is
+    // about: the channels open and Na⁺ floods in. The top threshold sits above the model's
+    // range (it peaks near 0.87), so through the peak and the fall one channel stays
+    // unplugged: in the model Na⁺ keeps pouring in after the peak (57% of the spike's Na⁺
+    // enters during the fall), and the picture must agree.
+    const thresholds = { plug: [0.37, 0.47, 0.57, 0.67, 0.90], free: [0.11, 0.28, 0.45, 0.62, 0.86] };
     const counters = { nav: 0, kv: 0, kleak: 0 };
     const plugOrder = [2, 0, 4, 1, 3];  // so neighbours don't plug in lockstep
 
@@ -163,7 +166,7 @@ NF.membrane = (function () {
       ch.pore = new THREE.Mesh(poreGeo, new THREE.MeshBasicMaterial({ color: new THREE.Color(ionCol), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
       ch.group.add(ch.pore);
       if (p.type === 'nav') {
-        ch.v = thresholds.plug[plugOrder[counters.nav]]; counters.nav++;
+        ch.v = thresholds.plug[plugOrder[counters.nav]]; ch.vFree = thresholds.free[plugOrder[counters.nav]]; counters.nav++;
         ch.plugMat = ctx.fresnelSolid({ color: tint, rim: 1.1, power: 2.4, fill: 0.015 }); solids.push(ch.plugMat);
         ch.plugMesh = new THREE.Mesh(plugGeo, ch.plugMat);
         ch.group.add(ch.plugMesh);
@@ -217,15 +220,18 @@ NF.membrane = (function () {
       for (const f in api.cur) api.cur[f] += ((focusGoal[f] != null ? focusGoal[f] : 1) - api.cur[f]) * kf;
       // Open probabilities from the model, relative to their peak during a
       // spike (so the change is visible with only a handful of channels):
-      //   Na⁺ activation  P = m³ / 0.75     K⁺ activation  P = n⁴ / 0.3
+      //   Na⁺ activation  P = (m³ / 0.12)^0.6     K⁺ activation  P = (n⁴ − n_rest⁴) / (0.13 − n_rest⁴)
       // Each drawn channel flickers open and shut at random with that
       // probability (real channels are stochastic, spec §13), so near
       // threshold a few gates flick open now and then, and more as V rises.
-      // Na⁺: the square root lifts very small probabilities so the first
-      // openings near threshold can actually be seen (documented in the
-      // Math panel and DECISIONS.md)
-      const pNa = st.pNa != null ? st.pNa : Math.sqrt(Math.min(1, st.m * st.m * st.m / 0.75));
-      const pK = st.pK != null ? st.pK : Math.min(1, Math.pow(st.n, 4) / 0.3);
+      // The scales are set so the handful of drawn channels are all open while
+      // the current they stand for is large: every Na⁺ channel by the middle of
+      // the rise, every K⁺ channel by the peak. The exponent lifts very small
+      // Na⁺ probabilities so the first openings near threshold can actually be
+      // seen (documented in the Math panel and DECISIONS.md)
+      const pNa = st.pNa != null ? st.pNa : Math.pow(Math.min(1, st.m * st.m * st.m / 0.12), 0.6);
+      const nr4 = st.rest && st.rest.n != null ? Math.pow(st.rest.n, 4) : 0.0102;
+      const pK = st.pK != null ? st.pK : Math.max(0, Math.min(1, (Math.pow(st.n, 4) - nr4) / (0.13 - nr4)));
       const inact = Math.max(0, 1 - st.h / st.rest.h);
       const TAU = 0.45;                         // mean flicker time (s, slowed)
       for (const ch of channels) {
@@ -241,7 +247,7 @@ NF.membrane = (function () {
           // have opened, as in real Na⁺ channels); it leaves on recovery
           if (goalOpen) ch.wasOpen = true;
           if (!goalPlug && ch.wasOpen && inact > ch.v) goalPlug = 1;
-          if (goalPlug && inact < ch.v - 0.04) { goalPlug = 0; ch.wasOpen = false; }
+          if (goalPlug && inact < ch.vFree) { goalPlug = 0; ch.wasOpen = false; }
           if (goalPlug) goalOpen = goalOpen;          // gate may still be open while plugged
           ch.plugGoal = goalPlug;
         }

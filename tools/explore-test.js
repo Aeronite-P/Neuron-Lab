@@ -7,6 +7,7 @@ const out = process.argv[2] || path.join(__dirname, '..', 'screenshots', 'wip', 
 (async () => {
   require('fs').mkdirSync(out, { recursive: true });
   const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--use-angle=metal', '--ignore-gpu-blocklist'] });
+  require('./_noread')(browser);   // the tour's own timings; the reading card has its own checks
   const page = await browser.newPage({ viewport: { width: +(process.env.W || 1440), height: +(process.env.H || 900) } });
   const errs = [];
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.text()); });

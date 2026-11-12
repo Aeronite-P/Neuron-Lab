@@ -13,6 +13,7 @@ const W = +(process.env.W || 1440), H = +(process.env.H || 900);
   require('fs').mkdirSync(out, { recursive: true });
   const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true,
     args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
+  require('./_noread')(browser);   // screenshots of the stages themselves, not the reading card
   const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   const logs = [];
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') logs.push(m.type() + ': ' + m.text()); });

@@ -2,6 +2,9 @@ Night 2 round: 9 of max 14
 
 # Progress (this file is the session memory, so read it first after any reset)
 
+## After night 2 (2026-11-11): the owner's review, fixed
+The owner found the text hard to read, stages 3–6 showing no real ion flow, and stage 10 showing nothing. Fixed in one pass (see DECISIONS.md, "After night 2"): a read-first card (large text in the middle, then it shrinks and the stage plays), 16 px narration and 14 px labels, net ion flow only at flood rates with all drawn channels open through the rise, plugs going in at the peak, and a slower, labelled synapse sequence. `node tools/filmstrip.js <stage> <seconds> <out.jpg>` films a stage in real time for checking by eye. Lesson: judge a stage by watching it, not only by its checks.
+
 ## Night 2 ended at handoff (round 9, 2026-11-10 ~04:35). Resume from QUEUE.md's "Later" list and MORNING_REPORT_NIGHT2.md's "Suggested next steps".
 
 ## How to resume

@@ -5,6 +5,7 @@ const PW = process.env.PW || require('path').join(__dirname, 'node_modules', 'pl
 const { chromium } = require(PW);
 (async () => {
   const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--use-angle=metal', '--ignore-gpu-blocklist'] });
+  require('./_noread')(browser);   // the tour's own timings; the reading card has its own checks
   const page = await browser.newPage({ viewport: { width: +(process.env.W || 1440), height: +(process.env.H || 900) } });
   const errs = [];
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.text()); });
@@ -381,9 +382,9 @@ const { chromium } = require(PW);
           readout0: [...c.querySelectorAll('.readout')].every(x => getComputedStyle(x).minHeight === '0px') }; }, id));
     }
     await page.evaluate(() => NF.appInstance.exitScenario());
-    const cap = (d) => (d.id === 'rate' || d.id === 'dendrite') ? 830 : 780;
+    const cap = () => 868;   // the card may run to the bottom margin (900 − 32) now that its text is 16 px
     const bad = dens.filter(d => d.bottom > cap(d) || !d.fits || d.gap !== '8px' || !d.pushOneRow || !d.readout0);
-    ok('explore density (T3-10): every panel ends by 780 px at 1440x900 (rate/dendrite 830), no clipping, 8 px groups, drugs pushes in one row', !bad.length, bad.length ? bad : dens.map(d => d.id + ':' + d.bottom).join(' '));
+    ok('explore density (T3-10): every panel ends above the bottom margin at 1440x900 (868 px), no clipping, 8 px groups, drugs pushes in one row', !bad.length, bad.length ? bad : dens.map(d => d.id + ':' + d.bottom).join(' '));
   }
   // T4-03: on touch every control is a 44 px target (step numbers keep 44 px height on a narrow bar), and under
   // 900 px wide the Math panel is a bottom sheet that leaves the narration and the scene side clear
@@ -653,7 +654,7 @@ const { chromium } = require(PW);
     // T2-10: meter words follow the sign of dV/dt
     g = await rp.evaluate(() => { const a = NF.appInstance, w = () => document.getElementById('meterWord').textContent, r = {}; NF.settings.autoAdvance = false; a.setPlaying(true);
       const at = (i, t) => { a.enterStage(i, { jump: true }); a.fastForward(t); return w(); };
-      r.rest = at(0, 2); r.rising = at(2, 8); r.positive = at(3, 5.5); r.highest = at(4, 2); r.falling = at(5, 8); r.dipping = at(6, 1.2); r.recovering = at(6, 5); r.recovery = at(7, 3); return r; });
+      r.rest = at(0, 2); r.rising = at(2, 8); r.positive = at(3, 8); r.highest = at(4, 2); r.falling = at(5, 8); r.dipping = at(6, 1.2); r.recovering = at(6, 5); r.recovery = at(7, 3); return r; });
     const want = { rest: 'at rest', rising: 'rising', positive: 'above zero', highest: 'at its highest', falling: 'falling', dipping: 'dipping below rest', recovering: 'drifting back to rest', recovery: 'drifting back to rest' };
     ok('meter words (T2-10): at rest / rising / above zero / at its highest / falling / dipping below rest / drifting back to rest, no numbers', Object.keys(want).every(k => g[k] === want[k]) && !/\d/.test(Object.values(g).join('')), g);
     g = await rp.evaluate(() => { const a = NF.appInstance; a.enterStage(2, { jump: true }); let seen = false; for (let k = 0; k < 15 * 30; k++) { a.fastForward(1 / 30); if (document.getElementById('meterWord').textContent === 'past the tipping point') seen = true; } return seen; });
@@ -690,6 +691,58 @@ const { chromium } = require(PW);
     const vis = await sp.evaluate(() => { const o = document.querySelector('#scenarioControls .readout'), n = document.getElementById('narr'); const r = o.getBoundingClientRect(), b = n.getBoundingClientRect(); return { text: o.textContent.slice(0, 30), visible: r.bottom <= b.bottom - 20 && r.top >= b.top, scrollTop: n.scrollTop }; });
     ok('explore outcome (R9): the result sentence is inside the visible panel at 1280x800', vis.visible && vis.text.length > 0, vis);
     await sctx.close();
+  }
+  // read first, then play: the card is magnified at the start of a stage, then shrinks and the stage plays
+  {
+    const rctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await rctx.addInitScript(() => { try { if (!sessionStorage.getItem('rf')) { localStorage.setItem('nf.readFirst', 'true'); sessionStorage.setItem('rf', '1'); } } catch (e) {} });
+    const rp = await rctx.newPage(); rp.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.text()); }); rp.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    await rp.goto('file://' + path.join(__dirname, '..', 'index.html'));
+    await rp.waitForFunction(() => window.NF && NF.appInstance && NF.appInstance.T); await rp.waitForTimeout(2400);
+    const R = () => rp.evaluate(() => { const a = NF.appInstance, n = document.getElementById('narr'), r = n.getBoundingClientRect(), b = document.getElementById('narrBody');
+      return { stage: a.T.i, reading: a.T.reading, t: a.T.t, cls: n.classList.contains('reading'), body: document.body.classList.contains('reading'), left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), bottom: Math.round(r.bottom),
+        px: Math.round(parseFloat(getComputedStyle(b).fontSize) * (r.width / n.offsetWidth) * 10) / 10, docked: parseFloat(getComputedStyle(b).fontSize), go: document.getElementById('readGo').getBoundingClientRect().width > 0,
+        meter: document.getElementById('meter').getBoundingClientRect().height, offset: Math.round(a.ui.sceneOffset()), transit: [...a.ions.mode].filter(m => m === 1).length, hold: parseFloat(document.getElementById('holdFill').style.width) || 0 }; });
+    let r = await R();
+    ok('read first: the tour opens with stage 1 as a large card in the middle (body text ≥ 24 px, inside the screen, Continue shown, nothing playing yet)',
+      r.reading && r.cls && r.body && r.px >= 24 && r.left > 200 && r.right < 1440 - 200 && r.top >= 56 && r.bottom <= 900 - 80 && r.go && r.meter === 0, r);
+    ok('read first: the camera framing uses the docked card, not the magnified one', r.offset === Math.round((16 + 344) / 2), r);
+    const t0 = r.t; await rp.waitForTimeout(700); r = await R();
+    ok('read first: the stage clock waits and the reading bar fills', r.reading && r.t === t0 && r.hold > 0, { t0, r });
+    await rp.keyboard.press('Enter'); await rp.waitForTimeout(1100); r = await R();
+    ok('read first: Enter shrinks the card back to its place (16 px text, meter back) and the stage plays', !r.reading && !r.cls && !r.body && r.left === 16 && r.right === 360 && r.docked === 16 && r.px === 16 && r.meter > 0 && r.t > t0, r);
+    await rp.keyboard.press('ArrowRight'); await rp.waitForTimeout(900); r = await R();
+    ok('read first: the next stage opens as a reading card too', r.stage === 1 && r.reading && r.cls, r);
+    await rp.keyboard.press('ArrowRight'); await rp.waitForTimeout(300); r = await R();
+    ok('read first: → during reading starts the stage instead of skipping it', r.stage === 1 && !r.reading, r);
+    await rp.click('#steps .step[data-i="3"]'); await rp.waitForTimeout(900); r = await R();
+    const before = r; await rp.click('#readScrim', { position: { x: 1380, y: 450 } }); await rp.waitForTimeout(300); r = await R();
+    ok('read first: a click on the dimmed scene continues', before.stage === 3 && before.reading && !r.reading, { before, r });
+    await rp.evaluate(() => NF.appInstance.fastForward(5)); r = await R();
+    ok('read first: once stage 4 plays, sodium is crossing (ions in the pores)', r.transit >= 3, r);
+    // the reading time runs out on its own, then the stage plays and (auto-advance) the next card comes up
+    await rp.click('#steps .step[data-i="6"]'); await rp.waitForTimeout(400);
+    r = await rp.evaluate(() => { const a = NF.appInstance; const need = a.T.readNeed; a.fastForward(need + 0.2); const afterRead = a.T.reading; a.fastForward(14); return { need, afterRead, stage: a.T.i, reading: a.T.reading }; });
+    ok('read first: reading ends by itself after its time (6–26 s), and auto-advance brings the next stage as a card', r.need >= 6 && r.need <= 26 && !r.afterRead && r.stage === 7 && r.reading, r);
+    // presenter, collapsed and Explore never read; the setting switches it off
+    await rp.keyboard.press('p'); await rp.waitForTimeout(200); await rp.keyboard.press('ArrowRight'); await rp.waitForTimeout(200); r = await R();
+    ok('read first: off in presenter mode', !r.reading && !r.cls, r);
+    await rp.keyboard.press('p'); await rp.waitForTimeout(200);
+    await rp.click('#btnSettings'); await rp.click('#tRead'); await rp.keyboard.press('Escape');
+    await rp.click('#steps .step[data-i="4"]'); await rp.waitForTimeout(700); r = await R();
+    const stored = await rp.evaluate(() => localStorage.getItem('nf.readFirst'));
+    ok('read first: the Settings switch turns it off and is remembered', !r.reading && !r.cls && stored === 'false', { r, stored });
+    await rctx.close();
+    const mctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    await mctx.addInitScript(() => { try { localStorage.setItem('nf.readFirst', 'true'); } catch (e) {} });
+    const mp = await mctx.newPage(); mp.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.text()); }); mp.on('pageerror', e => errs.push('pageerror: ' + e.message));
+    await mp.goto('file://' + path.join(__dirname, '..', 'index.html'));
+    await mp.waitForFunction(() => window.NF && NF.appInstance && NF.appInstance.T); await mp.waitForTimeout(800);
+    const m1 = await mp.evaluate(() => { const n = document.getElementById('narr'); return { reading: NF.appInstance.T.reading, w: Math.round(n.getBoundingClientRect().width) }; });
+    await mp.keyboard.press('Enter');
+    const m2 = await mp.evaluate(() => { const n = document.getElementById('narr'), r = n.getBoundingClientRect(); return { reading: NF.appInstance.T.reading, cls: n.classList.contains('reading'), left: Math.round(r.left), w: Math.round(r.width) }; });
+    ok('read first: under reduce motion the card is placed and returned at once (no animation)', m1.reading && m1.w > 600 && !m2.reading && !m2.cls && m2.left === 16 && m2.w === 344, { m1, m2 });
+    await mctx.close();
   }
   console.log(errs.length ? 'CONSOLE:\n' + [...new Set(errs)].join('\n') : 'console: clean');
   console.log(fails ? fails + ' FAILED' : 'all controls passed');

@@ -49,7 +49,7 @@ NF.ions = (function () {
     parent.add(mesh);
     // short fading trail behind ions that are crossing (or just crossed), so
     // each crossing reads as one clear path through the pore
-    const TRAIL = 18, TRAIL_N = 16 * TRAIL;
+    const TRAIL = 18, TRAIL_N = 40 * TRAIL;
     const trailMesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(rad * 0.62, 1), mat.clone(), TRAIL_N);
     trailMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     trailMesh.frustumCulled = false;
@@ -77,7 +77,7 @@ NF.ions = (function () {
       side[i] = list[i].home; mode[i] = hid ? 5 : 0; alpha[i] = hid ? 0 : 1;
       randomPlace(i, side[i], false);
     }
-    const api = { keepInside: { na: true }, keepMax: 6, mesh, N, pos, side, mode, list, fade: 1, typeDim: { na: 1, k: 1, ca: 1 }, typeDimCur: { na: 1, k: 1, ca: 1 }, tags: [], labelsOn: true, lastTag: -10, time: 0 };
+    const api = { keepInside: { na: true }, keepMax: 14, mesh, N, pos, side, mode, list, fade: 1, typeDim: { na: 1, k: 1, ca: 1 }, typeDimCur: { na: 1, k: 1, ca: 1 }, tags: [], labelsOn: true, lastTag: -10, time: 0 };
     const TAU = 0.35, SIG = cfg.sigma || 1.1;   // velocity relaxation time, noise strength
     const IDLE = cfg.idleBright != null ? cfg.idleBright : 1;   // brightness of ions not crossing (1 = as bright as the base color)
 
@@ -229,18 +229,18 @@ NF.ions = (function () {
       const exit = path[2].clone().addScaledVector(axisOut, 0.9);
       // about 1 attempt in 5 gives up on the way and wanders off (diffusion
       // can carry an ion away from a pore as easily as toward it)
-      const abortAt = opts.noAbort ? Infinity : (Math.random() < 0.2 ? 0.15 + Math.random() * 0.35 : Infinity);
-      transit[i] = { path, s: 0, toSide, bias: opts.bias || 1.9, onDone: opts.onDone, onPore: opts.onPore, onAbort: opts.onAbort, start, funnel, exit, approach: 0, tApp: 0, abortAt, prevMode: mode0, passedFunnel: false, inPore: false, out: 0 };
-      glow[i] = 1;
-      trails.set(i, { pts: [], acc: 0, life: 1 });
+      const abortAt = opts.noAbort ? Infinity : (Math.random() < 0.15 ? 0.15 + Math.random() * 0.35 : Infinity);
+      transit[i] = { path, s: 0, toSide, bias: opts.bias || 1.9, speed: opts.speed || 3.2, onDone: opts.onDone, onPore: opts.onPore, onAbort: opts.onAbort, start, funnel, exit, approach: 0, tApp: 0, abortAt, prevMode: mode0, passedFunnel: false, inPore: false, out: 0 };
+      glow[i] = 0.5;
       return i;
     };
     const tv = new THREE.Vector3();
     function stepTransit(i, dt, rm) {
       const tr = transit[i], o = i * 3;
-      // first drift the last short way into the mouth (it was already close)
-      glow[i] = 1;
+      // first drift the last short way into the mouth (it was already close);
+      // it brightens as it nears the pore and is at full glow inside it
       if (tr.approach < 1) {
+        glow[i] = Math.min(1, glow[i] + dt * 1.2);
         // drift toward the mouth (via a point in front of it, so it never cuts
         // through the channel walls) plus random jiggle: a biased random walk
         tr.tApp += dt;
@@ -256,15 +256,16 @@ NF.ions = (function () {
         const d = tv.length();
         if (!tr.passedFunnel && d < 0.35) tr.passedFunnel = true;
         if (tr.passedFunnel && d < 0.12 || tr.tApp > 2.0) { pos[o] = tr.path[0].x; pos[o + 1] = tr.path[0].y; pos[o + 2] = tr.path[0].z; tr.approach = 1; return; }
-        const sp = Math.min(d / dt, 3.2), jig = 0.55 * Math.sqrt(dt) * (rm ? 0.4 : 1);
+        const sp = Math.min(d / dt, tr.speed), jig = 0.55 * Math.sqrt(dt) * (rm ? 0.4 : 1);
         pos[o] += tv.x / d * sp * dt + jig * gauss();
         pos[o + 1] += tv.y / d * sp * dt + jig * gauss();
         pos[o + 2] += tv.z / d * sp * dt + jig * gauss();
         return;
       }
+      glow[i] = 1;
       if (tr.s < 1) {
         // 1D random walk along the pore with a bias: it can hesitate briefly
-        if (!tr.inPore) { tr.inPore = true; if (tr.onPore) tr.onPore(); }
+        if (!tr.inPore) { tr.inPore = true; trails.set(i, { pts: [], acc: 0, life: 1 }); if (tr.onPore) tr.onPore(); }
         tr.s += tr.bias * dt + 0.12 * Math.sqrt(dt) * gauss() * (rm ? 0.5 : 1);
         if (tr.s < 0) tr.s = 0;
         const s = Math.min(1, tr.s);
@@ -328,7 +329,7 @@ NF.ions = (function () {
         owed[i] = refill(typeIdx[i], list[i].home) ? 0 : 1;
       }
       // a gentle push away from the membrane, then pure random motion
-      vel[i * 3] = vel[i * 3 + 2] = 0; vel[i * 3 + 1] = 0.9 * s;
+      vel[i * 3] = 1.3 * gauss(); vel[i * 3 + 2] = 0.6 * gauss(); vel[i * 3 + 1] = (1.0 + 0.6 * Math.random()) * s;
     };
     // let the ions of a type that entered (and stayed) fade out gradually,
     // staggered over `spread` seconds (the pump and diffusion, sped up)
@@ -383,20 +384,24 @@ NF.ions = (function () {
       }
       // leave room for the ion to move a little while the label is up
       // and with its text off the two charge lines: above the ion first, then below
-      const fits = (d, dy) => !labelHitsPanel({ dirX: d, dy, el: null, w: 230 }, { x: scr.x, y: scr.y }, 30) && !labelHitsLines(d, dy, 230, scr);
-      let dy = -46;
-      if (!fits(dirX, dy)) { dirX = -dirX; if (!fits(dirX, dy)) { dy = 46; if (!fits(dirX, dy)) { dirX = -dirX; if (!fits(dirX, dy)) return false; } } }
+      const fits = (d, dy) => !labelHitsPanel({ dirX: d, dy, el: null, w: 270 }, { x: scr.x, y: scr.y }, 30) && !labelHitsLines(d, dy, 270, scr);
+      const first = pos[i * 3 + 1] < 0 ? 46 : -46;   // on the ion's own side of the membrane first
+      let dy = first;
+      if (!fits(dirX, dy)) { dirX = -dirX; if (!fits(dirX, dy)) { dy = -first; if (!fits(dirX, dy)) { dirX = -dirX; if (!fits(dirX, dy)) return false; } } }
       const t = makeTag(i, dirX, text, dy);
+      // the label stays where the ion entered the pore (it marks the place of the crossing and holds
+      // still to be read) instead of riding the ion through the membrane and across the charge lines
+      t.fix = [pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]];
       t.scr = scr;
       api.tags.push(t); api.lastTag = api.time;
       return true;
     };
     // the label text's box (screen px) against the charge lines (ctx.chargeLines,
-    // from membrane.js), with a 6 px band around each visible line
+    // from membrane.js), with a 14 px band around each visible line
     const _a = new THREE.Vector3(), _b = new THREE.Vector3();
     function labelHitsLines(dirX, dy, w, s) {
       const lines = ctx.chargeLines || [];
-      const x0 = dirX > 0 ? s.x + 54 : s.x - 58 - w, x1 = x0 + w + 4, y0 = s.y + dy - 13, y1 = s.y + dy + 13;
+      const x0 = dirX > 0 ? s.x + 54 : s.x - 58 - w, x1 = x0 + w + 4, y0 = s.y + dy - 15, y1 = s.y + dy + 15;   // a 14 px label
       for (const l of lines) {
         if (!l.userData.seg || l.material.opacity < 0.04 || !l.visible) continue;
         const g = l.userData.seg;
@@ -406,7 +411,7 @@ NF.ions = (function () {
         if (lo > hi) continue;
         const yAt = (x) => A.y + (B.y - A.y) * (x - A.x) / (B.x - A.x);
         const ya = yAt(lo), yb = yAt(hi);
-        if (Math.max(ya, yb) + 6 > y0 && Math.min(ya, yb) - 6 < y1) return true;
+        if (Math.max(ya, yb) + 14 > y0 && Math.min(ya, yb) - 14 < y1) return true;   // room for a moving ion's label to fade first
       }
       return false;
     }
@@ -417,7 +422,7 @@ NF.ions = (function () {
       const dx = 54 * dirX, dy = dyIn || -46;
       el.innerHTML = `<svg width="1" height="1"><line x1="0" y1="0" x2="${dx}" y2="${dy}" stroke="${ty.color}" stroke-width="1" stroke-opacity="0.85"/><circle cx="0" cy="0" r="2" fill="none" stroke="${ty.color}" stroke-opacity="0.9"/></svg><span class="lbl">${text || ty.label}</span>`;
       const lbl = el.querySelector('.lbl');
-      lbl.style.top = (dy - 11) + 'px';
+      lbl.style.top = (dy - 13) + 'px';
       if (dirX > 0) lbl.style.left = (dx + 4) + 'px'; else lbl.style.right = (-dx + 4) + 'px';
       const obj = new NF.addons.CSS2DObject(el);
       obj.center.set(0, 0);
@@ -428,7 +433,7 @@ NF.ions = (function () {
     function updateTags(dt) {
       for (const t of api.tags) {
         t.t += dt;
-        t.obj.position.set(pos[t.i * 3], pos[t.i * 3 + 1], pos[t.i * 3 + 2]);
+        if (t.fix) t.obj.position.set(t.fix[0], t.fix[1], t.fix[2]); else t.obj.position.set(pos[t.i * 3], pos[t.i * 3 + 1], pos[t.i * 3 + 2]);
         const p = t.obj.getWorldPosition(new THREE.Vector3()); const s = toScreen(p); if (s) t.scr = s;
         // the ion keeps moving: if its label runs into a panel, let it go early
         // (same if its text drifts onto a charge line)

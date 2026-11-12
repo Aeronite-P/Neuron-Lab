@@ -18,7 +18,7 @@ An interactive 3D walkthrough of one action potential, from rest to the synapse,
 | Where | What |
 |---|---|
 | Top bar | 10 stage steps: click one to jump. **Explore** opens the scenario menu, whose last row is **Common myths** (ten misconceptions, each with a "Show me" that jumps to the moment that disproves it). **Math specifics** opens the numbers panel; in the membrane stages it also holds a live trace of the voltage and the three gates. The gear holds settings: auto-advance, reduce motion, Graphics (High / Balanced, with an automatic switch to Balanced on a slow machine) and "Ask me before key moments" (a short prediction question before four stages, off by default). **Help (?)** lists the shortcuts and a Words list. |
-| Left panel | Narration for the current stage; dotted terms show a one-line definition on hover or tap. In the membrane stages, a small "inside of the cell" meter shows the voltage in words, without numbers. Collapse it with the arrow. At the end of the tour a one-screen recap retells the ten stages. |
+| Left panel | Narration for the current stage. **Read first, then play:** each stage opens with this card large in the middle of the screen; read it, then press **Continue** (or Enter, →, or click the scene) and it shrinks back while the stage plays. A thin bar counts the reading time and continues by itself. Settings (the sun icon) has the switch. Dotted terms show a one-line definition on hover or tap. In the membrane stages, a small "inside of the cell" meter shows the voltage in words, without numbers. Collapse it with the arrow. At the end of the tour a one-screen recap retells the ten stages. |
 | Bottom bar | Restart, previous, play/pause, next, speed (0.25×, 0.5×, 1×), Fire again, reset camera, ion labels (an icon toggle). Every control has a tooltip with its shortcut. |
 | Mouse | Drag to orbit, scroll to zoom. Both have limits so you can't get lost. |
 
@@ -27,7 +27,8 @@ An interactive 3D walkthrough of one action potential, from rest to the synapse,
 | Key | Action |
 |---|---|
 | Space | Play or pause |
-| ← / → | Previous or next stage |
+| ← / → | Previous or next stage (→ on a reading card starts the stage) |
+| Enter | Continue from the reading card |
 | R | Restart the tour |
 | L | Ion labels on or off |
 | M | Math specifics panel |
@@ -128,6 +129,14 @@ node tools/shoot.js screenshots/wip tour
 ```
 
 This one saves screenshots of each stage (`shots` mode runs a JSON list of page scripts; `tools/night2-shots.sh <W> <H> <outDir>` renders a whole review set: walkthrough, every scenario and every UI state at one size).
+
+```bash
+node tools/filmstrip.js 4 30 screenshots/wip/film/stage4.jpg
+```
+
+This one plays a stage (here stage 4 for 30 s) in real time, the way a viewer sees it, and saves one contact sheet of frames: the quickest way to judge whether a stage shows what it should. `STEP` sets the seconds between frames, `FULL=1` keeps the text panel in frame.
+
+The test tools run the tour with **Read first** switched off (`tools/_noread.js`), so their timings are the stages' own; `controls-test.js` checks the reading card itself.
 
 ```bash
 node tools/engines-test.js

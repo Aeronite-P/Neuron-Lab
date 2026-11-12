@@ -84,8 +84,8 @@ body.explore #scenarioTitle { display: flex; }
 
 /* -- narration panel (left) ---------------------------------------------------- */
 #narr { position: fixed; top: calc(var(--bar-h) + 16px); left: 16px; width: 344px; max-height: calc(100% - var(--bar-h) - 88px);
-        padding: 24px; z-index: 10; display: flex; flex-direction: column; gap: 16px; overflow: auto; transition: opacity .24s ease, transform .24s ease;
-        scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+        padding: 24px; z-index: 10; display: flex; flex-direction: column; gap: 16px; overflow: auto; transition: opacity .24s ease, transform .55s cubic-bezier(.3,.1,.2,1);
+        transform-origin: 0 0; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 #narr::-webkit-scrollbar { width: 6px; } #narr::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; } #narr::-webkit-scrollbar-track { background: transparent; }
 /* a fade (not decoration) that says there is more below; ui.js sets .more while scrolled short of the end */
 #narr.more::after { content: ""; flex: none; position: sticky; bottom: 0; height: 24px; margin: -40px -24px 0; pointer-events: none;
@@ -93,7 +93,7 @@ body.explore #scenarioTitle { display: flex; }
 #narr.collapsed { opacity: 0; pointer-events: none; transform: translateX(-8px); visibility: hidden; transition: opacity .24s ease, transform .24s ease, visibility 0s linear .24s; }   /* hidden from focus too (bughunt 9 B1) */
 #narrEyebrow { font-size: 12px; color: var(--text-3); display: flex; justify-content: space-between; align-items: center; }
 #narrTitle { font-size: 22px; line-height: 1.25; font-weight: 500; margin: 0 0 12px; letter-spacing: -0.01em; }
-#narrBody { font-size: 14px; line-height: 1.6; color: var(--text-2); margin: 0; }
+#narrBody { font-size: 16px; line-height: 1.55; color: var(--text); margin: 0; }
 #narrBody p:first-child { color: var(--text); }
 #narrBody p { margin: 0 0 12px; } #narrBody p:last-child { margin: 0; }
 #narrBody b { color: var(--text); font-weight: 500; }
@@ -237,7 +237,7 @@ body.presenter.explore #pPrev, body.presenter.explore #pNext { display: none; }
 /* -- ion tags (CSS2D) ------------------------------------------------------------------ */
 .iontag { position: relative; width: 0; height: 0; transition: opacity .5s; }
 .iontag svg { position: absolute; left: 0; top: 0; overflow: visible; }
-.iontag .lbl { position: absolute; white-space: nowrap; font-size: 12px; padding: 2px 8px; border: 1px solid currentColor; border-radius: 4px;
+.iontag .lbl { position: absolute; white-space: nowrap; font-size: 14px; padding: 2px 8px; border: 1px solid currentColor; border-radius: 4px;
                background: rgba(5,6,10,0.85); letter-spacing: 0.01em; }
 
 /* -- loading / error -------------------------------------------------------------------- */
@@ -483,6 +483,26 @@ body.explore #cPrev, body.explore #cNext, body.explore #cFire { display: none; }
 /* meter (round 6 R5): the dot travels a track inset 13 px each side, so its edge stays >= 8 px inside the drawn line */
 #meterTrack { margin: 0 13px; }
 #meterTrack::before { left: -13px; right: -13px; }
+/* -- read first ------------------------------------------------------------------------------
+   On entering a stage the narration card grows to the middle of the screen over a dimmed scene, is read
+   (a thin bar counts the reading time; Continue, Enter, the right arrow or a click on the scene ends it),
+   then shrinks back to its place and the stage plays. ui.js sets the three variables from the card's
+   own size; Settings has the switch. */
+#readScrim { position: fixed; inset: 0; background: rgba(5,6,10,0.62); z-index: 9; opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+body.reading #readScrim { opacity: 1; pointer-events: auto; cursor: pointer; }
+#narr.reading { width: var(--read-w, 520px); max-height: none; overflow: hidden; transform: translate(var(--read-x, 0px), var(--read-y, 0px)) scale(var(--read-s, 1)); background: var(--panel-solid); border-color: var(--line-strong); }
+#narr.reading.more::after { display: none; }
+#narr.read-leave .fade-swap, #narr.read-leave #readRow { opacity: 0; transition: opacity .2s ease .3s; }
+#narr.reading #meter, #narr.reading #scaleNote, #narr.reading #endPrompt, #narr.reading #narrCollapse, #narr.reading #scenarioControls { display: none; }
+#readRow { display: none; align-items: center; gap: 12px; font-size: 12px; color: var(--text-3); }
+#narr.reading #readRow { display: flex; }
+#readGo { border-color: var(--line-strong); color: var(--text); }
+#narr.reading #holdBar { height: 2px; }
+#narr.reading #holdFill { opacity: 0.7; }
+body.reduce-motion #readScrim { transition: none; }
+/* the larger narration text needs the height: from 1180 px wide the playback bar sits clear of the card
+   (it is centred, the card is at the left), so the card may run down to the bottom margin */
+@media (min-width: 1180px) { #narr { max-height: calc(100% - var(--bar-h) - 32px); } }
 </style>
 <script>
 // Watchdog: if the 3D view has not started ~8 s after load, say so plainly (no stack trace).
@@ -515,6 +535,7 @@ window.addEventListener('load', function () {
   </div>
 </header>
 
+<div id="readScrim" aria-hidden="true"></div>
 <!-- LEFT: narration -->
 <aside id="narr" class="panel" aria-live="polite">
   <div id="narrEyebrow"><span id="narrStep" class="fade-swap">Stage 1 of 10</span>
@@ -530,6 +551,7 @@ window.addEventListener('load', function () {
     <div id="meterRow"><span>negative</span><div id="meterTrack"><div id="meterZero"></div><div id="meterRest"></div><div id="meterDot"></div></div><span>positive</span></div>
   </div>
   <div id="scaleNote" class="fade-swap"><span id="clock"></span><span id="scaleText"></span></div>
+  <div id="readRow"><button class="btn" id="readGo" title="Shrink the text and play this stage">Continue</button><span>or press Enter</span></div>
   <div id="endPrompt"><button class="btn" id="endExplore" title="Explore: what-if experiments">Explore</button></div>
   <div id="holdBar"><div id="holdFill"></div></div>
 </aside>
@@ -556,6 +578,7 @@ window.addEventListener('load', function () {
 <div id="scrim"></div>
 <div id="settings" class="menu panel" role="menu" aria-label="Settings">
   <button class="toggle-row" role="menuitemcheckbox" id="tAuto" aria-checked="true" title="Move to the next stage on its own">Auto-advance stages<span class="switch"></span></button>
+  <button class="toggle-row" role="menuitemcheckbox" id="tRead" aria-checked="true" title="Show each stage's text large first, then play the stage">Read first, then play<span class="switch"></span></button>
   <button class="toggle-row" role="menuitemcheckbox" id="tMotion" aria-checked="false" title="Fewer camera moves and fades">Reduce motion<span class="switch"></span></button>
   <div class="gfx-row" id="gfxRow"><span class="gfx-lbl">Graphics</span><div class="seg" id="segGfx" role="group" aria-label="Graphics"><button type="button" data-v="high" title="Sharpest picture and full glow">High</button><button type="button" data-v="balanced" title="Fewer pixels and a softer glow, for slow screens">Balanced</button></div><div class="gfx-note" id="gfxNote" role="status" hidden></div></div>
   <button class="toggle-row" role="menuitemcheckbox" id="tPredict" aria-checked="false" title="A short question before four key stages">Ask me before key moments<span class="switch"></span></button>
@@ -570,6 +593,7 @@ window.addEventListener('load', function () {
   <table>
     <tr><td><span class="kbd">Space</span></td><td>Play or pause</td></tr>
     <tr><td><span class="kbd">←</span> <span class="kbd">→</span></td><td>Previous or next stage</td></tr>
+    <tr><td><span class="kbd">Enter</span></td><td>Continue after reading a stage’s text</td></tr>
     <tr><td><span class="kbd">R</span></td><td>Restart the tour</td></tr>
     <tr><td><span class="kbd">L</span></td><td>Ion labels on or off</td></tr>
     <tr><td><span class="kbd">M</span></td><td>Math specifics</td></tr>

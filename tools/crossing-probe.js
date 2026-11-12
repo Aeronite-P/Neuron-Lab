@@ -11,6 +11,7 @@ const PW = process.env.PW || path.join(__dirname, 'node_modules', 'playwright-co
 const { chromium } = require(PW);
 (async () => {
   const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--use-angle=metal', '--ignore-gpu-blocklist'] });
+  require('./_noread')(browser);   // the tour's own timings; the reading card has its own checks
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const errs = [];
   page.on('pageerror', e => errs.push(e.message));
@@ -48,7 +49,7 @@ const { chromium } = require(PW);
     NF.settings.autoAdvance = false;
     function watch(stage, tEnd, from) {
       const r = { done: [], used: 0, occl: 0, halfMax: 0, firstT: null };
-      let prev = 0, prevAtp = '', half = 0, prevBound = 0;
+      let prev = 0, prevAtp = a.pumpState().atp, half = 0, prevBound = 0;   // a mark still fading from before the watch is not a new use
       for (let k = 1; k <= Math.round(tEnd * 10); k++) {
         a.fastForward(0.1);
         const t = k / 10, p = a.pumpState();

@@ -66,7 +66,7 @@ NF.TEXT = {
           { h: 'Positive feedback', p: 'Depolarization → more Na⁺ channels open → more Na⁺ enters → more depolarization.' },
           { h: 'Why the AIS', p: 'The axon initial segment has more Na⁺ channels per area than the soma (estimates range from a few times to about 50 times; the number is disputed), including a low-threshold type (Nav1.6) at its far end, and it is electrically small. So the spike starts there, not in the cell body.' }
         ],
-        note: 'Each drawn channel flickers open at random. Near threshold the model’s open fraction (m³) is only about 0.1–0.2%, so on screen small probabilities are lifted (square root) to make the first openings visible. The close-up uses the squid model’s channels, not AIS-specific channel types.'
+        note: 'Each drawn channel flickers open at random. Near threshold the model’s open fraction (m³) is only about 0.1–0.2%, so on screen small probabilities are lifted to make the first openings visible, and the handful of drawn channels are all open by the middle of the rise. The close-up uses the squid model’s channels, not AIS-specific channel types.'
       }
     },
     {
@@ -96,7 +96,7 @@ NF.TEXT = {
           { h: 'Why the peak stops short of E<sub>Na</sub>', p: 'Peak ≈ +40 mV, below E<sub>Na</sub> = +50 mV, because h (inactivation) is already falling and n (K⁺ activation) is rising. The driving force (V − E<sub>Na</sub>) also shrinks as V nears E<sub>Na</sub>.' },
           { h: 'Two separate gates', p: 'Activation (m, fast) and inactivation (h, slower, τ<sub>h</sub> ≈ 1–8 ms) are different parts of the channel. A channel can be activated and inactivated at once: open activation gate, inactivation gate shut, no current. In real Na⁺ channels the inactivation gate is a short loop (the IFM motif) that docks beside the inner gate.' },
           { h: 'Delayed rectifier K⁺', eq: 'g<sub>K</sub> = ḡ<sub>K</sub> · n⁴', p: 'Four slower “n” gates, τ<sub>n</sub> ≈ 1–5.5 ms.' },
-          { h: 'Na⁺ leaving too', eq: 'outflux / influx = exp((V − E<sub>Na</sub>) · F / RT)', p: 'Near the peak Na⁺ ions also leave. Compare the number leaving per moment (outflux) with the number entering (influx): at +40 mV the outflux is about two-thirds of the influx, so net entry slows a lot. At rest it is under 1%. (Ussing flux ratio; the drawn crossings illustrate the ratio, not the exact counts.)' }
+          { h: 'Na⁺ leaving too', eq: 'outflux / influx = exp((V − E<sub>Na</sub>) · F / RT)', p: 'Near the peak Na⁺ ions also leave. Compare the number leaving per moment (outflux) with the number entering (influx): at +40 mV the outflux is about two-thirds of the influx, so net entry slows a lot. At rest it is under 1%. (Ussing flux ratio. The picture draws only the net flow, Na⁺ going in, so the direction of the current is plain to see.)' }
         ],
         note: 'In this model about 40% of Na⁺ channels are already inactivated at rest. The drawn inactivation gates show the extra inactivation caused by the spike; how many are shut follows the model.'
       }

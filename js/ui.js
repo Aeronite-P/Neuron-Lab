@@ -64,7 +64,55 @@ NF.ui = (function () {
       }
       for (const el of fadeEls()) el.classList.remove('out');
       updateMore();
+      if (reading) layoutRead();
     };
+    // --- read first: the card grows to the middle of the screen, is read, then shrinks back ---------
+    // tour.js decides when (enterStage / endReading); this only places the card. The card keeps its own
+    // layout box (offset*), so the camera framing does not move while it is magnified.
+    let reading = false, readOn = false, dockW = 0, leaveTimer = 0;
+    const READ_W = 520;                               // the reading card's own width: a comfortable line length
+    function readVars(n, s, x, y) { n.style.setProperty('--read-s', s.toFixed(3)); n.style.setProperty('--read-x', x.toFixed(1) + 'px'); n.style.setProperty('--read-y', y.toFixed(1) + 'px'); }
+    function readDock(n) { n.classList.remove('reading', 'read-leave'); document.body.classList.remove('reading'); readOn = false; }
+    function layoutRead() {
+      const n = $('narr');
+      if (!reading) {
+        if (!readOn) return;                          // docked already
+        const atOnce = NF.settings.reduceMotion || ui.isPresenter() || ui.isCollapsed();
+        if (leaveTimer && !atOnce) return;            // on its way
+        clearTimeout(leaveTimer); leaveTimer = 0;
+        document.body.classList.remove('reading');
+        if (atOnce) { readDock(n); updateMore(); return; }
+        // shrink back to the card's place at the same line breaks, fade the text for a moment, then
+        // hand over to the docked layout (the text re-wraps while it is invisible)
+        n.classList.add('read-leave'); readVars(n, dockW / READ_W, 0, 0);
+        leaveTimer = setTimeout(() => {
+          leaveTimer = 0; n.style.transition = 'none'; readDock(n); void n.offsetHeight; n.style.transition = ''; updateMore();
+          h.layoutChanged && h.layoutChanged();
+        }, 560);
+        return;
+      }
+      clearTimeout(leaveTimer); leaveTimer = 0;
+      const fresh = !readOn;
+      if (fresh) { dockW = n.offsetWidth; n.style.transition = 'none'; }
+      n.style.setProperty('--read-w', READ_W + 'px');
+      n.classList.add('reading'); n.classList.remove('read-leave'); document.body.classList.add('reading'); readOn = true;
+      const W = window.innerWidth, H = window.innerHeight, w = n.offsetWidth, hh = n.offsetHeight, top = n.offsetTop, left = n.offsetLeft;
+      const mOpen = $('math').classList.contains('open') && !layoutForWidth().sheet;
+      const freeW = W - (mOpen ? $('math').getBoundingClientRect().width + 16 : 0);
+      const availH = H - top - 88;                    // between the top bar and the playback bar
+      const s = Math.max(dockW / READ_W, Math.min(1.75, (freeW - 48) / w, availH / hh));
+      const x = Math.max(16, (freeW - w * s) / 2), y = top + Math.max(0, (availH - hh * s) / 2);
+      if (fresh) { readVars(n, dockW / READ_W, 0, 0); void n.offsetHeight; n.style.transition = ''; }   // grow from the card's place
+      readVars(n, s, x - left, y - top);
+    }
+    // the docked card's right edge (its own box; the magnified reading card does not move the camera framing)
+    ui.narrRight = () => { const n = $('narr'); return n.offsetLeft + (readOn ? dockW : n.offsetWidth); };
+    ui.canRead = () => !ui.isPresenter() && !ui.isCollapsed() && !document.body.classList.contains('explore') && window.innerWidth >= 900 && window.innerHeight >= 560;
+    ui.isReading = () => reading;
+    ui.setReading = function (on) { reading = !!on; if (!reading || !swapTimer) layoutRead(); /* mid-swap: flush() places it with the new text */ };
+    $('readGo').addEventListener('click', () => h.continueReading && h.continueReading());
+    $('readScrim').addEventListener('click', () => h.continueReading && h.continueReading());
+    window.addEventListener('resize', () => { if (reading) layoutRead(); });
     ui.setNarration = function (title, html, instant) {
       pend.title = title; pend.html = html;
       clearTimeout(eyeTimer); eyeTimer = null;
@@ -353,6 +401,7 @@ NF.ui = (function () {
     }
     bindToggle('tAuto', 'autoAdvance');
     bindToggle('tPredict', 'predict');
+    bindToggle('tRead', 'readFirst', (v) => { if (!v && h.continueReading) h.continueReading(); });
     bindToggle('tMotion', 'reduceMotion', (v) => { document.body.classList.toggle('reduce-motion', v); h.reduceMotionChanged && h.reduceMotionChanged(v); });
     // graphics: High / Balanced (the app applies it; a click is a manual choice)
     function bindSegment(id, key, onPick) {
@@ -466,6 +515,7 @@ NF.ui = (function () {
         if (e.target && e.target.closest && e.target.closest('#settings, #explore, #help, #myths, #scenarioControls, #recap .btn')) return;
         e.preventDefault(); h.togglePlay();
       }
+      else if (k === 'Enter' && reading && !(e.target && e.target.closest && e.target.closest('button, a, [role="menuitemcheckbox"], .gl'))) { e.preventDefault(); h.continueReading(); }
       else if (k === 'ArrowRight') { e.preventDefault(); h.next(); }
       else if (k === 'ArrowLeft') { e.preventDefault(); h.prev(); }
       else if (k === 'r' || k === 'R') h.restart();
@@ -493,7 +543,7 @@ NF.ui = (function () {
       if (ui.isPresenter()) return 0;
       const m = $('math').classList.contains('open') && !layoutForWidth().sheet ? $('math').getBoundingClientRect().width : 0;
       if (ui.isCollapsed()) return -m / 2;
-      return ($('narr').getBoundingClientRect().right - m) / 2;
+      return (ui.narrRight() - m) / 2;
     };
     // the load mark finishes drawing (1.2 s after page start) before the 0.6 s fade; reduce motion hides at once
     ui.doneLoading = function () {
@@ -510,6 +560,7 @@ NF.ui = (function () {
     autoAdvance: store.get('autoAdvance', true),
     reduceMotion: store.get('reduceMotion', (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || false),
     labels: store.get('labels', true),
+    readFirst: store.get('readFirst', true) !== false,
     graphics: store.get('graphics', 'high') === 'balanced' ? 'balanced' : 'high'
   };
   return { init, store };

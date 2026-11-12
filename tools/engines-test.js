@@ -35,6 +35,7 @@ function toJpeg(png) {
         ? await pw.chromium.launch({ executablePath: CHROME, headless: true, args: ['--use-angle=metal', '--ignore-gpu-blocklist'] })
         : await pw[name].launch({ headless: true });
     } catch (e) { console.log(`${name}: FAIL, not installed (${e.message.split('\n')[0]})`); failed++; continue; }
+    require('./_noread')(browser);   // the tour's own timings
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     const msgs = []; const blocked = [];
     page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') msgs.push(m.type() + ': ' + m.text()); });

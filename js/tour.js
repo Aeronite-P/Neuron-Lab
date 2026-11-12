@@ -53,7 +53,7 @@ NF.app = (function () {
       pops: [{ type: 'na', side: 1, n: 26 }, { type: 'na', side: -1, n: 4 }, { type: 'k', side: -1, n: 24 }, { type: 'k', side: 1, n: 4 }, { type: 'k', side: 1, n: 12, hidden: true },
         // hidden reserves: they drift into view on the home side whenever an ion crosses away,
         // so each side's density stays the same while the crossed ions linger
-        { type: 'na', side: 1, n: 45, reserve: true }, { type: 'k', side: -1, n: 50, reserve: true }, { type: 'na', side: -1, n: 4, reserve: true }, { type: 'k', side: 1, n: 6, reserve: true }],
+        { type: 'na', side: 1, n: 90, reserve: true }, { type: 'k', side: -1, n: 90, reserve: true }, { type: 'na', side: -1, n: 4, reserve: true }, { type: 'k', side: 1, n: 6, reserve: true }],
       idleBright: 0.6,     // bath ions dimmer than an ion crossing a pore (design D4)
       panelRects: () => app.ui ? app.ui.panelRects() : []
     });
@@ -135,7 +135,7 @@ NF.app = (function () {
     const A = neuron.anchors;
     const memT = memHolder.position.clone().addScaledVector(app.memBasis.Y, -0.15 * S_MEM);
     const memDir = app.memBasis.Z.clone().addScaledVector(app.memBasis.Y, 0.14).normalize();
-    const synT = synHolder.position.clone().add(V3(0, 1.2 * S_SYN, 0));
+    const synT = synHolder.position.clone().add(V3(0, 1.5 * S_SYN, 0));
     const synDir = app.synBasis.Z.clone().addScaledVector(app.synBasis.Y, 0.12).normalize();
     const POSE = {
       overview: { target: V3(10.8, 0.3, 0), dir: V3(-0.1, 0.18, 1).normalize(), dist: 56, minD: 24, maxD: 70 },
@@ -144,7 +144,7 @@ NF.app = (function () {
       membrane: { target: memT, dir: memDir, dist: 19.5 * S_MEM, minD: 11 * S_MEM, maxD: 34 * S_MEM },
       axon: { target: V3(14.2, 0.2, 0), dir: V3(-0.16, 0.3, 1).normalize(), dist: 31, minD: 12, maxD: 48 },
       terminal: { target: A.synBouton.clone(), dir: V3(0.05, 0.12, 1).normalize(), dist: 5.5, minD: 2, maxD: 12 },
-      synapse: { target: synT, dir: synDir, dist: 30 * S_SYN, minD: 15 * S_SYN, maxD: 42 * S_SYN, maxTilt: 0.6 }   // orbit cone: never edge-on (T0-11)
+      synapse: { target: synT, dir: synDir, dist: 24 * S_SYN, minD: 13 * S_SYN, maxD: 42 * S_SYN, maxTilt: 0.6 }   // orbit cone: never edge-on (T0-11)
     };
     app.POSE = POSE;
     // fit the wide views to the visible area (screen minus the narration panel)
@@ -154,7 +154,7 @@ NF.app = (function () {
       // not a fixed 376 px. fit() takes the larger of the width and height distances, so on a portrait screen
       // the width governs and on a wide one the height does
       const narr = document.getElementById('narr');
-      const panel = app.ui && !app.ui.isCollapsed() && !app.ui.isPresenter() && narr ? narr.getBoundingClientRect().right + 16 : 0;
+      const panel = app.ui && !app.ui.isCollapsed() && !app.ui.isPresenter() && narr ? app.ui.narrRight() + 16 : 0;
       const visW = Math.max(400, W - panel);
       const tv = Math.tan(ctx.camera.fov * Math.PI / 360), th = tv * visW / H;
       const fit = (halfW, halfH) => Math.max(halfW / th, halfH / tv);
@@ -191,36 +191,36 @@ NF.app = (function () {
     // win: model-time window [t0, t1] in ms; dur: seconds to play it at 1×
     const NEUTRAL_N = { soma: 1, ais: 1, axon: 1, myelin: 1, terminal: 1, partner: 0.6, dendrite: 1, inputs: 1 };
     const STAGES = [
-      { key: 'rest', view: 'membrane', cam: [['overview', 0, 0.0], ['membrane', 2.4, 4.6]], win: [0, 0], restRate: 0.55, dur: 9,
+      { key: 'rest', view: 'membrane', cam: [['overview', 0, 0.0], ['membrane', 2.4, 4.6]], win: [0, 0], restRate: 0.55, dur: 18, tail: 1.5,
         mem: { nav: 0.7, kv: 0.7, kleak: 1, pump: 0.8, bilayer: 1, charge: 1 }, ion: { na: 1, k: 1 }, tagType: 'k',
         // stage 1 names the parts; the ions get their labels from stage 3 on
         ionTags: false, parts: [[7.4, 'pump'], [9.4, 'nav'], [11.6, 'kv'], [13.6, 'kleak']] },
-      { key: 'input', view: 'overview', cam: [['dendrites', 0, 3.6]], win: null, dur: 9,
+      { key: 'input', view: 'overview', cam: [['dendrites', 0, 3.6]], win: null, dur: 10,
         nrn: { soma: 1, ais: 0.75, axon: 0.25, myelin: 0.25, terminal: 0.25, partner: 0.15, dendrite: 1, inputs: 1 } },
       { key: 'threshold', view: 'membrane', cam: [['aisNear', 0, 2.0], ['membrane', 2.0, 3.6]], win: [0.9, ev.threshold + 0.3], dur: 7, animDelay: 5.4,
         mem: { nav: 1, kv: 0.35, kleak: 0.35, pump: 0.3, bilayer: 0.8, charge: 1 }, ion: { na: 1, k: 0.4 }, tagType: 'na' },
-      { key: 'rising', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.threshold + 0.3, ev.rise20], dur: 6,
+      { key: 'rising', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.threshold + 0.3, ev.rise20], dur: 9,
         mem: { nav: 1, kv: 0.3, kleak: 0.3, pump: 0.25, bilayer: 0.8, charge: 1 }, ion: { na: 1, k: 0.35 }, tagType: 'na' },
-      { key: 'peak', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.rise20, ev.fall10], dur: 7,
+      { key: 'peak', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.rise20, ev.fall10], dur: 9,
         mem: { nav: 1, kv: 0.95, kleak: 0.3, pump: 0.25, bilayer: 0.8, charge: 1 }, ion: { na: 0.7, k: 0.6 }, tagType: null },
       // the fall plays over most of the stage (16 s, same warp) so the meter
       // reaches "at rest" about 4 s before the stage ends, while the text is
       // still about K⁺ leaving; the reading hold is capped at 3 s because the
       // text is read while the picture plays
-      { key: 'falling', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.fall10, ev.crossRest], dur: 16, holdMax: 3,
+      { key: 'falling', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.fall10, ev.crossRest], dur: 12, holdMax: 3,
         // in this squid model much of the Na⁺ enters during the fall, so Na⁺
         // stays visible here (K⁺ outflow overtakes it; Na⁺ has not stopped)
         mem: { nav: 0.9, kv: 1, kleak: 0.4, pump: 0.25, bilayer: 0.8, charge: 1 }, ion: { na: 0.8, k: 1 }, tagType: 'k' },
-      { key: 'undershoot', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.crossRest, ev.trough + 2.5], dur: 6,
+      { key: 'undershoot', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.crossRest, ev.trough + 2.5], dur: 7,
         mem: { nav: 0.4, kv: 1, kleak: 0.45, pump: 0.25, bilayer: 0.8, charge: 1 }, ion: { na: 0.4, k: 1 }, tagType: 'k' },
-      { key: 'reset', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.trough + 2.5, ev.hRecovered + 1.2], dur: 8,
+      { key: 'reset', view: 'membrane', cam: [['membrane', 0, 0.9]], win: [ev.trough + 2.5, ev.hRecovered + 1.2], dur: 14,
         mem: { nav: 1, kv: 0.45, kleak: 0.45, pump: 1, bilayer: 0.8, charge: 1 }, ion: { na: 0.7, k: 0.7 }, tagType: null,
         // the gates reset first (the refractory period); the pump is named
         // later, as a separate, much slower process
         parts: [[6.5, 'pump']] },
-      { key: 'travel', view: 'axon', cam: [['axon', 0, 4.2]], win: null, dur: 10, animDelay: 3.6,
+      { key: 'travel', view: 'axon', cam: [['axon', 0, 4.2]], win: null, dur: 10, animDelay: 3.6, tail: 3.2,
         nrn: { soma: 0.45, ais: 0.6, axon: 1, myelin: 1, terminal: 0.75, partner: 0.3, dendrite: 0.3, inputs: 0.2 } },
-      { key: 'synapse', view: 'synapse', cam: [['terminal', 0, 2.6], ['synapse', 2.6, 3.4]], win: null, dur: 11, animDelay: 6.0,
+      { key: 'synapse', view: 'synapse', cam: [['terminal', 0, 2.6], ['synapse', 2.6, 3.4]], win: null, dur: 15, animDelay: 6.0, tail: 3,
         nrn: { soma: 0.3, ais: 0.3, axon: 0.5, myelin: 0.5, terminal: 1, partner: 1, dendrite: 0.3, inputs: 0.2 } }
     ];
     app.STAGES = STAGES;
@@ -231,14 +231,17 @@ NF.app = (function () {
     function makeWarp(t0, t1) {
       const N = 400, mix = new Float32Array(N + 1), ts = new Float32Array(N + 1);
       let s = 0, prev = null;
-      const arc = new Float32Array(N + 1);
+      const arc = new Float32Array(N + 1), flow = new Float32Array(N + 1);
+      let q = 0;
       for (let i = 0; i <= N; i++) {
         const t = t0 + (t1 - t0) * i / N; ts[i] = t;
         const x = [NF.model.sample(trace, 'V', t) / 40, NF.model.sample(trace, 'm', t) * 1.5, NF.model.sample(trace, 'h', t) * 2, NF.model.sample(trace, 'n', t) * 2];
         if (prev) s += Math.hypot(x[0] - prev[0], x[1] - prev[1], x[2] - prev[2], x[3] - prev[3]);
         arc[i] = s; prev = x;
+        // charge crossing so far (|I_Na| + |I_K|): time is also spent where the ions flow
+        q += Math.abs(NF.model.sample(trace, 'INa', t)) + Math.abs(NF.model.sample(trace, 'IK', t)); flow[i] = q;
       }
-      for (let i = 0; i <= N; i++) mix[i] = 0.6 * (s > 0 ? arc[i] / s : i / N) + 0.4 * i / N;
+      for (let i = 0; i <= N; i++) mix[i] = 0.4 * (s > 0 ? arc[i] / s : i / N) + 0.35 * (q > 0 ? flow[i] / q : i / N) + 0.25 * i / N;
       return function (p) {
         if (p <= 0) return t0; if (p >= 1) return t1;
         let lo = 0, hi = N;
@@ -250,7 +253,7 @@ NF.app = (function () {
     for (const st of STAGES) if (st.win && st.win[1] > st.win[0]) st.warp = makeWarp(st.win[0], st.win[1]);
 
     // ---------------------------------------------------------------- tour state
-    const T = { i: 0, t: 0, hold: 0, camQueue: [], modelT: 0, budgetNa: 0, budgetNaOut: 0, budgetK: 0, budgetKin: 0, inputsFired: 0, pumpT: 0, done: false };
+    const T = { i: 0, t: 0, hold: 0, reading: false, didRead: false, readT: 0, readNeed: 0, camQueue: [], modelT: 0, budgetNa: 0, budgetNaOut: 0, budgetK: 0, budgetKin: 0, inputsFired: 0, pumpT: 0, done: false };
     app.T = T;
     function stageText(i) {
       const s = NF.TEXT.stages[i];
@@ -297,6 +300,21 @@ NF.app = (function () {
       app.ui.showEnd(false);
       app.ui.showMeter(st.view === 'membrane');
       app.ui.meterWord(null);
+      // READ FIRST: the stage's text is shown large before anything moves, then it shrinks back
+      // into the panel and the picture plays. Skipped for instant jumps (tools), "Show me" jumps,
+      // presenter mode, a collapsed panel, or when the setting is off.
+      T.reading = !!((!opts.instant || opts.read) && !opts.noRead && NF.settings.readFirst !== false && app.ui.canRead && app.ui.canRead());
+      T.didRead = T.reading; T.readT = 0;
+      { const words = stageText(i).replace(/<[^>]+>/g, '').trim().split(/\s+/).length; T.readNeed = Math.max(6, Math.min(26, 2 + words * 0.28)); }
+      if (st.win) sampleModel(st.win[0]);
+      if (app.ui.setReading) app.ui.setReading(T.reading);
+      if (T.reading) {
+        // the camera makes its first move behind the reading card, so the picture is in place when the
+        // card shrinks; the stage clock then starts just before the next camera leg (or the action)
+        const c0 = T.camQueue[0], c1 = T.camQueue[1];
+        if (c0) { c0.done = true; ctx.rig.flyTo(c0.pose, (NF.settings.reduceMotion ? Math.min(c0.dur, 0.8) : c0.dur) / app.speed); }
+        T.t = Math.max(0, c1 ? c1.at - 0.6 : T.animDelay - 0.8);
+      }
       // Na⁺ that came in spreads into the cell's interior and leaves the view
       // by itself (ions.js); before a spike, clear any leftovers
       if (i <= 2) ions.fadeVisitors('na', 1.5);
@@ -320,8 +338,8 @@ NF.app = (function () {
     // A crossing can only happen through a channel that is drawn open, and an
     // ion only goes through if one has wandered close to that pore's mouth.
     const RTF = NF.model.rtf(6.3);
-    const RMAX = 8.0, I50 = 300;            // crossings/s at most; µA/cm² for half rate
-    const crossRate = (I) => { const a = Math.abs(I); return RMAX * a / (a + I50); };
+    const RMAX = 30.0, I50 = 300;           // crossings/s at most; µA/cm² for half rate (≈ 15–20/s through the spike: a flood)
+    const crossRate = (I) => { const a = Math.abs(I); return RMAX * a / (a + I50) * a / (a + 15); };   // the last factor keeps the rest state calm
     function pickChannel(types, maxBusy, avoidOut) {
       // prefer open pores that are not already carrying an ion: crossings
       // spread over the open channels instead of piling into one
@@ -349,7 +367,7 @@ NF.app = (function () {
       }
     }
     app.refreshBusy = refreshBusy;
-    function tryCross(type, inward, maxBusy) {
+    function tryCross(type, inward, maxBusy, calm) {
       const types = type === 'na' ? ['nav'] : ['kv', 'kleak'];
       refreshBusy();
       for (let attempt = 0; attempt < 3; attempt++) {
@@ -357,7 +375,10 @@ NF.app = (function () {
         if (!ch) return false;
         const srcSide = inward ? 1 : -1;
         const mouthA = membrane.worldMouth(ch, srcSide), mouthB = membrane.worldMouth(ch, -srcSide);
-        const idx = ions.findNear(type, srcSide, mouthA, 3.0);
+        // an ion that has wandered near the mouth; while the current is large, ions
+        // from farther off in the bath are swept toward the open pores too
+        let idx = ions.findNear(type, srcSide, mouthA, 4.0);
+        if (idx < 0 && !calm) idx = ions.findNear(type, srcSide, mouthA, 6.5);
         if (idx < 0) continue;
         const mid = ch.group.position.clone();
         for (const c of membrane.channels) c.riders.delete(idx);
@@ -369,6 +390,9 @@ NF.app = (function () {
         // ion enters the pore
         const text = LABEL[type][inward ? 'in' : 'out'];
         ions.startTransit(idx, [mouthA, mid, mouthB], -srcSide, {
+          // near rest an ion may give up its approach and wander off; in the
+          // flood of a spike it goes straight through, faster
+          noAbort: !calm, speed: calm ? 3.2 : 5.0, bias: calm ? 1.9 : 3.0,
           onDone: free,
           // the ion wandered off before reaching the pore: no crossing happened,
           // so the event is still owed
@@ -386,36 +410,29 @@ NF.app = (function () {
     }
     function updateCrossings(dt, ms) {
       if (!(dt > 0)) return;
-      // inward Na⁺: follows the inward Na⁺ current
-      const naIn = crossRate(Math.min(0, ms.INa)) * dt;
-      T.budgetNa += naIn;
-      // outward Na⁺: now and then a Na⁺ ion inside wanders out through an open
-      // pore. Ussing flux ratio: efflux / influx = exp((V − E_Na)·F/RT), with
-      // E_Na = +50 mV (≈ 0.66 at +40 mV near the peak, < 1% at rest)
-      const naRatio = Math.min(0.8, Math.exp((ms.V - 50) / RTF));
-      T.budgetNaOut = (T.budgetNaOut || 0) + naIn * naRatio;
-      // K⁺: gross outward and inward events (Ussing flux ratio), net = outward current
-      const ratio = Math.exp(-(ms.V - (-77)) / RTF);           // influx / efflux
+      // The picture draws the NET flow, the thing a viewer has to see: Na⁺
+      // pouring in while the Na⁺ current is inward, K⁺ pouring out while the K⁺
+      // current is outward. (Single ions do also go the other way, the Ussing
+      // flux ratio in the Math panel, but drawing those made the stream look
+      // like sodium coming and going with nothing gained.)
+      // Every open drawn Na⁺ channel lets ions through (a single open channel carries a large
+      // current even while the summed current is still tiny), so the first openings near the
+      // tipping point are seen to let Na⁺ in. Not near rest, where the picture stays calm.
+      let openNa = 0; if (ms.V >= -60) for (const c of membrane.channels) if (c.type === 'nav' && c.conduct > 0.5) openNa++;
+      T.budgetNa += Math.max(crossRate(Math.min(0, ms.INa)), 4 * openNa) * dt;
       const kNet = crossRate(Math.max(0, ms.IK)) * dt;
-      // most K⁺ crossings go outward; now and then one wanders back in
-      // (more often near E_K, where the two directions nearly balance)
-      const r = Math.min(0.8, Math.max(0, ratio));
+      // only near rest, where the two directions nearly balance, does a K⁺ ion
+      // now and then wander back in through a leak channel
+      const calm = ms.V < -60;
+      const r = calm ? Math.min(0.8, Math.max(0, Math.exp(-(ms.V - (-77)) / RTF))) : 0;
       T.budgetK += kNet * (1 + 0.3 * r);
       T.budgetKin += kNet * 0.3 * r;
-      // if no pore is open (or no ion is near one) the event waits a little:
-      // the moment a gate opens, a waiting ion goes through
-      if (T.budgetNa >= 1) { if (tryCross('na', true)) T.budgetNa -= 1; else T.budgetNa = Math.min(T.budgetNa, 1.5); }
-      // an outward Na⁺ takes a free open pore (none carrying an ion), so near
-      // the peak it does not share a pore with the inward stream; if none is
-      // free it waits up to 0.3 s, then shares one (the owed events are kept
-      // while it waits, so the Ussing ratio of drawn crossings holds)
-      if (T.budgetNaOut >= 1) {
-        T.naOutWait = (T.naOutWait || 0) + dt;
-        if (tryCross('na', false, 0) || (T.naOutWait >= 0.3 && tryCross('na', false))) { T.budgetNaOut -= 1; T.naOutWait = 0; }
-        else T.budgetNaOut = Math.min(T.budgetNaOut, 2.5);
-      } else T.naOutWait = 0;
-      if (T.budgetK >= 1) { if (tryCross('k', false)) T.budgetK -= 1; else T.budgetK = Math.min(T.budgetK, 1.5); }
-      if (T.budgetKin >= 1) { if (tryCross('k', true)) T.budgetKin -= 1; else T.budgetKin = Math.min(T.budgetKin, 1.5); }
+      // several crossings can start in one frame when the current is large; if
+      // no pore is open the events wait (up to a few), so the moment a gate
+      // opens a burst goes through
+      for (let n = 0; n < 3 && T.budgetNa >= 1; n++) { if (tryCross('na', true, null, calm)) T.budgetNa -= 1; else { T.budgetNa = Math.min(T.budgetNa, 4); break; } }
+      for (let n = 0; n < 3 && T.budgetK >= 1; n++) { if (tryCross('k', false, null, calm)) T.budgetK -= 1; else { T.budgetK = Math.min(T.budgetK, 4); break; } }
+      if (T.budgetKin >= 1) { if (tryCross('k', true, null, calm)) T.budgetKin -= 1; else T.budgetKin = Math.min(T.budgetKin, 1.5); }
     }
     function decayFlow(dt) { for (const ch of membrane.channels) ch.flow = Math.max(0, ch.flow - 1.4 * dt); }
 
@@ -436,7 +453,7 @@ NF.app = (function () {
     };
     let partTags = [];
     function scr(v) { const p = v.clone().project(ctx.camera); if (p.z > 1 || p.z < -1) return null; return { x: (p.x + 1) / 2 * innerWidth, y: (1 - p.y) / 2 * innerHeight }; }
-    function boxFor(s, dirX, w) { const x0 = dirX > 0 ? s.x + 54 : s.x - 58 - w; return { l: x0 - 4, r: x0 + w + 4, t: s.y - 60, b: s.y - 32 }; }
+    function boxFor(s, dirX, w) { const x0 = dirX > 0 ? s.x + 54 : s.x - 58 - w; return { l: x0 - 4, r: x0 + w + 4, t: s.y - 62, b: s.y - 30 }; }
     function boxFree(b, others) {
       if (b.l < 8 || b.r > innerWidth - 8 || b.t < 64) return false;
       for (const r of app.ui.panelRects()) if (b.r > r.left && b.l < r.right && b.b > r.top && b.t < r.bottom) return false;
@@ -446,7 +463,7 @@ NF.app = (function () {
     function labelPart(kind) {
       if (!NF.settings.labels || membrane.fade < 0.6) return false;
       const spec = PART[kind];
-      const w = spec.text.length * 6.7 + 18;
+      const w = spec.text.length * 7.8 + 18;   // 14 px label text
       const others = partTags.filter(t => !t.fading).map(t => t.box);
       const cands = kind === 'pump' ? [membrane.pump] : kind === 'atp' ? [atpMark] : membrane.channels.filter(c => c.type === kind);
       membrane.group.updateMatrixWorld();
@@ -468,7 +485,7 @@ NF.app = (function () {
       el.className = 'iontag parttag'; el.style.color = spec.color; el.style.opacity = '0';
       const dx = 54 * best.dirX, dy = -46;
       el.innerHTML = `<svg width="1" height="1"><line x1="0" y1="0" x2="${dx}" y2="${dy}" stroke="${spec.color}" stroke-width="1" stroke-opacity="0.85"/><circle cx="0" cy="0" r="2.5" fill="none" stroke="${spec.color}" stroke-opacity="0.9"/></svg><span class="lbl">${spec.text}</span>`;
-      const lbl = el.querySelector('.lbl'); lbl.style.top = (dy - 11) + 'px';
+      const lbl = el.querySelector('.lbl'); lbl.style.top = (dy - 13) + 'px';
       if (best.dirX > 0) lbl.style.left = (dx + 4) + 'px'; else lbl.style.right = (-dx + 4) + 'px';
       const obj = new NF.addons.CSS2DObject(el); obj.center.set(0, 0); obj.position.copy(best.local);
       membrane.group.add(obj);
@@ -651,8 +668,21 @@ NF.app = (function () {
     app.pumpState = () => ({ phase: PS.phase, t: PS.t, bound: PS.bound.length, coming: PS.coming.length, atp: atpMark.state, atpAlpha: atpMark.a, atpLabelled: atpMark.labelled });
 
     // ---------------------------------------------------------------- per-frame tour update
+    function endReading() { if (!T.reading) return; T.reading = false; app.ui.setReading(false); app.ui.setHold(0); }
+    app.endReading = endReading;
     function updateTour(dt) {
       const st = STAGES[T.i];
+      if (T.reading) {
+        // nothing in the stage's own timeline moves while the text is being read
+        T.readT += dt / (app.speed || 1);     // reading time is real time, whatever the playback speed
+        app.ui.setHold(T.readT / T.readNeed);
+        if (T.readT >= T.readNeed || !app.ui.canRead()) endReading();
+        // behind the card the membrane stays alive: open channels keep passing ions at the held state
+        if (st.win && membrane.fade > 0.6) updateCrossings(dt, MS);
+        updatePartTags(dt);
+        applyLooks(dt, st);
+        return;
+      }
       T.t += dt;
       // camera legs
       for (const c of T.camQueue) if (!c.done && T.t >= c.at) {
@@ -675,10 +705,10 @@ NF.app = (function () {
         T.modelT = st.warp ? st.warp(prog) : st.win[0];
         sampleModel(T.modelT);
         if (st.key === 'rest') sampleModel(0);
-        // crossings follow the model only while its clock runs: during the
-        // reading pause at the end of a stage the model is frozen, so no net
-        // flow continues (the rest stage is a steady state, so it keeps going)
-        if (membrane.fade > 0.6 && (prog < 1 || st.key === 'rest')) updateCrossings(dt, MS);
+        // crossings follow the model's state right now. In the short pause at the end of a stage
+        // the model's clock is held, and the channels that are open keep passing ions at that
+        // moment's rate: open channels with nothing moving through them read as "nothing happens"
+        if (membrane.fade > 0.6) updateCrossings(dt, MS);
         // the tipping point: the moment net ionic current turns inward
         if (st.key === 'threshold' && prevT < ev.threshold && T.modelT >= ev.threshold) {
           for (const ch of membrane.channels) if (ch.type === 'nav') ch.highlight = 1;
@@ -741,7 +771,10 @@ NF.app = (function () {
       if (prog >= 1) {
         if (!T.done) { T.done = true; }
         const words = (NF.TEXT.stages[T.i].body.replace(/<[^>]+>/g, '').split(/\s+/).length);
-        const holdNeed = Math.min(st.holdMax || Infinity, Math.max(4, words * 0.24 - (st.dur + T.animDelay) * 0.6));   // reading starts when the stage does
+        // the text was read first (big, before anything moved): a short beat, then on.
+        // Without the read-first card (presenter mode, panel collapsed, setting off) the
+        // stage waits long enough for the text to be read beside the picture.
+        const holdNeed = T.didRead ? (st.tail != null ? st.tail : 2.5) : Math.min(st.holdMax || Infinity, Math.max(4, words * 0.24 - (st.dur + T.animDelay) * 0.6));
         T.hold += dt;
         // nothing follows the last stage, so it has no hold bar
         app.ui.setHold(NF.settings.autoAdvance && T.i < STAGES.length - 1 ? T.hold / holdNeed : 0);
@@ -756,7 +789,9 @@ NF.app = (function () {
         }
         else if (NF.settings.autoAdvance && T.hold > holdNeed && !(NF.predict && NF.predict.pending)) enterStage(T.i + 1);
       } else app.ui.setHold(0);
-      // looks
+      applyLooks(dt, st);
+    }
+    function applyLooks(dt, st) {
       const nGoal = st.nrn || NEUTRAL_N;
       neuron.applyLook(dt, nGoal);
       for (const m of neuron.parts.ais) m.uniforms.uGlow.value = aisGlow * 0.9;
@@ -772,8 +807,10 @@ NF.app = (function () {
 
     // ---------------------------------------------------------------- UI handlers
     const ui = NF.ui.init({
-      jump: (i) => { if (app.mode !== 'tour') app.exitScenario(true); enterStage(i, { jump: true, fromAfar: true }); },
-      next: () => { if (app.mode !== 'tour') return; if (T.i < STAGES.length - 1) enterStage(T.i + 1, { jump: !T.done }); },
+      jump: (i, o) => { if (app.mode !== 'tour') app.exitScenario(true); enterStage(i, { jump: true, fromAfar: true, noRead: !!(o && o.noRead) }); },
+      // → while the text is up starts the picture; → again goes on to the next stage
+      next: () => { if (app.mode !== 'tour') return; if (T.reading) { endReading(); return; } if (T.i < STAGES.length - 1) enterStage(T.i + 1, { jump: !T.done }); },
+      continueReading: () => endReading(),
       prev: () => { if (app.mode !== 'tour') return; enterStage(T.i - 1, { jump: true, fromAfar: true }); },
       restart: () => { if (app.mode !== 'tour') app.exitScenario(true); resetPump(); enterStage(0, { jump: true }); ctx.rig.set(POSE.overview); app.setPlaying(true); },
       togglePlay: () => app.setPlaying(!app.playing),
@@ -801,7 +838,7 @@ NF.app = (function () {
       app.explore.exit();
       app.mode = 'tour';
       ui.exitExplore();
-      if (!silent) enterStage(T.i, { jump: true, fromAfar: true });
+      if (!silent) enterStage(T.i, { jump: true, fromAfar: true, noRead: true });
     };
 
     // ---------------------------------------------------------------- main loop
@@ -869,7 +906,7 @@ NF.app = (function () {
       else neuron.fade = 0;
       if (app.mode === 'tour' && mFade > 0.01) {
         const k = STAGES[T.i].key;
-        if (k === 'rest' || k === 'reset') updatePump(dt); else quietPump(dt);
+        if (T.reading) { /* the pump waits while the text is read */ } else if (k === 'rest' || k === 'reset') updatePump(dt); else quietPump(dt);
       }
       membrane.update(dtw * (app.playing ? app.speed : 0), app.mode === 'tour' ? MS : app.explore.MS || MS, memGoal, NF.settings.reduceMotion);
       decayFlow(dt);
@@ -877,7 +914,7 @@ NF.app = (function () {
       synapse.update(dt, NF.settings.reduceMotion);
       neuron.tick(dt);
     }
-    enterStage(0, { instant: true });
+    enterStage(0, { instant: true, read: true });
     ui.doneLoading();
     requestAnimationFrame(frame);
     return app;

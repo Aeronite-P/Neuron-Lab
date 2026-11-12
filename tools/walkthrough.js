@@ -14,6 +14,7 @@ const W = +(process.env.W || 1440), H = +(process.env.H || 900), STEP = +(proces
 (async () => {
   fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--use-angle=metal', '--ignore-gpu-blocklist'] });
+  require('./_noread')(browser);   // the tour's own timings; the reading card has its own checks
   const page = await browser.newPage({ viewport: { width: W, height: H } });
   const errs = [];
   page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.text()); });
