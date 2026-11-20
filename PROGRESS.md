@@ -4,26 +4,33 @@ A fresh session can resume from this file. Newest entry first.
 
 ## Where things stand (20 Nov 2026)
 
-**Phase 0 (prior-work check) is done. Waiting for the owner's decision before Phase 1.**
+**Phase 1 (solver core) is done. Next: Phase 2, VALIDATION_PLAN.md, before any comparison.**
+
+- `sim/` holds the simulator as plain scripts that share one `NV` object (works in Node, in a page
+  opened from disk, and in a Web Worker): `swc.js` (reader), `geometry.js` (areas, resistances,
+  d_lambda rule), `hh.js` (rates), `cell.js` (node tree), `solver.js` (time step), `index.js`
+  (Node entry).
+- `node tests/selftest.js`: 35 of 35 pass. `node tools/bench.js`: about 35 ns per node per step.
+- MODEL.md states the equations, the rules and every unit.
+- Nothing has been compared with NEURON or with a continuous-time formula. NEURON is not
+  installed. No real cell has been downloaded; tests use made-up cells from `tests/helpers.js`.
+- Open points for the plan: switch off NEURON's rate tables (`usetable_hh = 0`); build the NEURON
+  cell from a JSON export of this code's sections and compartment counts so both use the same
+  compartments; compare per-compartment area and axial resistance before comparing voltages.
+
+### Earlier: Phase 0 (prior-work check)
 
 - PRIOR_WORK.md is written. Finding: client-side simulation of branching cells already exists
   (Arbor Online 2022, Dendrite Garden Oct 2026). A quantified, regenerable validation of browser
   code against NEURON was not found. The slice is narrower than the brief assumed, not gone.
-- No simulator code, no validation plan and no installs yet.
-- Checked and ready for Phase 1:
-  - NEURON 9.0.2 has a wheel for this Mac (Python 3.13, macOS arm64) on PyPI. Homebrew
-    `python3.13` is installed, so a venv inside this folder will work.
-  - Node 26 is installed (for running the solver's tests outside the browser).
-  - The earlier project's `js/model.js` (in `~/Personal Projects/neuron-firing/`, read-only) has
-    reusable pieces: the Hodgkin–Huxley rate functions with their singularities handled, the
-    Q10 temperature factor, exponential-Euler gates, and a backward-Euler step with a tridiagonal
-    solve. It handles unbranched chains only, so the tree solver (Hines ordering) is new work.
+- NEURON 9.0.2 has a wheel for this Mac (Python 3.13, macOS arm64). Homebrew `python3.13` and
+  Node 26 are installed.
 
 ## Proposed phases (each ends with a stop and a plain-words report)
 
 0. Prior-work check. **Done.**
 1. Solver core in plain JavaScript, runnable in Node: SWC reader, compartment rule, tree solver,
-   Hodgkin–Huxley and passive membrane, temperature. Unit list. No page yet.
+   Hodgkin–Huxley and passive membrane, temperature. Unit list. No page yet. **Done.**
 2. VALIDATION_PLAN.md (cases, measures, thresholds), committed before any comparison is run.
 3. NEURON reference in a project-local venv, and the test ladder up to ball-and-stick:
    one passive compartment, passive cylinder, one Hodgkin–Huxley compartment, ball-and-stick,
