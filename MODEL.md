@@ -114,6 +114,9 @@ to be shown in the validation, not assumed.
 These are design choices made so that the simulator *should* line up with NEURON. Whether it does
 is what the validation is for.
 
+- That the rate expressions and default values here are the ones in the `hh.mod` and `pas.mod`
+  shipped with NEURON 9.0.2. They were written from memory of those files and must be read against
+  the installed copies in Phase 3.
 - That NEURON gives the same areas and axial resistances for the same 3D points.
 - That NEURON treats a section attached to the middle of the soma the way this code does.
 - That the order of operations in a step matches NEURON's fixed-step method.

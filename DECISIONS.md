@@ -40,7 +40,8 @@ Each entry: what was decided, and why. Newest last.
   a soma is close to isopotential, and it removes any question of which end of the soma a
   dendrite hangs from.
 - **A branch starts at the branch point with its own first diameter** (not the parent sample's).
-  Reason: this is what NEURON's own SWC import does, so NEURON users get the same shape. The other
+  Reason: as far as the builder recalls, this is what NEURON's own SWC import does (not yet checked
+  against its source; to be checked in Phase 3). The other
   common reading (a cone from the parent's radius, as Arbor does) is equally defensible; it is a
   convention, and it is stated in MODEL.md.
 - **A section on the soma starts at its own first sample.** Reason: the stretch back to the soma
