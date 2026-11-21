@@ -2,9 +2,19 @@
 
 A fresh session can resume from this file. Newest entry first.
 
-## Where things stand (20 Nov 2026)
+## Where things stand (21 Nov 2026)
 
-**Phase 1 (solver core) is done. Next: Phase 2, VALIDATION_PLAN.md, before any comparison.**
+**Phase 2 (validation plan) is done. Next: Phase 3, install NEURON and run the ladder up to the
+fork (groups G, A, B, C, D).**
+
+- VALIDATION_PLAN.md is committed. No comparison has been run. Thresholds are fixed from here on.
+- Needed before group B can run: let `sim/cell.js` build a single section with many compartments
+  and no soma (the passive cylinder).
+- Still to write for Phase 3: the case list both simulators read, the export of sections and
+  compartment counts for NEURON, the NEURON runner, the measures, `validate.sh`.
+- Read the installed `hh.mod` and `pas.mod` against `sim/hh.js` before the first run.
+
+### Phase 1 (solver core), done 20 Nov 2026
 
 - `sim/` holds the simulator as plain scripts that share one `NV` object (works in Node, in a page
   opened from disk, and in a Web Worker): `swc.js` (reader), `geometry.js` (areas, resistances,
@@ -31,7 +41,7 @@ A fresh session can resume from this file. Newest entry first.
 0. Prior-work check. **Done.**
 1. Solver core in plain JavaScript, runnable in Node: SWC reader, compartment rule, tree solver,
    Hodgkin–Huxley and passive membrane, temperature. Unit list. No page yet. **Done.**
-2. VALIDATION_PLAN.md (cases, measures, thresholds), committed before any comparison is run.
+2. VALIDATION_PLAN.md (cases, measures, thresholds), committed before any comparison is run. **Done.**
 3. NEURON reference in a project-local venv, and the test ladder up to ball-and-stick:
    one passive compartment, passive cylinder, one Hodgkin–Huxley compartment, ball-and-stick,
    time-step halving.

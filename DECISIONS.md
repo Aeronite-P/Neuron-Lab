@@ -66,3 +66,36 @@ Each entry: what was decided, and why. Newest last.
   the earlier project's −54.387 mV.
 - **Limits accepted for now:** no cells without a soma, no branched somas, one Ra and one cm for
   the whole cell.
+
+## 21 Nov 2026, Phase 2 (validation plan)
+
+- **Two kinds of test, kept apart.** Against exact formulas the question is "is the method
+  accurate"; against NEURON with the same compartments and time step the question is "do the two
+  programs solve the same equations". Reason: mixing them would let a real mismatch hide inside
+  ordinary time-step error.
+- **Tight threshold 0.001 mV and 0.001 ms.** Reason: rounding alone should give far less (the
+  builder's estimate is below 1e-6 mV), and every model mismatch the builder could think of gives
+  0.01 mV or more. A threshold at rounding level itself would risk failing for reasons that mean
+  nothing; a looser one could pass a real mismatch.
+- **NEURON's lookup tables are switched off for the main comparison and tested separately.**
+  Reason: the tables are an approximation inside NEURON, not part of the model. Leaving them on
+  would measure the table, not this simulator. Because a NEURON user's default has them on, group N
+  reports that comparison too, with its own stated thresholds.
+- **Passive tests use g = 0.0001 S/cm² (τ = 10 ms), not NEURON's default 0.001 (τ = 1 ms).**
+  Reason: a 10 ms time constant is typical of real neurons and makes the time-step error small
+  enough to see first-order convergence cleanly.
+- **The cable test leaves the first millisecond after a switch out of the judgment.** Reason: the
+  exact voltage at the injection site starts like √t, where any first-order method is poor for a
+  few steps. That largest error is still reported.
+- **Current strengths on real cells are multiples of a threshold found with this simulator.**
+  Reason: a fixed current would be far above threshold for a small cell and below it for a large
+  one. Finding the threshold is a way of choosing the stimulus, not a comparison, and 1.2 times
+  threshold is a deliberately sensitive case.
+- **Recording sites on real cells are fixed by a rule (distance percentiles).** Reason: so the
+  sites cannot be picked after the fact to look good.
+- **Convergence is judged against NEURON's variable-step method at a very tight tolerance.**
+  Reason: Hodgkin–Huxley has no exact formula, and using this simulator at a tiny step as its own
+  reference would prove less.
+- **The three real cells are chosen in Phase 4, by criteria fixed now.** Reason: choosing needs
+  the licence details and a load check, but the criteria should not be open to adjustment once
+  results exist.
