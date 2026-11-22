@@ -23,12 +23,43 @@
       "what": "soma (radius 10 um) and one dendrite 600 um long, 2 um in diameter. Sections: 0 soma, 1 dendrite",
       "swc": ["1 1 0 0 0 10 -1", "2 3 10 0 0 1 1", "3 3 610 0 0 1 2"]
     },
+    "cnic_001": { "what": "R1: monkey neocortical pyramidal cell, NeuroMorpho.Org ID 1 (see CELLS.md)", "file": "cells/cnic_001.CNG.swc" },
+    "c91662": { "what": "R2: rat CA1 pyramidal cell, NeuroMorpho.Org ID 227 (see CELLS.md)", "file": "cells/c91662.CNG.swc" },
+    "MA349-dSAC": { "what": "R3: rat olfactory bulb deep short-axon cell, NeuroMorpho.Org ID 6222 (see CELLS.md)", "file": "cells/MA349-dSAC.CNG.swc" },
     "fork": {
       "what": "soma (radius 10 um); trunk 300 um x 2 um; branch 300 um long tapering 1.4 to 0.6 um over four samples; branch 200 um x 1 um. Each branch's first sample is 1 um from the branch point, so its first 1 um is a cone from the trunk's 2 um (the importer rule). Sections: 0 soma, 1 trunk, 2 tapering branch, 3 other branch",
       "swc": ["1 1 0 0 0 10 -1", "2 3 10 0 0 1 1", "3 3 310 0 0 1 2",
               "4 3 310 1 0 0.7 3", "5 3 310 100 0 0.57 4", "6 3 310 200 0 0.435 5", "7 3 310 300 0 0.3 6",
               "8 3 310 -1 0 0.5 3", "9 3 310 -200 0 0.5 8"]
     }
+  },
+
+  "realCells": {
+    "about": "Group R. The three cells of CELLS.md. Each gets the eleven conditions below. 'times' multiplies that cell's threshold current for that membrane set, found by validation/threshold.js and kept in validation/thresholds.json. Electrode 'far' is the far site. Recording sites are fixed by the rule in the plan: the soma, then the non-soma sections at the 25th, 50th, 75th and 100th percentile of path distance from the soma (nearest rank), each at its middle compartment; the last is the far site.",
+    "cells": [ { "id": "R1", "cell": "cnic_001" }, { "id": "R2", "cell": "c91662" }, { "id": "R3", "cell": "MA349-dSAC" } ],
+    "stim": { "delay": 10, "dur": 50 },
+    "conditions": [
+      { "n": 1, "membrane": "setA", "electrode": "soma", "times": 0.5 },
+      { "n": 2, "membrane": "setA", "electrode": "soma", "times": 1.2 },
+      { "n": 3, "membrane": "setA", "electrode": "soma", "times": 2 },
+      { "n": 4, "membrane": "setA", "electrode": "soma", "times": 2, "blockNa": 1 },
+      { "n": 5, "membrane": "setA", "electrode": "soma", "times": 2, "blockK": 1 },
+      { "n": 6, "membrane": "setA", "electrode": "soma", "times": 2, "celsius": 16.3 },
+      { "n": 7, "membrane": "setA", "electrode": "far", "times": 2 },
+      { "n": 8, "membrane": "setB", "electrode": "soma", "times": 0.5 },
+      { "n": 9, "membrane": "setB", "electrode": "soma", "times": 1.2 },
+      { "n": 10, "membrane": "setB", "electrode": "soma", "times": 2 },
+      { "n": 11, "membrane": "setB", "electrode": "far", "times": 2 }
+    ],
+    "extra": [
+      { "id": "R1.3@dt0.0125", "of": "R1.3", "dt": 0.0125 },
+      { "id": "R1.3@dt0.00625", "of": "R1.3", "dt": 0.00625 },
+      { "id": "R1.3@dt0.003125", "of": "R1.3", "dt": 0.003125 },
+      { "id": "R1.3@dt0.0015625", "of": "R1.3", "dt": 0.0015625 },
+      { "id": "R1.3@cvode1e-10", "of": "R1.3", "method": "cvode", "atol": 1e-10, "recordDt": 0.001, "neuronOnly": true },
+      { "id": "R1.3@cvode1e-8", "of": "R1.3", "method": "cvode", "atol": 1e-8, "recordDt": 0.001, "neuronOnly": true },
+      { "id": "R1.3@tables", "of": "R1.3", "tables": true, "neuronOnly": true }
+    ]
   },
 
   "cases": {

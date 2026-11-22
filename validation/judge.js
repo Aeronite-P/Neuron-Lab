@@ -56,11 +56,11 @@ function record(id, group, what, tier, pass, measured, threshold, note) {
   results.push({ id, group, what, tier, verdict: pass === null ? 'VOID' : pass ? 'PASS' : 'FAIL', measured, threshold, note: note || '' });
   console.log(`${pass === null ? 'VOID' : pass ? 'PASS' : 'FAIL'}  ${id.padEnd(6)} ${what}`);
 }
-function tight(id, group, runId, what) {
+function tight(id, group, runId, what, extra) {
   const c = compareRuns(sim(runId), nrn(runId));
   const pass = c.maxDV <= TH.tightV && c.countsEqual && c.maxDT <= TH.tightT;
   record(id, group, what, 'Tight', pass,
-    { maxDV_mV: c.maxDV, worst: c.where, spikesThis: c.countsA, spikesNeuron: c.countsB, maxDT_ms: c.maxDT, timeGridDiff_ms: c.timeGridDiff },
+    Object.assign({ maxDV_mV: c.maxDV, worst: c.where, spikesThis: c.countsA, spikesNeuron: c.countsB, maxDT_ms: c.maxDT, timeGridDiff_ms: c.timeGridDiff }, extra),
     `max |dV| <= ${TH.tightV} mV; spike counts equal; max |dt_spike| <= ${TH.tightT} ms`);
   return c;
 }
@@ -184,6 +184,24 @@ function convergence(id, group, what, runIds, dts, refId, sites, checkId) {
   convergence('D10', 'D', 'case D2: spike-time error at the soma and at 0.9 of the dendrite as dt is halved', ids, dts, 'D2@cvode1e-10', [0, 3], 'D2@cvode1e-8');
 }
 
+// ---------------------------------------------------------------- group R: three real cells
+const real = { thresholds: L.thresholds(), cells: [] };
+if (real.thresholds) {
+  const R = L.spec.realCells;
+  for (const rc of R.cells) {
+    const sites = L.realSites(rc.cell), built = L.buildCell(caseOf(`${rc.id}.1`));
+    real.cells.push({ id: rc.id, cell: rc.cell, sites, sections: built.morph.sections.length, compartments: built.cell.totals.compartments, nodes: built.cell.n, warnings: built.morph.warnings });
+    for (const k of R.conditions) {
+      const c = caseOf(`${rc.id}.${k.n}`);
+      const what = `${rc.cell}, ${k.membrane === 'setA' ? 'all active' : 'passive dendrites'}, ${k.electrode === 'far' ? 'far site' : 'soma'}, ${k.times} x I_th = ${c.stim.amp} nA` +
+        (k.celsius ? `, ${k.celsius} C` : '') + (k.blockNa ? ', sodium blocked' : '') + (k.blockK ? ', potassium blocked' : '') + ', against NEURON';
+      tight(`${rc.id}\u00b7${k.n}`, 'R', c.id, what, { cell: rc.id, amp_nA: c.stim.amp });
+    }
+  }
+  const dts = [0.025, 0.0125, 0.00625, 0.003125, 0.0015625], ids = ['R1.3', 'R1.3@dt0.0125', 'R1.3@dt0.00625', 'R1.3@dt0.003125', 'R1.3@dt0.0015625'];
+  convergence('R1\u00b712', 'R', 'case R1\u00b73: spike-time error at the soma and the far site as dt is halved', ids, dts, 'R1.3@cvode1e-10', [0, 4], 'R1.3@cvode1e-8');
+}
+
 // ---------------------------------------------------------------- group N: NEURON's lookup tables on
 {
   // added later (after N2 and N3 failed): the spike-by-spike differences, and NEURON with tables
@@ -191,7 +209,7 @@ function convergence(id, group, what, runIds, dts, refId, sites, checkId) {
   const perSpike = (a, b) => { const sa = spikes(a)[0], sb = spikes(b)[0]; return sa.length === sb.length ? sa.map((t, k) => t - sb[k]) : null; };
   const n1 = compareRuns(sim('C1'), nrn('C1@tables'));
   record('N1', 'N', 'case C1 (below threshold), NEURON with its rate tables on', 'Defaults', n1.maxDV <= TH.N1, { maxDV_mV: n1.maxDV, spikesThis: n1.countsA, spikesNeuron: n1.countsB }, `max |dV| <= ${TH.N1} mV`);
-  for (const [id, run] of [['N2', 'C4'], ['N3', 'D2']]) {
+  for (const [id, run] of [['N2', 'C4'], ['N3', 'D2']].concat(real.thresholds ? [['N4', 'R1.3']] : [])) {
     const c = compareRuns(sim(run), nrn(run + '@tables')), self = compareRuns(nrn(run), nrn(run + '@tables'));
     record(id, 'N', `case ${run}, NEURON with its rate tables on`, 'Defaults', c.countsEqual && c.maxDT <= TH.Nspike,
       { spikesThis: c.countsA, spikesNeuron: c.countsB, maxDT_ms: c.maxDT, maxDV_mV_notJudged: c.maxDV,
@@ -223,6 +241,6 @@ function convergence(id, group, what, runIds, dts, refId, sites, checkId) {
 // ---------------------------------------------------------------- write
 const index = JSON.parse(fs.readFileSync(path.join(L.OUT, 'neuron', 'index.json'), 'utf8'));
 const tally = { PASS: 0, FAIL: 0, VOID: 0 }; results.forEach(r => tally[r.verdict]++);
-const out = { versions: Object.assign({ node: process.version }, index.versions), thresholds: TH, tally, results };
+const out = { versions: Object.assign({ node: process.version }, index.versions), thresholds: TH, tally, real, results };
 fs.writeFileSync(path.join(L.HERE, 'results.json'), JSON.stringify(out, null, 1));
 console.log(`\n${tally.PASS} passed, ${tally.FAIL} failed, ${tally.VOID} void  ->  validation/results.json`);

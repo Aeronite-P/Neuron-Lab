@@ -15,13 +15,48 @@ function membraneOf(name) {
 
 // the full settings of one run: defaults, then its case, then the run's own overrides
 function resolve(run) {
-  const base = spec.cases[run.case]; if (!base) throw new Error(`run ${run.id}: no case "${run.case}"`);
+  const base = run.inline ? {} : spec.cases[run.case]; if (!base) throw new Error(`run ${run.id}: no case "${run.case}"`);
   const c = Object.assign({ method: 'fixed', tables: false }, spec.defaults, base, run);
   c.record = typeof c.record === 'string' ? spec.recordSets[c.record] : c.record;
   if (c.stim) { c.stim = Object.assign({}, c.stim); if (run.stimDur != null) c.stim.dur = run.stimDur; }
   return c;
 }
-const runs = () => spec.runs.list.map(resolve);
+
+// ---- group R: the three real cells
+// sites fixed by the plan's rule: soma, then the non-soma sections at the 25th, 50th, 75th and
+// 100th percentile (nearest rank) of path distance from the soma to the section's middle
+function realSites(cellId) {
+  const { morph } = buildCell(resolve({ inline: true, cell: cellId, membrane: 'setA' }));
+  const secs = morph.sections, dist = new Float64Array(secs.length);   // distance to each section's start
+  for (const s of secs) if (s.id > 0) dist[s.id] = s.parent === 0 ? 0 : dist[s.parent] + secs[s.parent].L;
+  const order = secs.filter(s => s.id > 0).map(s => ({ sec: s.id, d: dist[s.id] + s.L / 2 })).sort((a, b) => a.d - b.d || a.sec - b.sec);
+  const sites = [{ sec: 0, x: 0.5, name: 'soma', distance_um: 0 }];
+  for (const p of [25, 50, 75, 100]) { const o = order[Math.ceil(p / 100 * order.length) - 1]; sites.push({ sec: o.sec, x: 0.5, name: `${p}th percentile (${Math.round(o.d)} um)`, distance_um: o.d }); }
+  return sites;
+}
+const THRESH = path.join(HERE, 'thresholds.json');
+const thresholds = () => (fs.existsSync(THRESH) ? JSON.parse(fs.readFileSync(THRESH, 'utf8')) : null);
+function realRuns() {
+  const th = thresholds(), R = spec.realCells, out = [];
+  if (!th) return out;
+  for (const rc of R.cells) {
+    const sites = realSites(rc.cell), far = sites[sites.length - 1];
+    for (const k of R.conditions) {
+      const ith = th[rc.id][k.membrane].I_th_nA, at = k.electrode === 'far' ? far : sites[0];
+      out.push(resolve({
+        inline: true, neuron: true, id: `${rc.id}.${k.n}`, real: rc.id, cell: rc.cell, membrane: k.membrane, condition: k,
+        celsius: k.celsius != null ? k.celsius : spec.defaults.celsius, blockNa: k.blockNa || 0, blockK: k.blockK || 0,
+        stim: { sec: at.sec, x: at.x, delay: R.stim.delay, dur: R.stim.dur, amp: Number((k.times * ith).toPrecision(6)) }, record: sites
+      }));
+    }
+  }
+  for (const e of R.extra) {
+    const base = out.find(r => r.id === e.of); if (!base) throw new Error(`extra run ${e.id}: no run "${e.of}"`);
+    out.push(Object.assign({}, base, e, { neuron: true }));
+  }
+  return out;
+}
+const runs = () => spec.runs.list.map(resolve).concat(realRuns());
 
 const safe = (s) => String(s).replace(/[^A-Za-z0-9.-]+/g, '_');
 const nsegTag = (r) => (r.rule === 'fixed' ? `n${r.n}` : r.rule === 'd_lambda' ? `dl${r.dLambda}` : `ml${r.um}`);
@@ -32,7 +67,8 @@ function buildCell(c, fresh) {
   const key = cellName(c) + `|${c.Ra}|${c.cm}`;
   if (!fresh && cache.has(key)) return cache.get(key);
   const def = spec.cells[c.cell]; if (!def) throw new Error(`no cell "${c.cell}"`);
-  const morph = NV.loadSWC(def.swc.join('\n'), { rootIsCable: !!def.rootIsCable });
+  const text = def.file ? fs.readFileSync(path.join(HERE, '..', def.file), 'utf8') : def.swc.join('\n');
+  const morph = NV.loadSWC(text, { rootIsCable: !!def.rootIsCable });
   const membrane = membraneOf(c.membrane);
   const cell = NV.buildCell(morph, { Ra: c.Ra, cm: c.cm, nseg: c.nseg, membrane });
   const built = { name: cellName(c), morph, cell, membrane, def };
@@ -101,4 +137,4 @@ function readNeuron(c) {
   return { t: row(0), v: Array.from({ length: e.rows - 1 }, (_, k) => row(k + 1)), meta: e };
 }
 
-module.exports = { NV, spec, OUT, HERE, runs, resolve, buildCell, runSim, exportCell, exportRun, readNeuron, cellName, safe };
+module.exports = { NV, spec, OUT, HERE, THRESH, thresholds, realSites, realRuns, runs, resolve, buildCell, runSim, exportCell, exportRun, readNeuron, cellName, safe };

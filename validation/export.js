@@ -17,4 +17,4 @@ for (const c of L.runs()) {
 for (const [name, cell] of cells) fs.writeFileSync(path.join(L.OUT, 'cells', name + '.json'), JSON.stringify(cell));
 fs.writeFileSync(path.join(L.OUT, 'runs.json'), JSON.stringify({ cells: [...cells.keys()], runs: out }, null, 1));
 console.log(`export: ${cells.size} cells, ${out.length} runs for NEURON`);
-for (const [name, cell] of cells) console.log(`  ${name}: ${cell.sections.length} sections, compartments ${cell.sections.map(s => s.nseg).join(' + ')}`);
+for (const [name, cell] of cells) console.log(`  ${name}: ${cell.sections.length} sections, ${cell.sections.reduce((a, s) => a + s.nseg, 0)} compartments`);
