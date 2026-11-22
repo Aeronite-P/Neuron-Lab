@@ -1,7 +1,8 @@
 # The model, its rules and its units
 
 This file states what the simulator computes. The code is in `sim/`; each file opens with the
-same rules in comments. Nothing here has been compared with NEURON yet (see "Not yet checked").
+same rules in comments. What has been checked against NEURON so far, and what has not, is listed
+under "Checked against NEURON" near the end; the numbers are in VALIDATION.md.
 
 ## Every unit
 
@@ -42,11 +43,16 @@ Each conversion has a self-test that redoes it from SI units.
 2. **Sections.** A section is the longest unbranched run of samples of one type. It ends at a
    branch point, at a tip, or where the type changes.
 3. **Where a section starts.** On the soma: at its own first sample, attached to the middle of the
-   soma. Elsewhere: at its parent sample's position with the diameter of its own first sample,
-   attached to the end of its parent section.
+   soma. Elsewhere: at its parent sample, with the parent sample's position and diameter, attached
+   to the end of its parent section. So the first piece of a branch is a cone from the parent's
+   diameter to the branch's first diameter. Both rules are the ones in NEURON's own SWC importer
+   (`read_swc.hoc` in NEURON 9.0.2).
 4. **Repairs, always reported.** Radii under 0.01 µm are raised to 0.01 µm. Points at the same
    position are merged. Samples not connected to the soma root are left out.
-5. **Refused.** No soma at the root; a branched soma; a parent that is not in the file.
+5. **Single precision.** Every coordinate and diameter is rounded to single precision (about 7
+   significant digits), because NEURON stores 3D points that way. SWC files carry fewer digits, so
+   nothing measured is lost, and both simulators hold the same numbers.
+6. **Refused.** No soma at the root; a branched soma; a parent that is not in the file.
 
 ## From sections to compartments (`sim/geometry.js`, `sim/cell.js`)
 
@@ -101,7 +107,7 @@ to be shown in the validation, not assumed.
 
 ## Measured so far (self-tests, `node tests/selftest.js`)
 
-- 35 of 35 checks pass. They cover the file reader, areas and resistances against closed forms,
+- 37 of 37 checks pass. They cover the file reader, areas and resistances against closed forms,
   unit conversions against SI, the tree solve against a dense solve of the same equations,
   conservation of charge, and a few "does it behave like a neuron" checks.
 - Speed (`node tools/bench.js`, Node 26 on the Apple M5 Pro, one run): about 35 ns per node per
@@ -109,20 +115,39 @@ to be shown in the validation, not assumed.
   active cell of 3,761 nodes at dt = 0.025 ms ran about 184 ms of cell time per second.
   This is a measurement in Node; the browser figure has not been measured.
 
-## Not yet checked
+## Checked against NEURON (Phase 3, 21 Nov 2026)
 
-These are design choices made so that the simulator *should* line up with NEURON. Whether it does
-is what the validation is for.
+Read against the files installed with NEURON 9.0.2:
 
-- That the rate expressions and default values here are the ones in the `hh.mod` and `pas.mod`
-  shipped with NEURON 9.0.2. They were written from memory of those files and must be read against
-  the installed copies in Phase 3.
-- That NEURON gives the same areas and axial resistances for the same 3D points.
-- That NEURON treats a section attached to the middle of the soma the way this code does.
-- That the order of operations in a step matches NEURON's fixed-step method.
-- NEURON's `hh` uses lookup tables for the rate functions unless told not to; this code evaluates
-  them exactly. The reference runs will need the tables switched off, or the table error will
-  show up as a difference. This goes into VALIDATION_PLAN.md.
+- `hh.mod`: the rate expressions, the `vtrap` guard, q10, the starting values of the gates and the
+  defaults are the same as in `sim/hh.js`.
+- `passive.mod`: the same leak current and defaults.
+- `stim.mod` (the current electrode): on while `del <= t < del + dur`, as here.
+- `stdlib.hoc`: `lambda_f`, used by the d_lambda rule, is the same expression as `NV.lambdaF`.
+- `read_swc.hoc`: showed that the Phase 1 rule for where a branch starts was wrong (it used the
+  branch's own first diameter). The code was changed to the importer's rule before any comparison.
+
+Measured (numbers in VALIDATION.md):
+
+- Areas and axial resistances of every compartment agree with `seg.area()` and `seg.ri()` to
+  about 1 part in 10^14, including sections joined to the middle of the soma and far ends.
+- NEURON's own d_lambda rule gives the same compartment count for every section tested.
+- With the same compartments, the same time step and NEURON's lookup tables off, voltages agree
+  to better than 10^-9 mV in every case run so far. That confirms the order of operations in a
+  step for these cases.
+
+Not checked, or known to differ:
+
+- **Chain somas.** For a soma given as a chain of samples, NEURON's importer joins a neurite on
+  the first or last soma sample to that end of the soma. This code joins every neurite to the
+  soma's middle. The two differ by half the soma's axial resistance (small, not zero). One-sample
+  and three-sample somas are handled the same way in both.
+- **A real SWC file read by NEURON's importer directly.** So far NEURON has been given the sections
+  this code produced. Reading the same file with Import3D and comparing section by section is
+  planned for the real cells in Phase 4.
+- **NEURON's default lookup tables.** With tables on, NEURON's spike times drift from its own
+  tables-off result (and so from this simulator) by a few hundredths of a millisecond over 100 ms.
+  Tests N2 and N3 failed their threshold because of this. See VALIDATION.md.
 
 ## What this does not model (so far)
 

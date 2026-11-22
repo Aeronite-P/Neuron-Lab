@@ -4,15 +4,30 @@ A fresh session can resume from this file. Newest entry first.
 
 ## Where things stand (21 Nov 2026)
 
-**Phase 2 (validation plan) is done. Next: Phase 3, install NEURON and run the ladder up to the
-fork (groups G, A, B, C, D).**
+**Phase 3 (NEURON reference, ladder up to the fork) is done. Next: Phase 4, three real cells
+from NeuroMorpho.Org, group R, N4, plots in VALIDATION.md.**
 
-- VALIDATION_PLAN.md is committed. No comparison has been run. Thresholds are fixed from here on.
-- Needed before group B can run: let `sim/cell.js` build a single section with many compartments
-  and no soma (the passive cylinder).
-- Still to write for Phase 3: the case list both simulators read, the export of sections and
-  compartment counts for NEURON, the NEURON runner, the measures, `validate.sh`.
-- Read the installed `hh.mod` and `pas.mod` against `sim/hh.js` before the first run.
+- NEURON 9.0.2 is installed in `.venv/` inside this folder (Homebrew `python3.13`).
+- `./validate.sh` regenerates everything: self-tests, export, NEURON runs, judgment, VALIDATION.md.
+- Result so far: 54 pass, 2 fail (N2, N3: NEURON with its lookup tables on drifts 0.029 and
+  0.068 ms from this simulator; the same drift exists between NEURON and itself). 4 of 4 added
+  controls are detected. Largest difference with tables off: 6.6e-10 mV, 4.2e-11 ms.
+- Files: `validation/cases.json` (every case), `lib.js` (build and run a case), `export.js`
+  (cells and runs for NEURON), `neuron_ref.py` (NEURON runner), `analytic.js` (exact formulas),
+  `judge.js` (measures and thresholds), `report.js` (writes VALIDATION.md), `results.json`.
+  `validation/out/` is regenerated and not committed.
+- For Phase 4:
+  - choose three cells by the plan's criteria and write CELLS.md (ID, licence, citations, repairs);
+  - prefer cells with a one-sample or three-sample soma (chain somas attach differently in
+    NEURON's importer, see MODEL.md);
+  - add to `cases.json`: cells from files, the threshold search, sites by distance percentile;
+  - added-later check worth doing: load each SWC with NEURON's own Import3D and compare sections;
+  - plots (load the dataviz skill first): traces overlaid, difference traces, error against dt;
+  - then N4 and R1·12.
+
+### Phase 2 (validation plan), done 21 Nov 2026
+
+- VALIDATION_PLAN.md committed (`1728fae`) before any comparison. Thresholds fixed.
 
 ### Phase 1 (solver core), done 20 Nov 2026
 
@@ -20,7 +35,7 @@ fork (groups G, A, B, C, D).**
   opened from disk, and in a Web Worker): `swc.js` (reader), `geometry.js` (areas, resistances,
   d_lambda rule), `hh.js` (rates), `cell.js` (node tree), `solver.js` (time step), `index.js`
   (Node entry).
-- `node tests/selftest.js`: 35 of 35 pass. `node tools/bench.js`: about 35 ns per node per step.
+- `node tests/selftest.js`: 35 of 35 pass (37 of 37 after Phase 3 added two). `node tools/bench.js`: about 35 ns per node per step.
 - MODEL.md states the equations, the rules and every unit.
 - Nothing has been compared with NEURON or with a continuous-time formula. NEURON is not
   installed. No real cell has been downloaded; tests use made-up cells from `tests/helpers.js`.
@@ -44,7 +59,7 @@ fork (groups G, A, B, C, D).**
 2. VALIDATION_PLAN.md (cases, measures, thresholds), committed before any comparison is run. **Done.**
 3. NEURON reference in a project-local venv, and the test ladder up to ball-and-stick:
    one passive compartment, passive cylinder, one Hodgkin–Huxley compartment, ball-and-stick,
-   time-step halving.
+   time-step halving. **Done.**
 4. Three NeuroMorpho.Org cells (IDs, licences, citations), several currents, channel blocks.
    VALIDATION.md with tables, plots and one regenerate command.
 5. The page: Web Worker, 3D cell coloured by voltage, electrode, recording points, channel switches.

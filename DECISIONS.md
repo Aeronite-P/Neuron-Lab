@@ -44,6 +44,7 @@ Each entry: what was decided, and why. Newest last.
   against its source; to be checked in Phase 3). The other
   common reading (a cone from the parent's radius, as Arbor does) is equally defensible; it is a
   convention, and it is stated in MODEL.md.
+  **Reversed on 21 Nov 2026 (Phase 3): the recollection was wrong. See below.**
 - **A section on the soma starts at its own first sample.** Reason: the stretch back to the soma
   sample lies inside the soma and would double-count membrane.
 - **d_lambda rule with 0.1 at 100 Hz, odd counts.** Reason: it is NEURON's documented standard
@@ -99,3 +100,49 @@ Each entry: what was decided, and why. Newest last.
 - **The three real cells are chosen in Phase 4, by criteria fixed now.** Reason: choosing needs
   the licence details and a load check, but the criteria should not be open to adjustment once
   results exist.
+
+## 21 Nov 2026, Phase 3 (NEURON reference and the ladder up to the fork)
+
+Decisions made **before** the first comparison, from reading NEURON 9.0.2's own files:
+
+- **A branch now starts with its parent sample's diameter.** Reason: `read_swc.hoc` replaces the
+  first diameter with the branch's own only when the parent is the soma. Everywhere else the
+  first point keeps the parent sample's diameter. The Phase 1 rule was a wrong recollection. A
+  NEURON user loading the same SWC file should get the same shape as this page, so the importer's
+  rule wins.
+- **Coordinates and diameters are rounded to single precision.** Reason: NEURON stores 3D points
+  that way (`pt3dadd(0.1, ...)` reads back as 0.10000000149). Without this, areas would differ
+  from NEURON's at about 1 part in 10^7, a hundred times the geometry pass mark, for a reason
+  that has nothing to do with the method. SWC files carry fewer digits than single precision.
+- **The fork test cell puts each branch's first sample 1 µm from the branch point.** Reason: under
+  the importer's rule a branch begins with a cone from the trunk's 2 µm. The plan describes the
+  branches by their own diameters (1.4 to 0.6 µm, and 1 µm); a 1 µm cone keeps that description
+  true for all but the first micrometre.
+- **A cell that is one unbranched section may have many compartments** (`rootIsCable`). Reason:
+  the cable test in the plan needs it. A root with branches is still one compartment.
+- **NEURON builds its cells from files this simulator writes** (`validation/out/cells/`), places
+  are passed as (section, compartment index), and NEURON's own d_lambda count is computed
+  separately and compared. Reason: the plan requires the same compartments; passing an index
+  avoids any rounding in "0.9 of the length".
+- **The variable-step reference is recorded every 0.001 ms and restarted at the two switch
+  times.** Reason: spike times are found by straight-line interpolation, so the samples must be
+  dense; and this version of `IClamp` no longer tells the variable-step method where the current
+  jumps. The reference is checked by loosening its tolerance a hundredfold (it moves by under
+  10^-6 ms).
+
+Decisions made **after** the first results:
+
+- **N2 and N3 are recorded as failures and the thresholds stay.** Reason: the plan's rule. The
+  builder's estimate that lookup tables would shift spikes by less than one time step was wrong;
+  the measured drift is 0.029 and 0.068 ms.
+- **Added diagnostics for N2 and N3, labelled "added later".** NEURON with tables off against
+  NEURON with tables on gives the same drift, so the cause is inside NEURON. Reason: a failure
+  should be reported with its cause when the cause can be shown.
+- **Added four control tests (K1 to K4), labelled "added later".** Each puts one small known
+  mistake into this simulator and confirms the 0.001 mV / 0.001 ms test fails. Reason: every
+  same-settings comparison passed by seven orders of magnitude, and a sceptic should ask whether
+  the test can fail at all.
+- **Plots are left for Phase 4.** Reason: the plan's report needs them once, with the real cells.
+- **Noted, not fixed: the plan says "groups D, E and R" for the geometry tests. There is no group
+  E.** The plan file is left as committed; VALIDATION.md says so.
+

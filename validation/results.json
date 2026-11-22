@@ -1,0 +1,1412 @@
+{
+ "versions": {
+  "node": "v26.3.1",
+  "neuron": "NEURON -- VERSION 9.0.2 HEAD (ba57833) 2026-08-10",
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "machine": "arm64",
+  "system": "macOS-26.5.1-arm64-arm-64bit-Mach-O"
+ },
+ "thresholds": {
+  "geometryRel": 1e-9,
+  "tightV": 0.001,
+  "tightT": 0.001,
+  "ratioLo": 1.7,
+  "ratioHi": 2.3,
+  "spaceLo": 7,
+  "spaceHi": 11,
+  "A1frac": 0.001,
+  "B2frac": 0.0025,
+  "convFloor": 0.0001,
+  "N1": 0.1,
+  "Nspike": 0.025
+ },
+ "tally": {
+  "PASS": 58,
+  "FAIL": 2,
+  "VOID": 0
+ },
+ "results": [
+  {
+   "id": "G1 comp20_passive_dl0.1",
+   "group": "G",
+   "what": "same number of compartments in every section, and NEURON's own d_lambda rule gives the same counts (1 sections)",
+   "tier": "Geometry",
+   "verdict": "PASS",
+   "measured": {
+    "sections": 1,
+    "compartments": [
+     1
+    ],
+    "lengthRelDiff": 0
+   },
+   "threshold": "equal",
+   "note": ""
+  },
+  {
+   "id": "G2 comp20_passive_dl0.1",
+   "group": "G",
+   "what": "compartment areas against seg.area() (1 values)",
+   "tier": "Geometry",
+   "verdict": "PASS",
+   "measured": {
+    "maxRelDiff": 0
+   },
+   "threshold": "relative difference <= 1e-9",
+   "note": ""
+  },
+  {
+   "id": "G3 comp20_passive_dl0.1",
+   "group": "G",
+   "what": "axial resistances against seg.ri() (2 values, far ends included)",
+   "tier": "Geometry",
+   "verdict": "PASS",
+   "measured": {
+    "maxRelDiff": 0
+   },
+   "threshold": "relative difference <= 1e-9",
+   "note": ""
+  },
+  {
+   "id": "G1 cylinder_passive_n135",
+   "group": "G",
+   "what": "same number of compartments in every section",
+   "tier": "Geometry",
+   "verdict": "PASS",
+   "measured": {
+    "sections": 1,
+    "compartments": [
+     135
+    ],
+    "lengthRelDiff": 0
+   },
+   "threshold": "equal",
+   "note": ""
+  },
+  {
+   "id": "G2 cylinder_passive_n135",
+   "group": "G",
+   "what": "compartment areas against seg.area() (135 values)",
+   "tier": "Geometry",
+   "verdict": "PASS",
+   "measured": {
+    "maxRelDiff": 1.541932909573493e-14
+   },
+   "threshold": "relative difference <= 1e-9",
+   "note": ""
+  },
+  {
+   "id": "G3 cylinder_passive_n135",
+   "group": "G",
+   "what": "axial resistances against seg.ri() (136 values, far ends included)",
+   "tier": "Geometry",
+   "verdict": "PASS",
+   "measured": {
+    "maxRelDiff": 1.5255936810289557e-14
+   },
+   "threshold": "relative difference <= 1e-9",
+   "note": ""
+  },
+  {
+   "id": "G1 comp20_setA_dl0.1",
+   "group": "G",
+   "what": "same number of compartments in every section, and NEURON's own d_lambda rule gives the same counts (1 sections)",
+   "tier": "Geometry",
+   "verdict": "PASS",
+   "measured": {
+    "sections": 1,
+    "compartments": [
+     1
+    ],
+    "lengthRelDiff": 0
+   },
+   "threshold": "equal",
+   "note": ""
+  },
+  {
+   "id": "G2 comp20_setA_dl0.1",
+   "group": "G",
+   "what": "compartment areas against seg.area() (1 values)",
+   "tier": "Geometry",
+   "verdict": "PASS",
+   "measured": {
+    "maxRelDiff": 0
+   },
+   "threshold": "relative difference <= 1e-9",
+   "note": ""
+  },
+  {
+   "id": "G3 comp20_setA_dl0.1",
+   "group": "G",
+   "what": "axial resistances against seg.ri() (2 values, far ends included)",
+   "tier": "Geometry",
+   "verdict": "PASS",
+   "measured": {
+    "maxRelDiff": 0
+   },
+   "threshold": "relative difference <= 1e-9",
+   "note": ""
+  },
+  {
+   "id": "G1 ballstick_setA_dl0.1",
+   "group": "G",
+   "what": "same number of compartments in every section, and NEURON's own d_lambda rule gives the same counts (2 sections)",
+   "tier": "Geometry",
+   "verdict": "PASS",
+   "measured": {
+    "sections": 2,
+    "compartments": [
+     1,
+     15
+    ],
+    "lengthRelDiff": 0
+   },
+   "threshold": "equal",
+   "note": ""
+  },
+  {
+   "id": "G2 ballstick_setA_dl0.1",
+   "group": "G",
+   "what": "compartment areas against seg.area() (16 values)",
+   "tier": "Geometry",
+   "verdict": "PASS",
+   "measured": {
+    "maxRelDiff": 0
+   },
+   "threshold": "relative difference <= 1e-9",
+   "note": ""
+  },
+  {
+   "id": "G3 ballstick_setA_dl0.1",
+   "group": "G",
+   "what": "axial resistances against seg.ri() (18 values, far ends included)",
+   "tier": "Geometry",
+   "verdict": "PASS",
+   "measured": {
+    "maxRelDiff": 0
+   },
+   "threshold": "relative difference <= 1e-9",
+   "note": ""
+  },
+  {
+   "id": "G1 ballstick_setB_dl0.1",
+   "group": "G",
+   "what": "same number of compartments in every section, and NEURON's own d_lambda rule gives the same counts (2 sections)",
+   "tier": "Geometry",
+   "verdict": "PASS",
+   "measured": {
+    "sections": 2,
+    "compartments": [
+     1,
+     15
+    ],
+    "lengthRelDiff": 0
+   },
+   "threshold": "equal",
+   "note": ""
+  },
+  {
+   "id": "G2 ballstick_setB_dl0.1",
+   "group": "G",
+   "what": "compartment areas against seg.area() (16 values)",
+   "tier": "Geometry",
+   "verdict": "PASS",
+   "measured": {
+    "maxRelDiff": 0
+   },
+   "threshold": "relative difference <= 1e-9",
+   "note": ""
+  },
+  {
+   "id": "G3 ballstick_setB_dl0.1",
+   "group": "G",
+   "what": "axial resistances against seg.ri() (18 values, far ends included)",
+   "tier": "Geometry",
+   "verdict": "PASS",
+   "measured": {
+    "maxRelDiff": 0
+   },
+   "threshold": "relative difference <= 1e-9",
+   "note": ""
+  },
+  {
+   "id": "G1 fork_setA_dl0.1",
+   "group": "G",
+   "what": "same number of compartments in every section, and NEURON's own d_lambda rule gives the same counts (4 sections)",
+   "tier": "Geometry",
+   "verdict": "PASS",
+   "measured": {
+    "sections": 4,
+    "compartments": [
+     1,
+     9,
+     11,
+     7
+    ],
+    "lengthRelDiff": 0
+   },
+   "threshold": "equal",
+   "note": ""
+  },
+  {
+   "id": "G2 fork_setA_dl0.1",
+   "group": "G",
+   "what": "compartment areas against seg.area() (28 values)",
+   "tier": "Geometry",
+   "verdict": "PASS",
+   "measured": {
+    "maxRelDiff": 1.7641476633184285e-15
+   },
+   "threshold": "relative difference <= 1e-9",
+   "note": ""
+  },
+  {
+   "id": "G3 fork_setA_dl0.1",
+   "group": "G",
+   "what": "axial resistances against seg.ri() (32 values, far ends included)",
+   "tier": "Geometry",
+   "verdict": "PASS",
+   "measured": {
+    "maxRelDiff": 3.3483537580882825e-15
+   },
+   "threshold": "relative difference <= 1e-9",
+   "note": ""
+  },
+  {
+   "id": "G1 fork_setB_dl0.1",
+   "group": "G",
+   "what": "same number of compartments in every section, and NEURON's own d_lambda rule gives the same counts (4 sections)",
+   "tier": "Geometry",
+   "verdict": "PASS",
+   "measured": {
+    "sections": 4,
+    "compartments": [
+     1,
+     9,
+     11,
+     7
+    ],
+    "lengthRelDiff": 0
+   },
+   "threshold": "equal",
+   "note": ""
+  },
+  {
+   "id": "G2 fork_setB_dl0.1",
+   "group": "G",
+   "what": "compartment areas against seg.area() (28 values)",
+   "tier": "Geometry",
+   "verdict": "PASS",
+   "measured": {
+    "maxRelDiff": 1.7641476633184285e-15
+   },
+   "threshold": "relative difference <= 1e-9",
+   "note": ""
+  },
+  {
+   "id": "G3 fork_setB_dl0.1",
+   "group": "G",
+   "what": "axial resistances against seg.ri() (32 values, far ends included)",
+   "tier": "Geometry",
+   "verdict": "PASS",
+   "measured": {
+    "maxRelDiff": 3.3483537580882825e-15
+   },
+   "threshold": "relative difference <= 1e-9",
+   "note": ""
+  },
+  {
+   "id": "A1",
+   "group": "A",
+   "what": "one passive compartment against the exact exponential, dt = 0.025 ms",
+   "tier": "Formula",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 0.003655557390416675,
+    "D_mV": 7.957747154594766,
+    "tau_ms": 9.999999999999998,
+    "fractionOfD": 0.0004593708897003561
+   },
+   "threshold": "max |dV| <= 0.1 % of D",
+   "note": ""
+  },
+  {
+   "id": "A2",
+   "group": "A",
+   "what": "error against the formula as dt is halved",
+   "tier": "Convergence",
+   "verdict": "PASS",
+   "measured": {
+    "dt_ms": [
+     0.1,
+     0.05,
+     0.025,
+     0.0125,
+     0.00625
+    ],
+    "maxDV_mV": [
+     0.014576771717884185,
+     0.007303519600220909,
+     0.003655557390416675,
+     0.0018287298708230537,
+     0.0009146029522071331
+    ],
+    "ratios": [
+     1.995855767600498,
+     1.9979222920607533,
+     1.9989597418078067,
+     1.9994795188556262
+    ]
+   },
+   "threshold": "each ratio between 1.7 and 2.3",
+   "note": ""
+  },
+  {
+   "id": "A3",
+   "group": "A",
+   "what": "one passive compartment against NEURON",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 2.1316282072803006e-14,
+    "worst": {
+     "site": 0,
+     "t": 19.325000000000003
+    },
+    "spikesThis": [
+     0
+    ],
+    "spikesNeuron": [
+     0
+    ],
+    "maxDT_ms": 0,
+    "timeGridDiff_ms": 1.4168222151056398e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "B1",
+   "group": "B",
+   "what": "steady state against the exact cable formula as compartments are tripled",
+   "tier": "Convergence",
+   "verdict": "PASS",
+   "measured": {
+    "compartments": [
+     5,
+     15,
+     45,
+     135
+    ],
+    "maxDV_mV": [
+     0.09613141840834771,
+     0.010964061504644462,
+     0.0012218352116093456,
+     0.00013580452661443587
+    ],
+    "ratios": [
+     8.767865664345798,
+     8.973437170961132,
+     8.997013885098774
+    ],
+    "lambda_um": 500,
+    "tau_ms": 10,
+    "D_mV": 5.563976215717386,
+    "formulaSelfCheck": {
+     "steadyErr": 0,
+     "startErr": 2.8059334674821693e-13,
+     "integralErr": 8.93024543202614e-11
+    }
+   },
+   "threshold": "each ratio between 7 and 11",
+   "note": ""
+  },
+  {
+   "id": "B2",
+   "group": "B",
+   "what": "time course against the exact cable formula, 135 compartments, dt = 0.025 ms",
+   "tier": "Formula",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 0.004953680910567471,
+    "fractionOfD": 0.0008903130995733008,
+    "D_mV": 5.563976215717386,
+    "wholeRunMaxDV_mV": 0.022147843228964348,
+    "wholeRunFractionOfD": 0.003980578343667261
+   },
+   "threshold": "max |dV| <= 0.25 % of D, from 1 ms after each switch",
+   "note": "The whole-run value includes the first millisecond after each switch and is reported, not judged."
+  },
+  {
+   "id": "B3",
+   "group": "B",
+   "what": "error against the formula as dt is halved, 405 compartments",
+   "tier": "Convergence",
+   "verdict": "PASS",
+   "measured": {
+    "dt_ms": [
+     0.05,
+     0.025,
+     0.0125,
+     0.00625
+    ],
+    "maxDV_mV": [
+     0.009417889156431158,
+     0.004745608290846803,
+     0.0023918457336762344,
+     0.0012104695283170486
+    ],
+    "ratios": [
+     1.9845483611860928,
+     1.9840779127309636,
+     1.9759652578794675
+    ]
+   },
+   "threshold": "each ratio between 1.7 and 2.3",
+   "note": ""
+  },
+  {
+   "id": "B4",
+   "group": "B",
+   "what": "passive cylinder, 135 compartments, against NEURON",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 1.4210854715202004e-14,
+    "worst": {
+     "site": 2,
+     "t": 12.450000000000001
+    },
+    "spikesThis": [
+     0,
+     0,
+     0
+    ],
+    "spikesNeuron": [
+     0,
+     0,
+     0
+    ],
+    "maxDT_ms": 0,
+    "timeGridDiff_ms": 1.4168222151056398e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "C1",
+   "group": "C",
+   "what": "one Hodgkin-Huxley compartment, 0.02 nA, against NEURON",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 9.947598300641403e-14,
+    "worst": {
+     "site": 0,
+     "t": 17.725
+    },
+    "spikesThis": [
+     0
+    ],
+    "spikesNeuron": [
+     0
+    ],
+    "maxDT_ms": 0,
+    "timeGridDiff_ms": 1.4168222151056398e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "C2",
+   "group": "C",
+   "what": "one Hodgkin-Huxley compartment, 0.05 nA, against NEURON",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 2.3319124409226788e-11,
+    "worst": {
+     "site": 0,
+     "t": 13.575000000000001
+    },
+    "spikesThis": [
+     1
+    ],
+    "spikesNeuron": [
+     1
+    ],
+    "maxDT_ms": 3.2862601528904634e-13,
+    "timeGridDiff_ms": 1.4168222151056398e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "C3",
+   "group": "C",
+   "what": "one Hodgkin-Huxley compartment, 0.1 nA, against NEURON",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 6.606146740750773e-10,
+    "worst": {
+     "site": 0,
+     "t": 60.825
+    },
+    "spikesThis": [
+     4
+    ],
+    "spikesNeuron": [
+     4
+    ],
+    "maxDT_ms": 1.850963826655061e-12,
+    "timeGridDiff_ms": 1.4168222151056398e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "C4",
+   "group": "C",
+   "what": "one Hodgkin-Huxley compartment, 0.2 nA, against NEURON",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 2.050244418683178e-10,
+    "worst": {
+     "site": 0,
+     "t": 49.5
+    },
+    "spikesThis": [
+     4
+    ],
+    "spikesNeuron": [
+     4
+    ],
+    "maxDT_ms": 1.5489831639570184e-12,
+    "timeGridDiff_ms": 1.4168222151056398e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "C5",
+   "group": "C",
+   "what": "one Hodgkin-Huxley compartment, 0.2 nA at 16.3 C, against NEURON",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 5.507931888359963e-10,
+    "worst": {
+     "site": 0,
+     "t": 57.550000000000004
+    },
+    "spikesThis": [
+     10
+    ],
+    "spikesNeuron": [
+     10
+    ],
+    "maxDT_ms": 2.6432189770275727e-12,
+    "timeGridDiff_ms": 1.4168222151056398e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "C6",
+   "group": "C",
+   "what": "one Hodgkin-Huxley compartment, 0.2 nA at 26.3 C, against NEURON",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 7.195666285042535e-11,
+    "worst": {
+     "site": 0,
+     "t": 14.25
+    },
+    "spikesThis": [
+     1
+    ],
+    "spikesNeuron": [
+     1
+    ],
+    "maxDT_ms": 2.2026824808563106e-13,
+    "timeGridDiff_ms": 1.4168222151056398e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "C7",
+   "group": "C",
+   "what": "one Hodgkin-Huxley compartment, 0.2 nA, sodium blocked, against NEURON",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 2.7000623958883807e-13,
+    "worst": {
+     "site": 0,
+     "t": 61.275000000000006
+    },
+    "spikesThis": [
+     0
+    ],
+    "spikesNeuron": [
+     0
+    ],
+    "maxDT_ms": 0,
+    "timeGridDiff_ms": 1.4168222151056398e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "C8",
+   "group": "C",
+   "what": "one Hodgkin-Huxley compartment, 0.2 nA, potassium blocked, against NEURON",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 1.5305090528272558e-11,
+    "worst": {
+     "site": 0,
+     "t": 2.5250000000000004
+    },
+    "spikesThis": [
+     1
+    ],
+    "spikesNeuron": [
+     1
+    ],
+    "maxDT_ms": 1.3322676295501878e-14,
+    "timeGridDiff_ms": 1.4168222151056398e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "C9",
+   "group": "C",
+   "what": "one Hodgkin-Huxley compartment, no stimulus, against NEURON",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 1.4210854715202004e-14,
+    "worst": {
+     "site": 0,
+     "t": 22.675
+    },
+    "spikesThis": [
+     0
+    ],
+    "spikesNeuron": [
+     0
+    ],
+    "maxDT_ms": 0,
+    "timeGridDiff_ms": 1.4168222151056398e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "C10",
+   "group": "C",
+   "what": "case C4: spike-time error as dt is halved",
+   "tier": "Convergence",
+   "verdict": "PASS",
+   "measured": {
+    "dt_ms": [
+     0.025,
+     0.0125,
+     0.00625,
+     0.003125,
+     0.0015625
+    ],
+    "referenceSpikes": [
+     4
+    ],
+    "thisSimulator": {
+     "errs": [
+      0.20145775365995178,
+      0.09944692310057235,
+      0.04938793269311503,
+      0.024615421388254788,
+      0.01228648813065547
+     ],
+     "ratios": [
+      2.025781667032716,
+      2.0135874833739664,
+      2.006381768328387,
+      2.003454618316681
+     ],
+     "judged": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "pass": true
+    },
+    "neuronFixedStep": {
+     "errs": [
+      0.20145775366150076,
+      0.09944692310702408,
+      0.049387932682357416,
+      0.024615421360600465,
+      0.012286488172541965
+     ],
+     "ratios": [
+      2.0257816669168673,
+      2.0135874839431973,
+      2.006381770145439,
+      2.00345460923581
+     ],
+     "judged": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "pass": true
+    },
+    "referenceSelfCheck_ms": 7.082231689992113e-8
+   },
+   "threshold": "each error ratio between 1.7 and 2.3, for this simulator and for NEURON's fixed step; judged only where the larger error exceeds 0.0001 ms",
+   "note": "Error = largest spike-time difference from NEURON's variable-step method (absolute tolerance 1e-10). referenceSelfCheck is how far that reference moves when its tolerance is loosened to 1e-8."
+  },
+  {
+   "id": "C11 dt=0.025",
+   "group": "C",
+   "what": "case C4 at dt = 0.025 ms against NEURON's fixed step",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 2.050244418683178e-10,
+    "worst": {
+     "site": 0,
+     "t": 49.5
+    },
+    "spikesThis": [
+     4
+    ],
+    "spikesNeuron": [
+     4
+    ],
+    "maxDT_ms": 1.5489831639570184e-12,
+    "timeGridDiff_ms": 1.4168222151056398e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "C11 dt=0.0125",
+   "group": "C",
+   "what": "case C4 at dt = 0.0125 ms against NEURON's fixed step",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 9.099032638459903e-11,
+    "worst": {
+     "site": 0,
+     "t": 49.400000000000006
+    },
+    "spikesThis": [
+     4
+    ],
+    "spikesNeuron": [
+     4
+    ],
+    "maxDT_ms": 6.45172804070171e-12,
+    "timeGridDiff_ms": 2.248157215944957e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "C11 dt=0.00625",
+   "group": "C",
+   "what": "case C4 at dt = 0.00625 ms against NEURON's fixed step",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 4.674882703170624e-11,
+    "worst": {
+     "site": 0,
+     "t": 49.337500000000006
+    },
+    "spikesThis": [
+     4
+    ],
+    "spikesNeuron": [
+     4
+    ],
+    "maxDT_ms": 1.0757617019407917e-11,
+    "timeGridDiff_ms": 5.67155211683712e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "C11 dt=0.003125",
+   "group": "C",
+   "what": "case C4 at dt = 0.003125 ms against NEURON's fixed step",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 1.1927347998152982e-11,
+    "worst": {
+     "site": 0,
+     "t": 24.359375
+    },
+    "spikesThis": [
+     4
+    ],
+    "spikesNeuron": [
+     4
+    ],
+    "maxDT_ms": 2.76543232757831e-11,
+    "timeGridDiff_ms": 8.986944521893747e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "C11 dt=0.0015625",
+   "group": "C",
+   "what": "case C4 at dt = 0.0015625 ms against NEURON's fixed step",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 7.337241925142735e-12,
+    "worst": {
+     "site": 0,
+     "t": 49.3015625
+    },
+    "spikesThis": [
+     4
+    ],
+    "spikesNeuron": [
+     4
+    ],
+    "maxDT_ms": 4.1886494273057906e-11,
+    "timeGridDiff_ms": 2.2683366296405438e-10
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "D1",
+   "group": "D",
+   "what": "ball and stick, all active, soma 0.1 nA, against NEURON",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 4.6835424427627004e-11,
+    "worst": {
+     "site": 3,
+     "t": 15.525
+    },
+    "spikesThis": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "spikesNeuron": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "maxDT_ms": 5.044853423896711e-13,
+    "timeGridDiff_ms": 1.4168222151056398e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "D2",
+   "group": "D",
+   "what": "ball and stick, all active, soma 0.3 nA, against NEURON",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 3.4068126097963614e-10,
+    "worst": {
+     "site": 3,
+     "t": 58.800000000000004
+    },
+    "spikesThis": [
+     4,
+     4,
+     4,
+     4
+    ],
+    "spikesNeuron": [
+     4,
+     4,
+     4,
+     4
+    ],
+    "maxDT_ms": 3.659295089164516e-12,
+    "timeGridDiff_ms": 1.4168222151056398e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "D3",
+   "group": "D",
+   "what": "ball and stick, all active, soma 1.0 nA, against NEURON",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 3.872333564913788e-10,
+    "worst": {
+     "site": 3,
+     "t": 61.85
+    },
+    "spikesThis": [
+     6,
+     6,
+     6,
+     6
+    ],
+    "spikesNeuron": [
+     6,
+     6,
+     6,
+     6
+    ],
+    "maxDT_ms": 3.879563337250147e-12,
+    "timeGridDiff_ms": 1.4168222151056398e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "D4",
+   "group": "D",
+   "what": "ball and stick, all active, dendrite 0.9, 0.3 nA, against NEURON",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 2.3594104447965947e-10,
+    "worst": {
+     "site": 0,
+     "t": 54.275000000000006
+    },
+    "spikesThis": [
+     4,
+     4,
+     4,
+     4
+    ],
+    "spikesNeuron": [
+     4,
+     4,
+     4,
+     4
+    ],
+    "maxDT_ms": 2.9771740628348198e-12,
+    "timeGridDiff_ms": 1.4168222151056398e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "D5",
+   "group": "D",
+   "what": "ball and stick, passive dendrite, soma 0.3 nA, against NEURON",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 9.986678151108208e-11,
+    "worst": {
+     "site": 0,
+     "t": 55.2
+    },
+    "spikesThis": [
+     4,
+     4,
+     0,
+     0
+    ],
+    "spikesNeuron": [
+     4,
+     4,
+     0,
+     0
+    ],
+    "maxDT_ms": 3.0482283364108298e-12,
+    "timeGridDiff_ms": 1.4168222151056398e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "D6",
+   "group": "D",
+   "what": "ball and stick, passive dendrite, dendrite 0.9, 0.3 nA, against NEURON",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 1.3818990396430308e-10,
+    "worst": {
+     "site": 0,
+     "t": 50.6
+    },
+    "spikesThis": [
+     3,
+     3,
+     3,
+     3
+    ],
+    "spikesNeuron": [
+     3,
+     3,
+     3,
+     3
+    ],
+    "maxDT_ms": 1.6342482922482304e-12,
+    "timeGridDiff_ms": 1.4168222151056398e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "D7",
+   "group": "D",
+   "what": "fork, all active, soma 0.3 nA, against NEURON",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 3.4306069096601277e-10,
+    "worst": {
+     "site": 5,
+     "t": 58.5
+    },
+    "spikesThis": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "spikesNeuron": [
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    "maxDT_ms": 3.645084234449314e-12,
+    "timeGridDiff_ms": 1.4168222151056398e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "D8",
+   "group": "D",
+   "what": "fork, passive dendrites, soma 0.3 nA, against NEURON",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 9.752021412623435e-11,
+    "worst": {
+     "site": 0,
+     "t": 54.575
+    },
+    "spikesThis": [
+     4,
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "spikesNeuron": [
+     4,
+     4,
+     0,
+     0,
+     0,
+     0
+    ],
+    "maxDT_ms": 2.9984903449076228e-12,
+    "timeGridDiff_ms": 1.4168222151056398e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "D9",
+   "group": "D",
+   "what": "fork, all active, tapering branch 0.9, 0.2 nA, against NEURON",
+   "tier": "Tight",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 2.7701041460659326e-10,
+    "worst": {
+     "site": 5,
+     "t": 57.075
+    },
+    "spikesThis": [
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "spikesNeuron": [
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "maxDT_ms": 3.559819106158102e-12,
+    "timeGridDiff_ms": 1.4168222151056398e-11
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
+   "note": ""
+  },
+  {
+   "id": "D10",
+   "group": "D",
+   "what": "case D2: spike-time error at the soma and at 0.9 of the dendrite as dt is halved",
+   "tier": "Convergence",
+   "verdict": "PASS",
+   "measured": {
+    "dt_ms": [
+     0.025,
+     0.0125,
+     0.00625,
+     0.003125,
+     0.0015625
+    ],
+    "referenceSpikes": [
+     4,
+     4
+    ],
+    "thisSimulator": {
+     "errs": [
+      0.25363230422668437,
+      0.12455803696790468,
+      0.06174292810118942,
+      0.030738644058587283,
+      0.015335453538249055
+     ],
+     "ratios": [
+      2.036258040033488,
+      2.0173652400120816,
+      2.0086418901077274,
+      2.004417018506836
+     ],
+     "judged": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "pass": true
+    },
+    "neuronFixedStep": {
+     "errs": [
+      0.25363230423034366,
+      0.1245580369762962,
+      0.06174292808187687,
+      0.03073864402235671,
+      0.015335453613893435
+     ],
+     "ratios": [
+      2.0362580399256833,
+      2.017365240779003,
+      2.0086418918469615,
+      2.0044170062572175
+     ],
+     "judged": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "pass": true
+    },
+    "referenceSelfCheck_ms": 7.509491908308519e-7
+   },
+   "threshold": "each error ratio between 1.7 and 2.3, for this simulator and for NEURON's fixed step; judged only where the larger error exceeds 0.0001 ms",
+   "note": "Error = largest spike-time difference from NEURON's variable-step method (absolute tolerance 1e-10). referenceSelfCheck is how far that reference moves when its tolerance is loosened to 1e-8."
+  },
+  {
+   "id": "N1",
+   "group": "N",
+   "what": "case C1 (below threshold), NEURON with its rate tables on",
+   "tier": "Defaults",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 0.025078939181753412,
+    "spikesThis": [
+     0
+    ],
+    "spikesNeuron": [
+     0
+    ]
+   },
+   "threshold": "max |dV| <= 0.1 mV",
+   "note": ""
+  },
+  {
+   "id": "N2",
+   "group": "N",
+   "what": "case C4, NEURON with its rate tables on",
+   "tier": "Defaults",
+   "verdict": "FAIL",
+   "measured": {
+    "spikesThis": [
+     4
+    ],
+    "spikesNeuron": [
+     4
+    ],
+    "maxDT_ms": 0.028791516411452278,
+    "maxDV_mV_notJudged": 5.346664430428958,
+    "addedLater": {
+     "somaSpikeTimeDiffs_ms": [
+      0.0006659292880808465,
+      0.009986202710155823,
+      0.01940292185530268,
+      0.028791516411452278
+     ],
+     "neuronTablesOffAgainstTablesOn_maxDT_ms": 0.02879151641300126,
+     "neuronTablesOffAgainstTablesOn_maxDV_mV": 5.346664430227981
+    }
+   },
+   "threshold": "spike counts equal; max |dt_spike| <= 0.025 ms",
+   "note": "addedLater holds diagnostics added after the result was seen: the difference at each soma spike, and NEURON with tables off against NEURON with tables on."
+  },
+  {
+   "id": "N3",
+   "group": "N",
+   "what": "case D2, NEURON with its rate tables on",
+   "tier": "Defaults",
+   "verdict": "FAIL",
+   "measured": {
+    "spikesThis": [
+     4,
+     4,
+     4,
+     4
+    ],
+    "spikesNeuron": [
+     4,
+     4,
+     4,
+     4
+    ],
+    "maxDT_ms": 0.06757348879621361,
+    "maxDV_mV_notJudged": 19.02118435203178,
+    "addedLater": {
+     "somaSpikeTimeDiffs_ms": [
+      0.0012066116990929743,
+      0.022387637822248507,
+      0.04492982258477696,
+      0.06752864405809333
+     ],
+     "neuronTablesOffAgainstTablesOn_maxDT_ms": 0.0675734887998729,
+     "neuronTablesOffAgainstTablesOn_maxDV_mV": 19.021184351700985
+    }
+   },
+   "threshold": "spike counts equal; max |dt_spike| <= 0.025 ms",
+   "note": "addedLater holds diagnostics added after the result was seen: the difference at each soma spike, and NEURON with tables off against NEURON with tables on."
+  },
+  {
+   "id": "K1",
+   "group": "K",
+   "what": "case C4 with the leak potential wrong by 0.01 mV",
+   "tier": "Control (added later)",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 0.45562096100043004,
+    "spikesThis": [
+     4
+    ],
+    "spikesNeuron": [
+     4
+    ],
+    "maxDT_ms": 0.0024394147734057015
+   },
+   "threshold": "the Tight test must fail (max |dV| > 0.001 mV, or spike counts differ, or max |dt_spike| > 0.001 ms)",
+   "note": ""
+  },
+  {
+   "id": "K2",
+   "group": "K",
+   "what": "case C4 with the stimulus starting one time step late",
+   "tier": "Control (added later)",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 7.219477512884724,
+    "spikesThis": [
+     4
+    ],
+    "spikesNeuron": [
+     4
+    ],
+    "maxDT_ms": 0.025003290098133846
+   },
+   "threshold": "the Tight test must fail (max |dV| > 0.001 mV, or spike counts differ, or max |dt_spike| > 0.001 ms)",
+   "note": ""
+  },
+  {
+   "id": "K3",
+   "group": "K",
+   "what": "case D2 with the dendrite joined to the end of the soma instead of its middle",
+   "tier": "Control (added later)",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 0.9549441372697292,
+    "spikesThis": [
+     4,
+     4,
+     4,
+     4
+    ],
+    "spikesNeuron": [
+     4,
+     4,
+     4,
+     4
+    ],
+    "maxDT_ms": 0.003697016512731466
+   },
+   "threshold": "the Tight test must fail (max |dV| > 0.001 mV, or spike counts differ, or max |dt_spike| > 0.001 ms)",
+   "note": ""
+  },
+  {
+   "id": "K4",
+   "group": "K",
+   "what": "case C4 at 6.4 C instead of 6.3 C",
+   "tier": "Control (added later)",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 53.27351534851762,
+    "spikesThis": [
+     4
+    ],
+    "spikesNeuron": [
+     4
+    ],
+    "maxDT_ms": 0.36885381543256557
+   },
+   "threshold": "the Tight test must fail (max |dV| > 0.001 mV, or spike counts differ, or max |dt_spike| > 0.001 ms)",
+   "note": ""
+  }
+ ]
+}
