@@ -19,11 +19,19 @@
    3. Where a section starts.
       - Parent is a soma sample: the section starts at its own first sample (the stretch from
         the soma sample to it lies inside the soma) and attaches to the middle of the soma.
-      - Otherwise: the section starts at the parent sample's position, with the diameter of
-        its own first sample, and attaches to the end of the parent's section.
+      - Otherwise: the section starts at the parent sample, with the parent sample's position
+        AND diameter, and attaches to the end of the parent's section. So the first piece of
+        a branch is a cone from the parent's diameter to the branch's first diameter.
+      (Both cases are what NEURON's own SWC importer, Import3D, does: read_swc.hoc.)
    4. Radii below `minRadius` (default 0.01 µm) are raised to it and counted.
    5. Consecutive points at the same position are merged.
+   6. Every coordinate and diameter is rounded to single precision (about 7 significant
+      digits), because NEURON stores 3D points that way. SWC files carry fewer digits than
+      that, so nothing measured is lost, and both simulators then hold the same numbers.
    Every departure from the file is counted in `warnings`.
+
+   Option `rootIsCable: true` (used only by the cable tests) lets the root section be cut into
+   many compartments like any other section. It is valid only for a cell with no branches.
    ========================================================================== */
 (function (NV) {
   'use strict';
@@ -89,26 +97,28 @@
     const isSoma = new Uint8Array(S.length), somaList = [];
     for (const st = [root]; st.length;) { const i = st.pop(); isSoma[i] = 1; somaList.push(i); for (const k of kids[i]) if (S[k].type === 1) st.push(k); }
     const somaKids = i => kids[i].filter(k => isSoma[k]);
-    const P = i => [S[i].x, S[i].y, S[i].z];
+    const f32 = Math.fround;
+    const P = i => [f32(S[i].x), f32(S[i].y), f32(S[i].z)];
+    const D = i => f32(2 * R[i]);   // diameter of sample i
     let somaPts, somaKind;
-    const rr = R[root], c = P(root);
+    const rr = R[root], c = [S[root].x, S[root].y, S[root].z], dSoma = D(root);
     if (somaList.length === 1) {
       somaKind = 'one sample (sphere, drawn as a cylinder with length = diameter)';
-      somaPts = [[c[0] - rr, c[1], c[2], 2 * rr], [c[0] + rr, c[1], c[2], 2 * rr]];
+      somaPts = [[f32(c[0] - rr), f32(c[1]), f32(c[2]), dSoma], [f32(c[0] + rr), f32(c[1]), f32(c[2]), dSoma]];
     } else if (somaList.length === 3 && somaKids(root).length === 2) {
       somaKind = 'three samples (NeuroMorpho convention: a cylinder with length = diameter)';
-      somaPts = [[c[0] - rr, c[1], c[2], 2 * rr], [c[0] + rr, c[1], c[2], 2 * rr]];
+      somaPts = [[f32(c[0] - rr), f32(c[1]), f32(c[2]), dSoma], [f32(c[0] + rr), f32(c[1]), f32(c[2]), dSoma]];
     } else if (somaList.every(i => somaKids(i).length <= 1)) {
       somaKind = `chain of ${somaList.length} samples (truncated cones)`;
       somaPts = [];
-      for (let i = root; ;) { somaPts.push([...P(i), 2 * R[i]]); const k = somaKids(i); if (!k.length) break; i = k[0]; }
+      for (let i = root; ;) { somaPts.push([...P(i), D(i)]); const k = somaKids(i); if (!k.length) break; i = k[0]; }
       const m = mergeCoincident(somaPts); somaPts = m.pts;
       if (somaPts.length < 2) throw new Error('SWC: the soma samples all sit at one position');
     } else {
       throw new Error(`SWC: the soma is a branched set of ${somaList.length} samples, which is not supported`);
     }
 
-    const sections = [{ id: 0, type: 1, parent: -1, pts: somaPts, sampleIds: somaList.map(i => S[i].id), onSoma: false, fixedNseg: 1 }];
+    const sections = [{ id: 0, type: 1, parent: -1, pts: somaPts, sampleIds: somaList.map(i => S[i].id), onSoma: false, fixedNseg: opts.rootIsCable ? 0 : 1 }];
     let padded = 0, mergedPts = 0, emptySections = 0, strayType1 = 0;
 
     // ---- neurites, depth first, children in file order
@@ -124,10 +134,10 @@
       if (type === 1) strayType1++;
       let pts = [];
       const ids = [];
-      if (job.from >= 0) pts.push([...P(job.from), 2 * R[job.start]]);
+      if (job.from >= 0) pts.push([...P(job.from), D(job.from)]);
       let cur = job.start;
       for (;;) {
-        pts.push([...P(cur), 2 * R[cur]]); ids.push(S[cur].id);
+        pts.push([...P(cur), D(cur)]); ids.push(S[cur].id);
         const k = kids[cur];
         if (k.length === 1 && S[k[0]].type === type) cur = k[0]; else break;
       }

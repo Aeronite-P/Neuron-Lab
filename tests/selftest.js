@@ -38,10 +38,10 @@ test('SWC: a section on the soma starts at its own first sample', () => {
   const s = NV.loadSWC(Y).sections[1];
   ok(s.pts.length === 3 && s.pts[0][0] === 10 && s.pts[2][0] === 210); close(s.L, 200, 1e-12);
 });
-test('SWC: a branch starts at the branch point, with its own first diameter', () => {
+test('SWC: a branch starts at the branch point, with the parent sample\'s diameter', () => {
   const s = NV.loadSWC(Y).sections[2];
   ok(s.pts.length === 2 && s.pts[0][0] === 210 && s.pts[0][1] === 0, 'starts at the branch point');
-  ok(s.pts[0][3] === 1 && s.pts[1][3] === 1, 'diameter 2 x 0.5 at both ends');
+  ok(s.pts[0][3] === 2 && s.pts[1][3] === 1, 'a cone from the trunk\'s 2 um to the branch\'s 2 x 0.5 um');
   close(s.L, Math.hypot(70, 70), 1e-12);
 });
 test('SWC: three-sample soma (NeuroMorpho convention), neurites on any soma sample', () => {
@@ -78,7 +78,7 @@ test('SWC: bad files are refused with a clear message', () => {
 });
 test('SWC: every departure from the file is reported', () => {
   let m = NV.loadSWC('1 1 0 0 0 5 -1\n2 3 6 0 0 0 1\n3 3 50 0 0 1 2');
-  ok(m.warnings.some(w => /radius/.test(w)) && m.sections[1].pts[0][3] === 0.02, 'radius floor');
+  ok(m.warnings.some(w => /radius/.test(w)) && m.sections[1].pts[0][3] === Math.fround(0.02), 'radius floor');
   m = NV.loadSWC('1 1 0 0 0 5 -1\n2 3 6 0 0 1 1\n3 3 6 0 0 1 2\n4 3 50 0 0 1 3');
   ok(m.warnings.some(w => /merged/.test(w)) && m.sections[1].pts.length === 2, 'coincident points');
   m = NV.loadSWC('1 1 0 0 0 5 -1\n2 3 6 0 0 1 1\n3 3 50 0 0 1 2\n9 3 500 0 0 1 -1\n10 3 600 0 0 1 9');
@@ -93,10 +93,26 @@ test('SWC: a made-up cell with many branches keeps every sample and all its leng
   // length: every parent-child pair of neurite samples, minus the stretches from soma samples
   const byId = new Map(parsed.samples.map(s => [s.id, s])); let L = 0;
   for (const s of parsed.samples) { if (s.type === 1) continue; const p = byId.get(s.parent); if (p.type === 1) continue; L += Math.hypot(s.x - p.x, s.y - p.y, s.z - p.z); }
-  rel(m.stats.neuriteLength_um, L, 1e-12, 'total neurite length');
+  rel(m.stats.neuriteLength_um, L, 1e-6, 'total neurite length (points are stored in single precision)');
   const used = m.sections.reduce((a, s) => a + s.sampleIds.length, 0);
   ok(used === parsed.samples.length, 'every sample belongs to exactly one section');
   ok(m.sections.every(s => s.parent < s.id), 'parents come before children');
+});
+
+test('SWC: coordinates and diameters are stored in single precision, as NEURON stores them', () => {
+  const m = NV.loadSWC('1 1 0 0 0 5 -1\n2 3 5.1 0 0 0.35 1\n3 3 50.7 0.3 0 0.35 2');
+  const p = m.sections[1].pts[1];
+  ok(p[0] === Math.fround(50.7) && p[1] === Math.fround(0.3) && p[3] === Math.fround(0.7));
+  ok(p[0] !== 50.7, 'not the double-precision value');
+});
+test('cell: one unbranched section on its own may have many compartments', () => {
+  const m = NV.loadSWC('1 1 0 0 0 0.5 -1\n2 1 1000 0 0 0.5 1', { rootIsCable: true });
+  const c = NV.buildCell(m, { Ra: 100, nseg: { rule: 'fixed', n: 5 }, membrane: { default: { mech: 'pas', g: 1e-4, e: -65 } } });
+  ok(c.n === 5 && Array.from(c.parent).join() === '-1,0,1,2,3');
+  rel(c.gax[1], 1 / (NV.axialFactor(100) * 200), 1e-13, 'neighbours are joined by 200 um of 1 um cable');
+  rel(c.area[2], Math.PI * 200, 1e-13);
+  const m2 = NV.loadSWC(Y, { rootIsCable: true });
+  throws(() => NV.buildCell(m2, { nseg: { rule: 'fixed', n: 3 } }), /single compartment/);
 });
 
 // ------------------------------------------------------------------ geometry

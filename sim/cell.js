@@ -2,7 +2,8 @@
    CELL: from sections to a tree of compartments ready to simulate
    -----------------------------------------------------------------------------
    Every compartment becomes a "node" with one voltage. The nodes form a tree:
-     - the soma is node 0 (the soma is always a single compartment);
+     - the soma is node 0 (a soma with branches is always a single compartment; a cell that
+       is one unbranched section and nothing else may have many, for cable tests);
      - each section adds its `nseg` compartments in order, each one's parent being the one
        before it;
      - a section that has branches hanging from its far end gets one extra node there, a
@@ -44,7 +45,7 @@
       const geo = NV.segmentGeometry(s.pts, nseg);
       const first = n; n += nseg;
       let junction = -1;
-      if (s.id === 0) { if (nseg !== 1) throw new Error('the soma must be a single compartment'); }
+      if (s.id === 0) { if (nseg !== 1 && secs.length > 1) throw new Error('a root section with branches must be a single compartment'); }
       else if (s.nChildren > 0) junction = n++;
       info[s.id] = { id: s.id, type: s.type, parent: s.parent, nseg, first, junction, L: geo.L, ds: geo.ds, geo };
     }
@@ -71,7 +72,7 @@
         } else if (mem.mech === 'pas') {
           cell.gL[i] = mem.g * A * 1e-2; cell.eL[i] = mem.e;
         } else throw new Error(`unknown membrane mechanism "${mem.mech}"`);
-        if (s.id > 0) {
+        if (s.id > 0 || k > 0) {
           cell.parent[i] = k === 0 ? attach : i - 1;
           // resistance from this node's middle back to its parent node, MΩ
           const R = kAx * (k === 0 ? g.rl[0] : g.rr[k - 1] + g.rl[k]);
