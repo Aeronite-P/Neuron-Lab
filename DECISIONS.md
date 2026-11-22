@@ -146,3 +146,61 @@ Decisions made **after** the first results:
 - **Noted, not fixed: the plan says "groups D, E and R" for the geometry tests. There is no group
   E.** The plan file is left as committed; VALIDATION.md says so.
 
+## 22 Nov 2026, Phase 4 (three real cells)
+
+- **Two selection criteria added before any result existed: measured diameters, and a one- or
+  three-sample soma.** Reason: a cell without measured diameters is not a real shape for the
+  cable equation; and chain somas attach branches differently in NEURON's importer. Both are
+  stated in CELLS.md as additions to the plan.
+- **The largest cell was chosen by rule after guesses fell short of 3,000 compartments:** lowest
+  database ID among all reconstructions with 3,000 or more branches that meets the criteria.
+  Reason: a rule leaves no room for picking a cell that behaves well.
+- **The smallest cell keeps its 52 zero-radius points (raised to 0.01 µm).** Reason: the repair
+  rule was fixed in Phase 1 and the cell was chosen under it. Dropping the cell for being awkward
+  would be choosing by convenience. CELLS.md warns that those stretches are not anatomy.
+- **"Fires" in the threshold search means the soma voltage crosses −20 mV upward.** Reason: it is
+  the plan's own definition of a spike. It only picks the stimulus.
+- **The geometry failure was fixed by matching NEURON's arithmetic, and the failing results were
+  kept.** Reason: rule 3 of the plan. The first commit records the failure as run; the second
+  makes the fix; `validation/history/` keeps the failing numbers; VALIDATION.md describes both.
+  The alternative, leaving a 6e-8 mismatch and recording G as failed for good, would have been
+  honest too, but the mismatch was this code's to remove: the test exists to make the two
+  simulators hold the same numbers.
+- **Added later: NEURON's own importer reads the three SWC files.** Reason: the planned tests give
+  NEURON sections this code wrote, so they cannot show that this code reads an SWC file the way a
+  NEURON user's NEURON would. Labelled "added later", with the Tight marks applied for reference.
+- **Figures are static SVG files written by a script.** Reason: VALIDATION.md is a Markdown file
+  and cannot run scripts. Three series colours were checked with a colour-blindness validator.
+- **Noted: most real-cell cases fire one spike.** The currents were fixed by rule beforehand, so
+  this was not adjusted. It is stated as a limit.
+
+## 22 Nov 2026, Phase 5 (the page)
+
+- **The 3D view is a small WebGL drawing written for this page, not a library.** Reason: no
+  outside code to ship or trust, it works offline, and hairline ribbons suit the brief.
+  Orthographic projection, so one scale bar is true everywhere.
+- **The Worker is started from text (`app/sim.bundle.js`), generated from `sim/`.** Reason: a page
+  opened from disk may not start a Worker from a file or read files. A self-test fails if the
+  generated text is not the current `sim/` code, so the page cannot drift from what was tested.
+- **The three SWC files are embedded in `app/cells.js`.** Reason: same restriction on reading
+  files from disk. Their citations are shown on the page, as the licence asks.
+- **One accent colour.** Voltage is a single ramp from grey at rest to the accent when
+  depolarised (paler below rest). Traces are ink, with the electrode's own trace in the accent,
+  and each trace is numbered at its end so identity does not rest on colour.
+- **The page runs one protocol: a current step in a run of fixed length.** Reason: it is the
+  protocol that was validated. Settings can be changed while it runs.
+- **Playwright is installed in `tools/` only, for testing the page in the installed Chrome.**
+  Reason: installs stay inside the project; the page itself needs none of it.
+- **W1 was not bit-identical (up to 1.5e-11 mV).** The plan's pass mark (1e-9 mV) is met. The
+  builder's expectation of exact equality was wrong and is reported as such.
+
+## 22 Nov 2026, Phase 6 (review and documents)
+
+- **The fresh-context review was done by a separate AI agent restricted to a `review/` folder.**
+  Reason: the brief asks for a fresh-context review. It was told to break the claim, was not told
+  what the builder expected, and could not edit the simulator or the tests. DISCLOSURE.md says
+  plainly that it is not a human reviewer.
+- **No code licence was chosen.** Reason: that is the owner's decision. The cell files' licence
+  (CC BY 4.0) and required citations are recorded.
+- **"My part" in DISCLOSURE.md is left empty.** Reason: the brief says so.
+

@@ -51,7 +51,9 @@ Each conversion has a self-test that redoes it from SI units.
    position are merged. Samples not connected to the soma root are left out.
 5. **Single precision.** Every coordinate and diameter is rounded to single precision (about 7
    significant digits), because NEURON stores 3D points that way. SWC files carry fewer digits, so
-   nothing measured is lost, and both simulators hold the same numbers.
+   nothing measured is lost, and both simulators hold the same numbers. For the same reason the
+   differences between neighbouring points are rounded to single precision before a length is
+   computed (`arcLengths` in `sim/geometry.js`).
 6. **Refused.** No soma at the root; a branched soma; a parent that is not in the file.
 
 ## From sections to compartments (`sim/geometry.js`, `sim/cell.js`)
@@ -107,15 +109,17 @@ to be shown in the validation, not assumed.
 
 ## Measured so far (self-tests, `node tests/selftest.js`)
 
-- 37 of 37 checks pass. They cover the file reader, areas and resistances against closed forms,
+- 38 of 38 checks pass. They cover the file reader, areas and resistances against closed forms,
   unit conversions against SI, the tree solve against a dense solve of the same equations,
   conservation of charge, and a few "does it behave like a neuron" checks.
 - Speed (`node tools/bench.js`, Node 26 on the Apple M5 Pro, one run): about 35 ns per node per
   step, flat from 200 to 30,000 nodes, so time per step is proportional to cell size. A fully
   active cell of 3,761 nodes at dt = 0.025 ms ran about 184 ms of cell time per second.
-  This is a measurement in Node; the browser figure has not been measured.
+  This is a measurement in Node.
+- In the page (headless Chrome on the same laptop, one run): the 4,974-compartment cell ran
+  about 59 ms of cell time per second while drawing 60 frames per second.
 
-## Checked against NEURON (Phase 3, 21 Nov 2026)
+## Checked against NEURON (Phases 3 and 4, 21 and 22 Nov 2026)
 
 Read against the files installed with NEURON 9.0.2:
 
@@ -130,7 +134,8 @@ Read against the files installed with NEURON 9.0.2:
 Measured (numbers in VALIDATION.md):
 
 - Areas and axial resistances of every compartment agree with `seg.area()` and `seg.ri()` to
-  about 1 part in 10^14, including sections joined to the middle of the soma and far ends.
+  about 1 part in 10^12 or better, including sections joined to the middle of the soma and far
+  ends, on the test cells and the three real cells (after the single-precision length fix).
 - NEURON's own d_lambda rule gives the same compartment count for every section tested.
 - With the same compartments, the same time step and NEURON's lookup tables off, voltages agree
   to better than 10^-9 mV in every case run so far. That confirms the order of operations in a
@@ -142,9 +147,13 @@ Not checked, or known to differ:
   the first or last soma sample to that end of the soma. This code joins every neurite to the
   soma's middle. The two differ by half the soma's axial resistance (small, not zero). One-sample
   and three-sample somas are handled the same way in both.
-- **A real SWC file read by NEURON's importer directly.** So far NEURON has been given the sections
-  this code produced. Reading the same file with Import3D and comparing section by section is
-  planned for the real cells in Phase 4.
+- **Other soma forms through NEURON's importer.** For the three real cells (all three-sample
+  somas) NEURON's own importer was given the files and built the same sections and compartments
+  (VALIDATION.md, "NEURON reads the SWC files itself"). One-sample somas, chain somas and other
+  unusual files were not compared this way in the planned tests; see `review/REVIEW.md` for what
+  the separate review tried.
+- **Branched somas.** Refused by the reader. NEURON's importer accepts them (as several soma
+  sections).
 - **NEURON's default lookup tables.** With tables on, NEURON's spike times drift from its own
   tables-off result (and so from this simulator) by a few hundredths of a millisecond over 100 ms.
   Tests N2 and N3 failed their threshold because of this. See VALIDATION.md.

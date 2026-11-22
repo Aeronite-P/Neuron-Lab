@@ -2,28 +2,52 @@
 
 A fresh session can resume from this file. Newest entry first.
 
-## Where things stand (21 Nov 2026)
+## Where things stand (22 Nov 2026)
 
-**Phase 3 (NEURON reference, ladder up to the fork) is done. Next: Phase 4, three real cells
-from NeuroMorpho.Org, group R, N4, plots in VALIDATION.md.**
+**All six phases have been worked through. What remains is the owner's: read it, write "My
+part" in DISCLOSURE.md, choose a code licence, and decide whether and where to publish.**
 
-- NEURON 9.0.2 is installed in `.venv/` inside this folder (Homebrew `python3.13`).
-- `./validate.sh` regenerates everything: self-tests, export, NEURON runs, judgment, VALIDATION.md.
-- Result so far: 54 pass, 2 fail (N2, N3: NEURON with its lookup tables on drifts 0.029 and
-  0.068 ms from this simulator; the same drift exists between NEURON and itself). 4 of 4 added
-  controls are detected. Largest difference with tables off: 6.6e-10 mV, 4.2e-11 ms.
+- `./validate.sh` regenerates VALIDATION.md: 110 planned tests pass, 2 fail (N2, N3, NEURON with
+  lookup tables on). Largest same-settings difference: 5.2e-9 mV, 4.2e-11 ms.
+- The page: double-click `index.html`. Checked by `node tools/page_test.js` (22 checks, offline).
+- The fresh-context review is in `review/` (see REVIEW.md there, and the last section of
+  VALIDATION.md).
+- Nothing has been pushed or published. No remote is configured.
+
+### Phase 6 (review and documents), 22 Nov 2026
+
+- README.md (claim, prior work, limits), EXPLAINER.md, QUESTIONS.md (twenty questions),
+  DISCLOSURE.md ("My part" left empty for the owner).
+- Fresh-context review by a separate agent, confined to `review/`.
+
+### Phase 5 (the page), done 22 Nov 2026
+
+- `index.html`, `app/app.js` (controls, traces), `app/view.js` (WebGL view), `app/worker.js`
+  (simulation in a Web Worker), `app/style.css`.
+- `node tools/build_page.js` regenerates `app/sim.bundle.js` (the Worker's code, from `sim/`) and
+  `app/cells.js` (the SWC files). Run it after any change to `sim/`, `app/worker.js` or `cells/`;
+  `tests/selftest.js` fails if it is stale.
+- W1 (`node tools/w1.js`): Chrome against Node, at most 1.5e-11 mV apart. Needs `npm install` in
+  `tools/` and Google Chrome.
+
+### Phase 4 (three real cells), done 22 Nov 2026
+
+- CELLS.md: cnic_001 (319 compartments), c91662 (1,108), MA349-dSAC (4,974), with licence,
+  citations and every candidate tried.
+- Group R: 33 comparisons and the convergence test pass. Geometry failed on the first run
+  (single-precision lengths), was fixed in `sim/geometry.js`, and both states are recorded.
+- Added later: NEURON's own importer reads the three files (`validation/import3d_check.py`).
+- Figures: `node validation/plots.js` writes `validation/plots/*.svg`.
+
+### Phase 3 (NEURON reference, ladder up to the fork), done 21 Nov 2026
+
+- NEURON 9.0.2 in `.venv/` inside this folder (Homebrew `python3.13`).
 - Files: `validation/cases.json` (every case), `lib.js` (build and run a case), `export.js`
   (cells and runs for NEURON), `neuron_ref.py` (NEURON runner), `analytic.js` (exact formulas),
   `judge.js` (measures and thresholds), `report.js` (writes VALIDATION.md), `results.json`.
   `validation/out/` is regenerated and not committed.
-- For Phase 4:
-  - choose three cells by the plan's criteria and write CELLS.md (ID, licence, citations, repairs);
-  - prefer cells with a one-sample or three-sample soma (chain somas attach differently in
-    NEURON's importer, see MODEL.md);
-  - add to `cases.json`: cells from files, the threshold search, sites by distance percentile;
-  - added-later check worth doing: load each SWC with NEURON's own Import3D and compare sections;
-  - plots (load the dataviz skill first): traces overlaid, difference traces, error against dt;
-  - then N4 and R1·12.
+- Found by reading NEURON's files before the first comparison: branches start with the parent's
+  diameter; points are stored in single precision.
 
 ### Phase 2 (validation plan), done 21 Nov 2026
 
@@ -61,9 +85,9 @@ from NeuroMorpho.Org, group R, N4, plots in VALIDATION.md.**
    one passive compartment, passive cylinder, one Hodgkin–Huxley compartment, ball-and-stick,
    time-step halving. **Done.**
 4. Three NeuroMorpho.Org cells (IDs, licences, citations), several currents, channel blocks.
-   VALIDATION.md with tables, plots and one regenerate command.
-5. The page: Web Worker, 3D cell coloured by voltage, electrode, recording points, channel switches.
-6. Fresh-context adversarial review. README, EXPLAINER.md, QUESTIONS.md, DISCLOSURE.md.
+   VALIDATION.md with tables, plots and one regenerate command. **Done.**
+5. The page: Web Worker, 3D cell coloured by voltage, electrode, recording points, channel switches. **Done.**
+6. Fresh-context adversarial review. README, EXPLAINER.md, QUESTIONS.md, DISCLOSURE.md. **Done.**
 
 ## Rules that apply to every session
 

@@ -89,7 +89,7 @@ at for the cells that were not chosen.
 
 | Tried | ID | Outcome |
 |---|---|---|
-| `cnic_001` (Wearne_Hof) | 1 | 319 compartments. **Chosen as the smallest.** It is the first cell in the database. |
+| `cnic_001` (Wearne_Hof) | 1 | 319 compartments. **Chosen as the smallest.** It has ID 1 in the database. |
 | `n400` (Turner) | 81 | Refused by the reader: the soma is a branched set of 22 samples. |
 | `c91662` (Amaral) | 227 | 1,108 compartments. **Chosen as the middle cell.** |
 | `Purkinje-slice-ageP35-4`, `Purkinje-slice-ageP43-6` (Dusart) | 10071, 10069 | 622 and 764 compartments. Too small for the largest. |
