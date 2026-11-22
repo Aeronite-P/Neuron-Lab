@@ -202,6 +202,29 @@ if (real.thresholds) {
   convergence('R1\u00b712', 'R', 'case R1\u00b73: spike-time error at the soma and the far site as dt is halved', ids, dts, 'R1.3@cvode1e-10', [0, 4], 'R1.3@cvode1e-8');
 }
 
+// ---------------------------------------------------------------- added later: NEURON's own SWC importer
+// NEURON reads each real cell's SWC file itself (validation/import3d_check.py) and runs case R.3
+// on its own build. Compared here with this simulator's run of R.3. Not in the plan; the Tight
+// thresholds are applied for reference.
+{
+  const file = path.join(L.OUT, 'neuron', 'import3d.json');
+  if (real.thresholds && fs.existsSync(file)) {
+    const I = JSON.parse(fs.readFileSync(file, 'utf8'));
+    for (const rc of L.spec.realCells.cells) {
+      const e = I[rc.id], n = rc.id.slice(1);
+      const same = e.sectionsThis === e.sectionsNeuron && e.compartmentsThis === e.compartmentsNeuron && e.unmatchedSections === 0 && e.sectionsWithDifferentCompartmentCount === 0;
+      record(`I${n}a`, 'I', `${rc.cell}: sections and compartments as NEURON's importer builds them from the SWC file`, 'Added later', same && e.maxRelDiffSectionLength <= 1e-6 && e.maxRelDiffSectionArea <= 1e-6,
+        e, 'same sections, same compartment count in every section; section lengths and areas within 1e-6 (relative)');
+      if (!e.ran) { record(`I${n}b`, 'I', `${rc.cell}: case ${rc.id}\u00b73 on NEURON's own build`, 'Added later', null, e, 'Tight thresholds, for reference', e.why); continue; }
+      const buf = fs.readFileSync(path.join(L.OUT, 'neuron', e.file)), all = new Float64Array(buf.buffer, buf.byteOffset, buf.byteLength / 8);
+      const row = (k) => all.subarray(k * e.n, (k + 1) * e.n), theirs = { t: row(0), v: Array.from({ length: e.rows - 1 }, (_, k) => row(k + 1)) };
+      const c = compareRuns(sim(`${rc.id}.3`), theirs);
+      record(`I${n}b`, 'I', `${rc.cell}: case ${rc.id}\u00b73, this simulator reading the SWC file against NEURON reading the same file`, 'Added later', c.maxDV <= TH.tightV && c.countsEqual && c.maxDT <= TH.tightT,
+        { maxDV_mV: c.maxDV, spikesThis: c.countsA, spikesNeuron: c.countsB, maxDT_ms: c.maxDT }, `max |dV| <= ${TH.tightV} mV; spike counts equal; max |dt_spike| <= ${TH.tightT} ms (the Tight thresholds, applied for reference)`);
+    }
+  }
+}
+
 // ---------------------------------------------------------------- group N: NEURON's lookup tables on
 {
   // added later (after N2 and N3 failed): the spike-by-spike differences, and NEURON with tables

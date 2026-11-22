@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="The error shrinks in proportion to the time step">
+<rect width="760" height="400" fill="#fcfcfb"/>
+<text x="24" y="28" font-size="14" font-weight="600" fill="#0b0b0b">The error shrinks in proportion to the time step</text>
+<text x="24" y="46" font-size="11" fill="#52514e">Both axes logarithmic. Grey line: the slope of a first-order method. NEURON’s fixed step gives the same points as this simulator.</text>
+<line x1="70" x2="360" y1="330" y2="330" stroke="#e4e3de" stroke-width="1"/>
+<text x="62" y="334" text-anchor="end" font-size="11" fill="#52514e">10⁻⁴</text>
+<line x1="70" x2="360" y1="256.67" y2="256.67" stroke="#e4e3de" stroke-width="1"/>
+<text x="62" y="260.67" text-anchor="end" font-size="11" fill="#52514e">10⁻³</text>
+<line x1="70" x2="360" y1="183.33" y2="183.33" stroke="#e4e3de" stroke-width="1"/>
+<text x="62" y="187.33" text-anchor="end" font-size="11" fill="#52514e">10⁻²</text>
+<line x1="70" x2="360" y1="110" y2="110" stroke="#e4e3de" stroke-width="1"/>
+<text x="62" y="114" text-anchor="end" font-size="11" fill="#52514e">10⁻¹</text>
+<line x1="70" x2="360" y1="330" y2="330" stroke="#b9b8b1" stroke-width="1"/>
+<line x1="336.53" x2="336.53" y1="330" y2="334" stroke="#b9b8b1" stroke-width="1"/>
+<text x="336.53" y="347" text-anchor="middle" font-size="11" fill="#52514e">0.1</text>
+<line x1="256.3" x2="256.3" y1="330" y2="334" stroke="#b9b8b1" stroke-width="1"/>
+<text x="256.3" y="347" text-anchor="middle" font-size="11" fill="#52514e">0.025</text>
+<line x1="176.06" x2="176.06" y1="330" y2="334" stroke="#b9b8b1" stroke-width="1"/>
+<text x="176.06" y="347" text-anchor="middle" font-size="11" fill="#52514e">0.00625</text>
+<line x1="95.83" x2="95.83" y1="330" y2="334" stroke="#b9b8b1" stroke-width="1"/>
+<text x="95.83" y="347" text-anchor="middle" font-size="11" fill="#52514e">0.0015625</text>
+<text x="215" y="364" text-anchor="middle" font-size="11" fill="#52514e">time step dt, ms</text>
+<text x="70" y="100" font-size="11" fill="#52514e">voltage error against the exact formula, mV</text>
+<path d="M336.53 132.08L150.23 234.59" stroke="#8d8c85" stroke-width="1" fill="none"/>
+<text x="326.53" y="130.08" text-anchor="end" font-size="11" fill="#52514e">error halves when dt halves</text>
+<path d="M336.53 171.33L296.42 193.34L256.3 215.38L216.18 237.44L176.06 259.51" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="336.53" cy="171.33" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="296.42" cy="193.34" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="256.3" cy="215.38" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="216.18" cy="237.44" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="176.06" cy="259.51" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="344.53" y="175.33" text-anchor="start" font-size="11" fill="#0b0b0b">A2</text>
+<path d="M296.42 185.24L256.3 207.07L216.18 228.89L176.06 250.58" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="296.42" cy="185.24" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="256.3" cy="207.07" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="216.18" cy="228.89" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="176.06" cy="250.58" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<text x="288.42" y="181.24" text-anchor="end" font-size="11" fill="#0b0b0b">B3</text>
+<line x1="70" x2="88" y1="70" y2="70" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><text x="94" y="74" font-size="11" fill="#0b0b0b">A2 one compartment</text><line x1="221.8" x2="239.8" y1="70" y2="70" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><text x="245.8" y="74" font-size="11" fill="#0b0b0b">B3 cylinder</text>
+<line x1="440" x2="730" y1="330" y2="330" stroke="#e4e3de" stroke-width="1"/>
+<text x="432" y="334" text-anchor="end" font-size="11" fill="#52514e">10⁻³</text>
+<line x1="440" x2="730" y1="256.67" y2="256.67" stroke="#e4e3de" stroke-width="1"/>
+<text x="432" y="260.67" text-anchor="end" font-size="11" fill="#52514e">10⁻²</text>
+<line x1="440" x2="730" y1="183.33" y2="183.33" stroke="#e4e3de" stroke-width="1"/>
+<text x="432" y="187.33" text-anchor="end" font-size="11" fill="#52514e">10⁻¹</text>
+<line x1="440" x2="730" y1="110" y2="110" stroke="#e4e3de" stroke-width="1"/>
+<text x="432" y="114" text-anchor="end" font-size="11" fill="#52514e">10⁰</text>
+<line x1="440" x2="730" y1="330" y2="330" stroke="#b9b8b1" stroke-width="1"/>
+<line x1="706.53" x2="706.53" y1="330" y2="334" stroke="#b9b8b1" stroke-width="1"/>
+<text x="706.53" y="347" text-anchor="middle" font-size="11" fill="#52514e">0.1</text>
+<line x1="626.3" x2="626.3" y1="330" y2="334" stroke="#b9b8b1" stroke-width="1"/>
+<text x="626.3" y="347" text-anchor="middle" font-size="11" fill="#52514e">0.025</text>
+<line x1="546.06" x2="546.06" y1="330" y2="334" stroke="#b9b8b1" stroke-width="1"/>
+<text x="546.06" y="347" text-anchor="middle" font-size="11" fill="#52514e">0.00625</text>
+<line x1="465.83" x2="465.83" y1="330" y2="334" stroke="#b9b8b1" stroke-width="1"/>
+<text x="465.83" y="347" text-anchor="middle" font-size="11" fill="#52514e">0.0015625</text>
+<text x="585" y="364" text-anchor="middle" font-size="11" fill="#52514e">time step dt, ms</text>
+<text x="440" y="100" font-size="11" fill="#52514e">spike-time error against the more exact answer, ms</text>
+<path d="M626.3 126.27L465.83 214.57" stroke="#8d8c85" stroke-width="1" fill="none"/>
+<text x="616.3" y="124.27" text-anchor="end" font-size="11" fill="#52514e">error halves when dt halves</text>
+<path d="M626.3 161.03L586.18 183.51L546.06 205.8L505.95 227.98L465.83 250.11" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="626.3" cy="161.03" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="586.18" cy="183.51" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="546.06" cy="205.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="505.95" cy="227.98" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="465.83" cy="250.11" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="634.3" y="175.03" text-anchor="start" font-size="11" fill="#0b0b0b">C10</text>
+<path d="M626.3 153.69L586.18 176.34L546.06 198.69L505.95 220.9L465.83 243.05" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="626.3" cy="153.69" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="586.18" cy="176.34" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="546.06" cy="198.69" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="505.95" cy="220.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="465.83" cy="243.05" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<text x="634.3" y="147.69" text-anchor="start" font-size="11" fill="#0b0b0b">D10</text>
+<path d="M626.3 216.95L586.18 239.49L546.06 262.01L505.95 284.2L465.83 306.35" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="626.3" cy="216.95" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="586.18" cy="239.49" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="546.06" cy="262.01" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="505.95" cy="284.2" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="465.83" cy="306.35" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<text x="634.3" y="220.95" text-anchor="start" font-size="11" fill="#0b0b0b">R1·12</text>
+<line x1="440" x2="458" y1="70" y2="70" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><text x="464" y="74" font-size="11" fill="#0b0b0b">C10</text><line x1="500.3" x2="518.3" y1="70" y2="70" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><text x="524.3" y="74" font-size="11" fill="#0b0b0b">D10</text><line x1="560.6" x2="578.6" y1="70" y2="70" stroke="#1baf7a" stroke-width="2" stroke-linecap="round"/><text x="584.6" y="74" font-size="11" fill="#0b0b0b">R1·12 real cell</text>
+</svg>

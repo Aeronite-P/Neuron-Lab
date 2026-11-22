@@ -22,7 +22,7 @@
   "Nspike": 0.025
  },
  "tally": {
-  "PASS": 111,
+  "PASS": 117,
   "FAIL": 2,
   "VOID": 0
  },
@@ -10792,6 +10792,180 @@
    },
    "threshold": "each error ratio between 1.7 and 2.3, for this simulator and for NEURON's fixed step; judged only where the larger error exceeds 0.0001 ms",
    "note": "Error = largest spike-time difference from NEURON's variable-step method (absolute tolerance 1e-10). referenceSelfCheck is how far that reference moves when its tolerance is loosened to 1e-8."
+  },
+  {
+   "id": "I1a",
+   "group": "I",
+   "what": "cnic_001: sections and compartments as NEURON's importer builds them from the SWC file",
+   "tier": "Added later",
+   "verdict": "PASS",
+   "measured": {
+    "cell": "cnic_001",
+    "radiiRaised": 52,
+    "sectionsThis": 99,
+    "sectionsNeuron": 99,
+    "somaSectionsNeuron": 1,
+    "compartmentsThis": 319,
+    "compartmentsNeuron": 319,
+    "unmatchedSections": 0,
+    "endPointClashes": 0,
+    "sectionsWithDifferentCompartmentCount": 0,
+    "maxRelDiffSectionLength": 0,
+    "maxRelDiffSectionArea": 2.3697925097143926e-16,
+    "totalAreaThis_um2": 8903.513474732808,
+    "totalAreaNeuron_um2": 8903.513474732807,
+    "relDiffTotalArea": 2.0430017977823567e-16,
+    "ran": true,
+    "run": "R1.3",
+    "file": "import3d_R1.f64",
+    "rows": 6,
+    "n": 4001
+   },
+   "threshold": "same sections, same compartment count in every section; section lengths and areas within 1e-6 (relative)",
+   "note": ""
+  },
+  {
+   "id": "I1b",
+   "group": "I",
+   "what": "cnic_001: case R1·3, this simulator reading the SWC file against NEURON reading the same file",
+   "tier": "Added later",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 2.6471269620742532e-11,
+    "spikesThis": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "spikesNeuron": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "maxDT_ms": 2.913225216616411e-13
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms (the Tight thresholds, applied for reference)",
+   "note": ""
+  },
+  {
+   "id": "I2a",
+   "group": "I",
+   "what": "c91662: sections and compartments as NEURON's importer builds them from the SWC file",
+   "tier": "Added later",
+   "verdict": "PASS",
+   "measured": {
+    "cell": "c91662",
+    "radiiRaised": 0,
+    "sectionsThis": 194,
+    "sectionsNeuron": 194,
+    "somaSectionsNeuron": 1,
+    "compartmentsThis": 1108,
+    "compartmentsNeuron": 1108,
+    "unmatchedSections": 0,
+    "endPointClashes": 0,
+    "sectionsWithDifferentCompartmentCount": 0,
+    "maxRelDiffSectionLength": 0,
+    "maxRelDiffSectionArea": 3.3012588884807947e-16,
+    "totalAreaThis_um2": 19505.539209996692,
+    "totalAreaNeuron_um2": 19505.539209996692,
+    "relDiffTotalArea": 0,
+    "ran": true,
+    "run": "R2.3",
+    "file": "import3d_R2.f64",
+    "rows": 6,
+    "n": 4001
+   },
+   "threshold": "same sections, same compartment count in every section; section lengths and areas within 1e-6 (relative)",
+   "note": ""
+  },
+  {
+   "id": "I2b",
+   "group": "I",
+   "what": "c91662: case R2·3, this simulator reading the SWC file against NEURON reading the same file",
+   "tier": "Added later",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 2.7990942896849447e-11,
+    "spikesThis": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "spikesNeuron": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "maxDT_ms": 4.298783551348606e-13
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms (the Tight thresholds, applied for reference)",
+   "note": ""
+  },
+  {
+   "id": "I3a",
+   "group": "I",
+   "what": "MA349-dSAC: sections and compartments as NEURON's importer builds them from the SWC file",
+   "tier": "Added later",
+   "verdict": "PASS",
+   "measured": {
+    "cell": "MA349-dSAC",
+    "radiiRaised": 5,
+    "sectionsThis": 3678,
+    "sectionsNeuron": 3678,
+    "somaSectionsNeuron": 1,
+    "compartmentsThis": 4974,
+    "compartmentsNeuron": 4974,
+    "unmatchedSections": 0,
+    "endPointClashes": 0,
+    "sectionsWithDifferentCompartmentCount": 0,
+    "maxRelDiffSectionLength": 7.016025444037235e-8,
+    "maxRelDiffSectionArea": 7.016025446325141e-8,
+    "totalAreaThis_um2": 48050.01244397624,
+    "totalAreaNeuron_um2": 48050.01248470103,
+    "relDiffTotalArea": 8.475501129207517e-10,
+    "ran": true,
+    "run": "R3.3",
+    "file": "import3d_R3.f64",
+    "rows": 6,
+    "n": 4001
+   },
+   "threshold": "same sections, same compartment count in every section; section lengths and areas within 1e-6 (relative)",
+   "note": ""
+  },
+  {
+   "id": "I3b",
+   "group": "I",
+   "what": "MA349-dSAC: case R3·3, this simulator reading the SWC file against NEURON reading the same file",
+   "tier": "Added later",
+   "verdict": "PASS",
+   "measured": {
+    "maxDV_mV": 0.0000027930126957897983,
+    "spikesThis": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "spikesNeuron": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "maxDT_ms": 9.458503313908295e-9
+   },
+   "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms (the Tight thresholds, applied for reference)",
+   "note": ""
   },
   {
    "id": "N1",
