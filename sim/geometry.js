@@ -22,10 +22,15 @@
 (function (NV) {
   'use strict';
 
+  // Path length up to each point. The coordinate differences are rounded to single precision
+  // before squaring, because that is what NEURON does (its points are single-precision numbers
+  // and it subtracts them as such). Without this, section lengths differ from NEURON's by a few
+  // parts in 10^8: harmless, but it is the kind of difference the geometry test exists to catch.
   function arcLengths(pts) {
-    const a = new Float64Array(pts.length);
+    const a = new Float64Array(pts.length), f32 = Math.fround;
     for (let i = 1; i < pts.length; i++) {
-      a[i] = a[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]);
+      const dx = f32(pts[i][0] - pts[i - 1][0]), dy = f32(pts[i][1] - pts[i - 1][1]), dz = f32(pts[i][2] - pts[i - 1][2]);
+      a[i] = a[i - 1] + Math.sqrt(dx * dx + dy * dy + dz * dz);
     }
     return a;
   }

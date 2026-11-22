@@ -55,7 +55,8 @@
     return { samples, comments };
   }
 
-  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  // distance between two points, with the differences in single precision (see geometry.js)
+  const dist = (a, b) => { const f = Math.fround, x = f(a[0] - b[0]), y = f(a[1] - b[1]), z = f(a[2] - b[2]); return Math.sqrt(x * x + y * y + z * z); };
 
   // drop a point that sits on the one before it; returns the cleaned list and how many went
   function mergeCoincident(pts) {

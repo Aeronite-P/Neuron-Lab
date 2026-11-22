@@ -22,8 +22,8 @@
   "Nspike": 0.025
  },
  "tally": {
-  "PASS": 99,
-  "FAIL": 14,
+  "PASS": 111,
+  "FAIL": 2,
   "VOID": 0
  },
  "real": {
@@ -98,25 +98,25 @@
       "sec": 25,
       "x": 0.5,
       "name": "25th percentile (33 um)",
-      "distance_um": 32.71367523823273
+      "distance_um": 32.71367522586631
      },
      {
       "sec": 77,
       "x": 0.5,
       "name": "50th percentile (73 um)",
-      "distance_um": 73.32501194995851
+      "distance_um": 73.32501200040643
      },
      {
       "sec": 39,
       "x": 0.5,
       "name": "75th percentile (103 um)",
-      "distance_um": 103.29642342900587
+      "distance_um": 103.29642334366379
      },
      {
       "sec": 69,
       "x": 0.5,
       "name": "100th percentile (179 um)",
-      "distance_um": 178.88379936853775
+      "distance_um": 178.88379939928603
      }
     ],
     "sections": 99,
@@ -140,25 +140,25 @@
       "sec": 117,
       "x": 0.5,
       "name": "25th percentile (120 um)",
-      "distance_um": 120.27175227888226
+      "distance_um": 120.271752311484
      },
      {
       "sec": 97,
       "x": 0.5,
       "name": "50th percentile (178 um)",
-      "distance_um": 178.44154006047884
+      "distance_um": 178.44154020730616
      },
      {
       "sec": 71,
       "x": 0.5,
       "name": "75th percentile (317 um)",
-      "distance_um": 316.61280343677
+      "distance_um": 316.61280347019294
      },
      {
       "sec": 44,
       "x": 0.5,
       "name": "100th percentile (789 um)",
-      "distance_um": 788.6451894193821
+      "distance_um": 788.6451885970056
      }
     ],
     "sections": 194,
@@ -180,25 +180,25 @@
       "sec": 2450,
       "x": 0.5,
       "name": "25th percentile (342 um)",
-      "distance_um": 342.0362784192445
+      "distance_um": 342.0362783033184
      },
      {
       "sec": 1335,
       "x": 0.5,
       "name": "50th percentile (407 um)",
-      "distance_um": 407.48243171326106
+      "distance_um": 407.48243159733494
      },
      {
       "sec": 2133,
       "x": 0.5,
       "name": "75th percentile (500 um)",
-      "distance_um": 500.17072579496397
+      "distance_um": 500.17072567903784
      },
      {
       "sec": 2020,
       "x": 0.5,
       "name": "100th percentile (944 um)",
-      "distance_um": 944.4033665670619
+      "distance_um": 944.4033664511358
      }
     ],
     "sections": 3678,
@@ -608,7 +608,7 @@
      1,
      5
     ],
-    "lengthRelDiff": 1.1965883002365656e-8
+    "lengthRelDiff": 0
    },
    "threshold": "equal",
    "note": ""
@@ -618,9 +618,9 @@
    "group": "G",
    "what": "compartment areas against seg.area() (319 values)",
    "tier": "Geometry",
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "measured": {
-    "maxRelDiff": 1.385353607540977e-8
+    "maxRelDiff": 1.9644657838195163e-15
    },
    "threshold": "relative difference <= 1e-9",
    "note": ""
@@ -630,9 +630,9 @@
    "group": "G",
    "what": "axial resistances against seg.ri() (418 values, far ends included)",
    "tier": "Geometry",
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "measured": {
-    "maxRelDiff": 5.89152694368728e-8
+    "maxRelDiff": 6.126573810603206e-13
    },
    "threshold": "relative difference <= 1e-9",
    "note": ""
@@ -746,7 +746,7 @@
      1,
      5
     ],
-    "lengthRelDiff": 1.1965883002365656e-8
+    "lengthRelDiff": 0
    },
    "threshold": "equal",
    "note": ""
@@ -756,9 +756,9 @@
    "group": "G",
    "what": "compartment areas against seg.area() (319 values)",
    "tier": "Geometry",
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "measured": {
-    "maxRelDiff": 1.385353607540977e-8
+    "maxRelDiff": 1.9644657838195163e-15
    },
    "threshold": "relative difference <= 1e-9",
    "note": ""
@@ -768,9 +768,9 @@
    "group": "G",
    "what": "axial resistances against seg.ri() (418 values, far ends included)",
    "tier": "Geometry",
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "measured": {
-    "maxRelDiff": 5.89152694368728e-8
+    "maxRelDiff": 6.126573810603206e-13
    },
    "threshold": "relative difference <= 1e-9",
    "note": ""
@@ -979,7 +979,7 @@
      11,
      37
     ],
-    "lengthRelDiff": 3.74747594242303e-8
+    "lengthRelDiff": 0
    },
    "threshold": "equal",
    "note": ""
@@ -989,9 +989,9 @@
    "group": "G",
    "what": "compartment areas against seg.area() (1108 values)",
    "tier": "Geometry",
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "measured": {
-    "maxRelDiff": 3.704302300932167e-8
+    "maxRelDiff": 7.380704323202572e-15
    },
    "threshold": "relative difference <= 1e-9",
    "note": ""
@@ -1001,9 +1001,9 @@
    "group": "G",
    "what": "axial resistances against seg.ri() (1302 values, far ends included)",
    "tier": "Geometry",
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "measured": {
-    "maxRelDiff": 3.747475969560179e-8
+    "maxRelDiff": 7.867221179959062e-15
    },
    "threshold": "relative difference <= 1e-9",
    "note": ""
@@ -1212,7 +1212,7 @@
      11,
      37
     ],
-    "lengthRelDiff": 3.74747594242303e-8
+    "lengthRelDiff": 0
    },
    "threshold": "equal",
    "note": ""
@@ -1222,9 +1222,9 @@
    "group": "G",
    "what": "compartment areas against seg.area() (1108 values)",
    "tier": "Geometry",
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "measured": {
-    "maxRelDiff": 3.704302300932167e-8
+    "maxRelDiff": 7.380704323202572e-15
    },
    "threshold": "relative difference <= 1e-9",
    "note": ""
@@ -1234,9 +1234,9 @@
    "group": "G",
    "what": "axial resistances against seg.ri() (1302 values, far ends included)",
    "tier": "Geometry",
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "measured": {
-    "maxRelDiff": 3.747475969560179e-8
+    "maxRelDiff": 7.867221179959062e-15
    },
    "threshold": "relative difference <= 1e-9",
    "note": ""
@@ -4929,7 +4929,7 @@
      1,
      1
     ],
-    "lengthRelDiff": 2.197410605971103e-8
+    "lengthRelDiff": 0
    },
    "threshold": "equal",
    "note": ""
@@ -4939,9 +4939,9 @@
    "group": "G",
    "what": "compartment areas against seg.area() (4974 values)",
    "tier": "Geometry",
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "measured": {
-    "maxRelDiff": 2.1849114856031636e-8
+    "maxRelDiff": 6.759887089454068e-15
    },
    "threshold": "relative difference <= 1e-9",
    "note": ""
@@ -4951,9 +4951,9 @@
    "group": "G",
    "what": "axial resistances against seg.ri() (8652 values, far ends included)",
    "tier": "Geometry",
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "measured": {
-    "maxRelDiff": 2.990330657574825e-8
+    "maxRelDiff": 1.2045710263717296e-14
    },
    "threshold": "relative difference <= 1e-9",
    "note": ""
@@ -8646,7 +8646,7 @@
      1,
      1
     ],
-    "lengthRelDiff": 2.197410605971103e-8
+    "lengthRelDiff": 0
    },
    "threshold": "equal",
    "note": ""
@@ -8656,9 +8656,9 @@
    "group": "G",
    "what": "compartment areas against seg.area() (4974 values)",
    "tier": "Geometry",
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "measured": {
-    "maxRelDiff": 2.1849114856031636e-8
+    "maxRelDiff": 6.759887089454068e-15
    },
    "threshold": "relative difference <= 1e-9",
    "note": ""
@@ -8668,9 +8668,9 @@
    "group": "G",
    "what": "axial resistances against seg.ri() (8652 values, far ends included)",
    "tier": "Geometry",
-   "verdict": "FAIL",
+   "verdict": "PASS",
    "measured": {
-    "maxRelDiff": 2.990330657574825e-8
+    "maxRelDiff": 1.2045710263717296e-14
    },
    "threshold": "relative difference <= 1e-9",
    "note": ""
@@ -9611,10 +9611,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 1.253482651009108e-9,
+    "maxDV_mV": 8.526512829121202e-14,
     "worst": {
-     "site": 3,
-     "t": 13.55
+     "site": 4,
+     "t": 61.075
     },
     "spikesThis": [
      0,
@@ -9645,10 +9645,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 3.757120152769744e-7,
+    "maxDV_mV": 5.347455811488544e-11,
     "worst": {
-     "site": 3,
-     "t": 15.25
+     "site": 1,
+     "t": 15.100000000000001
     },
     "spikesThis": [
      1,
@@ -9664,7 +9664,7 @@
      1,
      1
     ],
-    "maxDT_ms": 1.4545129545240343e-9,
+    "maxDT_ms": 5.186961971048731e-13,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R1",
     "amp_nA": 0.228
@@ -9679,10 +9679,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 1.8317998318195805e-7,
+    "maxDV_mV": 3.2446934028484975e-11,
     "worst": {
-     "site": 3,
-     "t": 13.200000000000001
+     "site": 4,
+     "t": 13.125
     },
     "spikesThis": [
      1,
@@ -9698,7 +9698,7 @@
      1,
      1
     ],
-    "maxDT_ms": 7.47835571246469e-10,
+    "maxDT_ms": 3.055333763768431e-13,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R1",
     "amp_nA": 0.38
@@ -9713,10 +9713,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 3.0151454666338395e-9,
+    "maxDV_mV": 1.2789769243681803e-13,
     "worst": {
-     "site": 3,
-     "t": 12.025
+     "site": 4,
+     "t": 61
     },
     "spikesThis": [
      0,
@@ -9747,10 +9747,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 2.719455327593323e-9,
+    "maxDV_mV": 1.7047696587724204e-11,
     "worst": {
-     "site": 3,
-     "t": 11.9
+     "site": 4,
+     "t": 2.45
     },
     "spikesThis": [
      1,
@@ -9781,10 +9781,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 5.694339764161782e-7,
+    "maxDV_mV": 1.652846748356751e-10,
     "worst": {
-     "site": 3,
-     "t": 13.525
+     "site": 4,
+     "t": 13.425
     },
     "spikesThis": [
      1,
@@ -9800,7 +9800,7 @@
      1,
      1
     ],
-    "maxDT_ms": 1.8406680624138971e-9,
+    "maxDT_ms": 6.963318810448982e-13,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R1",
     "amp_nA": 0.38
@@ -9815,10 +9815,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 1.4899340605722955e-7,
+    "maxDV_mV": 1.1226575225009583e-11,
     "worst": {
      "site": 3,
-     "t": 12.3
+     "t": 12.350000000000001
     },
     "spikesThis": [
      1,
@@ -9834,7 +9834,7 @@
      1,
      1
     ],
-    "maxDT_ms": 6.041123157274342e-10,
+    "maxDT_ms": 1.900701818158268e-13,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R1",
     "amp_nA": 0.38
@@ -9849,10 +9849,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 1.5959997767822642e-9,
+    "maxDV_mV": 2.842170943040401e-14,
     "worst": {
-     "site": 3,
-     "t": 16.55
+     "site": 4,
+     "t": 10.700000000000001
     },
     "spikesThis": [
      0,
@@ -9883,7 +9883,7 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 1.396193756164621e-7,
+    "maxDV_mV": 1.2187584275125118e-11,
     "worst": {
      "site": 0,
      "t": 17.3
@@ -9902,7 +9902,7 @@
      1,
      1
     ],
-    "maxDT_ms": 4.876923753727169e-9,
+    "maxDT_ms": 6.927791673660977e-13,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R1",
     "amp_nA": 0.204
@@ -9917,10 +9917,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 7.139398672251218e-8,
+    "maxDV_mV": 7.197797913249815e-12,
     "worst": {
      "site": 0,
-     "t": 14.075000000000001
+     "t": 14.200000000000001
     },
     "spikesThis": [
      1,
@@ -9936,7 +9936,7 @@
      1,
      1
     ],
-    "maxDT_ms": 2.1686865636638686e-9,
+    "maxDT_ms": 3.446132268436486e-13,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R1",
     "amp_nA": 0.34
@@ -9951,10 +9951,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 6.870636237721328e-8,
+    "maxDV_mV": 9.876544027065393e-12,
     "worst": {
      "site": 0,
-     "t": 15.25
+     "t": 15.225000000000001
     },
     "spikesThis": [
      1,
@@ -9970,7 +9970,7 @@
      1,
      1
     ],
-    "maxDT_ms": 2.2792701059870524e-9,
+    "maxDT_ms": 4.4231285301066237e-13,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R1",
     "amp_nA": 0.34
@@ -9985,10 +9985,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 1.985505093671236e-9,
+    "maxDV_mV": 5.684341886080802e-14,
     "worst": {
-     "site": 1,
-     "t": 12.825000000000001
+     "site": 2,
+     "t": 61.975
     },
     "spikesThis": [
      0,
@@ -10019,10 +10019,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 7.085290283370682e-7,
+    "maxDV_mV": 4.4440007229695766e-11,
     "worst": {
      "site": 4,
-     "t": 17.35
+     "t": 17.325
     },
     "spikesThis": [
      1,
@@ -10038,7 +10038,7 @@
      1,
      1
     ],
-    "maxDT_ms": 2.7436435345862265e-9,
+    "maxDT_ms": 6.181721801112872e-13,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R2",
     "amp_nA": 0.276
@@ -10053,10 +10053,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 8.698028475251363e-7,
+    "maxDV_mV": 2.3155699580001965e-11,
     "worst": {
-     "site": 4,
-     "t": 15.5
+     "site": 1,
+     "t": 12.875
     },
     "spikesThis": [
      1,
@@ -10072,7 +10072,7 @@
      1,
      1
     ],
-    "maxDT_ms": 3.4173393004266472e-9,
+    "maxDT_ms": 3.9257486150745535e-13,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R2",
     "amp_nA": 0.46
@@ -10087,10 +10087,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 5.119154877775145e-9,
+    "maxDV_mV": 1.2789769243681803e-13,
     "worst": {
-     "site": 1,
-     "t": 11.925
+     "site": 0,
+     "t": 10.125
     },
     "spikesThis": [
      0,
@@ -10121,10 +10121,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 4.5763057787695516e-9,
+    "maxDV_mV": 1.3315570868144277e-11,
     "worst": {
-     "site": 1,
-     "t": 11.75
+     "site": 0,
+     "t": 2.5250000000000004
     },
     "spikesThis": [
      1,
@@ -10155,7 +10155,7 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 8.581098516202701e-7,
+    "maxDV_mV": 6.494360604847316e-11,
     "worst": {
      "site": 4,
      "t": 14.225000000000001
@@ -10174,7 +10174,7 @@
      1,
      1
     ],
-    "maxDT_ms": 2.146240518641207e-9,
+    "maxDT_ms": 4.369837824924616e-13,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R2",
     "amp_nA": 0.46
@@ -10189,10 +10189,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 0.0000012841477143865632,
+    "maxDV_mV": 1.91464621934756e-11,
     "worst": {
      "site": 1,
-     "t": 15.3
+     "t": 15.275
     },
     "spikesThis": [
      1,
@@ -10208,7 +10208,7 @@
      1,
      1
     ],
-    "maxDT_ms": 4.682719989546058e-9,
+    "maxDT_ms": 3.979039320256561e-13,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R2",
     "amp_nA": 0.46
@@ -10223,10 +10223,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 2.438618196265452e-9,
+    "maxDV_mV": 3.552713678800501e-14,
     "worst": {
-     "site": 1,
-     "t": 13.075000000000001
+     "site": 0,
+     "t": 60.550000000000004
     },
     "spikesThis": [
      0,
@@ -10257,7 +10257,7 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 1.35961010450103e-7,
+    "maxDV_mV": 1.9304557952182222e-11,
     "worst": {
      "site": 0,
      "t": 15.475000000000001
@@ -10276,7 +10276,7 @@
      0,
      0
     ],
-    "maxDT_ms": 1.377470582042406e-9,
+    "maxDT_ms": 4.760636329592671e-13,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R2",
     "amp_nA": 0.276
@@ -10291,10 +10291,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 5.875149611256347e-8,
+    "maxDV_mV": 1.2432721518962353e-11,
     "worst": {
-     "site": 2,
-     "t": 13.350000000000001
+     "site": 0,
+     "t": 12.975000000000001
     },
     "spikesThis": [
      1,
@@ -10310,7 +10310,7 @@
      0,
      0
     ],
-    "maxDT_ms": 4.3427839102605503e-10,
+    "maxDT_ms": 2.540190280342358e-13,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R2",
     "amp_nA": 0.46
@@ -10325,10 +10325,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 5.962210707366467e-7,
+    "maxDV_mV": 1.750777300912887e-11,
     "worst": {
      "site": 4,
-     "t": 60.925000000000004
+     "t": 63.800000000000004
     },
     "spikesThis": [
      0,
@@ -10344,7 +10344,7 @@
      0,
      1
     ],
-    "maxDT_ms": 3.907985046680551e-14,
+    "maxDT_ms": 3.552713678800501e-14,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R2",
     "amp_nA": 0.46
@@ -10359,10 +10359,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 5.877680564481125e-10,
+    "maxDV_mV": 7.105427357601002e-14,
     "worst": {
      "site": 0,
-     "t": 13.025
+     "t": 61.125
     },
     "spikesThis": [
      0,
@@ -10393,10 +10393,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 2.1168632269308318e-7,
+    "maxDV_mV": 1.0225775781691482e-10,
     "worst": {
      "site": 4,
-     "t": 24.725
+     "t": 24.75
     },
     "spikesThis": [
      1,
@@ -10412,7 +10412,7 @@
      1,
      1
     ],
-    "maxDT_ms": 8.817018226636719e-10,
+    "maxDT_ms": 1.1723955140041653e-12,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R3",
     "amp_nA": 0.24
@@ -10427,10 +10427,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 1.0347019685497116e-7,
+    "maxDV_mV": 6.644640393460577e-11,
     "worst": {
-     "site": 0,
-     "t": 12.700000000000001
+     "site": 4,
+     "t": 22.775000000000002
     },
     "spikesThis": [
      1,
@@ -10446,7 +10446,7 @@
      1,
      1
     ],
-    "maxDT_ms": 4.980478252036846e-10,
+    "maxDT_ms": 9.414691248821327e-13,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R3",
     "amp_nA": 0.4
@@ -10461,10 +10461,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 1.8034285176327103e-9,
+    "maxDV_mV": 1.2789769243681803e-13,
     "worst": {
      "site": 0,
-     "t": 11.325000000000001
+     "t": 60.95
     },
     "spikesThis": [
      0,
@@ -10495,10 +10495,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 1.8184271866061863e-9,
+    "maxDV_mV": 2.1159962670935784e-11,
     "worst": {
-     "site": 0,
-     "t": 11.625
+     "site": 4,
+     "t": 2.5250000000000004
     },
     "spikesThis": [
      1,
@@ -10514,7 +10514,7 @@
      1,
      1
     ],
-    "maxDT_ms": 3.2862601528904634e-14,
+    "maxDT_ms": 3.375077994860476e-14,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R3",
     "amp_nA": 0.4
@@ -10529,10 +10529,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 4.068596428652427e-7,
+    "maxDV_mV": 1.4769341305509442e-10,
     "worst": {
      "site": 4,
-     "t": 19.575000000000003
+     "t": 19.55
     },
     "spikesThis": [
      1,
@@ -10548,7 +10548,7 @@
      1,
      1
     ],
-    "maxDT_ms": 9.790426247491268e-10,
+    "maxDT_ms": 8.668621376273222e-13,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R3",
     "amp_nA": 0.4
@@ -10563,10 +10563,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 4.3986257303174625e-8,
+    "maxDV_mV": 5.1860524763469584e-9,
     "worst": {
-     "site": 0,
-     "t": 22.825000000000003
+     "site": 4,
+     "t": 60.025000000000006
     },
     "spikesThis": [
      1,
@@ -10582,7 +10582,7 @@
      1,
      1
     ],
-    "maxDT_ms": 2.1397283944679657e-10,
+    "maxDT_ms": 8.988365607365267e-13,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R3",
     "amp_nA": 0.4
@@ -10597,10 +10597,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 6.89674095610826e-10,
+    "maxDV_mV": 2.842170943040401e-14,
     "worst": {
      "site": 0,
-     "t": 15.450000000000001
+     "t": 61.025000000000006
     },
     "spikesThis": [
      0,
@@ -10631,10 +10631,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 2.890699910551575e-7,
+    "maxDV_mV": 7.51736450865792e-11,
     "worst": {
      "site": 4,
-     "t": 26.325000000000003
+     "t": 26.3
     },
     "spikesThis": [
      1,
@@ -10650,7 +10650,7 @@
      1,
      1
     ],
-    "maxDT_ms": 1.5275460896191362e-9,
+    "maxDT_ms": 1.1830536550405668e-12,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R3",
     "amp_nA": 0.252
@@ -10665,10 +10665,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 6.867944257749059e-8,
+    "maxDV_mV": 5.426770144367765e-11,
     "worst": {
-     "site": 0,
-     "t": 13.375
+     "site": 4,
+     "t": 23.400000000000002
     },
     "spikesThis": [
      1,
@@ -10684,7 +10684,7 @@
      1,
      1
     ],
-    "maxDT_ms": 8.040874632797568e-10,
+    "maxDT_ms": 9.841016890277388e-13,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R3",
     "amp_nA": 0.42
@@ -10699,10 +10699,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 4.7079058873578106e-8,
+    "maxDV_mV": 2.220076567027718e-9,
     "worst": {
-     "site": 0,
-     "t": 23.05
+     "site": 4,
+     "t": 60.025000000000006
     },
     "spikesThis": [
      1,
@@ -10718,7 +10718,7 @@
      1,
      1
     ],
-    "maxDT_ms": 4.761382399465219e-10,
+    "maxDT_ms": 9.130474154517287e-13,
     "timeGridDiff_ms": 1.4168222151056398e-11,
     "cell": "R3",
     "amp_nA": 0.42
@@ -10746,17 +10746,17 @@
     ],
     "thisSimulator": {
      "errs": [
-      0.034799702133202715,
-      0.01714719165681622,
-      0.008456585515403958,
-      0.004213082661193468,
-      0.0021014748107504033
+      0.034799701900736224,
+      0.01714719141038934,
+      0.00845658527715365,
+      0.004213082422978687,
+      0.002101474574510931
      ],
      "ratios": [
-      2.0294694798824042,
-      2.027673181520133,
-      2.0072204120980635,
-      2.0048218706409537
+      2.029469495491336,
+      2.0276732095062378,
+      2.0072204690395705,
+      2.004821982659097
      ],
      "judged": [
       true,
@@ -10896,11 +10896,11 @@
      1,
      1
     ],
-    "maxDT_ms": 0.005078841576338533,
-    "maxDV_mV_notJudged": 1.4088252738712104,
+    "maxDT_ms": 0.005078840828808495,
+    "maxDV_mV_notJudged": 1.4088252151048248,
     "addedLater": {
      "somaSpikeTimeDiffs_ms": [
-      0.004506886030618773
+      0.0045068857981522825
      ],
      "neuronTablesOffAgainstTablesOn_maxDT_ms": 0.005078840828502962,
      "neuronTablesOffAgainstTablesOn_maxDV_mV": 1.4088252150774228
