@@ -1,0 +1,36 @@
+{
+ "browser": "Google Chrome 157.0.8103.79 (headless), page opened from disk (file://)",
+ "node": "v26.3.1",
+ "bundle": {
+  "files": [
+   "sim/swc.js",
+   "sim/geometry.js",
+   "sim/hh.js",
+   "sim/cell.js",
+   "sim/solver.js",
+   "app/worker.js"
+  ],
+  "sha256": "001718fd662a6a88465727795df06e2d6ce6fe76a359f2af439c62c095a18aa2"
+ },
+ "pageErrors": [],
+ "results": [
+  {
+   "case": "C4",
+   "samples": 4001,
+   "sites": 1,
+   "maxDV_mV": 1.8172130467064562e-12
+  },
+  {
+   "case": "D2",
+   "samples": 16004,
+   "sites": 4,
+   "maxDV_mV": 1.5351275806096965e-11
+  },
+  {
+   "case": "R1.3",
+   "samples": 20005,
+   "sites": 5,
+   "maxDV_mV": 3.552713678800501e-14
+  }
+ ]
+}

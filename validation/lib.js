@@ -126,6 +126,16 @@ function exportRun(c) {
   };
 }
 
+// a run as the page's Web Worker needs it (for the browser check W1): the SWC text and settings
+function exportForWorker(c) {
+  const { def, membrane } = buildCell(c);
+  return {
+    id: c.id, swc: def.file ? fs.readFileSync(path.join(HERE, '..', def.file), 'utf8') : def.swc.join('\n'), rootIsCable: !!def.rootIsCable,
+    spec: { Ra: c.Ra, cm: c.cm, nseg: c.nseg, membrane }, dt: c.dt, celsius: c.celsius, vInit: c.vInit, tstop: c.tstop,
+    blockNa: c.blockNa, blockK: c.blockK, stim: c.stim, record: c.record.map(s => ({ sec: s.sec, x: s.x }))
+  };
+}
+
 // NEURON's trace file for a run: rows of float64, first row time, then one row per site
 function readNeuron(c) {
   const index = JSON.parse(fs.readFileSync(path.join(OUT, 'neuron', 'index.json'), 'utf8'));
@@ -137,4 +147,4 @@ function readNeuron(c) {
   return { t: row(0), v: Array.from({ length: e.rows - 1 }, (_, k) => row(k + 1)), meta: e };
 }
 
-module.exports = { NV, spec, OUT, HERE, THRESH, thresholds, realSites, realRuns, runs, resolve, buildCell, runSim, exportCell, exportRun, readNeuron, cellName, safe };
+module.exports = { NV, spec, OUT, HERE, THRESH, thresholds, realSites, realRuns, runs, resolve, buildCell, runSim, exportCell, exportRun, exportForWorker, readNeuron, cellName, safe };

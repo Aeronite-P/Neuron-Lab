@@ -115,6 +115,12 @@ test('cell: one unbranched section on its own may have many compartments', () =>
   throws(() => NV.buildCell(m2, { nseg: { rule: 'fixed', n: 3 } }), /single compartment/);
 });
 
+test('page: the Worker bundle and the embedded cells are built from the current files', () => {
+  // app/sim.bundle.js is the text the page's Web Worker runs. It must be the validated sim/ files.
+  const out = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, '..', 'tools', 'build_page.js'), '--check'], { encoding: 'utf8' });
+  ok(out.status === 0, (out.stdout || '').trim());
+});
+
 // ------------------------------------------------------------------ geometry
 test('geometry: a cylinder has area pi d L and resistance integral L / d^2', () => {
   const g = NV.segmentGeometry([[0, 0, 0, 2], [100, 0, 0, 2]], 5);

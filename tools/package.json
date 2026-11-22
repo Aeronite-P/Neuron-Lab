@@ -1,0 +1,6 @@
+{
+  "name": "neuron-validated-tools",
+  "private": true,
+  "description": "Development tools only: drives the installed Google Chrome to check the page. The page itself needs none of this.",
+  "dependencies": { "playwright-core": "1.56.1" }
+}

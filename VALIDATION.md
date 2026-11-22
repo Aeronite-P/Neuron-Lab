@@ -1,6 +1,6 @@
 # Validation results
 
-**Status: partial.** Not yet run: the browser check (W1); the fresh-context attempt to break it.
+**Status: partial.** Not yet run: the fresh-context attempt to break it.
 
 Everything here is produced by one command, `./validate.sh`, which writes this file. Do not edit it by hand. The thresholds are those fixed in `VALIDATION_PLAN.md` before any comparison was run; none has been changed.
 
@@ -12,10 +12,11 @@ Everything here is produced by one command, `./validate.sh`, which writes this f
 | NEURON | NEURON -- VERSION 9.0.2 HEAD (ba57833) 2026-08-10 |
 | Python | 3.13.18, numpy 2.5.5 |
 | Machine | macOS-26.5.1-arm64-arm-64bit-Mach-O |
+| Browser (for W1) | Google Chrome 157.0.8103.79 (headless), page opened from disk (file://) |
 
 ## Summary
 
-**107 tests passed, 2 failed, 0 void**, out of 109 recorded. The failures are N2, N3; see "Failures" below.
+**110 tests passed, 2 failed, 0 void**, out of 112 recorded. The failures are N2, N3; see "Failures" below.
 
 | Group | What | Passed | Failed |
 |---|---|---|---|
@@ -26,6 +27,7 @@ Everything here is produced by one command, `./validate.sh`, which writes this f
 | D | Ball and stick, and a fork | 10 | 0 |
 | R | Three real cells from NeuroMorpho.Org | 34 | 0 |
 | N | NEURON with its lookup tables on | 2 | 2 |
+| W | The page's Web Worker in a real browser against Node | 3 | 0 |
 
 Across the 58 same-compartment, same-time-step comparisons with NEURON (lookup tables off), the largest voltage difference is **5.2 × 10^−9 mV** and the largest spike-time difference is **4.2 × 10^−11 ms**. Spike counts are equal at every site in every one. The pass marks were 0.001 mV and 0.001 ms.
 
@@ -35,7 +37,7 @@ Not in the tally, because they were added after the plan (each is labelled "adde
 
 ## What can be claimed
 
-The plan fixed the wording in advance. With the measured numbers filled in: the simulator agrees with NEURON 9.0.2 to within **5.2 × 10^−9 mV** in voltage and **4.2 × 10^−11 ms** in spike time on these cells under these conditions.
+The plan fixed the wording in advance. With the measured numbers filled in: the simulator runs entirely in the browser and agrees with NEURON 9.0.2 to within **5.2 × 10^−9 mV** in voltage and **4.2 × 10^−11 ms** in spike time on these cells under these conditions.
 
 "These cells": one Hodgkin–Huxley compartment, a ball-and-stick cell, a fork with a tapering branch, and the three reconstructions in `CELLS.md` (319, 1,108 and 4,974 compartments).
 
@@ -283,6 +285,20 @@ What these tables do not show: with these channels and these currents, most case
 | N4 | R1·3 | spikes 1 1 1 1 1 / 1 1 1 1 1; max \|Δt_spike\| = 0.00508 ms | equal counts; 0.025 ms | PASS |
 
 See "Failures" above for N2 and N3. The real cell (N4) fires one spike, so the drift has less time to build up; it would be expected to fail too on a longer train.
+
+## Group W: the browser gives the same numbers as Node
+
+The page's Web Worker code, run in Google Chrome 157.0.8103.79 (headless), page opened from disk (file://), against the Node run of the same case. Pass mark: 1 × 10^−9 mV.
+
+| Case | Samples compared | max \|ΔV\| (mV) | Verdict |
+|---|---|---|---|
+| C4 | 4,001 | 1.8 × 10^−12 | PASS |
+| D2 | 16,004 | 1.5 × 10^−11 | PASS |
+| R1·3 | 20,005 | 3.6 × 10^−14 | PASS |
+
+The numbers are not identical to the last binary digit, which the builder had expected. A likely reason, not checked: Node and Chrome carry different versions of the same JavaScript engine, and functions such as `exp` may round differently in the last digit. The largest difference is well under the pass mark.
+
+The page was opened from disk (a `file://` address), the way a double-click opens it. `tools/page_test.js` separately checks the page's controls with the network switched off.
 
 ## Added later: NEURON reads the SWC files itself
 

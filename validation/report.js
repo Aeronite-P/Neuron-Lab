@@ -187,7 +187,8 @@ if (W1) {
   P('## Group W: the browser gives the same numbers as Node', '',
     `The page's Web Worker code, run in ${W1.browser}, against the Node run of the same case. Pass mark: 1 × 10^−9 mV.`, '',
     table(['Case', 'Samples compared', 'max \\|ΔV\\| (mV)', 'Verdict'], w1Rows.map(r => [r.measured.case.replace('.', '·'), r.measured.samples.toLocaleString('en-US'), f(r.measured.maxDV_mV), r.verdict])), '',
-    'A difference of 0 means every recorded number is identical to the last binary digit.');
+    'The numbers are not identical to the last binary digit, which the builder had expected. A likely reason, not checked: Node and Chrome carry different versions of the same JavaScript engine, and functions such as `exp` may round differently in the last digit. The largest difference is well under the pass mark.', '',
+    'The page was opened from disk (a `file://` address), the way a double-click opens it. `tools/page_test.js` separately checks the page\'s controls with the network switched off.');
 }
 // ---- I
 if (group('I').length) {
