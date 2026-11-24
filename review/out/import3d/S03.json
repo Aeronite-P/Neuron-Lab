@@ -1,0 +1,138 @@
+{
+ "id": "S03",
+ "radiiRaised": 0,
+ "readerErr": 1,
+ "sectionsNeuron": 5,
+ "somaSectionsNeuron": 1,
+ "compartmentsNeuron": 21,
+ "totalAreaNeuron": 3301.967396503474,
+ "somaAreaNeuron": 1256.6370614359173,
+ "neuriteLengthNeuron": 493.6931687685298,
+ "neuron": [
+  {
+   "name": "soma[0]",
+   "L": 20.0,
+   "nseg": 1,
+   "n3d": 3,
+   "area": 1256.6370614359173,
+   "parent": null,
+   "parentx": null,
+   "first": [
+    -10.0,
+    0.0,
+    0.0,
+    20.0
+   ],
+   "last": [
+    10.0,
+    0.0,
+    0.0,
+    20.0
+   ]
+  },
+  {
+   "name": "axon[0]",
+   "L": 191.2310562561766,
+   "nseg": 9,
+   "n3d": 3,
+   "area": 506.5238352304922,
+   "parent": "dend[1]",
+   "parentx": 1.0,
+   "first": [
+    310.0,
+    20.0,
+    0.0,
+    1.2000000476837158
+   ],
+   "last": [
+    500.0,
+    30.0,
+    0.0,
+    0.800000011920929
+   ]
+  },
+  {
+   "name": "dend[0]",
+   "L": 100.0,
+   "nseg": 3,
+   "n3d": 3,
+   "area": 609.469467721058,
+   "parent": "soma[0]",
+   "parentx": 0.5,
+   "first": [
+    10.0,
+    0.0,
+    0.0,
+    2.0
+   ],
+   "last": [
+    110.0,
+    0.0,
+    0.0,
+    1.7999999523162842
+   ]
+  },
+  {
+   "name": "dend[1]",
+   "L": 101.2310562561766,
+   "nseg": 5,
+   "n3d": 3,
+   "area": 407.54047492887906,
+   "parent": "apic[0]",
+   "parentx": 1.0,
+   "first": [
+    210.0,
+    10.0,
+    0.0,
+    1.600000023841858
+   ],
+   "last": [
+    310.0,
+    20.0,
+    0.0,
+    1.2000000476837158
+   ]
+  },
+  {
+   "name": "apic[0]",
+   "L": 101.2310562561766,
+   "nseg": 3,
+   "n3d": 3,
+   "area": 521.7965571871276,
+   "parent": "dend[0]",
+   "parentx": 1.0,
+   "first": [
+    110.0,
+    0.0,
+    0.0,
+    1.7999999523162842
+   ],
+   "last": [
+    210.0,
+    10.0,
+    0.0,
+    1.600000023841858
+   ]
+  }
+ ],
+ "sectionsThis": 5,
+ "compartmentsThis": 21,
+ "totalAreaThis": 3301.967396503474,
+ "neuriteLengthThis": 493.6931687685298,
+ "somaAreaThis": 1256.6370614359173,
+ "unmatchedSections": 0,
+ "maxRelDiffMatchedLength": 0.0,
+ "maxRelDiffMatchedArea": 2.2444518858600835e-16,
+ "ran": true,
+ "file": "S03.f64",
+ "rows": 6,
+ "n": 2801,
+ "siteSections": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "output": []
+}

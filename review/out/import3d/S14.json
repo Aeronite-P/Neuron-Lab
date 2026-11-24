@@ -1,0 +1,116 @@
+{
+ "id": "S14",
+ "radiiRaised": 0,
+ "readerErr": 0,
+ "sectionsNeuron": 4,
+ "somaSectionsNeuron": 1,
+ "compartmentsNeuron": 26,
+ "totalAreaNeuron": 3386.6368918050075,
+ "somaAreaNeuron": 1017.8760197630929,
+ "neuriteLengthNeuron": 623.0,
+ "neuron": [
+  {
+   "name": "soma[0]",
+   "L": 18.0,
+   "nseg": 1,
+   "n3d": 3,
+   "area": 1017.8760197630929,
+   "parent": null,
+   "parentx": null,
+   "first": [
+    -9.0,
+    0.0,
+    0.0,
+    18.0
+   ],
+   "last": [
+    9.0,
+    0.0,
+    0.0,
+    18.0
+   ]
+  },
+  {
+   "name": "axon[0]",
+   "L": 291.0,
+   "nseg": 15,
+   "n3d": 2,
+   "area": 548.5220991130868,
+   "parent": "soma[0]",
+   "parentx": 0.5,
+   "first": [
+    0.0,
+    0.0,
+    9.0,
+    0.6000000238418579
+   ],
+   "last": [
+    0.0,
+    0.0,
+    300.0,
+    0.6000000238418579
+   ]
+  },
+  {
+   "name": "dend[0]",
+   "L": 191.0,
+   "nseg": 5,
+   "n3d": 2,
+   "area": 1200.088393671301,
+   "parent": "soma[0]",
+   "parentx": 0.5,
+   "first": [
+    9.0,
+    0.0,
+    0.0,
+    2.0
+   ],
+   "last": [
+    200.0,
+    0.0,
+    0.0,
+    2.0
+   ]
+  },
+  {
+   "name": "dend[1]",
+   "L": 141.0,
+   "nseg": 5,
+   "n3d": 2,
+   "area": 620.150379257527,
+   "parent": "soma[0]",
+   "parentx": 0.5,
+   "first": [
+    -9.0,
+    0.0,
+    0.0,
+    1.399999976158142
+   ],
+   "last": [
+    -150.0,
+    0.0,
+    0.0,
+    1.399999976158142
+   ]
+  }
+ ],
+ "sectionsThis": 4,
+ "compartmentsThis": 26,
+ "totalAreaThis": 3386.6368918050075,
+ "neuriteLengthThis": 623.0,
+ "somaAreaThis": 1017.8760197630929,
+ "unmatchedSections": 0,
+ "maxRelDiffMatchedLength": 0.0,
+ "maxRelDiffMatchedArea": 0.0,
+ "ran": true,
+ "file": "S14.f64",
+ "rows": 5,
+ "n": 2801,
+ "siteSections": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "output": []
+}

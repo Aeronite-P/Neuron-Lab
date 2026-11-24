@@ -1,0 +1,47 @@
+[
+ {
+  "label": "same-compartment runs",
+  "command": [
+   ".venv/bin/python",
+   "review/neuron_run.py"
+  ],
+  "exitCode": 0,
+  "crashReportsBefore": 7,
+  "crashReportsAfter": 7,
+  "seconds": 31.1,
+  "reportFoldersReadable": {
+   "/Users/aeronite/Library/Logs/DiagnosticReports": true,
+   "/Users/aeronite/Library/Logs/DiagnosticReports/Retired": true
+  }
+ },
+ {
+  "label": "NEURON's importer",
+  "command": [
+   ".venv/bin/python",
+   "review/import3d_cases.py"
+  ],
+  "exitCode": 0,
+  "crashReportsBefore": 7,
+  "crashReportsAfter": 7,
+  "seconds": 4.4,
+  "reportFoldersReadable": {
+   "/Users/aeronite/Library/Logs/DiagnosticReports": true,
+   "/Users/aeronite/Library/Logs/DiagnosticReports/Retired": true
+  }
+ },
+ {
+  "label": "spike-time accuracy",
+  "command": [
+   ".venv/bin/python",
+   "review/diag_accuracy.py"
+  ],
+  "exitCode": 0,
+  "crashReportsBefore": 7,
+  "crashReportsAfter": 7,
+  "seconds": 3.5,
+  "reportFoldersReadable": {
+   "/Users/aeronite/Library/Logs/DiagnosticReports": true,
+   "/Users/aeronite/Library/Logs/DiagnosticReports/Retired": true
+  }
+ }
+]

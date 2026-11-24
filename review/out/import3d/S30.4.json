@@ -1,0 +1,72 @@
+{
+ "id": "S30.4",
+ "radiiRaised": 0,
+ "readerErr": 1,
+ "sectionsNeuron": 2,
+ "somaSectionsNeuron": 1,
+ "compartmentsNeuron": 2,
+ "totalAreaNeuron": 1338.4413310542996,
+ "somaAreaNeuron": 994.934850943728,
+ "neuriteLengthNeuron": 71.89014673412312,
+ "neuron": [
+  {
+   "name": "soma[0]",
+   "L": 17.79599952697754,
+   "nseg": 1,
+   "n3d": 3,
+   "area": 994.934850943728,
+   "parent": null,
+   "parentx": null,
+   "first": [
+    -8.89799976348877,
+    0.0,
+    0.0,
+    17.79599952697754
+   ],
+   "last": [
+    8.89799976348877,
+    0.0,
+    0.0,
+    17.79599952697754
+   ]
+  },
+  {
+   "name": "apic[0]",
+   "L": 71.89014673412312,
+   "nseg": 1,
+   "n3d": 8,
+   "area": 343.50648011057166,
+   "parent": "soma[0]",
+   "parentx": 0.5,
+   "first": [
+    1.7549999952316284,
+    -7.5960001945495605,
+    2.496000051498413,
+    1.7719999551773071
+   ],
+   "last": [
+    25.628999710083008,
+    -72.81700134277344,
+    19.23200035095215,
+    1.25
+   ]
+  }
+ ],
+ "sectionsThis": 2,
+ "compartmentsThis": 2,
+ "totalAreaThis": 1338.4413310542996,
+ "neuriteLengthThis": 71.89014673412312,
+ "somaAreaThis": 994.934850943728,
+ "unmatchedSections": 0,
+ "maxRelDiffMatchedLength": 0.0,
+ "maxRelDiffMatchedArea": 0.0,
+ "ran": true,
+ "file": "S30.4.f64",
+ "rows": 3,
+ "n": 2801,
+ "siteSections": [
+  0,
+  1
+ ],
+ "output": []
+}

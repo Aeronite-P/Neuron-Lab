@@ -1,0 +1,1614 @@
+{
+ "T01": {
+  "ok": true,
+  "why": []
+ },
+ "T02": {
+  "ok": true,
+  "why": []
+ },
+ "T03": {
+  "ok": true,
+  "why": []
+ },
+ "T04": {
+  "ok": true,
+  "why": []
+ },
+ "T05": {
+  "ok": true,
+  "why": []
+ },
+ "T06": {
+  "ok": true,
+  "why": []
+ },
+ "T07": {
+  "ok": true,
+  "why": []
+ },
+ "T08": {
+  "ok": true,
+  "why": []
+ },
+ "T09": {
+  "ok": true,
+  "why": []
+ },
+ "T10": {
+  "ok": true,
+  "why": []
+ },
+ "T11": {
+  "ok": true,
+  "why": []
+ },
+ "T12": {
+  "ok": true,
+  "why": []
+ },
+ "T13": {
+  "ok": true,
+  "why": []
+ },
+ "T14": {
+  "ok": true,
+  "why": []
+ },
+ "T15": {
+  "ok": true,
+  "why": []
+ },
+ "T16": {
+  "ok": true,
+  "why": []
+ },
+ "T20.0": {
+  "ok": true,
+  "why": []
+ },
+ "T20.1": {
+  "ok": true,
+  "why": []
+ },
+ "T20.2": {
+  "ok": true,
+  "why": []
+ },
+ "T20.3": {
+  "ok": true,
+  "why": []
+ },
+ "T20.4": {
+  "ok": true,
+  "why": []
+ },
+ "T20.5": {
+  "ok": true,
+  "why": []
+ },
+ "T20.6": {
+  "ok": true,
+  "why": []
+ },
+ "T20.7": {
+  "ok": true,
+  "why": []
+ },
+ "T20.8": {
+  "ok": true,
+  "why": []
+ },
+ "T20.9": {
+  "ok": true,
+  "why": []
+ },
+ "T20.10": {
+  "ok": true,
+  "why": []
+ },
+ "T20.11": {
+  "ok": true,
+  "why": []
+ },
+ "T20.12": {
+  "ok": true,
+  "why": []
+ },
+ "T20.13": {
+  "ok": true,
+  "why": []
+ },
+ "T20.14": {
+  "ok": true,
+  "why": []
+ },
+ "T20.15": {
+  "ok": true,
+  "why": []
+ },
+ "T20.16": {
+  "ok": true,
+  "why": []
+ },
+ "T20.17": {
+  "ok": true,
+  "why": []
+ },
+ "T20.18": {
+  "ok": true,
+  "why": []
+ },
+ "T20.19": {
+  "ok": true,
+  "why": []
+ },
+ "T20.20": {
+  "ok": true,
+  "why": []
+ },
+ "T20.21": {
+  "ok": true,
+  "why": []
+ },
+ "T20.22": {
+  "ok": true,
+  "why": []
+ },
+ "T20.23": {
+  "ok": true,
+  "why": []
+ },
+ "T20.24": {
+  "ok": true,
+  "why": []
+ },
+ "T20.25": {
+  "ok": true,
+  "why": []
+ },
+ "T20.26": {
+  "ok": true,
+  "why": []
+ },
+ "T20.27": {
+  "ok": true,
+  "why": []
+ },
+ "T20.28": {
+  "ok": true,
+  "why": []
+ },
+ "T20.29": {
+  "ok": true,
+  "why": []
+ },
+ "T20.30": {
+  "ok": true,
+  "why": []
+ },
+ "T20.31": {
+  "ok": true,
+  "why": []
+ },
+ "T20.32": {
+  "ok": true,
+  "why": []
+ },
+ "T20.33": {
+  "ok": true,
+  "why": []
+ },
+ "T20.34": {
+  "ok": true,
+  "why": []
+ },
+ "T20.35": {
+  "ok": true,
+  "why": []
+ },
+ "T20.36": {
+  "ok": true,
+  "why": []
+ },
+ "T20.37": {
+  "ok": true,
+  "why": []
+ },
+ "T20.38": {
+  "ok": true,
+  "why": []
+ },
+ "T20.39": {
+  "ok": true,
+  "why": []
+ },
+ "T21.0": {
+  "ok": true,
+  "why": []
+ },
+ "T21.1": {
+  "ok": true,
+  "why": []
+ },
+ "T21.2": {
+  "ok": true,
+  "why": []
+ },
+ "T21.3": {
+  "ok": true,
+  "why": []
+ },
+ "T21.4": {
+  "ok": true,
+  "why": []
+ },
+ "T21.5": {
+  "ok": true,
+  "why": []
+ },
+ "T21.6": {
+  "ok": true,
+  "why": []
+ },
+ "T21.7": {
+  "ok": true,
+  "why": []
+ },
+ "T21.8": {
+  "ok": true,
+  "why": []
+ },
+ "T21.9": {
+  "ok": true,
+  "why": []
+ },
+ "T21.10": {
+  "ok": true,
+  "why": []
+ },
+ "T21.11": {
+  "ok": true,
+  "why": []
+ },
+ "T21.12": {
+  "ok": true,
+  "why": []
+ },
+ "T21.13": {
+  "ok": true,
+  "why": []
+ },
+ "T21.14": {
+  "ok": true,
+  "why": []
+ },
+ "T21.15": {
+  "ok": true,
+  "why": []
+ },
+ "T21.16": {
+  "ok": true,
+  "why": []
+ },
+ "T21.17": {
+  "ok": true,
+  "why": []
+ },
+ "T21.18": {
+  "ok": true,
+  "why": []
+ },
+ "T21.19": {
+  "ok": true,
+  "why": []
+ },
+ "T21.20": {
+  "ok": true,
+  "why": []
+ },
+ "T21.21": {
+  "ok": true,
+  "why": []
+ },
+ "T21.22": {
+  "ok": true,
+  "why": []
+ },
+ "T21.23": {
+  "ok": true,
+  "why": []
+ },
+ "T21.24": {
+  "ok": true,
+  "why": []
+ },
+ "T21.25": {
+  "ok": true,
+  "why": []
+ },
+ "T21.26": {
+  "ok": true,
+  "why": []
+ },
+ "T21.27": {
+  "ok": true,
+  "why": []
+ },
+ "T21.28": {
+  "ok": true,
+  "why": []
+ },
+ "T21.29": {
+  "ok": true,
+  "why": []
+ },
+ "T22.0": {
+  "ok": true,
+  "why": []
+ },
+ "T22.1": {
+  "ok": true,
+  "why": []
+ },
+ "T22.2": {
+  "ok": true,
+  "why": []
+ },
+ "T22.3": {
+  "ok": true,
+  "why": []
+ },
+ "T22.4": {
+  "ok": true,
+  "why": []
+ },
+ "T22.5": {
+  "ok": true,
+  "why": []
+ },
+ "T22.6": {
+  "ok": true,
+  "why": []
+ },
+ "T22.7": {
+  "ok": true,
+  "why": []
+ },
+ "T22.8": {
+  "ok": true,
+  "why": []
+ },
+ "T22.9": {
+  "ok": true,
+  "why": []
+ },
+ "T22.10": {
+  "ok": true,
+  "why": []
+ },
+ "T22.11": {
+  "ok": true,
+  "why": []
+ },
+ "T22.12": {
+  "ok": true,
+  "why": []
+ },
+ "T22.13": {
+  "ok": true,
+  "why": []
+ },
+ "T22.14": {
+  "ok": true,
+  "why": []
+ },
+ "T22.15": {
+  "ok": true,
+  "why": []
+ },
+ "T22.16": {
+  "ok": true,
+  "why": []
+ },
+ "T22.17": {
+  "ok": true,
+  "why": []
+ },
+ "T22.18": {
+  "ok": true,
+  "why": []
+ },
+ "T22.19": {
+  "ok": true,
+  "why": []
+ },
+ "T23.0": {
+  "ok": true,
+  "why": []
+ },
+ "T23.1": {
+  "ok": true,
+  "why": []
+ },
+ "T23.2": {
+  "ok": true,
+  "why": []
+ },
+ "T23.3": {
+  "ok": true,
+  "why": []
+ },
+ "T23.4": {
+  "ok": true,
+  "why": []
+ },
+ "T23.5": {
+  "ok": true,
+  "why": []
+ },
+ "T23.6": {
+  "ok": true,
+  "why": []
+ },
+ "T23.7": {
+  "ok": true,
+  "why": []
+ },
+ "T23.8": {
+  "ok": true,
+  "why": []
+ },
+ "T23.9": {
+  "ok": true,
+  "why": []
+ },
+ "T23.10": {
+  "ok": true,
+  "why": []
+ },
+ "T23.11": {
+  "ok": true,
+  "why": []
+ },
+ "T23.12": {
+  "ok": true,
+  "why": []
+ },
+ "T23.13": {
+  "ok": true,
+  "why": []
+ },
+ "T23.14": {
+  "ok": true,
+  "why": []
+ },
+ "T23.15": {
+  "ok": true,
+  "why": []
+ },
+ "T23.16": {
+  "ok": true,
+  "why": []
+ },
+ "T23.17": {
+  "ok": true,
+  "why": []
+ },
+ "T23.18": {
+  "ok": true,
+  "why": []
+ },
+ "T23.19": {
+  "ok": true,
+  "why": []
+ },
+ "T24.0": {
+  "ok": true,
+  "why": []
+ },
+ "T24.1": {
+  "ok": true,
+  "why": []
+ },
+ "T24.2": {
+  "ok": true,
+  "why": []
+ },
+ "T24.3": {
+  "ok": true,
+  "why": []
+ },
+ "T24.4": {
+  "ok": true,
+  "why": []
+ },
+ "T24.5": {
+  "ok": true,
+  "why": []
+ },
+ "T24.6": {
+  "ok": true,
+  "why": []
+ },
+ "T24.7": {
+  "ok": true,
+  "why": []
+ },
+ "T24.8": {
+  "ok": true,
+  "why": []
+ },
+ "T24.9": {
+  "ok": true,
+  "why": []
+ },
+ "T24.10": {
+  "ok": true,
+  "why": []
+ },
+ "T24.11": {
+  "ok": true,
+  "why": []
+ },
+ "T24.12": {
+  "ok": true,
+  "why": []
+ },
+ "T24.13": {
+  "ok": true,
+  "why": []
+ },
+ "T24.14": {
+  "ok": true,
+  "why": []
+ },
+ "T24.15": {
+  "ok": true,
+  "why": []
+ },
+ "T24.16": {
+  "ok": true,
+  "why": []
+ },
+ "T24.17": {
+  "ok": true,
+  "why": []
+ },
+ "T24.18": {
+  "ok": true,
+  "why": []
+ },
+ "T24.19": {
+  "ok": true,
+  "why": []
+ },
+ "T25.0": {
+  "ok": true,
+  "why": []
+ },
+ "T25.1": {
+  "ok": true,
+  "why": []
+ },
+ "T25.2": {
+  "ok": true,
+  "why": []
+ },
+ "T25.3": {
+  "ok": true,
+  "why": []
+ },
+ "T25.4": {
+  "ok": true,
+  "why": []
+ },
+ "T25.5": {
+  "ok": true,
+  "why": []
+ },
+ "T25.6": {
+  "ok": true,
+  "why": []
+ },
+ "T25.7": {
+  "ok": true,
+  "why": []
+ },
+ "T25.8": {
+  "ok": true,
+  "why": []
+ },
+ "T25.9": {
+  "ok": true,
+  "why": []
+ },
+ "T25.10": {
+  "ok": true,
+  "why": []
+ },
+ "T25.11": {
+  "ok": true,
+  "why": []
+ },
+ "T25.12": {
+  "ok": true,
+  "why": []
+ },
+ "T25.13": {
+  "ok": true,
+  "why": []
+ },
+ "T25.14": {
+  "ok": true,
+  "why": []
+ },
+ "T25.15": {
+  "ok": true,
+  "why": []
+ },
+ "T25.16": {
+  "ok": true,
+  "why": []
+ },
+ "T25.17": {
+  "ok": true,
+  "why": []
+ },
+ "T25.18": {
+  "ok": true,
+  "why": []
+ },
+ "T25.19": {
+  "ok": true,
+  "why": []
+ },
+ "T25.20": {
+  "ok": true,
+  "why": []
+ },
+ "T25.21": {
+  "ok": true,
+  "why": []
+ },
+ "T25.22": {
+  "ok": true,
+  "why": []
+ },
+ "T25.23": {
+  "ok": true,
+  "why": []
+ },
+ "T25.24": {
+  "ok": true,
+  "why": []
+ },
+ "T25.25": {
+  "ok": true,
+  "why": []
+ },
+ "T25.26": {
+  "ok": true,
+  "why": []
+ },
+ "T25.27": {
+  "ok": true,
+  "why": []
+ },
+ "T25.28": {
+  "ok": true,
+  "why": []
+ },
+ "T25.29": {
+  "ok": true,
+  "why": []
+ },
+ "T25.30": {
+  "ok": true,
+  "why": []
+ },
+ "T25.31": {
+  "ok": true,
+  "why": []
+ },
+ "T25.32": {
+  "ok": true,
+  "why": []
+ },
+ "T25.33": {
+  "ok": true,
+  "why": []
+ },
+ "T25.34": {
+  "ok": true,
+  "why": []
+ },
+ "T25.35": {
+  "ok": true,
+  "why": []
+ },
+ "T25.36": {
+  "ok": true,
+  "why": []
+ },
+ "T25.37": {
+  "ok": true,
+  "why": []
+ },
+ "T25.38": {
+  "ok": true,
+  "why": []
+ },
+ "T25.39": {
+  "ok": true,
+  "why": []
+ },
+ "P01.Ra5": {
+  "ok": true,
+  "why": []
+ },
+ "P01.Ra35.4": {
+  "ok": true,
+  "why": []
+ },
+ "P01.Ra500": {
+  "ok": true,
+  "why": []
+ },
+ "P01.Ra2000": {
+  "ok": true,
+  "why": []
+ },
+ "P02.cm0.3": {
+  "ok": true,
+  "why": []
+ },
+ "P02.cm2": {
+  "ok": true,
+  "why": []
+ },
+ "P02.cm10": {
+  "ok": true,
+  "why": []
+ },
+ "P03.comp.-10C": {
+  "ok": true,
+  "why": []
+ },
+ "P03.fork.-10C": {
+  "ok": true,
+  "why": []
+ },
+ "P03.comp.0C": {
+  "ok": true,
+  "why": []
+ },
+ "P03.fork.0C": {
+  "ok": true,
+  "why": []
+ },
+ "P03.comp.20C": {
+  "ok": true,
+  "why": []
+ },
+ "P03.fork.20C": {
+  "ok": true,
+  "why": []
+ },
+ "P03.comp.30C": {
+  "ok": true,
+  "why": []
+ },
+ "P03.fork.30C": {
+  "ok": true,
+  "why": []
+ },
+ "P03.comp.37C": {
+  "ok": true,
+  "why": []
+ },
+ "P03.fork.37C": {
+  "ok": true,
+  "why": []
+ },
+ "P03.comp.45C": {
+  "ok": true,
+  "why": []
+ },
+ "P03.fork.45C": {
+  "ok": true,
+  "why": []
+ },
+ "P04.na0.3k0": {
+  "ok": true,
+  "why": []
+ },
+ "P04.na0.5k0": {
+  "ok": true,
+  "why": []
+ },
+ "P04.na0.9k0": {
+  "ok": true,
+  "why": []
+ },
+ "P04.na0k0.3": {
+  "ok": true,
+  "why": []
+ },
+ "P04.na0k0.7": {
+  "ok": true,
+  "why": []
+ },
+ "P04.na0.5k0.5": {
+  "ok": true,
+  "why": []
+ },
+ "P04.na0.999k0.999": {
+  "ok": true,
+  "why": []
+ },
+ "P05.gna": {
+  "ok": true,
+  "why": []
+ },
+ "P05.leak": {
+  "ok": true,
+  "why": []
+ },
+ "P05.rev": {
+  "ok": true,
+  "why": []
+ },
+ "P05.mixed": {
+  "ok": true,
+  "why": []
+ },
+ "P05.dense": {
+  "ok": true,
+  "why": []
+ },
+ "P06.v-100": {
+  "ok": true,
+  "why": []
+ },
+ "P06.v-80": {
+  "ok": true,
+  "why": []
+ },
+ "P06.v-55": {
+  "ok": true,
+  "why": []
+ },
+ "P06.v-40": {
+  "ok": true,
+  "why": []
+ },
+ "P06.v-35": {
+  "ok": true,
+  "why": []
+ },
+ "P06.v0": {
+  "ok": true,
+  "why": []
+ },
+ "P06.v30": {
+  "ok": true,
+  "why": []
+ },
+ "P07.dt0.001": {
+  "ok": true,
+  "why": []
+ },
+ "P07.dt0.03": {
+  "ok": true,
+  "why": []
+ },
+ "P07.dt0.07": {
+  "ok": true,
+  "why": []
+ },
+ "P07.dt0.2": {
+  "ok": true,
+  "why": []
+ },
+ "P07.dt0.5": {
+  "ok": true,
+  "why": []
+ },
+ "P07.dt1": {
+  "ok": true,
+  "why": []
+ },
+ "P07.dt2": {
+  "ok": true,
+  "why": []
+ },
+ "P07.dt5": {
+  "ok": true,
+  "why": []
+ },
+ "P08.n1": {
+  "ok": true,
+  "why": []
+ },
+ "P08.n2": {
+  "ok": true,
+  "why": []
+ },
+ "P08.n4": {
+  "ok": true,
+  "why": []
+ },
+ "P08.n101": {
+  "ok": true,
+  "why": []
+ },
+ "P08.ml10": {
+  "ok": true,
+  "why": []
+ },
+ "P08.dl0.02": {
+  "ok": true,
+  "why": []
+ },
+ "P08.dl0.5f1000": {
+  "ok": true,
+  "why": []
+ },
+ "P08.cyl2": {
+  "ok": true,
+  "why": []
+ },
+ "P08.cyl200": {
+  "ok": true,
+  "why": []
+ },
+ "P09.100nA": {
+  "ok": true,
+  "why": []
+ },
+ "P09.-100nA": {
+  "ok": true,
+  "why": []
+ },
+ "P09.1e4nA": {
+  "ok": true,
+  "why": []
+ },
+ "P09.-1e4nA": {
+  "ok": true,
+  "why": []
+ },
+ "P09.1e7nA": {
+  "ok": true,
+  "why": []
+ },
+ "P09.-1e7nA": {
+  "ok": true,
+  "why": []
+ },
+ "P09.fork30nA": {
+  "ok": true,
+  "why": []
+ },
+ "P10.Ra0.01": {
+  "ok": true,
+  "why": []
+ },
+ "P10.Ra1e5": {
+  "ok": true,
+  "why": []
+ },
+ "P10.cm0.01": {
+  "ok": true,
+  "why": []
+ },
+ "P10.cm100": {
+  "ok": true,
+  "why": []
+ },
+ "P10.60C": {
+  "ok": true,
+  "why": []
+ },
+ "P10.100C": {
+  "ok": true,
+  "why": []
+ },
+ "P10.dt50": {
+  "ok": true,
+  "why": []
+ },
+ "P10.dt1e-4": {
+  "ok": true,
+  "why": []
+ },
+ "P10.v100": {
+  "ok": true,
+  "why": []
+ },
+ "P10.v-200": {
+  "ok": true,
+  "why": []
+ },
+ "L01": {
+  "ok": true,
+  "why": []
+ },
+ "L02": {
+  "ok": true,
+  "why": []
+ },
+ "L03": {
+  "ok": true,
+  "why": []
+ },
+ "L04": {
+  "ok": true,
+  "why": []
+ },
+ "L05": {
+  "ok": true,
+  "why": []
+ },
+ "L06": {
+  "ok": true,
+  "why": []
+ },
+ "L07": {
+  "ok": true,
+  "why": []
+ },
+ "L08": {
+  "ok": true,
+  "why": []
+ },
+ "L09": {
+  "ok": true,
+  "why": []
+ },
+ "L10": {
+  "ok": true,
+  "why": []
+ },
+ "S01": {
+  "ok": true,
+  "why": []
+ },
+ "S02": {
+  "ok": true,
+  "why": []
+ },
+ "S03": {
+  "ok": true,
+  "why": []
+ },
+ "S04": {
+  "ok": true,
+  "why": []
+ },
+ "S05": {
+  "ok": true,
+  "why": []
+ },
+ "S06": {
+  "ok": true,
+  "why": []
+ },
+ "S07": {
+  "ok": true,
+  "why": []
+ },
+ "S08": {
+  "ok": true,
+  "why": []
+ },
+ "S09a": {
+  "ok": true,
+  "why": []
+ },
+ "S09b": {
+  "ok": true,
+  "why": []
+ },
+ "S09c": {
+  "ok": true,
+  "why": []
+ },
+ "S09d": {
+  "ok": true,
+  "why": []
+ },
+ "S10": {
+  "ok": true,
+  "why": []
+ },
+ "S11": {
+  "ok": true,
+  "why": []
+ },
+ "S12": {
+  "ok": true,
+  "why": []
+ },
+ "S13": {
+  "ok": true,
+  "why": []
+ },
+ "S14": {
+  "ok": true,
+  "why": []
+ },
+ "S15": {
+  "ok": true,
+  "why": []
+ },
+ "S16": {
+  "ok": true,
+  "why": []
+ },
+ "S17": {
+  "ok": true,
+  "why": []
+ },
+ "S18": {
+  "ok": true,
+  "why": []
+ },
+ "S18b": {
+  "ok": true,
+  "why": []
+ },
+ "S19": {
+  "ok": false,
+  "why": [
+   "sample 8: parent 3 comes later in the file",
+   "sample 4: parent 3 comes later in the file",
+   "sample 6: parent 5 comes later in the file"
+  ]
+ },
+ "S20": {
+  "ok": true,
+  "why": []
+ },
+ "S21": {
+  "ok": true,
+  "why": []
+ },
+ "S22": {
+  "ok": true,
+  "why": []
+ },
+ "S23": {
+  "ok": false,
+  "why": [
+   "2 roots (parent -1), not exactly one"
+  ]
+ },
+ "S24": {
+  "ok": true,
+  "why": []
+ },
+ "S25": {
+  "ok": true,
+  "why": []
+ },
+ "S26": {
+  "ok": true,
+  "why": []
+ },
+ "S27": {
+  "ok": true,
+  "why": []
+ },
+ "S28": {
+  "ok": true,
+  "why": []
+ },
+ "S29": {
+  "ok": true,
+  "why": []
+ },
+ "S29b": {
+  "ok": true,
+  "why": []
+ },
+ "S30.0": {
+  "ok": true,
+  "why": []
+ },
+ "S30.1": {
+  "ok": true,
+  "why": []
+ },
+ "S30.2": {
+  "ok": true,
+  "why": []
+ },
+ "S30.3": {
+  "ok": true,
+  "why": []
+ },
+ "S30.4": {
+  "ok": true,
+  "why": []
+ },
+ "S30.5": {
+  "ok": true,
+  "why": []
+ },
+ "S30.6": {
+  "ok": true,
+  "why": []
+ },
+ "S30.7": {
+  "ok": true,
+  "why": []
+ },
+ "S30.8": {
+  "ok": true,
+  "why": []
+ },
+ "S30.9": {
+  "ok": true,
+  "why": []
+ },
+ "S30.10": {
+  "ok": true,
+  "why": []
+ },
+ "S30.11": {
+  "ok": true,
+  "why": []
+ },
+ "F.0": {
+  "ok": true,
+  "why": []
+ },
+ "F.1": {
+  "ok": true,
+  "why": []
+ },
+ "F.2": {
+  "ok": true,
+  "why": []
+ },
+ "F.3": {
+  "ok": true,
+  "why": []
+ },
+ "F.4": {
+  "ok": true,
+  "why": []
+ },
+ "F.5": {
+  "ok": true,
+  "why": []
+ },
+ "F.6": {
+  "ok": true,
+  "why": []
+ },
+ "F.7": {
+  "ok": true,
+  "why": []
+ },
+ "F.8": {
+  "ok": true,
+  "why": []
+ },
+ "F.9": {
+  "ok": true,
+  "why": []
+ },
+ "F.10": {
+  "ok": true,
+  "why": []
+ },
+ "F.11": {
+  "ok": true,
+  "why": []
+ },
+ "F.12": {
+  "ok": true,
+  "why": []
+ },
+ "F.13": {
+  "ok": true,
+  "why": []
+ },
+ "F.14": {
+  "ok": true,
+  "why": []
+ },
+ "F.15": {
+  "ok": true,
+  "why": []
+ },
+ "F.16": {
+  "ok": true,
+  "why": []
+ },
+ "F.17": {
+  "ok": true,
+  "why": []
+ },
+ "F.18": {
+  "ok": true,
+  "why": []
+ },
+ "F.19": {
+  "ok": true,
+  "why": []
+ },
+ "F.20": {
+  "ok": true,
+  "why": []
+ },
+ "F.21": {
+  "ok": true,
+  "why": []
+ },
+ "F.22": {
+  "ok": true,
+  "why": []
+ },
+ "F.23": {
+  "ok": true,
+  "why": []
+ },
+ "F.24": {
+  "ok": true,
+  "why": []
+ },
+ "F.25": {
+  "ok": true,
+  "why": []
+ },
+ "F.26": {
+  "ok": true,
+  "why": []
+ },
+ "F.27": {
+  "ok": true,
+  "why": []
+ },
+ "F.28": {
+  "ok": true,
+  "why": []
+ },
+ "F.29": {
+  "ok": true,
+  "why": []
+ },
+ "F.30": {
+  "ok": true,
+  "why": []
+ },
+ "F.31": {
+  "ok": true,
+  "why": []
+ },
+ "F.32": {
+  "ok": true,
+  "why": []
+ },
+ "F.33": {
+  "ok": true,
+  "why": []
+ },
+ "F.34": {
+  "ok": true,
+  "why": []
+ },
+ "F.35": {
+  "ok": true,
+  "why": []
+ },
+ "F.36": {
+  "ok": true,
+  "why": []
+ },
+ "F.37": {
+  "ok": true,
+  "why": []
+ },
+ "F.38": {
+  "ok": true,
+  "why": []
+ },
+ "F.39": {
+  "ok": true,
+  "why": []
+ },
+ "X01": {
+  "ok": false,
+  "why": [
+   "the root is of type 3, not 1",
+   "the project's reader refuses it: SWC: the root is not a soma sample (type 1). Cells without a soma are not supported."
+  ]
+ },
+ "X02": {
+  "ok": false,
+  "why": [
+   "the project's reader refuses it: SWC: the soma is a branched set of 4 samples, which is not supported"
+  ]
+ },
+ "X03": {
+  "ok": false,
+  "why": [
+   "the project's reader refuses it: SWC: the soma is a branched set of 5 samples, which is not supported"
+  ]
+ },
+ "X04": {
+  "ok": false,
+  "why": [
+   "sample 3: parent 9 is not in the file",
+   "sample 3: parent id 9 is not smaller",
+   "the project's reader refuses it: SWC: sample 3 names a parent (9) that is not in the file"
+  ]
+ },
+ "X05": {
+  "ok": false,
+  "why": [
+   "sample 2: a one-sample section of zero length (it sits on its parent 1)",
+   "the project's reader refuses it: SWC: the soma samples all sit at one position"
+  ]
+ },
+ "X06": {
+  "ok": false,
+  "why": [
+   "0 roots (parent -1), not exactly one",
+   "sample 1: parent 0 is not in the file",
+   "the project's reader refuses it: SWC: sample 1 names a parent (0) that is not in the file"
+  ]
+ },
+ "K1.below": {
+  "ok": true,
+  "why": []
+ },
+ "K1.above": {
+  "ok": true,
+  "why": []
+ },
+ "K1.above+10^12": {
+  "ok": true,
+  "why": []
+ },
+ "K1.above+10^9": {
+  "ok": true,
+  "why": []
+ },
+ "K1.above+10^6": {
+  "ok": true,
+  "why": []
+ },
+ "K2.below": {
+  "ok": true,
+  "why": []
+ },
+ "K2.above": {
+  "ok": true,
+  "why": []
+ },
+ "K2.above+10^12": {
+  "ok": true,
+  "why": []
+ },
+ "K2.above+10^9": {
+  "ok": true,
+  "why": []
+ },
+ "K2.above+10^6": {
+  "ok": true,
+  "why": []
+ },
+ "K3.below": {
+  "ok": true,
+  "why": []
+ },
+ "K3.above": {
+  "ok": true,
+  "why": []
+ },
+ "K3.above+10^12": {
+  "ok": true,
+  "why": []
+ },
+ "K3.above+10^9": {
+  "ok": true,
+  "why": []
+ },
+ "K3.above+10^6": {
+  "ok": true,
+  "why": []
+ },
+ "K4.below": {
+  "ok": true,
+  "why": []
+ },
+ "K4.above": {
+  "ok": true,
+  "why": []
+ },
+ "Z01": {
+  "ok": true,
+  "why": []
+ },
+ "Z02": {
+  "ok": true,
+  "why": []
+ },
+ "Z03": {
+  "ok": true,
+  "why": []
+ },
+ "Z04": {
+  "ok": true,
+  "why": []
+ },
+ "Z05": {
+  "ok": true,
+  "why": []
+ },
+ "Z06": {
+  "ok": true,
+  "why": []
+ },
+ "Z07": {
+  "ok": true,
+  "why": []
+ },
+ "Z08": {
+  "ok": true,
+  "why": []
+ },
+ "Z09": {
+  "ok": true,
+  "why": []
+ },
+ "Z10": {
+  "ok": true,
+  "why": []
+ },
+ "Z11": {
+  "ok": true,
+  "why": []
+ },
+ "Z01.nudged": {
+  "ok": true,
+  "why": []
+ },
+ "Z02.nudged": {
+  "ok": true,
+  "why": []
+ },
+ "Z20.dt0.0125": {
+  "ok": true,
+  "why": []
+ },
+ "Z20.dt0.00625": {
+  "ok": true,
+  "why": []
+ },
+ "Z21.100ms": {
+  "ok": true,
+  "why": []
+ },
+ "Z30": {
+  "ok": true,
+  "why": []
+ },
+ "Z31": {
+  "ok": true,
+  "why": []
+ },
+ "Z32": {
+  "ok": true,
+  "why": []
+ },
+ "Z33": {
+  "ok": true,
+  "why": []
+ }
+}
