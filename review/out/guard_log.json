@@ -8,7 +8,7 @@
   "exitCode": 0,
   "crashReportsBefore": 7,
   "crashReportsAfter": 7,
-  "seconds": 31.1,
+  "seconds": 30.0,
   "reportFoldersReadable": {
    "/Users/aeronite/Library/Logs/DiagnosticReports": true,
    "/Users/aeronite/Library/Logs/DiagnosticReports/Retired": true
@@ -38,7 +38,7 @@
   "exitCode": 0,
   "crashReportsBefore": 7,
   "crashReportsAfter": 7,
-  "seconds": 3.5,
+  "seconds": 3.8,
   "reportFoldersReadable": {
    "/Users/aeronite/Library/Logs/DiagnosticReports": true,
    "/Users/aeronite/Library/Logs/DiagnosticReports/Retired": true

@@ -1140,16 +1140,22 @@
   "why": []
  },
  "S15": {
-  "ok": true,
-  "why": []
+  "ok": false,
+  "why": [
+   "the project's reader refuses it: SWC: the soma is a branched set of 3 samples, which is not supported (three soma samples that do not meet NeuroMorpho's sphere convention: equal radii, about one diameter long, no branches on the side samples)"
+  ]
  },
  "S16": {
-  "ok": true,
-  "why": []
+  "ok": false,
+  "why": [
+   "the project's reader refuses it: SWC: the soma is a branched set of 3 samples, which is not supported (three soma samples that do not meet NeuroMorpho's sphere convention: equal radii, about one diameter long, no branches on the side samples)"
+  ]
  },
  "S17": {
-  "ok": true,
-  "why": []
+  "ok": false,
+  "why": [
+   "the project's reader refuses it: SWC: the soma is a branched set of 3 samples, which is not supported (three soma samples that do not meet NeuroMorpho's sphere convention: equal radii, about one diameter long, no branches on the side samples)"
+  ]
  },
  "S18": {
   "ok": true,

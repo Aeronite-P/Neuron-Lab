@@ -11,7 +11,7 @@
   "maxDV": 1.8128076817447436e-10,
   "where": {
    "site": 0,
-   "t": 39.475
+   "t": 39.47500000000041
   },
   "nan": false,
   "countsA": [
@@ -21,8 +21,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 1.6910917111090384e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 9.876544027065393e-13,
+  "timeGridDiff": 0,
   "vmin": -74.4204250125757,
   "vmax": 40.49982749746493,
   "geometry": {
@@ -43,10 +43,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 7.219477512856306,
+  "maxDV": 2.0802026767796633e-10,
   "where": {
    "site": 0,
-   "t": 11.5
+   "t": 49.5250000000027
   },
   "nan": false,
   "countsA": [
@@ -56,10 +56,10 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 0.02500329009567892,
-  "timeGridDiff": 1.4168222151056398e-11,
-  "vmin": -74.41950293531008,
-  "vmax": 40.465326303397184,
+  "maxDT": 1.1297629498585593e-12,
+  "timeGridDiff": 0,
+  "vmin": -74.41950311178518,
+  "vmax": 40.46535090740692,
   "geometry": {
    "areaRel": 0,
    "riRel": 0,
@@ -67,7 +67,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T03",
@@ -78,10 +78,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 7.2200513182745505,
+  "maxDV": 6.73887612379076e-11,
   "where": {
    "site": 0,
-   "t": 1.6
+   "t": 14.49999999999971
   },
   "nan": false,
   "countsA": [
@@ -91,10 +91,10 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 0.02495663240104773,
-  "timeGridDiff": 1.2825296380469808e-12,
-  "vmin": -74.42040722358844,
-  "vmax": 40.4995073575245,
+  "maxDT": 3.3928415632544784e-13,
+  "timeGridDiff": 0,
+  "vmin": -74.42040264869506,
+  "vmax": 40.49941910371734,
   "geometry": {
    "areaRel": 0,
    "riRel": 0,
@@ -102,7 +102,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T04",
@@ -113,10 +113,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 24.31448360672281,
+  "maxDV": 5.3443471870195935e-11,
   "where": {
    "site": 0,
-   "t": 1.4000000000000001
+   "t": 1.5000000000000007
   },
   "nan": false,
   "countsA": [
@@ -126,10 +126,10 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 0.09994104134305815,
-  "timeGridDiff": 2.913225216616411e-13,
-  "vmin": -76.11734564011226,
-  "vmax": 39.492037137484004,
+  "maxDT": 7.571721027943568e-14,
+  "timeGridDiff": 0,
+  "vmin": -76.11632875997711,
+  "vmax": 39.31921533639314,
   "geometry": {
    "areaRel": 0,
    "riRel": 0,
@@ -137,7 +137,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T05",
@@ -151,7 +151,7 @@
   "maxDV": 8.392220252062543e-11,
   "where": {
    "site": 0,
-   "t": 1
+   "t": 1.0000000000000002
   },
   "nan": false,
   "countsA": [
@@ -162,7 +162,7 @@
   ],
   "countsEqual": true,
   "maxDT": 1.1812772982011666e-13,
-  "timeGridDiff": 2.913225216616411e-13,
+  "timeGridDiff": 0,
   "vmin": -76.11865679650269,
   "vmax": 39.83350973782623,
   "geometry": {
@@ -183,10 +183,10 @@
   "warnings": [],
   "sections": 2,
   "compartments": 16,
-  "maxDV": 14.103138502029534,
+  "maxDV": 8.353850944331498e-11,
   "where": {
    "site": 2,
-   "t": 5.1000000000000005
+   "t": 5.200000000000006
   },
   "nan": false,
   "countsA": [
@@ -200,10 +200,10 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 0.05000463751489104,
-  "timeGridDiff": 1.2008172234345693e-12,
-  "vmin": -76.16094439787051,
-  "vmax": 40.92313850994745,
+  "maxDT": 1.687538997430238e-13,
+  "timeGridDiff": 0,
+  "vmin": -76.16094165952094,
+  "vmax": 40.92284452066459,
   "geometry": {
    "areaRel": 0,
    "riRel": 0,
@@ -211,7 +211,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T07",
@@ -225,7 +225,7 @@
   "maxDV": 1.3667467158029467e-10,
   "where": {
    "site": 0,
-   "t": 36.975
+   "t": 36.974999999999845
   },
   "nan": false,
   "countsA": [
@@ -235,8 +235,8 @@
    3
   ],
   "countsEqual": true,
-  "maxDT": 1.2008172234345693e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 6.750155989720952e-13,
+  "timeGridDiff": 0,
   "vmin": -74.41950293531008,
   "vmax": 40.465326303397184,
   "geometry": {
@@ -260,7 +260,7 @@
   "maxDV": 1.4210854715202004e-14,
   "where": {
    "site": 0,
-   "t": 22.675
+   "t": 22.674999999999248
   },
   "nan": false,
   "countsA": [
@@ -271,7 +271,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.1688428003253648e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -64.94861147878127,
   "geometry": {
@@ -295,7 +295,7 @@
   "maxDV": 1.0913936421275139e-11,
   "where": {
    "site": 0,
-   "t": 10.025
+   "t": 10.024999999999965
   },
   "nan": false,
   "countsA": [
@@ -305,8 +305,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 3.375077994860476e-14,
-  "timeGridDiff": 1.1688428003253648e-12,
+  "maxDT": 1.7763568394002505e-15,
+  "timeGridDiff": 0,
   "vmin": -76.21289679847389,
   "vmax": 43.488433524996964,
   "geometry": {
@@ -330,7 +330,7 @@
   "maxDV": 6.827960419286683e-11,
   "where": {
    "site": 0,
-   "t": 14.425
+   "t": 14.424999999999715
   },
   "nan": false,
   "countsA": [
@@ -340,8 +340,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 6.359357485052897e-13,
-  "timeGridDiff": 1.2825296380469808e-12,
+  "maxDT": 3.5704772471945034e-13,
+  "timeGridDiff": 0,
   "vmin": -76.0614585039447,
   "vmax": 40.49982749746493,
   "geometry": {
@@ -365,7 +365,7 @@
   "maxDV": 1.4786536439714837e-9,
   "where": {
    "site": 0,
-   "t": 299.925
+   "t": 299.92499999986416
   },
   "nan": false,
   "countsA": [
@@ -375,8 +375,8 @@
    24
   ],
   "countsEqual": true,
-  "maxDT": 1.4370016288012266e-10,
-  "timeGridDiff": 1.3591261449619196e-10,
+  "maxDT": 7.958078640513122e-12,
+  "timeGridDiff": 0,
   "vmin": -74.41950293531008,
   "vmax": 40.465326303397184,
   "geometry": {
@@ -400,7 +400,7 @@
   "maxDV": 1.5071055514681575e-10,
   "where": {
    "site": 0,
-   "t": 48.7
+   "t": 48.70000000000251
   },
   "nan": false,
   "countsA": [
@@ -410,8 +410,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 1.7337242752546445e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 7.531752999057062e-13,
+  "timeGridDiff": 0,
   "vmin": -76.06444189550695,
   "vmax": 39.394719250772596,
   "geometry": {
@@ -435,7 +435,7 @@
   "maxDV": 3.134097426027438e-10,
   "where": {
    "site": 4,
-   "t": 51.6
+   "t": 51.60000000000317
   },
   "nan": false,
   "countsA": [
@@ -457,8 +457,8 @@
    5
   ],
   "countsEqual": true,
-  "maxDT": 7.560174708487466e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 9.237055564881302e-13,
+  "timeGridDiff": 0,
   "vmin": -119.66237544821371,
   "vmax": 47.46494761472523,
   "geometry": {
@@ -482,7 +482,7 @@
   "maxDV": 1.77386993982509e-11,
   "where": {
    "site": 0,
-   "t": 16.275000000000002
+   "t": 16.27499999999961
   },
   "nan": false,
   "countsA": [
@@ -496,8 +496,8 @@
    10
   ],
   "countsEqual": true,
-  "maxDT": 1.3571366253017914e-11,
-  "timeGridDiff": 1.871569565992104e-11,
+  "maxDT": 5.684341886080802e-14,
+  "timeGridDiff": 0,
   "vmin": -76.18225140697399,
   "vmax": 41.52397431182198,
   "geometry": {
@@ -521,7 +521,7 @@
   "maxDV": 1.276703187613748e-10,
   "where": {
    "site": 0,
-   "t": 38.6
+   "t": 38.600000000000215
   },
   "nan": false,
   "countsA": [
@@ -531,8 +531,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 4.192202140984591e-13,
-  "timeGridDiff": 5.080380560684716e-12,
+  "maxDT": 2.3447910280083306e-13,
+  "timeGridDiff": 0,
   "vmin": -133.64909803307995,
   "vmax": 47.00676392627687,
   "geometry": {
@@ -564,7 +564,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 6.004086117172847e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -64.94861147878127,
   "geometry": {
@@ -585,10 +585,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 25.6
+   "t": 25.674999999999077
   },
   "nan": false,
   "countsA": [
@@ -599,7 +599,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.1119993814645568e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -609,7 +609,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.1",
@@ -620,10 +620,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 26.5
+   "t": 26.574999999999026
   },
   "nan": false,
   "countsA": [
@@ -634,7 +634,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.1688428003253648e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -644,7 +644,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.2",
@@ -655,10 +655,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 30.425
+   "t": 30.499999999998803
   },
   "nan": false,
   "countsA": [
@@ -669,7 +669,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.2825296380469808e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -679,7 +679,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.3",
@@ -690,10 +690,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 29.525000000000002
+   "t": 29.599999999998854
   },
   "nan": false,
   "countsA": [
@@ -704,7 +704,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.2825296380469808e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -714,7 +714,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.4",
@@ -728,7 +728,7 @@
   "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 42.6
+   "t": 42.600000000001124
   },
   "nan": false,
   "countsA": [
@@ -739,7 +739,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.8971491044794675e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -760,10 +760,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 26.925
+   "t": 26.999999999999
   },
   "nan": false,
   "countsA": [
@@ -774,7 +774,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.1688428003253648e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -784,7 +784,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.6",
@@ -798,7 +798,7 @@
   "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 4.075
+   "t": 4.075000000000024
   },
   "nan": false,
   "countsA": [
@@ -809,7 +809,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 7.993605777301127e-14,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -830,10 +830,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 26.55
+   "t": 26.624999999999023
   },
   "nan": false,
   "countsA": [
@@ -844,7 +844,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.1688428003253648e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -854,7 +854,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.8",
@@ -865,10 +865,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 30.400000000000002
+   "t": 30.474999999998804
   },
   "nan": false,
   "countsA": [
@@ -879,7 +879,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.2825296380469808e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -889,7 +889,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.9",
@@ -900,10 +900,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 22.525000000000002
+   "t": 22.599999999999252
   },
   "nan": false,
   "countsA": [
@@ -914,7 +914,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 9.414691248821327e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -924,7 +924,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.10",
@@ -935,10 +935,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 24.025000000000002
+   "t": 24.099999999999167
   },
   "nan": false,
   "countsA": [
@@ -949,7 +949,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.0551559626037488e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -959,7 +959,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.11",
@@ -973,7 +973,7 @@
   "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 42.25
+   "t": 42.250000000001044
   },
   "nan": false,
   "countsA": [
@@ -984,7 +984,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.8971491044794675e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1005,10 +1005,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 21
+   "t": 21.07499999999934
   },
   "nan": false,
   "countsA": [
@@ -1019,7 +1019,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 8.277822871605167e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1029,7 +1029,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.13",
@@ -1040,10 +1040,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 33.525
+   "t": 33.59999999999908
   },
   "nan": false,
   "countsA": [
@@ -1054,7 +1054,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.2825296380469808e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1064,7 +1064,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.14",
@@ -1075,10 +1075,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 34.1
+   "t": 34.17499999999921
   },
   "nan": false,
   "countsA": [
@@ -1089,7 +1089,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.2825296380469808e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1099,7 +1099,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.15",
@@ -1113,7 +1113,7 @@
   "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 8.1
+   "t": 8.100000000000074
   },
   "nan": false,
   "countsA": [
@@ -1124,7 +1124,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.474376176702208e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1145,10 +1145,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496843,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 9.950000000000001
+   "t": 9.000000000000023
   },
   "nan": false,
   "countsA": [
@@ -1159,9 +1159,9 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.474376176702208e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
-  "vmax": -57.436188513540316,
+  "vmax": -57.256603326359546,
   "geometry": {
    "areaRel": 0,
    "riRel": 0,
@@ -1169,7 +1169,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.17",
@@ -1180,10 +1180,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 13.825000000000001
+   "t": 13.899999999999745
   },
   "nan": false,
   "countsA": [
@@ -1194,7 +1194,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 4.298783551348606e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1204,7 +1204,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.18",
@@ -1215,10 +1215,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 19.8
+   "t": 19.874999999999407
   },
   "nan": false,
   "countsA": [
@@ -1229,7 +1229,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 7.709388682997087e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1239,7 +1239,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.19",
@@ -1250,10 +1250,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 18.85
+   "t": 18.92499999999946
   },
   "nan": false,
   "countsA": [
@@ -1264,7 +1264,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 7.140954494389007e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1274,7 +1274,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.20",
@@ -1285,10 +1285,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 29.150000000000002
+   "t": 29.224999999998875
   },
   "nan": false,
   "countsA": [
@@ -1299,7 +1299,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.2825296380469808e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1309,7 +1309,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.21",
@@ -1323,7 +1323,7 @@
   "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 6.425000000000001
+   "t": 6.4250000000000576
   },
   "nan": false,
   "countsA": [
@@ -1334,7 +1334,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 7.993605777301127e-14,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1355,10 +1355,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 29.875
+   "t": 29.949999999998834
   },
   "nan": false,
   "countsA": [
@@ -1369,7 +1369,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.2825296380469808e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1379,7 +1379,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.23",
@@ -1390,10 +1390,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 28.85
+   "t": 28.924999999998892
   },
   "nan": false,
   "countsA": [
@@ -1404,7 +1404,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.2825296380469808e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1414,7 +1414,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.24",
@@ -1425,10 +1425,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 20.925
+   "t": 20.999999999999343
   },
   "nan": false,
   "countsA": [
@@ -1439,7 +1439,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 8.277822871605167e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1449,7 +1449,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.25",
@@ -1463,7 +1463,7 @@
   "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 42.275000000000006
+   "t": 42.27500000000105
   },
   "nan": false,
   "countsA": [
@@ -1474,7 +1474,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.8971491044794675e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1498,7 +1498,7 @@
   "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 40.325
+   "t": 40.32500000000061
   },
   "nan": false,
   "countsA": [
@@ -1509,7 +1509,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.4424017535930034e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1533,7 +1533,7 @@
   "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 38.5
+   "t": 38.50000000000019
   },
   "nan": false,
   "countsA": [
@@ -1544,7 +1544,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.2825296380469808e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1565,10 +1565,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 15.9
+   "t": 15.974999999999627
   },
   "nan": false,
   "countsA": [
@@ -1579,7 +1579,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 5.435651928564766e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1589,7 +1589,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.29",
@@ -1600,10 +1600,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 31.175
+   "t": 31.24999999999876
   },
   "nan": false,
   "countsA": [
@@ -1614,7 +1614,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.2825296380469808e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1624,7 +1624,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.30",
@@ -1635,10 +1635,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 12.600000000000001
+   "t": 12.674999999999814
   },
   "nan": false,
   "countsA": [
@@ -1649,7 +1649,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 3.7481129311345285e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1659,7 +1659,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.31",
@@ -1673,7 +1673,7 @@
   "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 2.875
+   "t": 2.875000000000007
   },
   "nan": false,
   "countsA": [
@@ -1684,7 +1684,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 5.1514348342607263e-14,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1705,10 +1705,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 37.050000000000004
+   "t": 37.12499999999988
   },
   "nan": false,
   "countsA": [
@@ -1719,9 +1719,9 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.2825296380469808e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
-  "vmax": -57.436188513540316,
+  "vmax": -57.61622266368904,
   "geometry": {
    "areaRel": 0,
    "riRel": 0,
@@ -1729,7 +1729,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.33",
@@ -1743,7 +1743,7 @@
   "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 48.95
+   "t": 48.95000000000257
   },
   "nan": false,
   "countsA": [
@@ -1754,7 +1754,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 3.26139115713886e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1775,10 +1775,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 14.850000000000001
+   "t": 14.924999999999686
   },
   "nan": false,
   "countsA": [
@@ -1789,7 +1789,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 4.867217739956686e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1799,7 +1799,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.35",
@@ -1813,7 +1813,7 @@
   "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 7.4
+   "t": 7.400000000000071
   },
   "nan": false,
   "countsA": [
@@ -1824,7 +1824,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 9.059419880941277e-14,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1845,10 +1845,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 37.2
+   "t": 37.27499999999991
   },
   "nan": false,
   "countsA": [
@@ -1859,9 +1859,9 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.2825296380469808e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
-  "vmax": -57.436188513540316,
+  "vmax": -57.61622266368904,
   "geometry": {
    "areaRel": 0,
    "riRel": 0,
@@ -1869,7 +1869,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.37",
@@ -1880,10 +1880,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 17.375
+   "t": 17.449999999999545
   },
   "nan": false,
   "countsA": [
@@ -1894,7 +1894,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 6.572520305780927e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1904,7 +1904,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.38",
@@ -1915,10 +1915,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 27.675
+   "t": 27.74999999999896
   },
   "nan": false,
   "countsA": [
@@ -1929,7 +1929,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.2256862191861728e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1939,7 +1939,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T20.39",
@@ -1950,10 +1950,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.19844755996496133,
+  "maxDV": 4.263256414560601e-14,
   "where": {
    "site": 0,
-   "t": 28.85
+   "t": 28.924999999998892
   },
   "nan": false,
   "countsA": [
@@ -1964,7 +1964,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.2825296380469808e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.436188513540316,
   "geometry": {
@@ -1974,7 +1974,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T21.0",
@@ -1985,10 +1985,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.7878957578806762,
+  "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 42.300000000000004
+   "t": 43.29999999999968
   },
   "nan": false,
   "countsA": [
@@ -1999,7 +1999,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 4.760636329592671e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2009,7 +2009,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T21.1",
@@ -2020,10 +2020,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.7878957578806762,
+  "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 7.2
+   "t": 8.199999999999982
   },
   "nan": false,
   "countsA": [
@@ -2034,7 +2034,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 2.1316282072803006e-14,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2044,7 +2044,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T21.2",
@@ -2055,10 +2055,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.7878957578806762,
+  "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 42.5
+   "t": 43.499999999999666
   },
   "nan": false,
   "countsA": [
@@ -2069,7 +2069,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 4.760636329592671e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2079,7 +2079,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T21.3",
@@ -2090,10 +2090,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.7878957578806762,
+  "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 41.1
+   "t": 42.099999999999746
   },
   "nan": false,
   "countsA": [
@@ -2104,7 +2104,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 4.192202140984591e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2114,7 +2114,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T21.4",
@@ -2128,7 +2128,7 @@
   "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 20.200000000000003
+   "t": 20.200000000000152
   },
   "nan": false,
   "countsA": [
@@ -2139,7 +2139,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.9184653865522705e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2174,7 +2174,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 9.769962616701378e-15,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2195,10 +2195,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.7878957578806762,
+  "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 3.9000000000000004
+   "t": 4.899999999999991
   },
   "nan": false,
   "countsA": [
@@ -2209,7 +2209,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.687538997430238e-14,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2219,7 +2219,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T21.7",
@@ -2230,10 +2230,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.7878957578806762,
+  "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 42.1
+   "t": 43.09999999999969
   },
   "nan": false,
   "countsA": [
@@ -2244,7 +2244,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 4.760636329592671e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2254,7 +2254,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T21.8",
@@ -2268,7 +2268,7 @@
   "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 25.8
+   "t": 25.80000000000023
   },
   "nan": false,
   "countsA": [
@@ -2279,7 +2279,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 2.6290081223123707e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2303,7 +2303,7 @@
   "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 27.3
+   "t": 27.300000000000253
   },
   "nan": false,
   "countsA": [
@@ -2314,7 +2314,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 2.913225216616411e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2338,7 +2338,7 @@
   "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 14.5
+   "t": 14.500000000000071
   },
   "nan": false,
   "countsA": [
@@ -2349,7 +2349,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.0658141036401503e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2373,7 +2373,7 @@
   "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 26.1
+   "t": 26.100000000000236
   },
   "nan": false,
   "countsA": [
@@ -2384,7 +2384,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 2.7711166694643907e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2405,10 +2405,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.7878957578808183,
+  "maxDV": 1.4921397450962104e-13,
   "where": {
    "site": 0,
-   "t": 37.800000000000004
+   "t": 37.79999999999999
   },
   "nan": false,
   "countsA": [
@@ -2419,9 +2419,9 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 3.197442310920451e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
-  "vmax": -57.462975332050824,
+  "vmax": -56.74970358078351,
   "geometry": {
    "areaRel": 0,
    "riRel": 0,
@@ -2429,7 +2429,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T21.13",
@@ -2440,10 +2440,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.7878957578806762,
+  "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 4.5
+   "t": 5.4999999999999885
   },
   "nan": false,
   "countsA": [
@@ -2454,7 +2454,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 2.042810365310288e-14,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2464,7 +2464,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T21.14",
@@ -2478,7 +2478,7 @@
   "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 33.2
+   "t": 33.20000000000025
   },
   "nan": false,
   "countsA": [
@@ -2489,7 +2489,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 3.197442310920451e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2510,10 +2510,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.7878957578808183,
+  "maxDV": 1.4921397450962104e-13,
   "where": {
    "site": 0,
-   "t": 3.3000000000000003
+   "t": 3.2999999999999963
   },
   "nan": false,
   "countsA": [
@@ -2524,9 +2524,9 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.3322676295501878e-14,
+  "timeGridDiff": 0,
   "vmin": -65,
-  "vmax": -57.462975332050824,
+  "vmax": -56.74970358078351,
   "geometry": {
    "areaRel": 0,
    "riRel": 0,
@@ -2534,7 +2534,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T21.16",
@@ -2548,7 +2548,7 @@
   "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 23.200000000000003
+   "t": 23.200000000000195
   },
   "nan": false,
   "countsA": [
@@ -2559,7 +2559,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 2.3447910280083306e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2583,7 +2583,7 @@
   "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 32.7
+   "t": 32.70000000000028
   },
   "nan": false,
   "countsA": [
@@ -2594,7 +2594,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 3.197442310920451e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2615,10 +2615,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.7878957578806762,
+  "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 49.300000000000004
+   "t": 50.29999999999928
   },
   "nan": false,
   "countsA": [
@@ -2629,7 +2629,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 8.739675649849232e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2639,7 +2639,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T21.19",
@@ -2653,7 +2653,7 @@
   "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 22.400000000000002
+   "t": 22.400000000000183
   },
   "nan": false,
   "countsA": [
@@ -2664,7 +2664,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 2.2026824808563106e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2688,7 +2688,7 @@
   "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 24.3
+   "t": 24.30000000000021
   },
   "nan": false,
   "countsA": [
@@ -2699,7 +2699,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 2.4868995751603507e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2723,7 +2723,7 @@
   "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 18.6
+   "t": 18.60000000000013
   },
   "nan": false,
   "countsA": [
@@ -2734,7 +2734,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.6342482922482304e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2755,10 +2755,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.7878957578806762,
+  "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 2.5
+   "t": 3.4999999999999956
   },
   "nan": false,
   "countsA": [
@@ -2769,7 +2769,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.3322676295501878e-14,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2779,7 +2779,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T21.23",
@@ -2804,7 +2804,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 3.197442310920451e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2828,7 +2828,7 @@
   "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 21.900000000000002
+   "t": 21.900000000000176
   },
   "nan": false,
   "countsA": [
@@ -2839,7 +2839,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 2.0605739337042905e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2860,10 +2860,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.7878957578806762,
+  "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 38
+   "t": 38.99999999999992
   },
   "nan": false,
   "countsA": [
@@ -2874,7 +2874,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 3.197442310920451e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2884,7 +2884,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T21.26",
@@ -2898,7 +2898,7 @@
   "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 16
+   "t": 16.000000000000092
   },
   "nan": false,
   "countsA": [
@@ -2909,7 +2909,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.3500311979441904e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2933,7 +2933,7 @@
   "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 28.700000000000003
+   "t": 28.700000000000273
   },
   "nan": false,
   "countsA": [
@@ -2944,7 +2944,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 3.055333763768431e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -2968,7 +2968,7 @@
   "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 18.3
+   "t": 18.300000000000125
   },
   "nan": false,
   "countsA": [
@@ -2979,7 +2979,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.6342482922482304e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -3000,10 +3000,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.7878957578806762,
+  "maxDV": 1.1368683772161603e-13,
   "where": {
    "site": 0,
-   "t": 42.2
+   "t": 43.19999999999968
   },
   "nan": false,
   "countsA": [
@@ -3014,7 +3014,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 4.760636329592671e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.462975332050824,
   "geometry": {
@@ -3024,7 +3024,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T22.0",
@@ -3038,7 +3038,7 @@
   "maxDV": 1.2789769243681803e-13,
   "where": {
    "site": 0,
-   "t": 9
+   "t": 9.00000000000006
   },
   "nan": false,
   "countsA": [
@@ -3049,7 +3049,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.0302869668521453e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.44514596562447,
   "geometry": {
@@ -3073,7 +3073,7 @@
   "maxDV": 1.2789769243681803e-13,
   "where": {
    "site": 0,
-   "t": 6.9
+   "t": 6.9000000000000306
   },
   "nan": false,
   "countsA": [
@@ -3084,7 +3084,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 6.039613253960852e-14,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.44514596562447,
   "geometry": {
@@ -3105,10 +3105,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.3959078186365588,
+  "maxDV": 1.2789769243681803e-13,
   "where": {
    "site": 0,
-   "t": 31.55
+   "t": 32.54999999999922
   },
   "nan": false,
   "countsA": [
@@ -3119,7 +3119,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 9.166001291305292e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.44514596562447,
   "geometry": {
@@ -3129,7 +3129,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T22.3",
@@ -3140,10 +3140,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.3959078186365588,
+  "maxDV": 1.2789769243681803e-13,
   "where": {
    "site": 0,
-   "t": 31.200000000000003
+   "t": 32.19999999999924
   },
   "nan": false,
   "countsA": [
@@ -3154,7 +3154,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 9.166001291305292e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.44514596562447,
   "geometry": {
@@ -3164,7 +3164,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T22.4",
@@ -3178,7 +3178,7 @@
   "maxDV": 1.2789769243681803e-13,
   "where": {
    "site": 0,
-   "t": 7.25
+   "t": 7.2500000000000355
   },
   "nan": false,
   "countsA": [
@@ -3189,7 +3189,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 7.460698725481052e-14,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.44514596562447,
   "geometry": {
@@ -3210,10 +3210,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.39590781863642377,
+  "maxDV": 1.2789769243681803e-13,
   "where": {
    "site": 0,
-   "t": 19.5
+   "t": 19.449999999999964
   },
   "nan": false,
   "countsA": [
@@ -3224,9 +3224,9 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.8118839761882555e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
-  "vmax": -57.44514596562447,
+  "vmax": -57.086824485467396,
   "geometry": {
    "areaRel": 0,
    "riRel": 0,
@@ -3234,7 +3234,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T22.6",
@@ -3245,10 +3245,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.3959078186365588,
+  "maxDV": 1.2789769243681803e-13,
   "where": {
    "site": 0,
-   "t": 18.900000000000002
+   "t": 19.899999999999938
   },
   "nan": false,
   "countsA": [
@@ -3259,7 +3259,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.8118839761882555e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.44514596562447,
   "geometry": {
@@ -3269,7 +3269,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T22.7",
@@ -3280,10 +3280,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.3959078186365588,
+  "maxDV": 1.2789769243681803e-13,
   "where": {
    "site": 0,
-   "t": 46.900000000000006
+   "t": 47.89999999999835
   },
   "nan": false,
   "countsA": [
@@ -3294,7 +3294,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.7692514120426495e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.44514596562447,
   "geometry": {
@@ -3304,7 +3304,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T22.8",
@@ -3315,10 +3315,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.3959078186365588,
+  "maxDV": 1.2789769243681803e-13,
   "where": {
    "site": 0,
-   "t": 42.650000000000006
+   "t": 43.64999999999859
   },
   "nan": false,
   "countsA": [
@@ -3329,7 +3329,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.5418777365994174e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.44514596562447,
   "geometry": {
@@ -3339,7 +3339,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T22.9",
@@ -3350,10 +3350,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.3959078186365588,
+  "maxDV": 1.2789769243681803e-13,
   "where": {
    "site": 0,
-   "t": 31.5
+   "t": 32.499999999999226
   },
   "nan": false,
   "countsA": [
@@ -3364,7 +3364,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 9.166001291305292e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.44514596562447,
   "geometry": {
@@ -3374,7 +3374,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T22.10",
@@ -3385,10 +3385,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.3959078186365588,
+  "maxDV": 1.2789769243681803e-13,
   "where": {
    "site": 0,
-   "t": 20.55
+   "t": 21.549999999999844
   },
   "nan": false,
   "countsA": [
@@ -3399,7 +3399,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 2.948752353404416e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.44514596562447,
   "geometry": {
@@ -3409,7 +3409,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T22.11",
@@ -3420,10 +3420,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.3959078186365588,
+  "maxDV": 1.2789769243681803e-13,
   "where": {
    "site": 0,
-   "t": 45.95
+   "t": 46.949999999998404
   },
   "nan": false,
   "countsA": [
@@ -3434,7 +3434,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.7124079931818414e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.44514596562447,
   "geometry": {
@@ -3444,7 +3444,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T22.12",
@@ -3455,10 +3455,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.3959078186365588,
+  "maxDV": 1.2789769243681803e-13,
   "where": {
    "site": 0,
-   "t": 29.400000000000002
+   "t": 30.39999999999934
   },
   "nan": false,
   "countsA": [
@@ -3469,7 +3469,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 8.029132914089132e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.44514596562447,
   "geometry": {
@@ -3479,7 +3479,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T22.13",
@@ -3490,10 +3490,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.3959078186365588,
+  "maxDV": 1.2789769243681803e-13,
   "where": {
    "site": 0,
-   "t": 21.75
+   "t": 22.749999999999776
   },
   "nan": false,
   "countsA": [
@@ -3504,7 +3504,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 3.517186542012496e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.44514596562447,
   "geometry": {
@@ -3514,7 +3514,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T22.14",
@@ -3528,7 +3528,7 @@
   "maxDV": 1.2789769243681803e-13,
   "where": {
    "site": 0,
-   "t": 16.35
+   "t": 16.35000000000014
   },
   "nan": false,
   "countsA": [
@@ -3539,7 +3539,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.5987211554602254e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.44514596562447,
   "geometry": {
@@ -3560,10 +3560,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.3959078186365588,
+  "maxDV": 1.2789769243681803e-13,
   "where": {
    "site": 0,
-   "t": 25.75
+   "t": 26.74999999999955
   },
   "nan": false,
   "countsA": [
@@ -3574,7 +3574,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 5.790923296444817e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.44514596562447,
   "geometry": {
@@ -3584,7 +3584,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T22.16",
@@ -3595,10 +3595,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.39590781863642377,
+  "maxDV": 1.2789769243681803e-13,
   "where": {
    "site": 0,
-   "t": 1.4500000000000002
+   "t": 1.399999999999999
   },
   "nan": false,
   "countsA": [
@@ -3609,9 +3609,9 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.021405182655144e-14,
+  "timeGridDiff": 0,
   "vmin": -65,
-  "vmax": -57.44514596562447,
+  "vmax": -57.086824485467396,
   "geometry": {
    "areaRel": 0,
    "riRel": 0,
@@ -3619,7 +3619,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T22.17",
@@ -3630,10 +3630,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.3959078186365588,
+  "maxDV": 1.2789769243681803e-13,
   "where": {
    "site": 0,
-   "t": 44.050000000000004
+   "t": 45.04999999999851
   },
   "nan": false,
   "countsA": [
@@ -3644,7 +3644,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.6555645743210334e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.44514596562447,
   "geometry": {
@@ -3654,7 +3654,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T22.18",
@@ -3668,7 +3668,7 @@
   "maxDV": 1.2789769243681803e-13,
   "where": {
    "site": 0,
-   "t": 16.05
+   "t": 16.050000000000157
   },
   "nan": false,
   "countsA": [
@@ -3679,7 +3679,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.5987211554602254e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.44514596562447,
   "geometry": {
@@ -3700,10 +3700,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.3959078186365588,
+  "maxDV": 1.2789769243681803e-13,
   "where": {
    "site": 0,
-   "t": 20.450000000000003
+   "t": 21.44999999999985
   },
   "nan": false,
   "countsA": [
@@ -3714,7 +3714,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 2.948752353404416e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.44514596562447,
   "geometry": {
@@ -3724,7 +3724,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T23.0",
@@ -3735,10 +3735,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.07949797357237287,
+  "maxDV": 1.4210854715202004e-14,
   "where": {
    "site": 0,
-   "t": 6.18
+   "t": 6.709999999999879
   },
   "nan": false,
   "countsA": [
@@ -3749,7 +3749,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.6342482922482304e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.43080026674239,
   "geometry": {
@@ -3759,7 +3759,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T23.1",
@@ -3770,10 +3770,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.07949797357237287,
+  "maxDV": 1.4210854715202004e-14,
   "where": {
    "site": 0,
-   "t": 3.99
+   "t": 4.519999999999926
   },
   "nan": false,
   "countsA": [
@@ -3784,7 +3784,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.270095140171179e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.43080026674239,
   "geometry": {
@@ -3794,7 +3794,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T23.2",
@@ -3808,7 +3808,7 @@
   "maxDV": 1.4210854715202004e-14,
   "where": {
    "site": 0,
-   "t": 37.78
+   "t": 37.780000000000875
   },
   "nan": false,
   "countsA": [
@@ -3819,7 +3819,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 2.5224267119483557e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.43080026674239,
   "geometry": {
@@ -3840,10 +3840,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.07949797357237287,
+  "maxDV": 1.4210854715202004e-14,
   "where": {
    "site": 0,
-   "t": 27.23
+   "t": 27.75999999999876
   },
   "nan": false,
   "countsA": [
@@ -3854,7 +3854,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.8829382497642655e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.43080026674239,
   "geometry": {
@@ -3864,7 +3864,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T23.4",
@@ -3875,10 +3875,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.07949797357237287,
+  "maxDV": 1.4210854715202004e-14,
   "where": {
    "site": 0,
-   "t": 25.71
+   "t": 26.239999999999064
   },
   "nan": false,
   "countsA": [
@@ -3889,7 +3889,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.4850343177386094e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.43080026674239,
   "geometry": {
@@ -3899,7 +3899,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T23.5",
@@ -3910,10 +3910,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.07949797357237287,
+  "maxDV": 1.4210854715202004e-14,
   "where": {
    "site": 0,
-   "t": 5.17
+   "t": 5.699999999999901
   },
   "nan": false,
   "countsA": [
@@ -3924,7 +3924,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.4832579608992091e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.43080026674239,
   "geometry": {
@@ -3934,7 +3934,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T23.6",
@@ -3945,10 +3945,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.07949797357237287,
+  "maxDV": 1.4210854715202004e-14,
   "where": {
    "site": 0,
-   "t": 27.990000000000002
+   "t": 28.51999999999861
   },
   "nan": false,
   "countsA": [
@@ -3959,7 +3959,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.8829382497642655e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.43080026674239,
   "geometry": {
@@ -3969,7 +3969,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T23.7",
@@ -3980,10 +3980,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.07949797357237287,
+  "maxDV": 1.4210854715202004e-14,
   "where": {
    "site": 0,
-   "t": 31.11
+   "t": 31.63999999999799
   },
   "nan": false,
   "countsA": [
@@ -3994,7 +3994,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 2.0818902157770935e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.43080026674239,
   "geometry": {
@@ -4004,7 +4004,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T23.8",
@@ -4018,7 +4018,7 @@
   "maxDV": 1.4210854715202004e-14,
   "where": {
    "site": 0,
-   "t": 44.75
+   "t": 44.75000000000444
   },
   "nan": false,
   "countsA": [
@@ -4029,7 +4029,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 6.103562100179261e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.43080026674239,
   "geometry": {
@@ -4053,7 +4053,7 @@
   "maxDV": 1.4210854715202004e-14,
   "where": {
    "site": 0,
-   "t": 48.59
+   "t": 48.590000000006405
   },
   "nan": false,
   "countsA": [
@@ -4064,7 +4064,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 8.149925179168349e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.43080026674239,
   "geometry": {
@@ -4085,10 +4085,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.07949797357237287,
+  "maxDV": 1.4210854715202004e-14,
   "where": {
    "site": 0,
-   "t": 29.91
+   "t": 30.43999999999823
   },
   "nan": false,
   "countsA": [
@@ -4099,7 +4099,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 2.0818902157770935e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.43080026674239,
   "geometry": {
@@ -4109,7 +4109,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T23.11",
@@ -4120,10 +4120,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.07949797357237287,
+  "maxDV": 1.4210854715202004e-14,
   "where": {
    "site": 0,
-   "t": 30.19
+   "t": 30.719999999998173
   },
   "nan": false,
   "countsA": [
@@ -4134,7 +4134,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 2.0818902157770935e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.43080026674239,
   "geometry": {
@@ -4144,7 +4144,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T23.12",
@@ -4155,10 +4155,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.07949797357237287,
+  "maxDV": 1.4210854715202004e-14,
   "where": {
    "site": 0,
-   "t": 28.66
+   "t": 29.189999999998477
   },
   "nan": false,
   "countsA": [
@@ -4169,7 +4169,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 2.0818902157770935e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.43080026674239,
   "geometry": {
@@ -4179,7 +4179,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T23.13",
@@ -4190,10 +4190,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.07949797357237287,
+  "maxDV": 1.4210854715202004e-14,
   "where": {
    "site": 0,
-   "t": 24.36
+   "t": 24.889999999999333
   },
   "nan": false,
   "countsA": [
@@ -4204,7 +4204,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.2860823517257813e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.43080026674239,
   "geometry": {
@@ -4214,7 +4214,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T23.14",
@@ -4225,10 +4225,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.07949797357237287,
+  "maxDV": 1.4210854715202004e-14,
   "where": {
    "site": 0,
-   "t": 4.73
+   "t": 5.25999999999991
   },
   "nan": false,
   "countsA": [
@@ -4239,7 +4239,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.4832579608992091e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.43080026674239,
   "geometry": {
@@ -4249,7 +4249,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T23.15",
@@ -4260,10 +4260,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.07949797357237287,
+  "maxDV": 1.4210854715202004e-14,
   "where": {
    "site": 0,
-   "t": 32.59
+   "t": 33.11999999999849
   },
   "nan": false,
   "countsA": [
@@ -4274,7 +4274,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 2.0818902157770935e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.43080026674239,
   "geometry": {
@@ -4284,7 +4284,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T23.16",
@@ -4295,10 +4295,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.07949797357237287,
+  "maxDV": 1.4210854715202004e-14,
   "where": {
    "site": 0,
-   "t": 32.55
+   "t": 33.07999999999847
   },
   "nan": false,
   "countsA": [
@@ -4309,7 +4309,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 2.0818902157770935e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.43080026674239,
   "geometry": {
@@ -4319,7 +4319,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T23.17",
@@ -4333,7 +4333,7 @@
   "maxDV": 1.4210854715202004e-14,
   "where": {
    "site": 0,
-   "t": 50.300000000000004
+   "t": 50.30000000000728
   },
   "nan": false,
   "countsA": [
@@ -4344,7 +4344,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 8.661515948915621e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.43080026674239,
   "geometry": {
@@ -4365,10 +4365,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.07949797357237287,
+  "maxDV": 1.4210854715202004e-14,
   "where": {
    "site": 0,
-   "t": 35.53
+   "t": 36.059999999999995
   },
   "nan": false,
   "countsA": [
@@ -4379,9 +4379,9 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 2.0818902157770935e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
-  "vmax": -57.43080026674239,
+  "vmax": -57.50280853855508,
   "geometry": {
    "areaRel": 0,
    "riRel": 0,
@@ -4389,7 +4389,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T23.19",
@@ -4400,10 +4400,10 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.07949797357237287,
+  "maxDV": 1.4210854715202004e-14,
   "where": {
    "site": 0,
-   "t": 6.76
+   "t": 7.289999999999867
   },
   "nan": false,
   "countsA": [
@@ -4414,7 +4414,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.6342482922482304e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.43080026674239,
   "geometry": {
@@ -4424,7 +4424,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "T24.0",
@@ -4438,7 +4438,7 @@
   "maxDV": 2.842170943040401e-14,
   "where": {
    "site": 0,
-   "t": 6.81
+   "t": 6.809999999999951
   },
   "nan": false,
   "countsA": [
@@ -4449,7 +4449,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 7.460698725481052e-14,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -58.16066073741902,
   "geometry": {
@@ -4473,7 +4473,7 @@
   "maxDV": 2.842170943040401e-14,
   "where": {
    "site": 0,
-   "t": 29.73
+   "t": 29.730000000000746
   },
   "nan": false,
   "countsA": [
@@ -4484,7 +4484,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 8.668621376273222e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -58.16066073741902,
   "geometry": {
@@ -4508,7 +4508,7 @@
   "maxDV": 2.842170943040401e-14,
   "where": {
    "site": 0,
-   "t": 44.37
+   "t": 44.3700000000013
   },
   "nan": false,
   "countsA": [
@@ -4519,7 +4519,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.3997691894473974e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -58.16066073741902,
   "geometry": {
@@ -4543,7 +4543,7 @@
   "maxDV": 2.842170943040401e-14,
   "where": {
    "site": 0,
-   "t": 16.08
+   "t": 16.08000000000023
   },
   "nan": false,
   "countsA": [
@@ -4554,7 +4554,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 3.410605131648481e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -58.16066073741902,
   "geometry": {
@@ -4578,7 +4578,7 @@
   "maxDV": 2.842170943040401e-14,
   "where": {
    "site": 0,
-   "t": 42.269999999999996
+   "t": 42.27000000000122
   },
   "nan": false,
   "countsA": [
@@ -4589,7 +4589,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.3216094885137863e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -58.16066073741902,
   "geometry": {
@@ -4613,7 +4613,7 @@
   "maxDV": 2.842170943040401e-14,
   "where": {
    "site": 0,
-   "t": 17.55
+   "t": 17.550000000000285
   },
   "nan": false,
   "countsA": [
@@ -4624,7 +4624,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 3.801403636316536e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -58.16066073741902,
   "geometry": {
@@ -4648,7 +4648,7 @@
   "maxDV": 2.842170943040401e-14,
   "where": {
    "site": 0,
-   "t": 34.86
+   "t": 34.86000000000094
   },
   "nan": false,
   "countsA": [
@@ -4659,7 +4659,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.0587086762825493e-12,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -58.16066073741902,
   "geometry": {
@@ -4683,7 +4683,7 @@
   "maxDV": 2.842170943040401e-14,
   "where": {
    "site": 0,
-   "t": 30.029999999999998
+   "t": 30.030000000000758
   },
   "nan": false,
   "countsA": [
@@ -4694,7 +4694,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 8.668621376273222e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -58.16066073741902,
   "geometry": {
@@ -4718,7 +4718,7 @@
   "maxDV": 2.842170943040401e-14,
   "where": {
    "site": 0,
-   "t": 3.81
+   "t": 3.8100000000000094
   },
   "nan": false,
   "countsA": [
@@ -4729,7 +4729,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 5.240252676230739e-14,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -58.16066073741902,
   "geometry": {
@@ -4753,7 +4753,7 @@
   "maxDV": 2.842170943040401e-14,
   "where": {
    "site": 0,
-   "t": 13.5
+   "t": 13.500000000000133
   },
   "nan": false,
   "countsA": [
@@ -4764,7 +4764,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 2.2737367544323206e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -58.16066073741902,
   "geometry": {
@@ -4788,7 +4788,7 @@
   "maxDV": 2.842170943040401e-14,
   "where": {
    "site": 0,
-   "t": 30.509999999999998
+   "t": 30.510000000000776
   },
   "nan": false,
   "countsA": [
@@ -4799,7 +4799,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 8.668621376273222e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -58.16066073741902,
   "geometry": {
@@ -4823,7 +4823,7 @@
   "maxDV": 2.842170943040401e-14,
   "where": {
    "site": 0,
-   "t": 22.77
+   "t": 22.770000000000483
   },
   "nan": false,
   "countsA": [
@@ -4834,7 +4834,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 6.075140390748857e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -58.16066073741902,
   "geometry": {
@@ -4858,7 +4858,7 @@
   "maxDV": 2.842170943040401e-14,
   "where": {
    "site": 0,
-   "t": 28.86
+   "t": 28.860000000000714
   },
   "nan": false,
   "countsA": [
@@ -4869,7 +4869,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 8.313350008393172e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -58.16066073741902,
   "geometry": {
@@ -4893,7 +4893,7 @@
   "maxDV": 2.842170943040401e-14,
   "where": {
    "site": 0,
-   "t": 10.74
+   "t": 10.740000000000029
   },
   "nan": false,
   "countsA": [
@@ -4904,7 +4904,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.5276668818842154e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -58.16066073741902,
   "geometry": {
@@ -4928,7 +4928,7 @@
   "maxDV": 2.842170943040401e-14,
   "where": {
    "site": 0,
-   "t": 32.94
+   "t": 32.940000000000865
   },
   "nan": false,
   "countsA": [
@@ -4939,7 +4939,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 9.805489753489383e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -58.16066073741902,
   "geometry": {
@@ -4963,7 +4963,7 @@
   "maxDV": 2.842170943040401e-14,
   "where": {
    "site": 0,
-   "t": 14.79
+   "t": 14.790000000000182
   },
   "nan": false,
   "countsA": [
@@ -4974,7 +4974,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 3.019806626980426e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -58.16066073741902,
   "geometry": {
@@ -4998,7 +4998,7 @@
   "maxDV": 2.842170943040401e-14,
   "where": {
    "site": 0,
-   "t": 4.77
+   "t": 4.769999999999994
   },
   "nan": false,
   "countsA": [
@@ -5009,7 +5009,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 7.460698725481052e-14,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -58.16066073741902,
   "geometry": {
@@ -5033,7 +5033,7 @@
   "maxDV": 2.842170943040401e-14,
   "where": {
    "site": 0,
-   "t": 25.529999999999998
+   "t": 25.530000000000587
   },
   "nan": false,
   "countsA": [
@@ -5044,7 +5044,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 6.821210263296962e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -58.16066073741902,
   "geometry": {
@@ -5068,7 +5068,7 @@
   "maxDV": 2.842170943040401e-14,
   "where": {
    "site": 0,
-   "t": 17.759999999999998
+   "t": 17.760000000000293
   },
   "nan": false,
   "countsA": [
@@ -5079,7 +5079,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 4.156675004196586e-13,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -58.16066073741902,
   "geometry": {
@@ -5103,7 +5103,7 @@
   "maxDV": 2.842170943040401e-14,
   "where": {
    "site": 0,
-   "t": 8.76
+   "t": 8.759999999999954
   },
   "nan": false,
   "countsA": [
@@ -5114,7 +5114,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 7.638334409421077e-14,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -58.16066073741902,
   "geometry": {
@@ -5138,7 +5138,7 @@
   "maxDV": 7.260148038312764e-11,
   "where": {
    "site": 0,
-   "t": 47.125
+   "t": 47.12500000000215
   },
   "nan": false,
   "countsA": [
@@ -5148,8 +5148,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 1.7195134205394424e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.979039320256561e-13,
+  "timeGridDiff": 0,
   "vmin": -74.63827821192858,
   "vmax": 40.46745620831602,
   "geometry": {
@@ -5173,7 +5173,7 @@
   "maxDV": 9.947598300641403e-14,
   "where": {
    "site": 0,
-   "t": 30.1
+   "t": 30.099999999998825
   },
   "nan": false,
   "countsA": [
@@ -5184,7 +5184,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 7.347011887759436e-12,
+  "timeGridDiff": 0,
   "vmin": -65.50405040995132,
   "vmax": -62.7107579394879,
   "geometry": {
@@ -5208,7 +5208,7 @@
   "maxDV": 6.38271657749101e-11,
   "where": {
    "site": 0,
-   "t": 31.725
+   "t": 31.724999999998733
   },
   "nan": false,
   "countsA": [
@@ -5218,8 +5218,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 1.602273869139026e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.410605131648481e-13,
+  "timeGridDiff": 0,
   "vmin": -75.9720656257697,
   "vmax": 40.46890329258393,
   "geometry": {
@@ -5243,7 +5243,7 @@
   "maxDV": 9.001421830134859e-11,
   "where": {
    "site": 0,
-   "t": 37.225
+   "t": 37.2249999999999
   },
   "nan": false,
   "countsA": [
@@ -5253,8 +5253,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 8.384404281969182e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 5.186961971048731e-13,
+  "timeGridDiff": 0,
   "vmin": -76.05598754765971,
   "vmax": 40.46753387961013,
   "geometry": {
@@ -5278,7 +5278,7 @@
   "maxDV": 7.105427357601002e-14,
   "where": {
    "site": 0,
-   "t": 25.225
+   "t": 25.224999999999103
   },
   "nan": false,
   "countsA": [
@@ -5289,7 +5289,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 7.347011887759436e-12,
+  "timeGridDiff": 0,
   "vmin": -65.22585406448569,
   "vmax": -63.8182633699514,
   "geometry": {
@@ -5313,7 +5313,7 @@
   "maxDV": 8.450129485026991e-12,
   "where": {
    "site": 0,
-   "t": 21.35
+   "t": 21.349999999999323
   },
   "nan": false,
   "countsA": [
@@ -5323,8 +5323,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 6.679101716144942e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.552713678800501e-15,
+  "timeGridDiff": 0,
   "vmin": -74.4194363093628,
   "vmax": 40.468137555394506,
   "geometry": {
@@ -5348,7 +5348,7 @@
   "maxDV": 6.714984124300827e-11,
   "where": {
    "site": 0,
-   "t": 21
+   "t": 20.999999999999343
   },
   "nan": false,
   "countsA": [
@@ -5358,8 +5358,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 1.0125233984581428e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.623767952376511e-13,
+  "timeGridDiff": 0,
   "vmin": -76.07161578025446,
   "vmax": 40.46555601642939,
   "geometry": {
@@ -5383,7 +5383,7 @@
   "maxDV": 2.3209878463603673e-11,
   "where": {
    "site": 0,
-   "t": 4.075
+   "t": 4.075000000000024
   },
   "nan": false,
   "countsA": [
@@ -5393,8 +5393,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 3.952393967665557e-14,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 6.128431095930864e-14,
+  "timeGridDiff": 0,
   "vmin": -76.16170139787955,
   "vmax": 40.483421682617475,
   "geometry": {
@@ -5418,7 +5418,7 @@
   "maxDV": 1.98632221781736e-11,
   "where": {
    "site": 0,
-   "t": 41.425000000000004
+   "t": 41.42500000000086
   },
   "nan": false,
   "countsA": [
@@ -5428,8 +5428,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 7.673861546209082e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 4.973799150320701e-14,
+  "timeGridDiff": 0,
   "vmin": -74.41938904265525,
   "vmax": 40.46734769208052,
   "geometry": {
@@ -5453,7 +5453,7 @@
   "maxDV": 8.79021300193017e-11,
   "where": {
    "site": 0,
-   "t": 42.575
+   "t": 42.57500000000112
   },
   "nan": false,
   "countsA": [
@@ -5463,8 +5463,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 1.2043699371133698e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 4.973799150320701e-13,
+  "timeGridDiff": 0,
   "vmin": -76.05496391672952,
   "vmax": 40.46744573647033,
   "geometry": {
@@ -5488,7 +5488,7 @@
   "maxDV": 9.29256671611256e-11,
   "where": {
    "site": 0,
-   "t": 51.175000000000004
+   "t": 51.175000000003074
   },
   "nan": false,
   "countsA": [
@@ -5498,8 +5498,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 2.5650592760939617e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 4.760636329592671e-13,
+  "timeGridDiff": 0,
   "vmin": -74.41939125209555,
   "vmax": 40.46738331500573,
   "geometry": {
@@ -5523,7 +5523,7 @@
   "maxDV": 1.105959768210596e-11,
   "where": {
    "site": 0,
-   "t": 3.375
+   "t": 3.375000000000014
   },
   "nan": false,
   "countsA": [
@@ -5533,8 +5533,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 3.597122599785507e-14,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 5.0182080713057076e-14,
+  "timeGridDiff": 0,
   "vmin": -76.16992905939988,
   "vmax": 40.487279090149705,
   "geometry": {
@@ -5558,7 +5558,7 @@
   "maxDV": 2.6833646415980184e-11,
   "where": {
    "site": 0,
-   "t": 25.35
+   "t": 25.349999999999095
   },
   "nan": false,
   "countsA": [
@@ -5568,8 +5568,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 9.272582701669307e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 2.842170943040401e-14,
+  "timeGridDiff": 0,
   "vmin": -74.41941175508023,
   "vmax": 40.46744329686614,
   "geometry": {
@@ -5593,7 +5593,7 @@
   "maxDV": 2.1261215010781598e-11,
   "where": {
    "site": 0,
-   "t": 18.2
+   "t": 18.199999999999502
   },
   "nan": false,
   "countsA": [
@@ -5603,8 +5603,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 5.222489107836736e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.197442310920451e-14,
+  "timeGridDiff": 0,
   "vmin": -74.41947507501934,
   "vmax": 40.46904769364089,
   "geometry": {
@@ -5628,7 +5628,7 @@
   "maxDV": 2.1968205032862897e-11,
   "where": {
    "site": 0,
-   "t": 3.5
+   "t": 3.500000000000016
   },
   "nan": false,
   "countsA": [
@@ -5638,8 +5638,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 3.375077994860476e-14,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 4.8405723873656825e-14,
+  "timeGridDiff": 0,
   "vmin": -76.16015534226439,
   "vmax": 39.898621506753635,
   "geometry": {
@@ -5663,7 +5663,7 @@
   "maxDV": 1.1473488825686218e-11,
   "where": {
    "site": 0,
-   "t": 20
+   "t": 19.9999999999994
   },
   "nan": false,
   "countsA": [
@@ -5673,8 +5673,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 6.110667527536862e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.7763568394002505e-14,
+  "timeGridDiff": 0,
   "vmin": -75.41716359951006,
   "vmax": 40.46855522039758,
   "geometry": {
@@ -5698,7 +5698,7 @@
   "maxDV": 8.575096188678799e-11,
   "where": {
    "site": 0,
-   "t": 31.125
+   "t": 31.124999999998767
   },
   "nan": false,
   "countsA": [
@@ -5708,8 +5708,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 1.637801005927031e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 4.121147867408581e-13,
+  "timeGridDiff": 0,
   "vmin": -76.05983595439197,
   "vmax": 40.46904769364089,
   "geometry": {
@@ -5733,7 +5733,7 @@
   "maxDV": 1.8410162283544196e-11,
   "where": {
    "site": 0,
-   "t": 18.025000000000002
+   "t": 18.024999999999512
   },
   "nan": false,
   "countsA": [
@@ -5743,8 +5743,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 5.293543381412746e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 4.618527782440651e-14,
+  "timeGridDiff": 0,
   "vmin": -74.41947712692757,
   "vmax": 40.469075441685874,
   "geometry": {
@@ -5768,7 +5768,7 @@
   "maxDV": 1.2857270803579013e-11,
   "where": {
    "site": 0,
-   "t": 25.075000000000003
+   "t": 25.07499999999911
   },
   "nan": false,
   "countsA": [
@@ -5778,8 +5778,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 9.166001291305292e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.552713678800501e-14,
+  "timeGridDiff": 0,
   "vmin": -74.41941276819728,
   "vmax": 40.467462423983285,
   "geometry": {
@@ -5803,7 +5803,7 @@
   "maxDV": 1.780620095814811e-11,
   "where": {
    "site": 0,
-   "t": 40.5
+   "t": 40.50000000000065
   },
   "nan": false,
   "countsA": [
@@ -5813,8 +5813,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 5.826450433232822e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.552713678800501e-14,
+  "timeGridDiff": 0,
   "vmin": -74.95823700016689,
   "vmax": 40.46735493409117,
   "geometry": {
@@ -5838,7 +5838,7 @@
   "maxDV": 2.651923125540634e-11,
   "where": {
    "site": 0,
-   "t": 19.3
+   "t": 19.29999999999944
   },
   "nan": false,
   "countsA": [
@@ -5848,8 +5848,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 5.435651928564766e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.4210854715202004e-14,
+  "timeGridDiff": 0,
   "vmin": -75.79317446278901,
   "vmax": 40.4687631347171,
   "geometry": {
@@ -5873,7 +5873,7 @@
   "maxDV": 1.057287590811029e-11,
   "where": {
    "site": 0,
-   "t": 28.85
+   "t": 28.849999999998897
   },
   "nan": false,
   "countsA": [
@@ -5883,8 +5883,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 1.1368683772161603e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.907985046680551e-14,
+  "timeGridDiff": 0,
   "vmin": -74.55376522138268,
   "vmax": 40.4674290509937,
   "geometry": {
@@ -5908,7 +5908,7 @@
   "maxDV": 2.3170798613136867e-11,
   "where": {
    "site": 0,
-   "t": 24.05
+   "t": 24.04999999999917
   },
   "nan": false,
   "countsA": [
@@ -5918,8 +5918,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 8.206768598029157e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 0,
+  "timeGridDiff": 0,
   "vmin": -74.41941716095897,
   "vmax": 40.467567631449526,
   "geometry": {
@@ -5943,7 +5943,7 @@
   "maxDV": 2.872724280678085e-11,
   "where": {
    "site": 0,
-   "t": 1.6500000000000001
+   "t": 1.6499999999999961
   },
   "nan": false,
   "countsA": [
@@ -5953,8 +5953,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 4.263256414560601e-14,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.930189507173054e-14,
+  "timeGridDiff": 0,
   "vmin": -76.16418279123783,
   "vmax": 40.4995073575245,
   "geometry": {
@@ -5978,7 +5978,7 @@
   "maxDV": 9.57305346105386e-11,
   "where": {
    "site": 0,
-   "t": 21
+   "t": 20.999999999999343
   },
   "nan": false,
   "countsA": [
@@ -5988,8 +5988,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 1.1439738045737613e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 4.902744876744691e-13,
+  "timeGridDiff": 0,
   "vmin": -76.06935258811656,
   "vmax": 40.46543153489395,
   "geometry": {
@@ -6013,7 +6013,7 @@
   "maxDV": 7.855138761669878e-11,
   "where": {
    "site": 0,
-   "t": 19.85
+   "t": 19.849999999999408
   },
   "nan": false,
   "countsA": [
@@ -6023,8 +6023,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 9.237055564881302e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.375077994860476e-13,
+  "timeGridDiff": 0,
   "vmin": -76.07044484009113,
   "vmax": 40.46822690493656,
   "geometry": {
@@ -6048,7 +6048,7 @@
   "maxDV": 2.3071322630130453e-11,
   "where": {
    "site": 0,
-   "t": 9.25
+   "t": 9.250000000000009
   },
   "nan": false,
   "countsA": [
@@ -6058,8 +6058,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 3.375077994860476e-14,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 5.1514348342607263e-14,
+  "timeGridDiff": 0,
   "vmin": -74.41949733155482,
   "vmax": 40.46433811624338,
   "geometry": {
@@ -6083,7 +6083,7 @@
   "maxDV": 7.965805792764513e-11,
   "where": {
    "site": 0,
-   "t": 47.45
+   "t": 47.45000000000223
   },
   "nan": false,
   "countsA": [
@@ -6093,8 +6093,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 1.7834622667578515e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 4.121147867408581e-13,
+  "timeGridDiff": 0,
   "vmin": -76.06075929529455,
   "vmax": 40.4674508076528,
   "geometry": {
@@ -6118,7 +6118,7 @@
   "maxDV": 1.9412027540965937e-11,
   "where": {
    "site": 0,
-   "t": 34.025
+   "t": 34.024999999999174
   },
   "nan": false,
   "countsA": [
@@ -6128,8 +6128,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 9.166001291305292e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 6.394884621840902e-14,
+  "timeGridDiff": 0,
   "vmin": -76.16196327583573,
   "vmax": 40.46745869517047,
   "geometry": {
@@ -6153,7 +6153,7 @@
   "maxDV": 7.539746604834363e-11,
   "where": {
    "site": 0,
-   "t": 17.925
+   "t": 17.924999999999518
   },
   "nan": false,
   "countsA": [
@@ -6163,8 +6163,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 8.810729923425242e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 4.050093593832571e-13,
+  "timeGridDiff": 0,
   "vmin": -76.06113134016425,
   "vmax": 40.4768062131887,
   "geometry": {
@@ -6188,7 +6188,7 @@
   "maxDV": 1.1623590978615539e-11,
   "where": {
    "site": 0,
-   "t": 10.100000000000001
+   "t": 10.09999999999996
   },
   "nan": false,
   "countsA": [
@@ -6198,8 +6198,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 8.526512829121202e-14,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 4.973799150320701e-14,
+  "timeGridDiff": 0,
   "vmin": -76.16259367353143,
   "vmax": 40.46434216689811,
   "geometry": {
@@ -6223,7 +6223,7 @@
   "maxDV": 2.8983038191654487e-11,
   "where": {
    "site": 0,
-   "t": 15.25
+   "t": 15.249999999999668
   },
   "nan": false,
   "countsA": [
@@ -6233,8 +6233,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 3.304023721284466e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 7.105427357601002e-15,
+  "timeGridDiff": 0,
   "vmin": -76.16191189805652,
   "vmax": 40.468712554667384,
   "geometry": {
@@ -6258,7 +6258,7 @@
   "maxDV": 2.2296831048151944e-11,
   "where": {
    "site": 0,
-   "t": 36.85
+   "t": 36.84999999999982
   },
   "nan": false,
   "countsA": [
@@ -6268,8 +6268,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 2.2026824808563106e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 7.105427357601002e-15,
+  "timeGridDiff": 0,
   "vmin": -74.4193926603729,
   "vmax": 40.467407859688066,
   "geometry": {
@@ -6293,7 +6293,7 @@
   "maxDV": 3.417710559006082e-11,
   "where": {
    "site": 0,
-   "t": 30.35
+   "t": 30.34999999999881
   },
   "nan": false,
   "countsA": [
@@ -6303,8 +6303,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 1.2398970739013748e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 5.684341886080802e-14,
+  "timeGridDiff": 0,
   "vmin": -74.41940197332268,
   "vmax": 40.4674578896448,
   "geometry": {
@@ -6328,7 +6328,7 @@
   "maxDV": 6.608136260410902e-11,
   "where": {
    "site": 0,
-   "t": 44.675000000000004
+   "t": 44.675000000001596
   },
   "nan": false,
   "countsA": [
@@ -6338,8 +6338,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 1.3073986337985843e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.410605131648481e-13,
+  "timeGridDiff": 0,
   "vmin": -76.05728676991932,
   "vmax": 40.46747199701609,
   "geometry": {
@@ -6363,7 +6363,7 @@
   "maxDV": 6.682121522771922e-11,
   "where": {
    "site": 0,
-   "t": 29.775000000000002
+   "t": 29.774999999998844
   },
   "nan": false,
   "countsA": [
@@ -6373,8 +6373,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 1.4814816040598089e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.304023721284466e-13,
+  "timeGridDiff": 0,
   "vmin": -76.06325134211778,
   "vmax": 40.46916001024677,
   "geometry": {
@@ -6398,7 +6398,7 @@
   "maxDV": 2.2964741219766438e-11,
   "where": {
    "site": 0,
-   "t": 10.625
+   "t": 10.62499999999993
   },
   "nan": false,
   "countsA": [
@@ -6408,8 +6408,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 9.947598300641403e-14,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.907985046680551e-14,
+  "timeGridDiff": 0,
   "vmin": -76.15604966132433,
   "vmax": 40.46456374236179,
   "geometry": {
@@ -6433,7 +6433,7 @@
   "maxDV": 1.0182077403442236e-11,
   "where": {
    "site": 0,
-   "t": 9.425
+   "t": 9.424999999999999
   },
   "nan": false,
   "countsA": [
@@ -6443,8 +6443,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 6.750155989720952e-14,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.552713678800501e-15,
+  "timeGridDiff": 0,
   "vmin": -74.41955791862162,
   "vmax": 40.46783995286278,
   "geometry": {
@@ -6468,7 +6468,7 @@
   "maxDV": 1.6127543744914874e-11,
   "where": {
    "site": 0,
-   "t": 1.8250000000000002
+   "t": 1.8249999999999955
   },
   "nan": false,
   "countsA": [
@@ -6478,8 +6478,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 4.063416270128073e-14,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.6415315207705135e-14,
+  "timeGridDiff": 0,
   "vmin": -74.42035956611879,
   "vmax": 40.49848792984158,
   "geometry": {
@@ -6503,7 +6503,7 @@
   "maxDV": 7.890132991406063e-11,
   "where": {
    "site": 0,
-   "t": 53.050000000000004
+   "t": 53.0500000000035
   },
   "nan": false,
   "countsA": [
@@ -6513,8 +6513,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 3.083755473198835e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.765876499528531e-13,
+  "timeGridDiff": 0,
   "vmin": -75.79434365034123,
   "vmax": 40.46735861168737,
   "geometry": {
@@ -6538,7 +6538,7 @@
   "maxDV": 9.167218095740282e-10,
   "where": {
    "site": 4,
-   "t": 49.575
+   "t": 49.57500000000271
   },
   "nan": false,
   "countsA": [
@@ -6560,8 +6560,8 @@
    3
   ],
   "countsEqual": true,
-  "maxDT": 3.0802027595200343e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 4.597211500367848e-12,
+  "timeGridDiff": 0,
   "vmin": -75.82852093722313,
   "vmax": 39.13156686775212,
   "geometry": {
@@ -6585,7 +6585,7 @@
   "maxDV": 4.936993036608328e-10,
   "where": {
    "site": 4,
-   "t": 47.025000000000006
+   "t": 47.02500000000213
   },
   "nan": false,
   "countsA": [
@@ -6607,8 +6607,8 @@
    3
   ],
   "countsEqual": true,
-  "maxDT": 2.106759211528697e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 1.8545165403338615e-12,
+  "timeGridDiff": 0,
   "vmin": -76.16913351829444,
   "vmax": 40.8573881671379,
   "geometry": {
@@ -6632,7 +6632,7 @@
   "maxDV": 2.9476332485955936e-10,
   "where": {
    "site": 4,
-   "t": 53.95
+   "t": 53.950000000003705
   },
   "nan": false,
   "countsA": [
@@ -6654,8 +6654,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 2.7000623958883807e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 9.805489753489383e-13,
+  "timeGridDiff": 0,
   "vmin": -76.1857443798077,
   "vmax": 41.59350845782096,
   "geometry": {
@@ -6679,7 +6679,7 @@
   "maxDV": 3.6221248223000657e-10,
   "where": {
    "site": 6,
-   "t": 65.625
+   "t": 65.62500000000635
   },
   "nan": false,
   "countsA": [
@@ -6701,8 +6701,8 @@
    5
   ],
   "countsEqual": true,
-  "maxDT": 5.5422333389287814e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 1.2363443602225743e-12,
+  "timeGridDiff": 0,
   "vmin": -76.18363237529836,
   "vmax": 41.54513029259124,
   "geometry": {
@@ -6726,7 +6726,7 @@
   "maxDV": 4.813891507637891e-10,
   "where": {
    "site": 6,
-   "t": 56.5
+   "t": 56.500000000004285
   },
   "nan": false,
   "countsA": [
@@ -6748,8 +6748,8 @@
    5
   ],
   "countsEqual": true,
-  "maxDT": 3.140598892059643e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 1.2505552149377763e-12,
+  "timeGridDiff": 0,
   "vmin": -76.28283479086868,
   "vmax": 42.963397853612705,
   "geometry": {
@@ -6773,7 +6773,7 @@
   "maxDV": 1.4648726676114165e-10,
   "where": {
    "site": 4,
-   "t": 56.075
+   "t": 56.07500000000419
   },
   "nan": false,
   "countsA": [
@@ -6795,8 +6795,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 3.559819106158102e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 6.394884621840902e-13,
+  "timeGridDiff": 0,
   "vmin": -75.99021620737781,
   "vmax": 39.64570615844229,
   "geometry": {
@@ -6820,7 +6820,7 @@
   "maxDV": 5.666578317686799e-12,
   "where": {
    "site": 6,
-   "t": 23.400000000000002
+   "t": 23.399999999999206
   },
   "nan": false,
   "countsA": [
@@ -6842,8 +6842,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 9.166001291305292e-13,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 6.394884621840902e-14,
+  "timeGridDiff": 0,
   "vmin": -73.36884926181877,
   "vmax": 23.50361614127382,
   "geometry": {
@@ -6867,7 +6867,7 @@
   "maxDV": 9.029221814671473e-12,
   "where": {
    "site": 0,
-   "t": 13.075000000000001
+   "t": 13.074999999999791
   },
   "nan": false,
   "countsA": [
@@ -6877,8 +6877,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 2.3803181647963356e-13,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 5.3290705182007514e-14,
+  "timeGridDiff": 0,
   "vmin": -74.71118733980599,
   "vmax": 43.410220775235786,
   "geometry": {
@@ -6902,7 +6902,7 @@
   "maxDV": 6.085798531785258e-12,
   "where": {
    "site": 6,
-   "t": 14.525
+   "t": 14.524999999999709
   },
   "nan": false,
   "countsA": [
@@ -6924,8 +6924,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 3.375077994860476e-13,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 5.5067062021407764e-14,
+  "timeGridDiff": 0,
   "vmin": -76.29481839795278,
   "vmax": 43.712658837598106,
   "geometry": {
@@ -6949,7 +6949,7 @@
   "maxDV": 9.257483668534405e-11,
   "where": {
    "site": 0,
-   "t": 59.5
+   "t": 59.50000000000497
   },
   "nan": false,
   "countsA": [
@@ -6959,8 +6959,8 @@
    3
   ],
   "countsEqual": true,
-  "maxDT": 4.163780431554187e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 7.531752999057062e-13,
+  "timeGridDiff": 0,
   "vmin": -76.1667846721448,
   "vmax": 42.36466114652503,
   "geometry": {
@@ -6984,7 +6984,7 @@
   "maxDV": 1.3566658907393503e-10,
   "where": {
    "site": 4,
-   "t": 60.300000000000004
+   "t": 60.30000000000515
   },
   "nan": false,
   "countsA": [
@@ -7006,8 +7006,8 @@
    3
   ],
   "countsEqual": true,
-  "maxDT": 4.39825953435502e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 7.247535904753022e-13,
+  "timeGridDiff": 0,
   "vmin": -76.2689271732261,
   "vmax": 42.639550625099574,
   "geometry": {
@@ -7031,7 +7031,7 @@
   "maxDV": 7.07608194261411e-10,
   "where": {
    "site": 0,
-   "t": 58.375
+   "t": 58.37500000000471
   },
   "nan": false,
   "countsA": [
@@ -7041,8 +7041,8 @@
    13
   ],
   "countsEqual": true,
-  "maxDT": 2.398081733190338e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 2.4797941478027496e-12,
+  "timeGridDiff": 0,
   "vmin": -72.67177981097888,
   "vmax": 23.565464981582135,
   "geometry": {
@@ -7066,7 +7066,7 @@
   "maxDV": 1.6124808155382198e-9,
   "where": {
    "site": 4,
-   "t": 60.375
+   "t": 60.375000000005166
   },
   "nan": false,
   "countsA": [
@@ -7088,8 +7088,8 @@
    13
   ],
   "countsEqual": true,
-  "maxDT": 2.7853275241795927e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 2.7142732506035827e-12,
+  "timeGridDiff": 0,
   "vmin": -75.26635746618305,
   "vmax": 33.32401966730437,
   "geometry": {
@@ -7113,7 +7113,7 @@
   "maxDV": 3.979039320256561e-12,
   "where": {
    "site": 0,
-   "t": 11.275
+   "t": 11.274999999999894
   },
   "nan": false,
   "countsA": [
@@ -7124,7 +7124,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "timeGridDiff": 0,
   "vmin": -65.5442571493874,
   "vmax": -49.56373482193424,
   "geometry": {
@@ -7148,7 +7148,7 @@
   "maxDV": 3.1233327035806724e-10,
   "where": {
    "site": 4,
-   "t": 11.75
+   "t": 11.749999999999867
   },
   "nan": false,
   "countsA": [
@@ -7170,8 +7170,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 6.679101716144942e-13,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 5.417888360170764e-13,
+  "timeGridDiff": 0,
   "vmin": -71.30920896271955,
   "vmax": 5.887529720387983,
   "geometry": {
@@ -7195,7 +7195,7 @@
   "maxDV": 2.7711166694643907e-13,
   "where": {
    "site": 0,
-   "t": 10.65
+   "t": 10.64999999999993
   },
   "nan": false,
   "countsA": [
@@ -7206,7 +7206,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -56.6685842131034,
   "geometry": {
@@ -7230,7 +7230,7 @@
   "maxDV": 4.618527782440651e-13,
   "where": {
    "site": 0,
-   "t": 10.5
+   "t": 10.499999999999938
   },
   "nan": false,
   "countsA": [
@@ -7253,7 +7253,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -53.67314085268206,
   "geometry": {
@@ -7277,7 +7277,7 @@
   "maxDV": 1.7763568394002505e-13,
   "where": {
    "site": 0,
-   "t": 60.375
+   "t": 60.375000000005166
   },
   "nan": false,
   "countsA": [
@@ -7288,7 +7288,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -57.65737975958476,
   "geometry": {
@@ -7312,7 +7312,7 @@
   "maxDV": 3.339550858072471e-13,
   "where": {
    "site": 0,
-   "t": 60.150000000000006
+   "t": 60.150000000005114
   },
   "nan": false,
   "countsA": [
@@ -7335,7 +7335,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -55.47637404158165,
   "geometry": {
@@ -7359,7 +7359,7 @@
   "maxDV": 2.311040248059726e-11,
   "where": {
    "site": 6,
-   "t": 12.475000000000001
+   "t": 12.474999999999826
   },
   "nan": false,
   "countsA": [
@@ -7381,8 +7381,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 2.3092638912203256e-13,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 6.039613253960852e-14,
+  "timeGridDiff": 0,
   "vmin": -76.06302202731598,
   "vmax": 37.79117557997355,
   "geometry": {
@@ -7406,7 +7406,7 @@
   "maxDV": 1.8625101461111626e-11,
   "where": {
    "site": 6,
-   "t": 12.775
+   "t": 12.774999999999809
   },
   "nan": false,
   "countsA": [
@@ -7428,8 +7428,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 2.7000623958883807e-13,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 7.283063041541027e-14,
+  "timeGridDiff": 0,
   "vmin": -75.89993617102091,
   "vmax": 32.38613696569798,
   "geometry": {
@@ -7453,7 +7453,7 @@
   "maxDV": 7.815970093361102e-13,
   "where": {
    "site": 0,
-   "t": 13.950000000000001
+   "t": 13.949999999999742
   },
   "nan": false,
   "countsA": [
@@ -7476,7 +7476,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "timeGridDiff": 0,
   "vmin": -69.6320945979932,
   "vmax": -42.68942012735675,
   "geometry": {
@@ -7500,7 +7500,7 @@
   "maxDV": 5.453815177247634e-10,
   "where": {
    "site": 4,
-   "t": 55.150000000000006
+   "t": 55.15000000000398
   },
   "nan": false,
   "countsA": [
@@ -7522,8 +7522,8 @@
    5
   ],
   "countsEqual": true,
-  "maxDT": 2.8101965199311962e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 1.9468870959826745e-12,
+  "timeGridDiff": 0,
   "vmin": -75.89526045876735,
   "vmax": 41.80660618160924,
   "geometry": {
@@ -7547,7 +7547,7 @@
   "maxDV": 4.782503282285688e-10,
   "where": {
    "site": 6,
-   "t": 94.55000000000001
+   "t": 94.55000000001293
   },
   "nan": false,
   "countsA": [
@@ -7569,8 +7569,8 @@
    9
   ],
   "countsEqual": true,
-  "maxDT": 1.1340262062731199e-11,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 1.7479351299698465e-12,
+  "timeGridDiff": 0,
   "vmin": -74.57315277258903,
   "vmax": 45.46687451303208,
   "geometry": {
@@ -7594,7 +7594,7 @@
   "maxDV": 1.9974688569845966e-10,
   "where": {
    "site": 4,
-   "t": 60.475
+   "t": 60.47500000000519
   },
   "nan": false,
   "countsA": [
@@ -7616,8 +7616,8 @@
    5
   ],
   "countsEqual": true,
-  "maxDT": 4.170885858911788e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 1.0373923942097463e-12,
+  "timeGridDiff": 0,
   "vmin": -75.11735366128103,
   "vmax": 35.36629048109481,
   "geometry": {
@@ -7641,7 +7641,7 @@
   "maxDV": 3.552713678800501e-13,
   "where": {
    "site": 0,
-   "t": 11.325000000000001
+   "t": 11.324999999999891
   },
   "nan": false,
   "countsA": [
@@ -7663,8 +7663,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 2.5934809855243657e-13,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 4.085620730620576e-14,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -9.659876289851574,
   "geometry": {
@@ -7688,7 +7688,7 @@
   "maxDV": 3.276152682474276e-10,
   "where": {
    "site": 4,
-   "t": 73
+   "t": 73.00000000000803
   },
   "nan": false,
   "countsA": [
@@ -7710,8 +7710,8 @@
    8
   ],
   "countsEqual": true,
-  "maxDT": 1.0771827874123119e-11,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 7.673861546209082e-13,
+  "timeGridDiff": 0,
   "vmin": -74.4641911228309,
   "vmax": 48.71885702531874,
   "geometry": {
@@ -7735,7 +7735,7 @@
   "maxDV": 3.027409434253059e-10,
   "where": {
    "site": 6,
-   "t": 60.050000000000004
+   "t": 60.05000000000509
   },
   "nan": false,
   "countsA": [
@@ -7757,8 +7757,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 4.249045559845399e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 9.094947017729282e-13,
+  "timeGridDiff": 0,
   "vmin": -76.9878304411016,
   "vmax": 47.04423127715993,
   "geometry": {
@@ -7782,7 +7782,7 @@
   "maxDV": 2.2158275214678724e-11,
   "where": {
    "site": 4,
-   "t": 13.225000000000001
+   "t": 13.224999999999783
   },
   "nan": false,
   "countsA": [
@@ -7804,8 +7804,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 2.540190280342358e-13,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 5.3290705182007514e-14,
+  "timeGridDiff": 0,
   "vmin": -88.49523802572178,
   "vmax": 33.82992655832365,
   "geometry": {
@@ -7829,7 +7829,7 @@
   "maxDV": 6.485123549282434e-11,
   "where": {
    "site": 0,
-   "t": 54.300000000000004
+   "t": 54.300000000003784
   },
   "nan": false,
   "countsA": [
@@ -7851,8 +7851,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 2.7924329515371937e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 9.734435479913373e-13,
+  "timeGridDiff": 0,
   "vmin": -70.97620881183148,
   "vmax": 38.55295412790345,
   "geometry": {
@@ -7876,7 +7876,7 @@
   "maxDV": 1.421225803710513e-9,
   "where": {
    "site": 2,
-   "t": 57.300000000000004
+   "t": 57.30000000000447
   },
   "nan": false,
   "countsA": [
@@ -7890,8 +7890,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 2.5792701308091637e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 1.9966250874858815e-12,
+  "timeGridDiff": 0,
   "vmin": -76.92553654746861,
   "vmax": 47.50589071881483,
   "geometry": {
@@ -7915,7 +7915,7 @@
   "maxDV": 6.977884936532064e-11,
   "where": {
    "site": 0,
-   "t": 6.75
+   "t": 6.750000000000062
   },
   "nan": false,
   "countsA": [
@@ -7937,8 +7937,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 2.0250467969162855e-13,
-  "timeGridDiff": 5.080380560684716e-12,
+  "maxDT": 1.4210854715202004e-13,
+  "timeGridDiff": 0,
   "vmin": -100,
   "vmax": 46.88449523324328,
   "geometry": {
@@ -7962,7 +7962,7 @@
   "maxDV": 5.0189186140414677e-11,
   "where": {
    "site": 4,
-   "t": 5.075
+   "t": 5.075000000000038
   },
   "nan": false,
   "countsA": [
@@ -7984,8 +7984,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 1.2878587085651816e-13,
-  "timeGridDiff": 5.080380560684716e-12,
+  "maxDT": 9.237055564881302e-14,
+  "timeGridDiff": 0,
   "vmin": -80,
   "vmax": 45.75045006949424,
   "geometry": {
@@ -8009,7 +8009,7 @@
   "maxDV": 7.958078640513122e-13,
   "where": {
    "site": 2,
-   "t": 0.47500000000000003
+   "t": 0.47500000000000026
   },
   "nan": false,
   "countsA": [
@@ -8032,7 +8032,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 5.080380560684716e-12,
+  "timeGridDiff": 0,
   "vmin": -71.88547559221848,
   "vmax": -55,
   "geometry": {
@@ -8056,7 +8056,7 @@
   "maxDV": 7.361222742474638e-12,
   "where": {
    "site": 4,
-   "t": 0.125
+   "t": 0.12499999999999999
   },
   "nan": false,
   "countsA": [
@@ -8079,7 +8079,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 5.080380560684716e-12,
+  "timeGridDiff": 0,
   "vmin": -75.65790137161729,
   "vmax": -40,
   "geometry": {
@@ -8103,7 +8103,7 @@
   "maxDV": 1.3493206552084303e-11,
   "where": {
    "site": 4,
-   "t": 0.07500000000000001
+   "t": 0.075
   },
   "nan": false,
   "countsA": [
@@ -8126,7 +8126,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 5.080380560684716e-12,
+  "timeGridDiff": 0,
   "vmin": -76.01903100870406,
   "vmax": -35,
   "geometry": {
@@ -8173,7 +8173,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 5.080380560684716e-12,
+  "timeGridDiff": 0,
   "vmin": -76.62466468119776,
   "vmax": 0,
   "geometry": {
@@ -8220,7 +8220,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 5.080380560684716e-12,
+  "timeGridDiff": 0,
   "vmin": -76.69823226996554,
   "vmax": 30,
   "geometry": {
@@ -8244,7 +8244,7 @@
   "maxDV": 9.299228054260311e-13,
   "where": {
    "site": 4,
-   "t": 12.821
+   "t": 12.821000000004178
   },
   "nan": false,
   "countsA": [
@@ -8266,8 +8266,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 4.078515303262975e-12,
-  "timeGridDiff": 1.2914114222439821e-11,
+  "maxDT": 3.552713678800501e-15,
+  "timeGridDiff": 0,
   "vmin": -76.20641774270385,
   "vmax": 41.91426327677812,
   "geometry": {
@@ -8291,7 +8291,7 @@
   "maxDV": 4.870823744340669e-10,
   "where": {
    "site": 4,
-   "t": 58.71
+   "t": 58.71000000000184
   },
   "nan": false,
   "countsA": [
@@ -8313,8 +8313,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 2.4868995751603507e-13,
-  "timeGridDiff": 3.410605131648481e-12,
+  "maxDT": 1.6697754290362354e-12,
+  "timeGridDiff": 0,
   "vmin": -76.18483605798599,
   "vmax": 41.38882001888025,
   "geometry": {
@@ -8338,7 +8338,7 @@
   "maxDV": 9.525145117095235e-10,
   "where": {
    "site": 6,
-   "t": 59.010000000000005
+   "t": 59.00999999999749
   },
   "nan": false,
   "countsA": [
@@ -8360,8 +8360,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 6.117772954894463e-12,
-  "timeGridDiff": 6.52278231427772e-12,
+  "maxDT": 3.637978807091713e-12,
+  "timeGridDiff": 0,
   "vmin": -76.15667380130641,
   "vmax": 40.512855306335865,
   "geometry": {
@@ -8385,7 +8385,7 @@
   "maxDV": 1.7857360035122838e-9,
   "where": {
    "site": 6,
-   "t": 60.6
+   "t": 60.60000000000059
   },
   "nan": false,
   "countsA": [
@@ -8407,8 +8407,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 1.1048939541069558e-11,
-  "timeGridDiff": 1.4068746168049984e-12,
+  "maxDT": 1.1638690011750441e-11,
+  "timeGridDiff": 0,
   "vmin": -76.07059984558465,
   "vmax": 38.05361381822115,
   "geometry": {
@@ -8620,7 +8620,7 @@
   "maxDV": 2.6763391502981904e-10,
   "where": {
    "site": 3,
-   "t": 57.425000000000004
+   "t": 57.425000000004495
   },
   "nan": false,
   "countsA": [
@@ -8642,8 +8642,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 3.552713678800501e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 1.0160761121369433e-12,
+  "timeGridDiff": 0,
   "vmin": -76.13586810370447,
   "vmax": 40.02137840435985,
   "geometry": {
@@ -8667,7 +8667,7 @@
   "maxDV": 3.7407410502510174e-10,
   "where": {
    "site": 5,
-   "t": 58.375
+   "t": 58.37500000000471
   },
   "nan": false,
   "countsA": [
@@ -8689,8 +8689,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 3.481659405224491e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 1.2505552149377763e-12,
+  "timeGridDiff": 0,
   "vmin": -76.16294942090985,
   "vmax": 40.77561395812438,
   "geometry": {
@@ -8714,7 +8714,7 @@
   "maxDV": 2.2395951759790478e-10,
   "where": {
    "site": 6,
-   "t": 56.825
+   "t": 56.82500000000436
   },
   "nan": false,
   "countsA": [
@@ -8736,8 +8736,8 @@
    5
   ],
   "countsEqual": true,
-  "maxDT": 3.630873379734112e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 8.384404281969182e-13,
+  "timeGridDiff": 0,
   "vmin": -76.1646324545898,
   "vmax": 41.24095524373779,
   "geometry": {
@@ -8761,7 +8761,7 @@
   "maxDV": 4.249711693660174e-10,
   "where": {
    "site": 4,
-   "t": 58.675000000000004
+   "t": 58.67500000000478
   },
   "nan": false,
   "countsA": [
@@ -8783,8 +8783,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 3.360867140145274e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 1.3997691894473974e-12,
+  "timeGridDiff": 0,
   "vmin": -76.1896466692763,
   "vmax": 41.54041518474,
   "geometry": {
@@ -8808,7 +8808,7 @@
   "maxDV": 3.8887648656782403e-10,
   "where": {
    "site": 4,
-   "t": 58.7
+   "t": 58.700000000004785
   },
   "nan": false,
   "countsA": [
@@ -8830,8 +8830,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 3.488764832582092e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 1.2718714970105793e-12,
+  "timeGridDiff": 0,
   "vmin": -76.18949163783353,
   "vmax": 41.531368692188,
   "geometry": {
@@ -8855,7 +8855,7 @@
   "maxDV": 3.927276281956438e-10,
   "where": {
    "site": 4,
-   "t": 58.7
+   "t": 58.700000000004785
   },
   "nan": false,
   "countsA": [
@@ -8877,8 +8877,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 3.467448550509289e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 1.3002932064409833e-12,
+  "timeGridDiff": 0,
   "vmin": -76.18960748562466,
   "vmax": 41.53809322987033,
   "geometry": {
@@ -8902,7 +8902,7 @@
   "maxDV": 3.9456260481074423e-10,
   "where": {
    "site": 4,
-   "t": 58.675000000000004
+   "t": 58.67500000000478
   },
   "nan": false,
   "countsA": [
@@ -8924,8 +8924,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 3.453237695794087e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 1.3287149158713873e-12,
+  "timeGridDiff": 0,
   "vmin": -76.18643136874726,
   "vmax": 41.35595010273589,
   "geometry": {
@@ -8949,7 +8949,7 @@
   "maxDV": 8.378897575767041e-11,
   "where": {
    "site": 1,
-   "t": 17
+   "t": 16.99999999999957
   },
   "nan": false,
   "countsA": [
@@ -8961,8 +8961,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 7.567280135845067e-13,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 3.304023721284466e-13,
+  "timeGridDiff": 0,
   "vmin": -76.12590395311736,
   "vmax": 38.08011375319148,
   "geometry": {
@@ -8986,7 +8986,7 @@
   "maxDV": 5.925366863834824e-10,
   "where": {
    "site": 2,
-   "t": 66.175
+   "t": 66.17500000000648
   },
   "nan": false,
   "countsA": [
@@ -9000,8 +9000,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 4.291678123991005e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 2.5224267119483557e-12,
+  "timeGridDiff": 0,
   "vmin": -76.17068784807587,
   "vmax": 41.097773189822206,
   "geometry": {
@@ -9025,7 +9025,7 @@
   "maxDV": 1.3458816283673514e-9,
   "where": {
    "site": 0,
-   "t": 10.100000000000001
+   "t": 10.09999999999996
   },
   "nan": false,
   "countsA": [
@@ -9035,8 +9035,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 3.375077994860476e-14,
-  "timeGridDiff": 1.2825296380469808e-12,
+  "maxDT": 0,
+  "timeGridDiff": 0,
   "vmin": -76.74100412419543,
   "vmax": 309.9264701034113,
   "geometry": {
@@ -9057,12 +9057,12 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 1.171247276943177e-8,
+  "maxDV": 1.6999365470837802e-8,
   "where": {
    "site": 0,
-   "t": 12.4
+   "t": 18.2249999999995
   },
-  "nan": true,
+  "nan": false,
   "countsA": [
    0
   ],
@@ -9071,8 +9071,8 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.2825296380469808e-12,
-  "vmin": -14295.91375697143,
+  "timeGridDiff": 0,
+  "vmin": -20629.302415916423,
   "vmax": -64.94861147878127,
   "geometry": {
    "areaRel": 0,
@@ -9081,7 +9081,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "P09.1e4nA",
@@ -9095,7 +9095,7 @@
   "maxDV": 0.000009834886441240087,
   "where": {
    "site": 0,
-   "t": 10.05
+   "t": 10.049999999999963
   },
   "nan": false,
   "countsA": [
@@ -9105,8 +9105,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 3.375077994860476e-14,
-  "timeGridDiff": 1.2825296380469808e-12,
+  "maxDT": 0,
+  "timeGridDiff": 0,
   "vmin": -76.74584639391273,
   "vmax": 21544.89317727726,
   "geometry": {
@@ -9127,12 +9127,12 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 2.1827872842550278e-9,
+  "maxDV": 0.00024250592105090618,
   "where": {
    "site": 0,
-   "t": 10.025
+   "t": 14.974999999999683
   },
-  "nan": true,
+  "nan": false,
   "countsA": [
    0
   ],
@@ -9141,8 +9141,8 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.2825296380469808e-12,
-  "vmin": -19627.049536611754,
+  "timeGridDiff": 0,
+  "vmin": -2057404.3155101188,
   "vmax": -64.94861147878127,
   "geometry": {
    "areaRel": 0,
@@ -9151,7 +9151,7 @@
    "nsegRuleDiff": 0
   },
   "dtKept": true,
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "P09.1e7nA",
@@ -9165,7 +9165,7 @@
   "maxDV": 12.565767930820584,
   "where": {
    "site": 0,
-   "t": 15.025
+   "t": 15.02499999999968
   },
   "nan": false,
   "countsA": [
@@ -9175,8 +9175,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 3.375077994860476e-14,
-  "timeGridDiff": 1.2825296380469808e-12,
+  "maxDT": 0,
+  "timeGridDiff": 0,
   "vmin": -76.74620462462629,
   "vmax": 21619882.31992869,
   "geometry": {
@@ -9197,12 +9197,12 @@
   "warnings": [],
   "sections": 1,
   "compartments": 1,
-  "maxDV": 0.0000021867454051971436,
+  "maxDV": 284.5276644229889,
   "where": {
    "site": 0,
-   "t": 10.025
+   "t": 14.949999999999685
   },
-  "nan": true,
+  "nan": false,
   "countsA": [
    0
   ],
@@ -9211,8 +9211,8 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.2825296380469808e-12,
-  "vmin": -19562138.23946596,
+  "timeGridDiff": 0,
+  "vmin": -2057347658.6876624,
   "vmax": -64.94861147878127,
   "geometry": {
    "areaRel": 0,
@@ -9235,7 +9235,7 @@
   "maxDV": 1.8645664567884523e-8,
   "where": {
    "site": 4,
-   "t": 60.025000000000006
+   "t": 60.025000000005086
   },
   "nan": false,
   "countsA": [
@@ -9257,8 +9257,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 3.3573144264664734e-13,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 3.8191672047105385e-13,
+  "timeGridDiff": 0,
   "vmin": -76.5690628513876,
   "vmax": 954.2041014302895,
   "geometry": {
@@ -9282,7 +9282,7 @@
   "maxDV": 1.2167999052792311e-8,
   "where": {
    "site": 0,
-   "t": 55.35
+   "t": 55.35000000000402
   },
   "nan": false,
   "countsA": [
@@ -9304,8 +9304,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 6.267697472139844e-11,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 5.868372454642667e-11,
+  "timeGridDiff": 0,
   "vmin": -74.98128440021202,
   "vmax": 39.836872155322254,
   "geometry": {
@@ -9329,7 +9329,7 @@
   "maxDV": 4.7943160552677e-10,
   "where": {
    "site": 6,
-   "t": 84.325
+   "t": 84.3250000000106
   },
   "nan": false,
   "countsA": [
@@ -9351,8 +9351,8 @@
    3
   ],
   "countsEqual": true,
-  "maxDT": 1.1340262062731199e-11,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 1.4921397450962104e-12,
+  "timeGridDiff": 0,
   "vmin": -76.1848892490705,
   "vmax": 41.84731133793122,
   "geometry": {
@@ -9376,7 +9376,7 @@
   "maxDV": 1.1353993301099763e-9,
   "where": {
    "site": 3,
-   "t": 60.1
+   "t": 60.1000000000051
   },
   "nan": false,
   "countsA": [
@@ -9398,8 +9398,8 @@
    5
   ],
   "countsEqual": true,
-  "maxDT": 3.240074875066057e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 2.1529444893531036e-12,
+  "timeGridDiff": 0,
   "vmin": -76.29155860516737,
   "vmax": 43.821091508187685,
   "geometry": {
@@ -9423,7 +9423,7 @@
   "maxDV": 1.1013412404281553e-13,
   "where": {
    "site": 0,
-   "t": 19.025000000000002
+   "t": 19.024999999999455
   },
   "nan": false,
   "countsA": [
@@ -9446,7 +9446,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -27.684202075696465,
   "geometry": {
@@ -9470,7 +9470,7 @@
   "maxDV": 2.2168933355715126e-12,
   "where": {
    "site": 0,
-   "t": 60.025000000000006
+   "t": 60.025000000005086
   },
   "nan": false,
   "countsA": [
@@ -9493,7 +9493,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -45.27238951766447,
   "geometry": {
@@ -9517,7 +9517,7 @@
   "maxDV": 2.1884716261411086e-12,
   "where": {
    "site": 0,
-   "t": 60.075
+   "t": 60.0750000000051
   },
   "nan": false,
   "countsA": [
@@ -9540,7 +9540,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": -45.27238951766447,
   "geometry": {
@@ -9611,7 +9611,7 @@
   "maxDV": 1.5276668818842154e-13,
   "where": {
    "site": 0,
-   "t": 2.65
+   "t": 2.6500000000004933
   },
   "nan": false,
   "countsA": [
@@ -9633,8 +9633,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 1.851185871259986e-12,
-  "timeGridDiff": 2.008171406941983e-12,
+  "maxDT": 2.220446049250313e-16,
+  "timeGridDiff": 0,
   "vmin": -65,
   "vmax": 50.545010213279184,
   "geometry": {
@@ -9681,7 +9681,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 5.080380560684716e-12,
+  "timeGridDiff": 0,
   "vmin": -76.73695982098216,
   "vmax": 100,
   "geometry": {
@@ -9705,7 +9705,7 @@
   "maxDV": 1.2230216839270724e-10,
   "where": {
    "site": 3,
-   "t": 10.625
+   "t": 10.62499999999993
   },
   "nan": false,
   "countsA": [
@@ -9727,8 +9727,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 2.469136006766348e-13,
-  "timeGridDiff": 5.080380560684716e-12,
+  "maxDT": 3.1086244689504383e-13,
+  "timeGridDiff": 0,
   "vmin": -200,
   "vmax": 47.00740622970315,
   "geometry": {
@@ -9752,7 +9752,7 @@
   "maxDV": 2.5293666716663665e-8,
   "where": {
    "site": 0,
-   "t": 4995.900000000001
+   "t": 4995.899999962362
   },
   "nan": false,
   "countsA": [
@@ -9762,8 +9762,8 @@
    399
   ],
   "countsEqual": true,
-  "maxDT": 3.77749529434368e-8,
-  "timeGridDiff": 3.76976458937861e-8,
+  "maxDT": 1.418811734765768e-10,
+  "timeGridDiff": 0,
   "vmin": -74.41950293531008,
   "vmax": 40.465326303397184,
   "geometry": {
@@ -9787,7 +9787,7 @@
   "maxDV": 4.063744718507678e-8,
   "where": {
    "site": 0,
-   "t": 2986.75
+   "t": 2986.7499999915985
   },
   "nan": false,
   "countsA": [
@@ -9797,8 +9797,8 @@
    891
   ],
   "countsEqual": true,
-  "maxDT": 8.701135811861604e-9,
-  "timeGridDiff": 8.594270184403285e-9,
+  "maxDT": 1.673470251262188e-10,
+  "timeGridDiff": 0,
   "vmin": -71.7067159844369,
   "vmax": 25.86619957463447,
   "geometry": {
@@ -9822,7 +9822,7 @@
   "maxDV": 1.1281845679889102e-8,
   "where": {
    "site": 4,
-   "t": 1997.575
+   "t": 1997.5750000050757
   },
   "nan": false,
   "countsA": [
@@ -9844,8 +9844,8 @@
    204
   ],
   "countsEqual": true,
-  "maxDT": 5.0338258006377146e-9,
-  "timeGridDiff": 5.084530130261555e-9,
+  "maxDT": 4.274625098332763e-11,
+  "timeGridDiff": 0,
   "vmin": -76.18817528381204,
   "vmax": 41.64611752399703,
   "geometry": {
@@ -9869,7 +9869,7 @@
   "maxDV": 4.552770604959733e-9,
   "where": {
    "site": 0,
-   "t": 1998.6750000000002
+   "t": 1998.6750000050797
   },
   "nan": false,
   "countsA": [
@@ -9891,8 +9891,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 5.039282768848352e-9,
-  "timeGridDiff": 5.084530130261555e-9,
+  "maxDT": 4.388311936054379e-11,
+  "timeGridDiff": 0,
   "vmin": -70.3765384697224,
   "vmax": 82.03517406927507,
   "geometry": {
@@ -9918,7 +9918,7 @@
   "maxDV": 5.027070315577475e-9,
   "where": {
    "site": 12,
-   "t": 998.3000000000001
+   "t": 998.3000000014404
   },
   "nan": false,
   "countsA": [
@@ -9952,8 +9952,8 @@
    86
   ],
   "countsEqual": true,
-  "maxDT": 1.41824330057716e-9,
-  "timeGridDiff": 1.4465513231698424e-9,
+  "maxDT": 2.3078428057488054e-11,
+  "timeGridDiff": 0,
   "vmin": -75.83565117284762,
   "vmax": 41.21779792123329,
   "geometry": {
@@ -9979,7 +9979,7 @@
   "maxDV": 7.1653936117854755e-9,
   "where": {
    "site": 12,
-   "t": 497.75
+   "t": 497.74999999968423
   },
   "nan": false,
   "countsA": [
@@ -10013,8 +10013,8 @@
    102
   ],
   "countsEqual": true,
-  "maxDT": 3.3645619623712264e-10,
-  "timeGridDiff": 3.178115548507776e-10,
+  "maxDT": 2.0691004465334117e-11,
+  "timeGridDiff": 0,
   "vmin": -75.09163552896945,
   "vmax": 35.283128524154094,
   "geometry": {
@@ -10038,7 +10038,7 @@
   "maxDV": 6.293873866525246e-9,
   "where": {
    "site": 12,
-   "t": 477.975
+   "t": 477.9749999997022
   },
   "nan": false,
   "countsA": [
@@ -10072,8 +10072,8 @@
    49
   ],
   "countsEqual": true,
-  "maxDT": 3.204263521183748e-10,
-  "timeGridDiff": 3.178115548507776e-10,
+  "maxDT": 2.4783730623312294e-11,
+  "timeGridDiff": 0,
   "vmin": -76.1822233353058,
   "vmax": 42.80565011209224,
   "geometry": {
@@ -10097,7 +10097,7 @@
   "maxDV": 5.702460725842684e-11,
   "where": {
    "site": 11,
-   "t": 11.475000000000001
+   "t": 11.474999999999882
   },
   "nan": false,
   "countsA": [
@@ -10131,8 +10131,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 1.2612133559741778e-13,
-  "timeGridDiff": 1.3591261449619196e-10,
+  "maxDT": 7.815970093361102e-14,
+  "timeGridDiff": 0,
   "vmin": -75.35043201222668,
   "vmax": 32.77726492947842,
   "geometry": {
@@ -10155,10 +10155,10 @@
   ],
   "sections": 3678,
   "compartments": 4974,
-  "maxDV": 1.4407754989065324e-9,
+  "maxDV": 1.423482665074971e-9,
   "where": {
    "site": 1,
-   "t": 293.925
+   "t": 293.9249999998696
   },
   "nan": false,
   "countsA": [
@@ -10192,10 +10192,10 @@
    26
   ],
   "countsEqual": true,
-  "maxDT": 1.411422090313863e-10,
-  "timeGridDiff": 1.3591261449619196e-10,
-  "vmin": -76.16210265044589,
-  "vmax": 40.66092228140381,
+  "maxDT": 5.8548721426632255e-12,
+  "timeGridDiff": 0,
+  "vmin": -76.1621026505,
+  "vmax": 40.660922262072994,
   "geometry": {
    "areaRel": 6.759887089454068e-15,
    "riRel": 1.2045710263717296e-14,
@@ -10216,10 +10216,10 @@
   ],
   "sections": 3678,
   "compartments": 3678,
-  "maxDV": 4.5841339613161836e-9,
+  "maxDV": 4.42473790940312e-9,
   "where": {
    "site": 1,
-   "t": 288.7
+   "t": 288.70000000003137
   },
   "nan": false,
   "countsA": [
@@ -10253,10 +10253,10 @@
    25
   ],
   "countsEqual": true,
-  "maxDT": 1.4921397450962104e-11,
-  "timeGridDiff": 3.3935521059902385e-11,
-  "vmin": -76.11198973466685,
-  "vmax": 39.6248592229702,
+  "maxDT": 2.467004378559068e-11,
+  "timeGridDiff": 0,
+  "vmin": -76.11198973445637,
+  "vmax": 39.62485914800758,
   "geometry": {
    "areaRel": 4.4184232559454097e-16,
    "riRel": 6.777864710423323e-16,
@@ -10278,7 +10278,7 @@
   "maxDV": 3.3939073773581185e-11,
   "where": {
    "site": 7,
-   "t": 12.8
+   "t": 12.799999999999807
   },
   "nan": false,
   "countsA": [
@@ -10304,8 +10304,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 2.859934511434403e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.0302869668521453e-13,
+  "timeGridDiff": 0,
   "vmin": -75.72348522608188,
   "vmax": 38.85140423192046,
   "geometry": {
@@ -10329,7 +10329,7 @@
   "maxDV": 2.3716761887726534e-10,
   "where": {
    "site": 23,
-   "t": 50.325
+   "t": 50.32500000000288
   },
   "nan": false,
   "countsA": [
@@ -10401,8 +10401,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 1.9468870959826745e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 9.379164112033322e-13,
+  "timeGridDiff": 0,
   "vmin": -76.03426797647481,
   "vmax": 41.060060645030454,
   "geometry": {
@@ -10426,7 +10426,7 @@
   "maxDV": 2.9878677310080093e-10,
   "where": {
    "site": 4,
-   "t": 55.400000000000006
+   "t": 55.400000000004034
   },
   "nan": false,
   "countsA": [
@@ -10444,8 +10444,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 2.6858515411731787e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.3642420526593924e-12,
+  "timeGridDiff": 0,
   "vmin": -76.14174953845446,
   "vmax": 39.72832823698762,
   "geometry": {
@@ -10471,7 +10471,7 @@
   "maxDV": 2.36697772493244e-10,
   "where": {
    "site": 1,
-   "t": 59.300000000000004
+   "t": 59.30000000000492
   },
   "nan": false,
   "countsA": [
@@ -10483,8 +10483,8 @@
    5
   ],
   "countsEqual": true,
-  "maxDT": 3.637978807091713e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.2576606422953773e-12,
+  "timeGridDiff": 0,
   "vmin": -75.93033631245883,
   "vmax": 40.91301301877936,
   "geometry": {
@@ -10508,7 +10508,7 @@
   "maxDV": 2.3808066629271707e-10,
   "where": {
    "site": 2,
-   "t": 51.35
+   "t": 51.350000000003114
   },
   "nan": false,
   "countsA": [
@@ -10522,8 +10522,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 4.291678123991005e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.2008172234345693e-12,
+  "timeGridDiff": 0,
   "vmin": -75.92570087131944,
   "vmax": 40.25748957576384,
   "geometry": {
@@ -10549,7 +10549,7 @@
   "maxDV": 2.864561921001041e-10,
   "where": {
    "site": 1,
-   "t": 54.725
+   "t": 54.72500000000388
   },
   "nan": false,
   "countsA": [
@@ -10561,8 +10561,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 2.4940050025179517e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.4068746168049984e-12,
+  "timeGridDiff": 0,
   "vmin": -75.84378642954904,
   "vmax": 39.731683074700484,
   "geometry": {
@@ -10580,15 +10580,13 @@
   "what": "a sample repeated at the same place with a different radius (a step in diameter), mid-dendrite",
   "sweep": null,
   "expectError": false,
-  "warnings": [
-   "1 points sat exactly on the point before them and were merged"
-  ],
+  "warnings": [],
   "sections": 2,
-  "compartments": 10,
-  "maxDV": 2.920668151773498e-10,
+  "compartments": 12,
+  "maxDV": 2.4644641882787255e-10,
   "where": {
    "site": 1,
-   "t": 54.175000000000004
+   "t": 52.35000000000334
   },
   "nan": false,
   "countsA": [
@@ -10600,13 +10598,13 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 2.4655832930875476e-12,
-  "timeGridDiff": 7.347011887759436e-12,
-  "vmin": -75.83315812233866,
-  "vmax": 39.95080707351314,
+  "maxDT": 1.1652900866465643e-12,
+  "timeGridDiff": 0,
+  "vmin": -75.68483005148272,
+  "vmax": 39.992651614124604,
   "geometry": {
-   "areaRel": 1.49666432634037e-15,
-   "riRel": 4.054664243032063e-15,
+   "areaRel": 1.14386227676938e-15,
+   "riRel": 1.2192627067400914e-15,
    "lengthRel": 0,
    "nsegRuleDiff": 0
   },
@@ -10619,15 +10617,13 @@
   "what": "a branch whose first sample sits on the branch point but has its own, smaller radius",
   "sweep": null,
   "expectError": false,
-  "warnings": [
-   "1 points sat exactly on the point before them and were merged"
-  ],
+  "warnings": [],
   "sections": 4,
-  "compartments": 18,
-  "maxDV": 3.0178437526728885e-10,
+  "compartments": 20,
+  "maxDV": 2.951816568952381e-10,
   "where": {
-   "site": 2,
-   "t": 56.775000000000006
+   "site": 3,
+   "t": 55.65000000000409
   },
   "nan": false,
   "countsA": [
@@ -10643,12 +10639,12 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 3.140598892059643e-12,
-  "timeGridDiff": 7.347011887759436e-12,
-  "vmin": -76.12861584710251,
-  "vmax": 40.50733211528298,
+  "maxDT": 1.2789769243681803e-12,
+  "timeGridDiff": 0,
+  "vmin": -76.11937549971142,
+  "vmax": 40.27440652198741,
   "geometry": {
-   "areaRel": 6.332837765758468e-16,
+   "areaRel": 7.03648612679346e-16,
    "riRel": 6.510687862949445e-16,
    "lengthRel": 0,
    "nsegRuleDiff": 0
@@ -10668,7 +10664,7 @@
   "maxDV": 1.5991599155995573e-9,
   "where": {
    "site": 3,
-   "t": 57.275000000000006
+   "t": 57.27500000000446
   },
   "nan": false,
   "countsA": [
@@ -10684,8 +10680,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 3.311129148642067e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 6.764366844436154e-12,
+  "timeGridDiff": 0,
   "vmin": -76.12060284256191,
   "vmax": 40.349480077139454,
   "geometry": {
@@ -10709,7 +10705,7 @@
   "maxDV": 0.000018740026920482933,
   "where": {
    "site": 2,
-   "t": 16.1
+   "t": 16.09999999999962
   },
   "nan": false,
   "countsA": [
@@ -10725,8 +10721,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 6.906927296768117e-8,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 6.90688999327449e-8,
+  "timeGridDiff": 0,
   "vmin": -76.00293113859392,
   "vmax": 35.73106462440933,
   "geometry": {
@@ -10750,7 +10746,7 @@
   "maxDV": 0.00001056548904898591,
   "where": {
    "site": 2,
-   "t": 18.400000000000002
+   "t": 18.39999999999949
   },
   "nan": false,
   "countsA": [
@@ -10771,7 +10767,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 7.347011887759436e-12,
+  "timeGridDiff": 0,
   "vmin": -65.57080381575147,
   "vmax": -62.89803950352415,
   "geometry": {
@@ -10795,7 +10791,7 @@
   "maxDV": 0.000008360224427406138,
   "where": {
    "site": 2,
-   "t": 1.975
+   "t": 1.974999999999995
   },
   "nan": false,
   "countsA": [
@@ -10816,7 +10812,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 7.347011887759436e-12,
+  "timeGridDiff": 0,
   "vmin": -65.00029376839584,
   "vmax": -64.73356039486684,
   "geometry": {
@@ -10842,7 +10838,7 @@
   "maxDV": 3.383870961215507e-10,
   "where": {
    "site": 2,
-   "t": 57.075
+   "t": 57.075000000004415
   },
   "nan": false,
   "countsA": [
@@ -10858,8 +10854,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 2.8705926524708048e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.6413537196058314e-12,
+  "timeGridDiff": 0,
   "vmin": -75.90803551110695,
   "vmax": 39.79120357350216,
   "geometry": {
@@ -10885,7 +10881,7 @@
   "maxDV": 2.497468898354782e-10,
   "where": {
    "site": 2,
-   "t": 50.6
+   "t": 50.60000000000294
   },
   "nan": false,
   "countsA": [
@@ -10899,8 +10895,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 1.8047785488306545e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.1226575225009583e-12,
+  "timeGridDiff": 0,
   "vmin": -75.62724042781504,
   "vmax": 40.276409604936596,
   "geometry": {
@@ -10924,7 +10920,7 @@
   "maxDV": 3.256550584751494e-10,
   "where": {
    "site": 1,
-   "t": 56.6
+   "t": 56.60000000000431
   },
   "nan": false,
   "countsA": [
@@ -10938,8 +10934,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 2.8208546609675977e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.6058265828178264e-12,
+  "timeGridDiff": 0,
   "vmin": -75.81348917299503,
   "vmax": 39.75644846998834,
   "geometry": {
@@ -10963,7 +10959,7 @@
   "maxDV": 3.099458467659133e-10,
   "where": {
    "site": 2,
-   "t": 44.95
+   "t": 44.95000000000166
   },
   "nan": false,
   "countsA": [
@@ -10979,8 +10975,8 @@
    3
   ],
   "countsEqual": true,
-  "maxDT": 1.829647544582258e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.4992451724538114e-12,
+  "timeGridDiff": 0,
   "vmin": -76.02106844303995,
   "vmax": 39.5069653247471,
   "geometry": {
@@ -11004,7 +11000,7 @@
   "maxDV": 3.0589930588575953e-10,
   "where": {
    "site": 1,
-   "t": 57
+   "t": 57.0000000000044
   },
   "nan": false,
   "countsA": [
@@ -11020,8 +11016,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 3.105071755271638e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.3926637620897964e-12,
+  "timeGridDiff": 0,
   "vmin": -76.03751634273583,
   "vmax": 39.77957062787004,
   "geometry": {
@@ -11039,36 +11035,8 @@
   "what": "three-sample soma whose two side samples have a smaller radius than the root",
   "sweep": null,
   "expectError": false,
-  "warnings": [],
-  "sections": 2,
-  "compartments": 6,
-  "maxDV": 2.3358648348903444e-10,
-  "where": {
-   "site": 1,
-   "t": 51.375
-  },
-  "nan": false,
-  "countsA": [
-   4,
-   4
-  ],
-  "countsB": [
-   4,
-   4
-  ],
-  "countsEqual": true,
-  "maxDT": 1.9966250874858815e-12,
-  "timeGridDiff": 7.347011887759436e-12,
-  "vmin": -75.50470874342929,
-  "vmax": 40.1981677433258,
-  "geometry": {
-   "areaRel": 3.552452000238483e-16,
-   "riRel": 2.921774658017702e-16,
-   "lengthRel": 0,
-   "nsegRuleDiff": 0
-  },
-  "dtKept": true,
-  "verdict": "PASS"
+  "verdict": "REFUSED (this simulator)",
+  "error": "SWC: the soma is a branched set of 3 samples, which is not supported (three soma samples that do not meet NeuroMorpho's sphere convention: equal radii, about one diameter long, no branches on the side samples)"
  },
  {
   "id": "S16",
@@ -11076,38 +11044,8 @@
   "what": "three-sample soma with a dendrite hanging from a side sample",
   "sweep": null,
   "expectError": false,
-  "warnings": [],
-  "sections": 3,
-  "compartments": 11,
-  "maxDV": 3.206990228932227e-10,
-  "where": {
-   "site": 2,
-   "t": 55.75
-  },
-  "nan": false,
-  "countsA": [
-   4,
-   4,
-   4
-  ],
-  "countsB": [
-   4,
-   4,
-   4
-  ],
-  "countsEqual": true,
-  "maxDT": 2.6858515411731787e-12,
-  "timeGridDiff": 7.347011887759436e-12,
-  "vmin": -75.63499839268356,
-  "vmax": 39.858593990682856,
-  "geometry": {
-   "areaRel": 9.616189676879937e-16,
-   "riRel": 1.4649047192692659e-15,
-   "lengthRel": 0,
-   "nsegRuleDiff": 0
-  },
-  "dtKept": true,
-  "verdict": "PASS"
+  "verdict": "REFUSED (this simulator)",
+  "error": "SWC: the soma is a branched set of 3 samples, which is not supported (three soma samples that do not meet NeuroMorpho's sphere convention: equal radii, about one diameter long, no branches on the side samples)"
  },
  {
   "id": "S17",
@@ -11115,36 +11053,8 @@
   "what": "three-sample soma whose side samples are two radii away (soma length is twice its diameter)",
   "sweep": null,
   "expectError": false,
-  "warnings": [],
-  "sections": 2,
-  "compartments": 6,
-  "maxDV": 2.3358648348903444e-10,
-  "where": {
-   "site": 1,
-   "t": 51.375
-  },
-  "nan": false,
-  "countsA": [
-   4,
-   4
-  ],
-  "countsB": [
-   4,
-   4
-  ],
-  "countsEqual": true,
-  "maxDT": 1.9966250874858815e-12,
-  "timeGridDiff": 7.347011887759436e-12,
-  "vmin": -75.50470874342929,
-  "vmax": 40.1981677433258,
-  "geometry": {
-   "areaRel": 3.552452000238483e-16,
-   "riRel": 2.921774658017702e-16,
-   "lengthRel": 0,
-   "nsegRuleDiff": 0
-  },
-  "dtKept": true,
-  "verdict": "PASS"
+  "verdict": "REFUSED (this simulator)",
+  "error": "SWC: the soma is a branched set of 3 samples, which is not supported (three soma samples that do not meet NeuroMorpho's sphere convention: equal radii, about one diameter long, no branches on the side samples)"
  },
  {
   "id": "S18",
@@ -11158,7 +11068,7 @@
   "maxDV": 2.609992222346591e-10,
   "where": {
    "site": 2,
-   "t": 58.425000000000004
+   "t": 58.42500000000472
   },
   "nan": false,
   "countsA": [
@@ -11174,8 +11084,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 3.574029960873304e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.1510792319313623e-12,
+  "timeGridDiff": 0,
   "vmin": -76.13936289676681,
   "vmax": 39.88953629005273,
   "geometry": {
@@ -11199,7 +11109,7 @@
   "maxDV": 2.2826185386293218e-10,
   "where": {
    "site": 7,
-   "t": 49.075
+   "t": 49.075000000002596
   },
   "nan": false,
   "countsA": [
@@ -11223,8 +11133,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 1.5631940186722204e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.0302869668521453e-12,
+  "timeGridDiff": 0,
   "vmin": -75.66623611199239,
   "vmax": 40.71759601254956,
   "geometry": {
@@ -11256,10 +11166,10 @@
   ],
   "sections": 7,
   "compartments": 27,
-  "maxDV": 3.786748692391484e-11,
+  "maxDV": 3.2101432623221626e-11,
   "where": {
-   "site": 6,
-   "t": 12.875
+   "site": 5,
+   "t": 12.849999999999804
   },
   "nan": false,
   "countsA": [
@@ -11281,13 +11191,13 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 3.2507330161024584e-13,
-  "timeGridDiff": 7.347011887759436e-12,
-  "vmin": -76.0732458072873,
-  "vmax": 39.66307394622627,
+  "maxDT": 9.592326932761353e-14,
+  "timeGridDiff": 0,
+  "vmin": -76.07937405027096,
+  "vmax": 39.71388629745897,
   "geometry": {
    "areaRel": 1.1082466090077315e-15,
-   "riRel": 1.3672444512193824e-15,
+   "riRel": 8.370884395220713e-16,
    "lengthRel": 0,
    "nsegRuleDiff": 0
   },
@@ -11306,7 +11216,7 @@
   "maxDV": 2.4087754013635276e-10,
   "where": {
    "site": 4,
-   "t": 50.800000000000004
+   "t": 50.80000000000299
   },
   "nan": false,
   "countsA": [
@@ -11328,8 +11238,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 1.9966250874858815e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.0800249583553523e-12,
+  "timeGridDiff": 0,
   "vmin": -76.05949899555256,
   "vmax": 40.56358822366621,
   "geometry": {
@@ -11353,7 +11263,7 @@
   "maxDV": 2.730260462158185e-10,
   "where": {
    "site": 1,
-   "t": 56.85
+   "t": 56.850000000004364
   },
   "nan": false,
   "countsA": [
@@ -11365,8 +11275,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 3.0269120543380268e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.3073986337985843e-12,
+  "timeGridDiff": 0,
   "vmin": -75.98098655121431,
   "vmax": 39.04134873737645,
   "geometry": {
@@ -11399,7 +11309,7 @@
   "maxDV": 2.334497040124006e-10,
   "where": {
    "site": 2,
-   "t": 51.1
+   "t": 51.10000000000306
   },
   "nan": false,
   "countsA": [
@@ -11415,8 +11325,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 2.1245227799226996e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.0231815394945443e-12,
+  "timeGridDiff": 0,
   "vmin": -76.05804406683248,
   "vmax": 40.498703398312884,
   "geometry": {
@@ -11440,7 +11350,7 @@
   "maxDV": 1.8331469675558765e-10,
   "where": {
    "site": 1,
-   "t": 50.425000000000004
+   "t": 50.4250000000029
   },
   "nan": false,
   "countsA": [
@@ -11452,8 +11362,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 1.9042545318370685e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 9.805489753489383e-13,
+  "timeGridDiff": 0,
   "vmin": -76.00566295261412,
   "vmax": 40.11724881281315,
   "geometry": {
@@ -11477,7 +11387,7 @@
   "maxDV": 1.6563994620355516e-8,
   "where": {
    "site": 0,
-   "t": 11.25
+   "t": 11.249999999999895
   },
   "nan": false,
   "countsA": [
@@ -11489,8 +11399,8 @@
    5
   ],
   "countsEqual": true,
-  "maxDT": 8.312639465657412e-11,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 7.809575208739261e-11,
+  "timeGridDiff": 0,
   "vmin": -76.0277310270993,
   "vmax": 42.077647692493464,
   "geometry": {
@@ -11514,7 +11424,7 @@
   "maxDV": 1.375015656890355e-10,
   "where": {
    "site": 1,
-   "t": 53.075
+   "t": 53.075000000003506
   },
   "nan": false,
   "countsA": [
@@ -11526,8 +11436,8 @@
    5
   ],
   "countsEqual": true,
-  "maxDT": 2.5153212845907547e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 9.876544027065393e-13,
+  "timeGridDiff": 0,
   "vmin": -74.75500961198739,
   "vmax": 44.768435565914345,
   "geometry": {
@@ -11548,10 +11458,10 @@
   "warnings": [],
   "sections": 2,
   "compartments": 10,
-  "maxDV": 2.0379253840019373e-10,
+  "maxDV": 2.0128254618612118e-10,
   "where": {
    "site": 1,
-   "t": 51.6
+   "t": 51.575000000003165
   },
   "nan": false,
   "countsA": [
@@ -11563,10 +11473,10 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 2.0534685063466895e-12,
-  "timeGridDiff": 7.347011887759436e-12,
-  "vmin": -75.70421529806784,
-  "vmax": 39.59835479200222,
+  "maxDT": 1.0160761121369433e-12,
+  "timeGridDiff": 0,
+  "vmin": -75.70421531539813,
+  "vmax": 39.598354707417755,
   "geometry": {
    "areaRel": 1.7641476633184285e-15,
    "riRel": 3.3483537580882825e-15,
@@ -11585,10 +11495,10 @@
   "warnings": [],
   "sections": 2,
   "compartments": 10,
-  "maxDV": 1.765556589816697e-10,
+  "maxDV": 1.7981438560354945e-10,
   "where": {
    "site": 1,
-   "t": 50.075
+   "t": 50.10000000000283
   },
   "nan": false,
   "countsA": [
@@ -11600,10 +11510,10 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 1.8687273950490635e-12,
-  "timeGridDiff": 7.347011887759436e-12,
-  "vmin": -75.5737965687108,
-  "vmax": 39.71583083549166,
+  "maxDT": 9.379164112033322e-13,
+  "timeGridDiff": 0,
+  "vmin": -75.57380755347161,
+  "vmax": 39.715797521929154,
   "geometry": {
    "areaRel": 1.7641476633184285e-15,
    "riRel": 3.3483537580882825e-15,
@@ -11622,10 +11532,10 @@
   "warnings": [],
   "sections": 2,
   "compartments": 12,
-  "maxDV": 2.156488321247707e-10,
+  "maxDV": 1.6964118998430422e-10,
   "where": {
    "site": 1,
-   "t": 53.025000000000006
+   "t": 53.00000000000349
   },
   "nan": false,
   "countsA": [
@@ -11637,10 +11547,10 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 2.3376856006507296e-12,
-  "timeGridDiff": 7.347011887759436e-12,
-  "vmin": -75.85107076373038,
-  "vmax": 39.169204034221075,
+  "maxDT": 8.952838470577262e-13,
+  "timeGridDiff": 0,
+  "vmin": -75.85105662974608,
+  "vmax": 39.169311976095145,
   "geometry": {
    "areaRel": 1.1610202570557189e-15,
    "riRel": 1.0231080927491983e-15,
@@ -11662,7 +11572,7 @@
   "maxDV": 1.8914647625933867e-11,
   "where": {
    "site": 1,
-   "t": 13.225000000000001
+   "t": 13.224999999999783
   },
   "nan": false,
   "countsA": [
@@ -11678,8 +11588,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 8.526512829121202e-14,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.197442310920451e-14,
+  "timeGridDiff": 0,
   "vmin": -70.78745476415573,
   "vmax": 25.25218318808474,
   "geometry": {
@@ -11703,7 +11613,7 @@
   "maxDV": 2.467341886358554e-10,
   "where": {
    "site": 4,
-   "t": 58.6
+   "t": 58.60000000000476
   },
   "nan": false,
   "countsA": [
@@ -11721,8 +11631,8 @@
    6
   ],
   "countsEqual": true,
-  "maxDT": 3.666400516522117e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.1581846592889633e-12,
+  "timeGridDiff": 0,
   "vmin": -76.21232276159922,
   "vmax": 42.97687742044499,
   "geometry": {
@@ -11746,7 +11656,7 @@
   "maxDV": 4.36251035296209e-10,
   "where": {
    "site": 2,
-   "t": 57.725
+   "t": 57.72500000000456
   },
   "nan": false,
   "countsA": [
@@ -11762,8 +11672,8 @@
    9
   ],
   "countsEqual": true,
-  "maxDT": 2.9416469260468148e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.6839862837514374e-12,
+  "timeGridDiff": 0,
   "vmin": -75.66268952308661,
   "vmax": 38.17649784066431,
   "geometry": {
@@ -11787,7 +11697,7 @@
   "maxDV": 2.2990320758253802e-10,
   "where": {
    "site": 3,
-   "t": 12.375
+   "t": 12.374999999999831
   },
   "nan": false,
   "countsA": [
@@ -11807,8 +11717,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 5.329070518200751e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.6415315207705135e-13,
+  "timeGridDiff": 0,
   "vmin": -72.97725077602382,
   "vmax": 10.971349826887863,
   "geometry": {
@@ -11832,7 +11742,7 @@
   "maxDV": 1.106883473767084e-9,
   "where": {
    "site": 1,
-   "t": 60.825
+   "t": 60.82500000000527
   },
   "nan": false,
   "countsA": [
@@ -11844,8 +11754,8 @@
    12
   ],
   "countsEqual": true,
-  "maxDT": 2.1813661987835076e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 2.0250467969162855e-12,
+  "timeGridDiff": 0,
   "vmin": -74.46329898937894,
   "vmax": 42.64764351913082,
   "geometry": {
@@ -11869,7 +11779,7 @@
   "maxDV": 8.883205282472773e-11,
   "where": {
    "site": 2,
-   "t": 26.85
+   "t": 26.84999999999901
   },
   "nan": false,
   "countsA": [
@@ -11887,8 +11797,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 7.922551503725117e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 4.3165471197426086e-13,
+  "timeGridDiff": 0,
   "vmin": -70.86950480994898,
   "vmax": 21.759105519158016,
   "geometry": {
@@ -11912,7 +11822,7 @@
   "maxDV": 6.317435463643051e-11,
   "where": {
    "site": 0,
-   "t": 60.025000000000006
+   "t": 60.025000000005086
   },
   "nan": false,
   "countsA": [
@@ -11928,8 +11838,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 3.907985046680551e-14,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.730349362740526e-14,
+  "timeGridDiff": 0,
   "vmin": -71.41535475293085,
   "vmax": 49.45484678039522,
   "geometry": {
@@ -11953,7 +11863,7 @@
   "maxDV": 3.247802027317448e-11,
   "where": {
    "site": 5,
-   "t": 19.925
+   "t": 19.924999999999404
   },
   "nan": false,
   "countsA": [
@@ -11973,8 +11883,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 7.247535904753022e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.3145040611561853e-13,
+  "timeGridDiff": 0,
   "vmin": -76.09215412373587,
   "vmax": 52.591490255484636,
   "geometry": {
@@ -11998,7 +11908,7 @@
   "maxDV": 1.2585488207150775e-10,
   "where": {
    "site": 8,
-   "t": 17.7
+   "t": 17.69999999999953
   },
   "nan": false,
   "countsA": [
@@ -12032,8 +11942,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 8.846257060213247e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 4.156675004196586e-13,
+  "timeGridDiff": 0,
   "vmin": -73.18615998728343,
   "vmax": 19.411860288220193,
   "geometry": {
@@ -12057,7 +11967,7 @@
   "maxDV": 5.008926606819841e-10,
   "where": {
    "site": 10,
-   "t": 57.2
+   "t": 57.200000000004444
   },
   "nan": false,
   "countsA": [
@@ -12093,8 +12003,8 @@
    9
   ],
   "countsEqual": true,
-  "maxDT": 5.4996007747831754e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.6555645743210334e-12,
+  "timeGridDiff": 0,
   "vmin": -75.72157833970425,
   "vmax": 38.54989089637122,
   "geometry": {
@@ -12118,7 +12028,7 @@
   "maxDV": 3.1867841698840493e-11,
   "where": {
    "site": 4,
-   "t": 11.75
+   "t": 11.749999999999867
   },
   "nan": false,
   "countsA": [
@@ -12140,8 +12050,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 1.9895196601282805e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.0125233984581428e-13,
+  "timeGridDiff": 0,
   "vmin": -67.15779175759107,
   "vmax": -12.288619058893815,
   "geometry": {
@@ -12165,7 +12075,7 @@
   "maxDV": 1.6989520901233846e-11,
   "where": {
    "site": 0,
-   "t": 10.375
+   "t": 10.374999999999945
   },
   "nan": false,
   "countsA": [
@@ -12183,8 +12093,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 8.881784197001252e-14,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.019806626980426e-14,
+  "timeGridDiff": 0,
   "vmin": -66.65790901130411,
   "vmax": 4.756761994234685,
   "geometry": {
@@ -12211,7 +12121,7 @@
   "maxDV": 6.159694976304309e-11,
   "where": {
    "site": 2,
-   "t": 17.85
+   "t": 17.850000000000055
   },
   "nan": false,
   "countsA": [
@@ -12245,8 +12155,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 6.750155989720952e-14,
-  "timeGridDiff": 2.5650592760939617e-12,
+  "maxDT": 7.105427357601002e-14,
+  "timeGridDiff": 0,
   "vmin": -74.93237073081649,
   "vmax": 39.460456564949354,
   "geometry": {
@@ -12271,7 +12181,7 @@
   "maxDV": 1.9188554745142028e-8,
   "where": {
    "site": 12,
-   "t": 74.8
+   "t": 74.7999999999979
   },
   "nan": false,
   "countsA": [
@@ -12305,8 +12215,8 @@
    20
   ],
   "countsEqual": true,
-  "maxDT": 8.637357495899778e-11,
-  "timeGridDiff": 2.4016344468691386e-12,
+  "maxDT": 8.475353752146475e-11,
+  "timeGridDiff": 0,
   "vmin": -72.89823847309641,
   "vmax": 239.6968779548248,
   "geometry": {
@@ -12331,7 +12241,7 @@
   "maxDV": 2.9240254661999643e-10,
   "where": {
    "site": 11,
-   "t": 46
+   "t": 45.999999999999524
   },
   "nan": false,
   "countsA": [
@@ -12365,8 +12275,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 2.5579538487363607e-13,
-  "timeGridDiff": 2.4016344468691386e-12,
+  "maxDT": 1.2079226507921703e-13,
+  "timeGridDiff": 0,
   "vmin": -1494.8864178843946,
   "vmax": 2.201871116670981,
   "geometry": {
@@ -12391,7 +12301,7 @@
   "maxDV": 2.737081672421482e-10,
   "where": {
    "site": 0,
-   "t": 78.05000000000001
+   "t": 78.05000000000062
   },
   "nan": false,
   "countsA": [
@@ -12405,8 +12315,8 @@
    8
   ],
   "countsEqual": true,
-  "maxDT": 2.0463630789890885e-12,
-  "timeGridDiff": 2.5650592760939617e-12,
+  "maxDT": 7.531752999057062e-13,
+  "timeGridDiff": 0,
   "vmin": -75.3523532180175,
   "vmax": 44.63842885992275,
   "geometry": {
@@ -12431,7 +12341,7 @@
   "maxDV": 6.019433840265265e-10,
   "where": {
    "site": 7,
-   "t": 5.6000000000000005
+   "t": 5.600000000000046
   },
   "nan": false,
   "countsA": [
@@ -12465,8 +12375,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 8.988365607365267e-13,
-  "timeGridDiff": 9.620748642191757e-12,
+  "maxDT": 2.1316282072803006e-13,
+  "timeGridDiff": 0,
   "vmin": -76.80662174163942,
   "vmax": 187.6424830410369,
   "geometry": {
@@ -12491,7 +12401,7 @@
   "maxDV": 5.70253178011626e-10,
   "where": {
    "site": 10,
-   "t": 22.29
+   "t": 22.28999999999985
   },
   "nan": false,
   "countsA": [
@@ -12525,8 +12435,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 1.1688428003253648e-12,
-  "timeGridDiff": 1.4281908988778014e-11,
+  "maxDT": 2.4868995751603507e-13,
+  "timeGridDiff": 0,
   "vmin": -75.72641596476478,
   "vmax": 7596.397572806664,
   "geometry": {
@@ -12551,7 +12461,7 @@
   "maxDV": 4.375966256020547e-11,
   "where": {
    "site": 0,
-   "t": 16.6
+   "t": 16.600000000000126
   },
   "nan": false,
   "countsA": [
@@ -12585,8 +12495,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 1.1723955140041653e-13,
-  "timeGridDiff": 2.5650592760939617e-12,
+  "maxDT": 2.1316282072803006e-14,
+  "timeGridDiff": 0,
   "vmin": -67.99971484736474,
   "vmax": 13.042740982088318,
   "geometry": {
@@ -12611,7 +12521,7 @@
   "maxDV": 4.778755169354554e-11,
   "where": {
    "site": 0,
-   "t": 34.325
+   "t": 34.32499999999924
   },
   "nan": false,
   "countsA": [
@@ -12641,8 +12551,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 1.3677947663381929e-12,
-  "timeGridDiff": 9.620748642191757e-12,
+  "maxDT": 5.400124791776761e-13,
+  "timeGridDiff": 0,
   "vmin": -69.61883648094876,
   "vmax": 32.4639119389612,
   "geometry": {
@@ -12667,7 +12577,7 @@
   "maxDV": 7.436256055370905e-10,
   "where": {
    "site": 7,
-   "t": 21.1
+   "t": 21.100000000000165
   },
   "nan": false,
   "countsA": [
@@ -12701,8 +12611,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 8.260059303211165e-13,
-  "timeGridDiff": 2.4016344468691386e-12,
+  "maxDT": 8.331113576787175e-13,
+  "timeGridDiff": 0,
   "vmin": -75.46750651958808,
   "vmax": 313.35742830908913,
   "geometry": {
@@ -12727,7 +12637,7 @@
   "maxDV": 1.3570655710282153e-10,
   "where": {
    "site": 0,
-   "t": 57.5
+   "t": 57.499999999997804
   },
   "nan": false,
   "countsA": [
@@ -12761,8 +12671,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 1.8332002582610585e-12,
-  "timeGridDiff": 2.5650592760939617e-12,
+  "maxDT": 6.927791673660977e-13,
+  "timeGridDiff": 0,
   "vmin": -127.31231539732403,
   "vmax": 2143.732297997585,
   "geometry": {
@@ -12787,7 +12697,7 @@
   "maxDV": 4.95793038624015e-7,
   "where": {
    "site": 4,
-   "t": 28
+   "t": 28.000000000000263
   },
   "nan": false,
   "countsA": [
@@ -12821,8 +12731,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 1.4362875333517877e-9,
-  "timeGridDiff": 2.4016344468691386e-12,
+  "maxDT": 1.4360530542489869e-9,
+  "timeGridDiff": 0,
   "vmin": -73.31106171924685,
   "vmax": 21.985297503302412,
   "geometry": {
@@ -12847,7 +12757,7 @@
   "maxDV": 1.702495922017988e-10,
   "where": {
    "site": 0,
-   "t": 34.45
+   "t": 34.449999999999115
   },
   "nan": false,
   "countsA": [
@@ -12881,8 +12791,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 2.2239987629291136e-12,
-  "timeGridDiff": 2.5650592760939617e-12,
+  "maxDT": 1.3429257705865894e-12,
+  "timeGridDiff": 0,
   "vmin": -74.78096421893942,
   "vmax": 36.478739806667456,
   "geometry": {
@@ -12907,7 +12817,7 @@
   "maxDV": 2.697049694688758e-9,
   "where": {
    "site": 9,
-   "t": 36.300000000000004
+   "t": 36.29999999999901
   },
   "nan": false,
   "countsA": [
@@ -12941,8 +12851,8 @@
    3
   ],
   "countsEqual": true,
-  "maxDT": 2.4868995751603507e-12,
-  "timeGridDiff": 2.5650592760939617e-12,
+  "maxDT": 1.6058265828178264e-12,
+  "timeGridDiff": 0,
   "vmin": -76.23690821585853,
   "vmax": 197.0361940728347,
   "geometry": {
@@ -12967,7 +12877,7 @@
   "maxDV": 3.89857035543173e-11,
   "where": {
    "site": 0,
-   "t": 43
+   "t": 42.99999999999863
   },
   "nan": false,
   "countsA": [
@@ -13001,8 +12911,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 1.7550405573274475e-12,
-  "timeGridDiff": 2.5650592760939617e-12,
+  "maxDT": 3.836930773104541e-13,
+  "timeGridDiff": 0,
   "vmin": -73.426,
   "vmax": 629.1983395342331,
   "geometry": {
@@ -13027,7 +12937,7 @@
   "maxDV": 8.032774445609903e-11,
   "where": {
    "site": 10,
-   "t": 53.275000000000006
+   "t": 53.27500000000355
   },
   "nan": false,
   "countsA": [
@@ -13061,8 +12971,8 @@
    3
   ],
   "countsEqual": true,
-  "maxDT": 3.531397396727698e-12,
-  "timeGridDiff": 9.620748642191757e-12,
+  "maxDT": 4.334310688136611e-13,
+  "timeGridDiff": 0,
   "vmin": -76.21511596184182,
   "vmax": 43.0340335957531,
   "geometry": {
@@ -13087,7 +12997,7 @@
   "maxDV": 4.8480330860911636e-11,
   "where": {
    "site": 0,
-   "t": 13.925
+   "t": 13.924999999999743
   },
   "nan": false,
   "countsA": [
@@ -13121,8 +13031,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 1.1581846592889633e-12,
-  "timeGridDiff": 9.620748642191757e-12,
+  "maxDT": 1.580957587066223e-13,
+  "timeGridDiff": 0,
   "vmin": -71.991,
   "vmax": 35.88042852412486,
   "geometry": {
@@ -13147,7 +13057,7 @@
   "maxDV": 1.55718282712769e-9,
   "where": {
    "site": 9,
-   "t": 21
+   "t": 21.000000000000163
   },
   "nan": false,
   "countsA": [
@@ -13181,8 +13091,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 3.979039320256561e-13,
-  "timeGridDiff": 2.4016344468691386e-12,
+  "maxDT": 5.364597654988756e-13,
+  "timeGridDiff": 0,
   "vmin": -74.113,
   "vmax": 145.66516702469224,
   "geometry": {
@@ -13209,7 +13119,7 @@
   "maxDV": 1.210992195410654e-9,
   "where": {
    "site": 12,
-   "t": 43.300000000000004
+   "t": 43.29999999999968
   },
   "nan": false,
   "countsA": [
@@ -13243,8 +13153,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 1.5276668818842154e-12,
-  "timeGridDiff": 2.4016344468691386e-12,
+  "maxDT": 1.7195134205394424e-12,
+  "timeGridDiff": 0,
   "vmin": -3317.884223253036,
   "vmax": 17.97986817118202,
   "geometry": {
@@ -13269,7 +13179,7 @@
   "maxDV": 1.325517473560467e-10,
   "where": {
    "site": 0,
-   "t": 16.925
+   "t": 16.924999999999574
   },
   "nan": false,
   "countsA": [
@@ -13303,8 +13213,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 1.9184653865522705e-13,
-  "timeGridDiff": 9.620748642191757e-12,
+  "maxDT": 4.440892098500626e-14,
+  "timeGridDiff": 0,
   "vmin": -75.76372771103614,
   "vmax": 96.02021103084603,
   "geometry": {
@@ -13329,7 +13239,7 @@
   "maxDV": 3.3590907833058736e-11,
   "where": {
    "site": 0,
-   "t": 6.050000000000001
+   "t": 6.0500000000000185
   },
   "nan": false,
   "countsA": [
@@ -13363,8 +13273,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 1.0835776720341528e-13,
-  "timeGridDiff": 2.5650592760939617e-12,
+  "maxDT": 1.2612133559741778e-13,
+  "timeGridDiff": 0,
   "vmin": -64.99394402295175,
   "vmax": -8.579381110870413,
   "geometry": {
@@ -13389,7 +13299,7 @@
   "maxDV": 9.45526323903323e-10,
   "where": {
    "site": 8,
-   "t": 59.7
+   "t": 59.699999999998745
   },
   "nan": false,
   "countsA": [
@@ -13415,8 +13325,8 @@
    5
   ],
   "countsEqual": true,
-  "maxDT": 6.437517185986508e-12,
-  "timeGridDiff": 2.4016344468691386e-12,
+  "maxDT": 5.186961971048731e-12,
+  "timeGridDiff": 0,
   "vmin": -76.4131430994432,
   "vmax": 43.83451881171219,
   "geometry": {
@@ -13441,7 +13351,7 @@
   "maxDV": 6.316440703812987e-10,
   "where": {
    "site": 7,
-   "t": 46.800000000000004
+   "t": 46.80000000000208
   },
   "nan": false,
   "countsA": [
@@ -13475,8 +13385,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 9.841016890277388e-13,
-  "timeGridDiff": 9.620748642191757e-12,
+  "maxDT": 8.988365607365267e-13,
+  "timeGridDiff": 0,
   "vmin": -72.413,
   "vmax": 2923.5369833928094,
   "geometry": {
@@ -13501,7 +13411,7 @@
   "maxDV": 1.602984411874786e-11,
   "where": {
    "site": 1,
-   "t": 12
+   "t": 11.999999999999853
   },
   "nan": false,
   "countsA": [
@@ -13535,8 +13445,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 3.979039320256561e-13,
-  "timeGridDiff": 9.620748642191757e-12,
+  "maxDT": 1.2079226507921703e-13,
+  "timeGridDiff": 0,
   "vmin": -76.21933661748639,
   "vmax": 944.2513016404812,
   "geometry": {
@@ -13563,7 +13473,7 @@
   "maxDV": 5.312372763910389e-11,
   "where": {
    "site": 0,
-   "t": 44.650000000000006
+   "t": 44.65000000000159
   },
   "nan": false,
   "countsA": [
@@ -13581,8 +13491,8 @@
    3
   ],
   "countsEqual": true,
-  "maxDT": 1.3002932064409833e-12,
-  "timeGridDiff": 9.620748642191757e-12,
+  "maxDT": 2.8421709430404007e-13,
+  "timeGridDiff": 0,
   "vmin": -70.33561850072533,
   "vmax": 27.34480795259927,
   "geometry": {
@@ -13607,7 +13517,7 @@
   "maxDV": 2.476792104744163e-10,
   "where": {
    "site": 5,
-   "t": 31.6
+   "t": 31.600000000000314
   },
   "nan": false,
   "countsA": [
@@ -13637,8 +13547,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 1.4601653219870059e-12,
-  "timeGridDiff": 2.4016344468691386e-12,
+  "maxDT": 1.77280412572145e-12,
+  "timeGridDiff": 0,
   "vmin": -75.19546195585269,
   "vmax": 27.317192406255877,
   "geometry": {
@@ -13663,7 +13573,7 @@
   "maxDV": 1.7859136391962238e-9,
   "where": {
    "site": 12,
-   "t": 27.5
+   "t": 27.499999999999506
   },
   "nan": false,
   "countsA": [
@@ -13697,8 +13607,8 @@
    3
   ],
   "countsEqual": true,
-  "maxDT": 5.215383680479135e-12,
-  "timeGridDiff": 2.5650592760939617e-12,
+  "maxDT": 4.241940132487798e-12,
+  "timeGridDiff": 0,
   "vmin": -595.9882430207657,
   "vmax": 28.501004060843584,
   "geometry": {
@@ -13723,7 +13633,7 @@
   "maxDV": 2.5098216838159715e-9,
   "where": {
    "site": 8,
-   "t": 51.875
+   "t": 51.87500000000323
   },
   "nan": false,
   "countsA": [
@@ -13757,8 +13667,8 @@
    9
   ],
   "countsEqual": true,
-  "maxDT": 3.140598892059643e-12,
-  "timeGridDiff": 9.620748642191757e-12,
+  "maxDT": 3.595346242946107e-12,
+  "timeGridDiff": 0,
   "vmin": -75.23434016213481,
   "vmax": 29.858825328625407,
   "geometry": {
@@ -13783,7 +13693,7 @@
   "maxDV": 5.596056951162609e-11,
   "where": {
    "site": 0,
-   "t": 5.3500000000000005
+   "t": 5.3500000000000085
   },
   "nan": false,
   "countsA": [
@@ -13817,8 +13727,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 2.6645352591003757e-14,
-  "timeGridDiff": 2.5650592760939617e-12,
+  "maxDT": 2.7533531010703882e-14,
+  "timeGridDiff": 0,
   "vmin": -70.05658118686016,
   "vmax": 33.50291097398878,
   "geometry": {
@@ -13843,7 +13753,7 @@
   "maxDV": 9.986322879740328e-11,
   "where": {
    "site": 4,
-   "t": 29.6
+   "t": 29.599999999999387
   },
   "nan": false,
   "countsA": [
@@ -13861,8 +13771,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 1.3997691894473974e-12,
-  "timeGridDiff": 2.5650592760939617e-12,
+  "maxDT": 8.029132914089132e-13,
+  "timeGridDiff": 0,
   "vmin": -78.06676208756082,
   "vmax": 40.0560266988169,
   "geometry": {
@@ -13887,7 +13797,7 @@
   "maxDV": 2.5792701308091637e-12,
   "where": {
    "site": 0,
-   "t": 17.44
+   "t": 17.440000000000815
   },
   "nan": false,
   "countsA": [
@@ -13909,8 +13819,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 2.291500322826323e-13,
-  "timeGridDiff": 1.4281908988778014e-11,
+  "maxDT": 3.552713678800501e-15,
+  "timeGridDiff": 0,
   "vmin": -71.3400907000986,
   "vmax": 37.911911323651104,
   "geometry": {
@@ -13935,7 +13845,7 @@
   "maxDV": 1.5128787111962083e-11,
   "where": {
    "site": 9,
-   "t": 18.87
+   "t": 18.87000000000053
   },
   "nan": false,
   "countsA": [
@@ -13969,8 +13879,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 1.3180567748349858e-12,
-  "timeGridDiff": 1.4281908988778014e-11,
+  "maxDT": 2.4868995751603507e-14,
+  "timeGridDiff": 0,
   "vmin": -72.14910434286892,
   "vmax": 30.780615775197738,
   "geometry": {
@@ -13997,7 +13907,7 @@
   "maxDV": 4.979128220838902e-11,
   "where": {
    "site": 4,
-   "t": 2.85
+   "t": 2.849999999999994
   },
   "nan": false,
   "countsA": [
@@ -14031,8 +13941,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 1.5543122344752192e-13,
-  "timeGridDiff": 2.5650592760939617e-12,
+  "maxDT": 1.616484723854228e-13,
+  "timeGridDiff": 0,
   "vmin": -121.56916760611932,
   "vmax": 7.677085568680748,
   "geometry": {
@@ -14057,7 +13967,7 @@
   "maxDV": 1.3416112665254332e-10,
   "where": {
    "site": 4,
-   "t": 10.175
+   "t": 10.174999999999956
   },
   "nan": false,
   "countsA": [
@@ -14091,8 +14001,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 3.623767952376511e-13,
-  "timeGridDiff": 9.620748642191757e-12,
+  "maxDT": 3.197442310920451e-13,
+  "timeGridDiff": 0,
   "vmin": -70.74627794408335,
   "vmax": -0.2922307031061706,
   "geometry": {
@@ -14117,7 +14027,7 @@
   "maxDV": 3.775312507059425e-9,
   "where": {
    "site": 12,
-   "t": 54
+   "t": 53.99999999999907
   },
   "nan": false,
   "countsA": [
@@ -14151,8 +14061,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 8.810729923425242e-13,
-  "timeGridDiff": 2.4016344468691386e-12,
+  "maxDT": 1.1084466677857563e-12,
+  "timeGridDiff": 0,
   "vmin": -71.39552064117416,
   "vmax": 5441.836491375771,
   "geometry": {
@@ -14177,7 +14087,7 @@
   "maxDV": 1.895278955998947e-8,
   "where": {
    "site": 8,
-   "t": 53.1
+   "t": 53.099999999998055
   },
   "nan": false,
   "countsA": [
@@ -14207,8 +14117,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 1.8474111129762605e-13,
-  "timeGridDiff": 2.5650592760939617e-12,
+  "maxDT": 1.5276668818842154e-13,
+  "timeGridDiff": 0,
   "vmin": -152.84585470826303,
   "vmax": 805.4920868548935,
   "geometry": {
@@ -14233,7 +14143,7 @@
   "maxDV": 1.6780177247710526e-10,
   "where": {
    "site": 8,
-   "t": 33.6
+   "t": 33.59999999999916
   },
   "nan": false,
   "countsA": [
@@ -14267,8 +14177,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 4.760636329592671e-13,
-  "timeGridDiff": 2.5650592760939617e-12,
+  "maxDT": 3.197442310920451e-14,
+  "timeGridDiff": 0,
   "vmin": -66.47783983459547,
   "vmax": 2745.0639583641723,
   "geometry": {
@@ -14293,7 +14203,7 @@
   "maxDV": 1.3702905476975502e-10,
   "where": {
    "site": 10,
-   "t": 36.35
+   "t": 36.35000000000014
   },
   "nan": false,
   "countsA": [
@@ -14327,8 +14237,8 @@
    6
   ],
   "countsEqual": true,
-  "maxDT": 2.3732127374387346e-12,
-  "timeGridDiff": 1.4281908988778014e-11,
+  "maxDT": 4.263256414560601e-13,
+  "timeGridDiff": 0,
   "vmin": -76.2101241656797,
   "vmax": 43.61569637042861,
   "geometry": {
@@ -14353,7 +14263,7 @@
   "maxDV": 2.3362645151792094e-11,
   "where": {
    "site": 6,
-   "t": 0.9
+   "t": 0.8999999999999988
   },
   "nan": false,
   "countsA": [
@@ -14375,8 +14285,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 6.359357485052897e-13,
-  "timeGridDiff": 9.620748642191757e-12,
+  "maxDT": 5.972999872483342e-14,
+  "timeGridDiff": 0,
   "vmin": -67.25449083140558,
   "vmax": 8.724327287320342,
   "geometry": {
@@ -14401,7 +14311,7 @@
   "maxDV": 5.587708074017428e-11,
   "where": {
    "site": 12,
-   "t": 21.63
+   "t": 21.62999999999998
   },
   "nan": false,
   "countsA": [
@@ -14435,8 +14345,8 @@
    3
   ],
   "countsEqual": true,
-  "maxDT": 3.424815986363683e-12,
-  "timeGridDiff": 1.4281908988778014e-11,
+  "maxDT": 1.6342482922482304e-13,
+  "timeGridDiff": 0,
   "vmin": -74.82747231660902,
   "vmax": 44.50646276525818,
   "geometry": {
@@ -14461,7 +14371,7 @@
   "maxDV": 6.631140081481135e-11,
   "where": {
    "site": 0,
-   "t": 25.8
+   "t": 25.80000000000023
   },
   "nan": false,
   "countsA": [
@@ -14495,8 +14405,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 4.227729277772596e-13,
-  "timeGridDiff": 2.4016344468691386e-12,
+  "maxDT": 1.8829382497642655e-13,
+  "timeGridDiff": 0,
   "vmin": -72.61610631683862,
   "vmax": 38.33226166614865,
   "geometry": {
@@ -14574,7 +14484,7 @@
   "maxDV": 0.2894782778124778,
   "where": {
    "site": 0,
-   "t": 29.075000000000003
+   "t": 29.074999999998884
   },
   "nan": false,
   "countsA": [
@@ -14585,7 +14495,7 @@
   ],
   "countsEqual": false,
   "maxDT": null,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "timeGridDiff": 0,
   "vmin": -75.15826403367338,
   "vmax": -20.005287748089405,
   "geometry": {
@@ -14609,7 +14519,7 @@
   "maxDV": 0.2738497768399597,
   "where": {
    "site": 0,
-   "t": 29.075000000000003
+   "t": 29.074999999998884
   },
   "nan": false,
   "countsA": [
@@ -14619,8 +14529,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 0.05668671099148881,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 0.05668671099044076,
+  "timeGridDiff": 0,
   "vmin": -75.15838660991152,
   "vmax": -19.999479131002605,
   "geometry": {
@@ -14644,7 +14554,7 @@
   "maxDV": 0.17200992859046238,
   "where": {
    "site": 0,
-   "t": 28.925
+   "t": 28.924999999998892
   },
   "nan": false,
   "countsA": [
@@ -14654,8 +14564,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 0.005515560134348618,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 0.005515560133321884,
+  "timeGridDiff": 0,
   "vmin": -75.21863006844038,
   "vmax": -17.222541408491097,
   "geometry": {
@@ -14679,7 +14589,7 @@
   "maxDV": 0.0011430834944725632,
   "where": {
    "site": 0,
-   "t": 25.25
+   "t": 25.2499999999991
   },
   "nan": false,
   "countsA": [
@@ -14689,8 +14599,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 0.000012886621558294564,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 0.000012886620663010717,
+  "timeGridDiff": 0,
   "vmin": -75.53779183699294,
   "vmax": 4.5915971835298,
   "geometry": {
@@ -14714,7 +14624,7 @@
   "maxDV": 0.000001925759408827332,
   "where": {
    "site": 0,
-   "t": 22.700000000000003
+   "t": 22.699999999999246
   },
   "nan": false,
   "countsA": [
@@ -14724,8 +14634,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 1.319110864983486e-8,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 1.3190359027248633e-8,
+  "timeGridDiff": 0,
   "vmin": -75.69749072310475,
   "vmax": 19.33746835323566,
   "geometry": {
@@ -14749,7 +14659,7 @@
   "maxDV": 0.018356048567780725,
   "where": {
    "site": 2,
-   "t": 26.35
+   "t": 26.34999999999904
   },
   "nan": false,
   "countsA": [
@@ -14764,7 +14674,7 @@
   ],
   "countsEqual": false,
   "maxDT": null,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "timeGridDiff": 0,
   "vmin": -76.13634312531833,
   "vmax": 37.94758045111308,
   "geometry": {
@@ -14788,7 +14698,7 @@
   "maxDV": 0.017360354976396764,
   "where": {
    "site": 2,
-   "t": 26.35
+   "t": 26.34999999999904
   },
   "nan": false,
   "countsA": [
@@ -14802,8 +14712,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 0.0012758692977676844,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 0.0012758692968262153,
+  "timeGridDiff": 0,
   "vmin": -76.13634313720438,
   "vmax": 37.94758419395492,
   "geometry": {
@@ -14827,7 +14737,7 @@
   "maxDV": 0.018605002803329107,
   "where": {
    "site": 2,
-   "t": 26.35
+   "t": 26.34999999999904
   },
   "nan": false,
   "countsA": [
@@ -14841,8 +14751,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 0.00034826498456652644,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 0.00034826498362861,
+  "timeGridDiff": 0,
   "vmin": -76.136329092583,
   "vmax": 37.948069549875406,
   "geometry": {
@@ -14866,7 +14776,7 @@
   "maxDV": 0.0012202600515216488,
   "where": {
    "site": 2,
-   "t": 25.5
+   "t": 25.499999999999087
   },
   "nan": false,
   "countsA": [
@@ -14880,8 +14790,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 0.000005153247712996745,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 0.000005153246860345462,
+  "timeGridDiff": 0,
   "vmin": -76.14061179131082,
   "vmax": 38.35099212173556,
   "geometry": {
@@ -14905,7 +14815,7 @@
   "maxDV": 0.0000016768357680163604,
   "where": {
    "site": 2,
-   "t": 22.950000000000003
+   "t": 22.949999999999232
   },
   "nan": false,
   "countsA": [
@@ -14919,8 +14829,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 5.889642551437646e-9,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 5.8889035869924555e-9,
+  "timeGridDiff": 0,
   "vmin": -76.14877059420265,
   "vmax": 38.742594929854796,
   "geometry": {
@@ -14944,7 +14854,7 @@
   "maxDV": 1.0475755374272921e-7,
   "where": {
    "site": 4,
-   "t": 15.950000000000001
+   "t": 15.949999999999628
   },
   "nan": false,
   "countsA": [
@@ -14967,7 +14877,7 @@
   ],
   "countsEqual": false,
   "maxDT": null,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "timeGridDiff": 0,
   "vmin": -75.64785901392666,
   "vmax": 32.758891851727235,
   "geometry": {
@@ -14991,7 +14901,7 @@
   "maxDV": 1.0651050708077037e-7,
   "where": {
    "site": 4,
-   "t": 15.950000000000001
+   "t": 15.949999999999628
   },
   "nan": false,
   "countsA": [
@@ -15013,8 +14923,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 4.887241189521774e-8,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 4.887207794013193e-8,
+  "timeGridDiff": 0,
   "vmin": -75.64785901392666,
   "vmax": 32.75889185172741,
   "geometry": {
@@ -15038,7 +14948,7 @@
   "maxDV": 1.1341686700916398e-7,
   "where": {
    "site": 4,
-   "t": 15.950000000000001
+   "t": 15.949999999999628
   },
   "nan": false,
   "countsA": [
@@ -15060,8 +14970,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 5.20579206408911e-8,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 5.205758668580529e-8,
+  "timeGridDiff": 0,
   "vmin": -75.64785901326925,
   "vmax": 32.758891936326634,
   "geometry": {
@@ -15085,7 +14995,7 @@
   "maxDV": 9.861443572845019e-8,
   "where": {
    "site": 4,
-   "t": 15.950000000000001
+   "t": 15.949999999999628
   },
   "nan": false,
   "countsA": [
@@ -15107,8 +15017,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 4.740716263995637e-8,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 4.740682868487056e-8,
+  "timeGridDiff": 0,
   "vmin": -75.64785835673894,
   "vmax": 32.75897632955355,
   "geometry": {
@@ -15132,7 +15042,7 @@
   "maxDV": 9.906339926146757e-8,
   "where": {
    "site": 4,
-   "t": 15.950000000000001
+   "t": 15.949999999999628
   },
   "nan": false,
   "countsA": [
@@ -15154,8 +15064,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 5.180957884931559e-10,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 5.17763609764188e-10,
+  "timeGridDiff": 0,
   "vmin": -75.64857284779917,
   "vmax": 32.779995043171475,
   "geometry": {
@@ -15179,7 +15089,7 @@
   "maxDV": 9.467271411267575e-11,
   "where": {
    "site": 0,
-   "t": 52.95
+   "t": 52.95000000000348
   },
   "nan": false,
   "countsA": [
@@ -15191,8 +15101,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 2.5721647034515627e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 1.255884285455977e-12,
+  "timeGridDiff": 0,
   "vmin": -71.11148405957108,
   "vmax": 36.40451846403902,
   "geometry": {
@@ -15216,7 +15126,7 @@
   "maxDV": 9.405098921888566e-11,
   "where": {
    "site": 0,
-   "t": 52.925000000000004
+   "t": 52.92500000000347
   },
   "nan": false,
   "countsA": [
@@ -15228,8 +15138,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 2.5437429940211587e-12,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 9.094947017729282e-13,
+  "timeGridDiff": 0,
   "vmin": -71.11148405957108,
   "vmax": 36.40451846403902,
   "geometry": {
@@ -15253,7 +15163,7 @@
   "maxDV": 108.1276232913701,
   "where": {
    "site": 4,
-   "t": 242.4
+   "t": 242.39999999991647
   },
   "nan": false,
   "countsA": [
@@ -15276,7 +15186,7 @@
   ],
   "countsEqual": false,
   "maxDT": null,
-  "timeGridDiff": 1.3591261449619196e-10,
+  "timeGridDiff": 0,
   "vmin": -75.23531878297578,
   "vmax": 33.17137057365043,
   "geometry": {
@@ -15300,7 +15210,7 @@
   "maxDV": 105.60900607446703,
   "where": {
    "site": 2,
-   "t": 290.3
+   "t": 290.2999999998729
   },
   "nan": false,
   "countsA": [
@@ -15315,7 +15225,7 @@
   ],
   "countsEqual": false,
   "maxDT": null,
-  "timeGridDiff": 1.3591261449619196e-10,
+  "timeGridDiff": 0,
   "vmin": -75.15901825747322,
   "vmax": 31.740765764647783,
   "geometry": {
@@ -15339,7 +15249,7 @@
   "maxDV": 108.43224828299778,
   "where": {
    "site": 4,
-   "t": 267.6
+   "t": 267.59999999989356
   },
   "nan": false,
   "countsA": [
@@ -15362,7 +15272,7 @@
   ],
   "countsEqual": false,
   "maxDT": null,
-  "timeGridDiff": 1.3591261449619196e-10,
+  "timeGridDiff": 0,
   "vmin": -75.51581405997737,
   "vmax": 34.52219635605138,
   "geometry": {
@@ -15386,7 +15296,7 @@
   "maxDV": 106.70790232921269,
   "where": {
    "site": 4,
-   "t": 221.95000000000002
+   "t": 221.94999999993507
   },
   "nan": false,
   "countsA": [
@@ -15409,7 +15319,7 @@
   ],
   "countsEqual": false,
   "maxDT": null,
-  "timeGridDiff": 1.3591261449619196e-10,
+  "timeGridDiff": 0,
   "vmin": -75.23594138942389,
   "vmax": 32.00724619116781,
   "geometry": {
@@ -15433,7 +15343,7 @@
   "maxDV": 102.31417596062305,
   "where": {
    "site": 2,
-   "t": 294.475
+   "t": 294.4749999998691
   },
   "nan": false,
   "countsA": [
@@ -15448,7 +15358,7 @@
   ],
   "countsEqual": false,
   "maxDT": null,
-  "timeGridDiff": 1.3591261449619196e-10,
+  "timeGridDiff": 0,
   "vmin": -75.15624894546191,
   "vmax": 31.908576922047835,
   "geometry": {
@@ -15472,7 +15382,7 @@
   "maxDV": 15.522539124520538,
   "where": {
    "site": 2,
-   "t": 291.25
+   "t": 291.24999999987205
   },
   "nan": false,
   "countsA": [
@@ -15486,8 +15396,8 @@
    39
   ],
   "countsEqual": true,
-  "maxDT": 0.03158110059769115,
-  "timeGridDiff": 1.3591261449619196e-10,
+  "maxDT": 0.03158110072530462,
+  "timeGridDiff": 0,
   "vmin": -75.64453893950737,
   "vmax": 36.09022144919098,
   "geometry": {
@@ -15511,7 +15421,7 @@
   "maxDV": 0.9498573044220411,
   "where": {
    "site": 2,
-   "t": 295.3
+   "t": 295.29999999986836
   },
   "nan": false,
   "countsA": [
@@ -15525,8 +15435,8 @@
    58
   ],
   "countsEqual": true,
-  "maxDT": 0.0021247857158641636,
-  "timeGridDiff": 1.3591261449619196e-10,
+  "maxDT": 0.0021247858472293046,
+  "timeGridDiff": 0,
   "vmin": -75.45400666401667,
   "vmax": 34.24651478272685,
   "geometry": {
@@ -15550,7 +15460,7 @@
   "maxDV": 5.068839570299133e-9,
   "where": {
    "site": 2,
-   "t": 296.85
+   "t": 296.84999999986695
   },
   "nan": false,
   "countsA": [
@@ -15564,8 +15474,8 @@
    71
   ],
   "countsEqual": true,
-  "maxDT": 1.4620127330999821e-10,
-  "timeGridDiff": 1.3591261449619196e-10,
+  "maxDT": 1.0345502232667059e-11,
+  "timeGridDiff": 0,
   "vmin": -75.65690221194096,
   "vmax": 36.035192018735756,
   "geometry": {
@@ -15589,7 +15499,7 @@
   "maxDV": 5.233712130348067e-9,
   "where": {
    "site": 2,
-   "t": 297.77500000000003
+   "t": 297.7749999998661
   },
   "nan": false,
   "countsA": [
@@ -15603,8 +15513,8 @@
    73
   ],
   "countsEqual": true,
-  "maxDT": 1.4421175364986993e-10,
-  "timeGridDiff": 1.3591261449619196e-10,
+  "maxDT": 1.0913936421275139e-11,
+  "timeGridDiff": 0,
   "vmin": -75.65435849689474,
   "vmax": 35.990589801519874,
   "geometry": {
@@ -15628,7 +15538,7 @@
   "maxDV": 1.0161471664105193e-10,
   "where": {
    "site": 4,
-   "t": 13.700000000000001
+   "t": 13.699999999999756
   },
   "nan": false,
   "countsA": [
@@ -15650,8 +15560,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 4.263256414560601e-13,
-  "timeGridDiff": 1.3591261449619196e-10,
+  "maxDT": 1.8118839761882555e-13,
+  "timeGridDiff": 0,
   "vmin": -74.8471568485277,
   "vmax": 28.983144649551225,
   "geometry": {
@@ -15675,7 +15585,7 @@
   "maxDV": 2.6997248880888947e-10,
   "where": {
    "site": 6,
-   "t": 13.675
+   "t": 13.674999999999757
   },
   "nan": false,
   "countsA": [
@@ -15697,8 +15607,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 7.283063041541027e-13,
-  "timeGridDiff": 1.3591261449619196e-10,
+  "maxDT": 4.796163466380676e-13,
+  "timeGridDiff": 0,
   "vmin": -74.84485442741999,
   "vmax": 28.901083679058708,
   "geometry": {
@@ -15722,7 +15632,7 @@
   "maxDV": 104.53571599375827,
   "where": {
    "site": 4,
-   "t": 265.90000000000003
+   "t": 265.8999999998951
   },
   "nan": false,
   "countsA": [
@@ -15745,7 +15655,7 @@
   ],
   "countsEqual": false,
   "maxDT": null,
-  "timeGridDiff": 1.3591261449619196e-10,
+  "timeGridDiff": 0,
   "vmin": -75.23531878297568,
   "vmax": 32.95632033225595,
   "geometry": {
@@ -15769,7 +15679,7 @@
   "maxDV": 105.43369640420515,
   "where": {
    "site": 2,
-   "t": 250.45000000000002
+   "t": 250.44999999990915
   },
   "nan": false,
   "countsA": [
@@ -15784,7 +15694,7 @@
   ],
   "countsEqual": false,
   "maxDT": null,
-  "timeGridDiff": 1.3591261449619196e-10,
+  "timeGridDiff": 0,
   "vmin": -75.1590182574731,
   "vmax": 31.740765764643964,
   "geometry": {
@@ -15808,7 +15718,7 @@
   "maxDV": 1.7460624945897507e-8,
   "where": {
    "site": 4,
-   "t": 298.9125
+   "t": 298.9124999999917
   },
   "nan": false,
   "countsA": [
@@ -15830,8 +15740,8 @@
    66
   ],
   "countsEqual": true,
-  "maxDT": 1.8528112377680372e-10,
-  "timeGridDiff": 1.6436274563602637e-10,
+  "maxDT": 2.7569058147491887e-11,
+  "timeGridDiff": 0,
   "vmin": -75.2897681797596,
   "vmax": 33.372063228581425,
   "geometry": {
@@ -15855,7 +15765,7 @@
   "maxDV": 0.7279255811895595,
   "where": {
    "site": 4,
-   "t": 296.05625000000003
+   "t": 296.0562500005292
   },
   "nan": false,
   "countsA": [
@@ -15877,8 +15787,8 @@
    64
   ],
   "countsEqual": true,
-  "maxDT": 0.00375487303904265,
-  "timeGridDiff": 5.435367711470462e-10,
+  "maxDT": 0.0037548735459722593,
+  "timeGridDiff": 0,
   "vmin": -75.31754464033361,
   "vmax": 34.24762179565092,
   "geometry": {
@@ -15902,7 +15812,7 @@
   "maxDV": 0.000008887993487860513,
   "where": {
    "site": 4,
-   "t": 58.5
+   "t": 58.50000000000474
   },
   "nan": false,
   "countsA": [
@@ -15924,8 +15834,8 @@
    8
   ],
   "countsEqual": true,
-  "maxDT": 1.7575111144196853e-8,
-  "timeGridDiff": 1.4168222151056398e-11,
+  "maxDT": 1.757047130013234e-8,
+  "timeGridDiff": 0,
   "vmin": -75.23531878297578,
   "vmax": 31.786405193532175,
   "geometry": {
@@ -15949,7 +15859,7 @@
   "maxDV": 110.76017305517787,
   "where": {
    "site": 12,
-   "t": 272.52500000000003
+   "t": 272.5249999998891
   },
   "nan": false,
   "countsA": [
@@ -15984,7 +15894,7 @@
   ],
   "countsEqual": false,
   "maxDT": null,
-  "timeGridDiff": 1.3591261449619196e-10,
+  "timeGridDiff": 0,
   "vmin": -75.39068103808857,
   "vmax": 35.47069906369385,
   "geometry": {
@@ -16008,7 +15918,7 @@
   "maxDV": 25.676397316286476,
   "where": {
    "site": 4,
-   "t": 292.425
+   "t": 292.424999999871
   },
   "nan": false,
   "countsA": [
@@ -16043,7 +15953,7 @@
   ],
   "countsEqual": false,
   "maxDT": null,
-  "timeGridDiff": 1.3591261449619196e-10,
+  "timeGridDiff": 0,
   "vmin": -75.25031044094258,
   "vmax": 34.70635421780482,
   "geometry": {
@@ -16069,7 +15979,7 @@
   "maxDV": 59.40702891736536,
   "where": {
    "site": 12,
-   "t": 298.575
+   "t": 298.5749999998654
   },
   "nan": false,
   "countsA": [
@@ -16104,7 +16014,7 @@
   ],
   "countsEqual": false,
   "maxDT": null,
-  "timeGridDiff": 1.3591261449619196e-10,
+  "timeGridDiff": 0,
   "vmin": -73.50585741470256,
   "vmax": 25.705064751855392,
   "geometry": {
@@ -16128,7 +16038,7 @@
   "maxDV": 8.009809704390136e-9,
   "where": {
    "site": 12,
-   "t": 297.675
+   "t": 297.6749999998662
   },
   "nan": false,
   "countsA": [
@@ -16162,8 +16072,8 @@
    69
   ],
   "countsEqual": true,
-  "maxDT": 1.5006662579253316e-10,
-  "timeGridDiff": 1.3591261449619196e-10,
+  "maxDT": 1.4210854715202004e-11,
+  "timeGridDiff": 0,
   "vmin": -75.39490731570619,
   "vmax": 35.59994698221473,
   "geometry": {

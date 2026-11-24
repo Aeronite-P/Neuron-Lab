@@ -1,5 +1,5 @@
 {
- "browser": "Google Chrome 157.0.8103.79 (headless), page opened from disk (file://)",
+ "browser": "Google Chrome 158.0.8127.38 (headless), page opened from disk (file://)",
  "node": "v26.3.1",
  "bundle": {
   "files": [
@@ -10,7 +10,7 @@
    "sim/solver.js",
    "app/worker.js"
   ],
-  "sha256": "001718fd662a6a88465727795df06e2d6ce6fe76a359f2af439c62c095a18aa2"
+  "sha256": "822bedcb85e554c5e8d437a711abe9ccc47e2343baf539532c582c4c45c55769"
  },
  "pageErrors": [],
  "results": [

@@ -8682,10 +8682,10 @@
    "tier": "Formula",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 0.003655557390416675,
+    "maxDV_mV": 0.0036555573902461447,
     "D_mV": 7.957747154594766,
     "tau_ms": 9.999999999999998,
-    "fractionOfD": 0.0004593708897003561
+    "fractionOfD": 0.0004593708896789267
    },
    "threshold": "max |dV| <= 0.1 % of D",
    "note": ""
@@ -8705,17 +8705,17 @@
      0.00625
     ],
     "maxDV_mV": [
-     0.014576771717884185,
-     0.007303519600220909,
-     0.003655557390416675,
-     0.0018287298708230537,
-     0.0009146029522071331
+     0.014576771717926817,
+     0.007303519600199593,
+     0.0036555573902461447,
+     0.0018287298709012134,
+     0.0009146029529105704
     ],
     "ratios": [
-     1.995855767600498,
-     1.9979222920607533,
-     1.9989597418078067,
-     1.9994795188556262
+     1.9958557676121604,
+     1.9979222921481243,
+     1.9989597416291207,
+     1.9994795174032487
     ]
    },
    "threshold": "each ratio between 1.7 and 2.3",
@@ -8731,7 +8731,7 @@
     "maxDV_mV": 2.1316282072803006e-14,
     "worst": {
      "site": 0,
-     "t": 19.325000000000003
+     "t": 19.324999999999438
     },
     "spikesThis": [
      0
@@ -8740,7 +8740,7 @@
      0
     ],
     "maxDT_ms": 0,
-    "timeGridDiff_ms": 1.4168222151056398e-11
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -8788,11 +8788,11 @@
    "tier": "Formula",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 0.004953680910567471,
-    "fractionOfD": 0.0008903130995733008,
+    "maxDV_mV": 0.0049536809104822055,
+    "fractionOfD": 0.0008903130995579762,
     "D_mV": 5.563976215717386,
-    "wholeRunMaxDV_mV": 0.022147843228964348,
-    "wholeRunFractionOfD": 0.003980578343667261
+    "wholeRunMaxDV_mV": 0.02214784322883645,
+    "wholeRunFractionOfD": 0.003980578343644274
    },
    "threshold": "max |dV| <= 0.25 % of D, from 1 ms after each switch",
    "note": "The whole-run value includes the first millisecond after each switch and is reported, not judged."
@@ -8811,15 +8811,15 @@
      0.00625
     ],
     "maxDV_mV": [
-     0.009417889156431158,
-     0.004745608290846803,
-     0.0023918457336762344,
-     0.0012104695283170486
+     0.009417889156502213,
+     0.004745608290761538,
+     0.002391845733384912,
+     0.0012104695286367928
     ],
     "ratios": [
-     1.9845483611860928,
-     1.9840779127309636,
-     1.9759652578794675
+     1.984548361236722,
+     1.9840779129369723,
+     1.9759652571168496
     ]
    },
    "threshold": "each ratio between 1.7 and 2.3",
@@ -8835,7 +8835,7 @@
     "maxDV_mV": 1.4210854715202004e-14,
     "worst": {
      "site": 2,
-     "t": 12.450000000000001
+     "t": 12.449999999999827
     },
     "spikesThis": [
      0,
@@ -8848,7 +8848,7 @@
      0
     ],
     "maxDT_ms": 0,
-    "timeGridDiff_ms": 1.4168222151056398e-11
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -8863,7 +8863,7 @@
     "maxDV_mV": 9.947598300641403e-14,
     "worst": {
      "site": 0,
-     "t": 17.725
+     "t": 17.72499999999953
     },
     "spikesThis": [
      0
@@ -8872,7 +8872,7 @@
      0
     ],
     "maxDT_ms": 0,
-    "timeGridDiff_ms": 1.4168222151056398e-11
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -8887,7 +8887,7 @@
     "maxDV_mV": 2.3319124409226788e-11,
     "worst": {
      "site": 0,
-     "t": 13.575000000000001
+     "t": 13.574999999999763
     },
     "spikesThis": [
      1
@@ -8895,8 +8895,8 @@
     "spikesNeuron": [
      1
     ],
-    "maxDT_ms": 3.2862601528904634e-13,
-    "timeGridDiff_ms": 1.4168222151056398e-11
+    "maxDT_ms": 9.592326932761353e-14,
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -8911,7 +8911,7 @@
     "maxDV_mV": 6.606146740750773e-10,
     "worst": {
      "site": 0,
-     "t": 60.825
+     "t": 60.82500000000527
     },
     "spikesThis": [
      4
@@ -8919,8 +8919,8 @@
     "spikesNeuron": [
      4
     ],
-    "maxDT_ms": 1.850963826655061e-12,
-    "timeGridDiff_ms": 1.4168222151056398e-11
+    "maxDT_ms": 3.410605131648481e-12,
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -8935,7 +8935,7 @@
     "maxDV_mV": 2.050244418683178e-10,
     "worst": {
      "site": 0,
-     "t": 49.5
+     "t": 49.50000000000269
     },
     "spikesThis": [
      4
@@ -8943,8 +8943,8 @@
     "spikesNeuron": [
      4
     ],
-    "maxDT_ms": 1.5489831639570184e-12,
-    "timeGridDiff_ms": 1.4168222151056398e-11
+    "maxDT_ms": 1.1084466677857563e-12,
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -8959,7 +8959,7 @@
     "maxDV_mV": 5.507931888359963e-10,
     "worst": {
      "site": 0,
-     "t": 57.550000000000004
+     "t": 57.55000000000452
     },
     "spikesThis": [
      10
@@ -8967,8 +8967,8 @@
     "spikesNeuron": [
      10
     ],
-    "maxDT_ms": 2.6432189770275727e-12,
-    "timeGridDiff_ms": 1.4168222151056398e-11
+    "maxDT_ms": 1.8687273950490635e-12,
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -8983,7 +8983,7 @@
     "maxDV_mV": 7.195666285042535e-11,
     "worst": {
      "site": 0,
-     "t": 14.25
+     "t": 14.249999999999725
     },
     "spikesThis": [
      1
@@ -8991,8 +8991,8 @@
     "spikesNeuron": [
      1
     ],
-    "maxDT_ms": 2.2026824808563106e-13,
-    "timeGridDiff_ms": 1.4168222151056398e-11
+    "maxDT_ms": 1.2434497875801753e-13,
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -9007,7 +9007,7 @@
     "maxDV_mV": 2.7000623958883807e-13,
     "worst": {
      "site": 0,
-     "t": 61.275000000000006
+     "t": 61.27500000000537
     },
     "spikesThis": [
      0
@@ -9016,7 +9016,7 @@
      0
     ],
     "maxDT_ms": 0,
-    "timeGridDiff_ms": 1.4168222151056398e-11
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -9031,7 +9031,7 @@
     "maxDV_mV": 1.5305090528272558e-11,
     "worst": {
      "site": 0,
-     "t": 2.5250000000000004
+     "t": 2.525000000000002
     },
     "spikesThis": [
      1
@@ -9040,7 +9040,7 @@
      1
     ],
     "maxDT_ms": 1.3322676295501878e-14,
-    "timeGridDiff_ms": 1.4168222151056398e-11
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -9055,7 +9055,7 @@
     "maxDV_mV": 1.4210854715202004e-14,
     "worst": {
      "site": 0,
-     "t": 22.675
+     "t": 22.674999999999248
     },
     "spikesThis": [
      0
@@ -9064,7 +9064,7 @@
      0
     ],
     "maxDT_ms": 0,
-    "timeGridDiff_ms": 1.4168222151056398e-11
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -9088,17 +9088,17 @@
     ],
     "thisSimulator": {
      "errs": [
-      0.20145775365995178,
-      0.09944692310057235,
-      0.04938793269311503,
-      0.024615421388254788,
-      0.01228648813065547
+      0.2014577536626092,
+      0.09944692310748593,
+      0.049387932682591895,
+      0.02461542136063599,
+      0.012286488172577492
      ],
      "ratios": [
-      2.025781667032716,
-      2.0135874833739664,
-      2.006381768328387,
-      2.003454618316681
+      2.025781666918605,
+      2.013587483942989,
+      2.006381770152069,
+      2.0034546092329086
      ],
      "judged": [
       true,
@@ -9145,7 +9145,7 @@
     "maxDV_mV": 2.050244418683178e-10,
     "worst": {
      "site": 0,
-     "t": 49.5
+     "t": 49.50000000000269
     },
     "spikesThis": [
      4
@@ -9153,8 +9153,8 @@
     "spikesNeuron": [
      4
     ],
-    "maxDT_ms": 1.5489831639570184e-12,
-    "timeGridDiff_ms": 1.4168222151056398e-11
+    "maxDT_ms": 1.1084466677857563e-12,
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -9169,7 +9169,7 @@
     "maxDV_mV": 9.099032638459903e-11,
     "worst": {
      "site": 0,
-     "t": 49.400000000000006
+     "t": 49.40000000000695
     },
     "spikesThis": [
      4
@@ -9177,8 +9177,8 @@
     "spikesNeuron": [
      4
     ],
-    "maxDT_ms": 6.45172804070171e-12,
-    "timeGridDiff_ms": 2.248157215944957e-11
+    "maxDT_ms": 4.618527782440651e-13,
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -9193,7 +9193,7 @@
     "maxDV_mV": 4.674882703170624e-11,
     "worst": {
      "site": 0,
-     "t": 49.337500000000006
+     "t": 49.33749999998936
     },
     "spikesThis": [
      4
@@ -9201,8 +9201,8 @@
     "spikesNeuron": [
      4
     ],
-    "maxDT_ms": 1.0757617019407917e-11,
-    "timeGridDiff_ms": 5.67155211683712e-11
+    "maxDT_ms": 2.3447910280083306e-13,
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -9217,7 +9217,7 @@
     "maxDV_mV": 1.1927347998152982e-11,
     "worst": {
      "site": 0,
-     "t": 24.359375
+     "t": 24.359374999994962
     },
     "spikesThis": [
      4
@@ -9225,8 +9225,8 @@
     "spikesNeuron": [
      4
     ],
-    "maxDT_ms": 2.76543232757831e-11,
-    "timeGridDiff_ms": 8.986944521893747e-11
+    "maxDT_ms": 5.684341886080802e-14,
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -9241,7 +9241,7 @@
     "maxDV_mV": 7.337241925142735e-12,
     "worst": {
      "site": 0,
-     "t": 49.3015625
+     "t": 49.301562500042394
     },
     "spikesThis": [
      4
@@ -9249,8 +9249,8 @@
     "spikesNeuron": [
      4
     ],
-    "maxDT_ms": 4.1886494273057906e-11,
-    "timeGridDiff_ms": 2.2683366296405438e-10
+    "maxDT_ms": 3.552713678800501e-14,
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -9265,7 +9265,7 @@
     "maxDV_mV": 4.6835424427627004e-11,
     "worst": {
      "site": 3,
-     "t": 15.525
+     "t": 15.524999999999652
     },
     "spikesThis": [
      1,
@@ -9279,8 +9279,8 @@
      1,
      1
     ],
-    "maxDT_ms": 5.044853423896711e-13,
-    "timeGridDiff_ms": 1.4168222151056398e-11
+    "maxDT_ms": 1.616484723854228e-13,
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -9295,7 +9295,7 @@
     "maxDV_mV": 3.4068126097963614e-10,
     "worst": {
      "site": 3,
-     "t": 58.800000000000004
+     "t": 58.80000000000481
     },
     "spikesThis": [
      4,
@@ -9309,8 +9309,8 @@
      4,
      4
     ],
-    "maxDT_ms": 3.659295089164516e-12,
-    "timeGridDiff_ms": 1.4168222151056398e-11
+    "maxDT_ms": 1.2221335055073723e-12,
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -9325,7 +9325,7 @@
     "maxDV_mV": 3.872333564913788e-10,
     "worst": {
      "site": 3,
-     "t": 61.85
+     "t": 61.8500000000055
     },
     "spikesThis": [
      6,
@@ -9339,8 +9339,8 @@
      6,
      6
     ],
-    "maxDT_ms": 3.879563337250147e-12,
-    "timeGridDiff_ms": 1.4168222151056398e-11
+    "maxDT_ms": 1.8189894035458565e-12,
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -9355,7 +9355,7 @@
     "maxDV_mV": 2.3594104447965947e-10,
     "worst": {
      "site": 0,
-     "t": 54.275000000000006
+     "t": 54.27500000000378
     },
     "spikesThis": [
      4,
@@ -9369,8 +9369,8 @@
      4,
      4
     ],
-    "maxDT_ms": 2.9771740628348198e-12,
-    "timeGridDiff_ms": 1.4168222151056398e-11
+    "maxDT_ms": 8.384404281969182e-13,
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -9385,7 +9385,7 @@
     "maxDV_mV": 9.986678151108208e-11,
     "worst": {
      "site": 0,
-     "t": 55.2
+     "t": 55.20000000000399
     },
     "spikesThis": [
      4,
@@ -9399,8 +9399,8 @@
      0,
      0
     ],
-    "maxDT_ms": 3.0482283364108298e-12,
-    "timeGridDiff_ms": 1.4168222151056398e-11
+    "maxDT_ms": 9.521272659185342e-13,
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -9415,7 +9415,7 @@
     "maxDV_mV": 1.3818990396430308e-10,
     "worst": {
      "site": 0,
-     "t": 50.6
+     "t": 50.60000000000294
     },
     "spikesThis": [
      3,
@@ -9429,8 +9429,8 @@
      3,
      3
     ],
-    "maxDT_ms": 1.6342482922482304e-12,
-    "timeGridDiff_ms": 1.4168222151056398e-11
+    "maxDT_ms": 1.4068746168049984e-12,
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -9445,7 +9445,7 @@
     "maxDV_mV": 3.4306069096601277e-10,
     "worst": {
      "site": 5,
-     "t": 58.5
+     "t": 58.50000000000474
     },
     "spikesThis": [
      4,
@@ -9463,8 +9463,8 @@
      4,
      4
     ],
-    "maxDT_ms": 3.645084234449314e-12,
-    "timeGridDiff_ms": 1.4168222151056398e-11
+    "maxDT_ms": 1.1510792319313623e-12,
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -9479,7 +9479,7 @@
     "maxDV_mV": 9.752021412623435e-11,
     "worst": {
      "site": 0,
-     "t": 54.575
+     "t": 54.57500000000385
     },
     "spikesThis": [
      4,
@@ -9497,8 +9497,8 @@
      0,
      0
     ],
-    "maxDT_ms": 2.9984903449076228e-12,
-    "timeGridDiff_ms": 1.4168222151056398e-11
+    "maxDT_ms": 9.734435479913373e-13,
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -9513,7 +9513,7 @@
     "maxDV_mV": 2.7701041460659326e-10,
     "worst": {
      "site": 5,
-     "t": 57.075
+     "t": 57.075000000004415
     },
     "spikesThis": [
      5,
@@ -9531,8 +9531,8 @@
      5,
      5
     ],
-    "maxDT_ms": 3.559819106158102e-12,
-    "timeGridDiff_ms": 1.4168222151056398e-11
+    "maxDT_ms": 1.0231815394945443e-12,
+    "timeGridDiff_ms": 0
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms",
    "note": ""
@@ -9557,17 +9557,17 @@
     ],
     "thisSimulator": {
      "errs": [
-      0.25363230422668437,
-      0.12455803696790468,
-      0.06174292810118942,
-      0.030738644058587283,
-      0.015335453538249055
+      0.2536323042314663,
+      0.12455803697693568,
+      0.061742928082210824,
+      0.03073864402251303,
+      0.01533545361396449
      ],
      "ratios": [
-      2.036258040033488,
-      2.0173652400120816,
-      2.0086418901077274,
-      2.004417018506836
+      2.0362580399242423,
+      2.0173652407784486,
+      2.0086418918476108,
+      2.004417006258124
      ],
      "judged": [
       true,
@@ -9614,7 +9614,7 @@
     "maxDV_mV": 8.526512829121202e-14,
     "worst": {
      "site": 4,
-     "t": 61.075
+     "t": 61.075000000005325
     },
     "spikesThis": [
      0,
@@ -9631,7 +9631,7 @@
      0
     ],
     "maxDT_ms": 0,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "timeGridDiff_ms": 0,
     "cell": "R1",
     "amp_nA": 0.095
    },
@@ -9648,7 +9648,7 @@
     "maxDV_mV": 5.347455811488544e-11,
     "worst": {
      "site": 1,
-     "t": 15.100000000000001
+     "t": 15.099999999999676
     },
     "spikesThis": [
      1,
@@ -9664,8 +9664,8 @@
      1,
      1
     ],
-    "maxDT_ms": 5.186961971048731e-13,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 2.007283228522283e-13,
+    "timeGridDiff_ms": 0,
     "cell": "R1",
     "amp_nA": 0.228
    },
@@ -9682,7 +9682,7 @@
     "maxDV_mV": 3.2446934028484975e-11,
     "worst": {
      "site": 4,
-     "t": 13.125
+     "t": 13.124999999999789
     },
     "spikesThis": [
      1,
@@ -9698,8 +9698,8 @@
      1,
      1
     ],
-    "maxDT_ms": 3.055333763768431e-13,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 9.414691248821327e-14,
+    "timeGridDiff_ms": 0,
     "cell": "R1",
     "amp_nA": 0.38
    },
@@ -9716,7 +9716,7 @@
     "maxDV_mV": 1.2789769243681803e-13,
     "worst": {
      "site": 4,
-     "t": 61
+     "t": 61.00000000000531
     },
     "spikesThis": [
      0,
@@ -9733,7 +9733,7 @@
      0
     ],
     "maxDT_ms": 0,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "timeGridDiff_ms": 0,
     "cell": "R1",
     "amp_nA": 0.38
    },
@@ -9750,7 +9750,7 @@
     "maxDV_mV": 1.7047696587724204e-11,
     "worst": {
      "site": 4,
-     "t": 2.45
+     "t": 2.450000000000001
     },
     "spikesThis": [
      1,
@@ -9767,7 +9767,7 @@
      1
     ],
     "maxDT_ms": 4.04121180963557e-14,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "timeGridDiff_ms": 0,
     "cell": "R1",
     "amp_nA": 0.38
    },
@@ -9784,7 +9784,7 @@
     "maxDV_mV": 1.652846748356751e-10,
     "worst": {
      "site": 4,
-     "t": 13.425
+     "t": 13.424999999999772
     },
     "spikesThis": [
      1,
@@ -9800,8 +9800,8 @@
      1,
      1
     ],
-    "maxDT_ms": 6.963318810448982e-13,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 4.707345624410664e-13,
+    "timeGridDiff_ms": 0,
     "cell": "R1",
     "amp_nA": 0.38
    },
@@ -9818,7 +9818,7 @@
     "maxDV_mV": 1.1226575225009583e-11,
     "worst": {
      "site": 3,
-     "t": 12.350000000000001
+     "t": 12.349999999999833
     },
     "spikesThis": [
      1,
@@ -9834,8 +9834,8 @@
      1,
      1
     ],
-    "maxDT_ms": 1.900701818158268e-13,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 4.440892098500626e-14,
+    "timeGridDiff_ms": 0,
     "cell": "R1",
     "amp_nA": 0.38
    },
@@ -9852,7 +9852,7 @@
     "maxDV_mV": 2.842170943040401e-14,
     "worst": {
      "site": 4,
-     "t": 10.700000000000001
+     "t": 10.699999999999926
     },
     "spikesThis": [
      0,
@@ -9869,7 +9869,7 @@
      0
     ],
     "maxDT_ms": 0,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "timeGridDiff_ms": 0,
     "cell": "R1",
     "amp_nA": 0.085
    },
@@ -9886,7 +9886,7 @@
     "maxDV_mV": 1.2187584275125118e-11,
     "worst": {
      "site": 0,
-     "t": 17.3
+     "t": 17.299999999999553
     },
     "spikesThis": [
      1,
@@ -9902,8 +9902,8 @@
      1,
      1
     ],
-    "maxDT_ms": 6.927791673660977e-13,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 1.9184653865522705e-13,
+    "timeGridDiff_ms": 0,
     "cell": "R1",
     "amp_nA": 0.204
    },
@@ -9920,7 +9920,7 @@
     "maxDV_mV": 7.197797913249815e-12,
     "worst": {
      "site": 0,
-     "t": 14.200000000000001
+     "t": 14.199999999999728
     },
     "spikesThis": [
      1,
@@ -9936,8 +9936,8 @@
      1,
      1
     ],
-    "maxDT_ms": 3.446132268436486e-13,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 5.3290705182007514e-14,
+    "timeGridDiff_ms": 0,
     "cell": "R1",
     "amp_nA": 0.34
    },
@@ -9954,7 +9954,7 @@
     "maxDV_mV": 9.876544027065393e-12,
     "worst": {
      "site": 0,
-     "t": 15.225000000000001
+     "t": 15.22499999999967
     },
     "spikesThis": [
      1,
@@ -9970,8 +9970,8 @@
      1,
      1
     ],
-    "maxDT_ms": 4.4231285301066237e-13,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 8.171241461241152e-14,
+    "timeGridDiff_ms": 0,
     "cell": "R1",
     "amp_nA": 0.34
    },
@@ -9988,7 +9988,7 @@
     "maxDV_mV": 5.684341886080802e-14,
     "worst": {
      "site": 2,
-     "t": 61.975
+     "t": 61.97500000000553
     },
     "spikesThis": [
      0,
@@ -10005,7 +10005,7 @@
      0
     ],
     "maxDT_ms": 0,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "timeGridDiff_ms": 0,
     "cell": "R2",
     "amp_nA": 0.115
    },
@@ -10022,7 +10022,7 @@
     "maxDV_mV": 4.4440007229695766e-11,
     "worst": {
      "site": 4,
-     "t": 17.325
+     "t": 17.32499999999955
     },
     "spikesThis": [
      1,
@@ -10038,8 +10038,8 @@
      1,
      1
     ],
-    "maxDT_ms": 6.181721801112872e-13,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 1.7408297026122455e-13,
+    "timeGridDiff_ms": 0,
     "cell": "R2",
     "amp_nA": 0.276
    },
@@ -10056,7 +10056,7 @@
     "maxDV_mV": 2.3155699580001965e-11,
     "worst": {
      "site": 1,
-     "t": 12.875
+     "t": 12.874999999999803
     },
     "spikesThis": [
      1,
@@ -10072,8 +10072,8 @@
      1,
      1
     ],
-    "maxDT_ms": 3.9257486150745535e-13,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 7.993605777301127e-14,
+    "timeGridDiff_ms": 0,
     "cell": "R2",
     "amp_nA": 0.46
    },
@@ -10090,7 +10090,7 @@
     "maxDV_mV": 1.2789769243681803e-13,
     "worst": {
      "site": 0,
-     "t": 10.125
+     "t": 10.12499999999996
     },
     "spikesThis": [
      0,
@@ -10107,7 +10107,7 @@
      0
     ],
     "maxDT_ms": 0,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "timeGridDiff_ms": 0,
     "cell": "R2",
     "amp_nA": 0.46
    },
@@ -10124,7 +10124,7 @@
     "maxDV_mV": 1.3315570868144277e-11,
     "worst": {
      "site": 0,
-     "t": 2.5250000000000004
+     "t": 2.525000000000002
     },
     "spikesThis": [
      1,
@@ -10141,7 +10141,7 @@
      1
     ],
     "maxDT_ms": 3.952393967665557e-14,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "timeGridDiff_ms": 0,
     "cell": "R2",
     "amp_nA": 0.46
    },
@@ -10158,7 +10158,7 @@
     "maxDV_mV": 6.494360604847316e-11,
     "worst": {
      "site": 4,
-     "t": 14.225000000000001
+     "t": 14.224999999999726
     },
     "spikesThis": [
      1,
@@ -10174,8 +10174,8 @@
      1,
      1
     ],
-    "maxDT_ms": 4.369837824924616e-13,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 1.6342482922482304e-13,
+    "timeGridDiff_ms": 0,
     "cell": "R2",
     "amp_nA": 0.46
    },
@@ -10192,7 +10192,7 @@
     "maxDV_mV": 1.91464621934756e-11,
     "worst": {
      "site": 1,
-     "t": 15.275
+     "t": 15.274999999999666
     },
     "spikesThis": [
      1,
@@ -10208,8 +10208,8 @@
      1,
      1
     ],
-    "maxDT_ms": 3.979039320256561e-13,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 6.750155989720952e-14,
+    "timeGridDiff_ms": 0,
     "cell": "R2",
     "amp_nA": 0.46
    },
@@ -10226,7 +10226,7 @@
     "maxDV_mV": 3.552713678800501e-14,
     "worst": {
      "site": 0,
-     "t": 60.550000000000004
+     "t": 60.550000000005205
     },
     "spikesThis": [
      0,
@@ -10243,7 +10243,7 @@
      0
     ],
     "maxDT_ms": 0,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "timeGridDiff_ms": 0,
     "cell": "R2",
     "amp_nA": 0.115
    },
@@ -10260,7 +10260,7 @@
     "maxDV_mV": 1.9304557952182222e-11,
     "worst": {
      "site": 0,
-     "t": 15.475000000000001
+     "t": 15.474999999999655
     },
     "spikesThis": [
      1,
@@ -10276,8 +10276,8 @@
      0,
      0
     ],
-    "maxDT_ms": 4.760636329592671e-13,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 1.3677947663381929e-13,
+    "timeGridDiff_ms": 0,
     "cell": "R2",
     "amp_nA": 0.276
    },
@@ -10294,7 +10294,7 @@
     "maxDV_mV": 1.2432721518962353e-11,
     "worst": {
      "site": 0,
-     "t": 12.975000000000001
+     "t": 12.974999999999797
     },
     "spikesThis": [
      1,
@@ -10310,8 +10310,8 @@
      0,
      0
     ],
-    "maxDT_ms": 2.540190280342358e-13,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 6.217248937900877e-14,
+    "timeGridDiff_ms": 0,
     "cell": "R2",
     "amp_nA": 0.46
    },
@@ -10328,7 +10328,7 @@
     "maxDV_mV": 1.750777300912887e-11,
     "worst": {
      "site": 4,
-     "t": 63.800000000000004
+     "t": 63.800000000005944
     },
     "spikesThis": [
      0,
@@ -10344,8 +10344,8 @@
      0,
      1
     ],
-    "maxDT_ms": 3.552713678800501e-14,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 0,
+    "timeGridDiff_ms": 0,
     "cell": "R2",
     "amp_nA": 0.46
    },
@@ -10359,10 +10359,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 7.105427357601002e-14,
+    "maxDV_mV": 5.684341886080802e-14,
     "worst": {
      "site": 0,
-     "t": 61.125
+     "t": 60.75000000000525
     },
     "spikesThis": [
      0,
@@ -10379,7 +10379,7 @@
      0
     ],
     "maxDT_ms": 0,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "timeGridDiff_ms": 0,
     "cell": "R3",
     "amp_nA": 0.1
    },
@@ -10393,10 +10393,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 1.0225775781691482e-10,
+    "maxDV_mV": 1.1448442194250674e-10,
     "worst": {
      "site": 4,
-     "t": 24.75
+     "t": 24.72499999999913
     },
     "spikesThis": [
      1,
@@ -10412,8 +10412,8 @@
      1,
      1
     ],
-    "maxDT_ms": 1.1723955140041653e-12,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 3.375077994860476e-13,
+    "timeGridDiff_ms": 0,
     "cell": "R3",
     "amp_nA": 0.24
    },
@@ -10427,10 +10427,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 6.644640393460577e-11,
+    "maxDV_mV": 5.3573145919472154e-11,
     "worst": {
      "site": 4,
-     "t": 22.775000000000002
+     "t": 22.774999999999242
     },
     "spikesThis": [
      1,
@@ -10446,8 +10446,8 @@
      1,
      1
     ],
-    "maxDT_ms": 9.414691248821327e-13,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 1.7763568394002505e-13,
+    "timeGridDiff_ms": 0,
     "cell": "R3",
     "amp_nA": 0.4
    },
@@ -10464,7 +10464,7 @@
     "maxDV_mV": 1.2789769243681803e-13,
     "worst": {
      "site": 0,
-     "t": 60.95
+     "t": 61.075000000005325
     },
     "spikesThis": [
      0,
@@ -10481,7 +10481,7 @@
      0
     ],
     "maxDT_ms": 0,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "timeGridDiff_ms": 0,
     "cell": "R3",
     "amp_nA": 0.4
    },
@@ -10495,10 +10495,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 2.1159962670935784e-11,
+    "maxDV_mV": 1.9879209389728203e-11,
     "worst": {
      "site": 4,
-     "t": 2.5250000000000004
+     "t": 2.4750000000000014
     },
     "spikesThis": [
      1,
@@ -10514,8 +10514,8 @@
      1,
      1
     ],
-    "maxDT_ms": 3.375077994860476e-14,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 5.1514348342607263e-14,
+    "timeGridDiff_ms": 0,
     "cell": "R3",
     "amp_nA": 0.4
    },
@@ -10529,10 +10529,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 1.4769341305509442e-10,
+    "maxDV_mV": 1.9173285181750543e-10,
     "worst": {
      "site": 4,
-     "t": 19.55
+     "t": 19.574999999999424
     },
     "spikesThis": [
      1,
@@ -10548,8 +10548,8 @@
      1,
      1
     ],
-    "maxDT_ms": 8.668621376273222e-13,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 3.446132268436486e-13,
+    "timeGridDiff_ms": 0,
     "cell": "R3",
     "amp_nA": 0.4
    },
@@ -10563,10 +10563,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 5.1860524763469584e-9,
+    "maxDV_mV": 4.967859013049747e-9,
     "worst": {
      "site": 4,
-     "t": 60.025000000000006
+     "t": 60.025000000005086
     },
     "spikesThis": [
      1,
@@ -10582,8 +10582,8 @@
      1,
      1
     ],
-    "maxDT_ms": 8.988365607365267e-13,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 1.2434497875801753e-13,
+    "timeGridDiff_ms": 0,
     "cell": "R3",
     "amp_nA": 0.4
    },
@@ -10600,7 +10600,7 @@
     "maxDV_mV": 2.842170943040401e-14,
     "worst": {
      "site": 0,
-     "t": 61.025000000000006
+     "t": 61.27500000000537
     },
     "spikesThis": [
      0,
@@ -10617,7 +10617,7 @@
      0
     ],
     "maxDT_ms": 0,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "timeGridDiff_ms": 0,
     "cell": "R3",
     "amp_nA": 0.105
    },
@@ -10631,10 +10631,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 7.51736450865792e-11,
+    "maxDV_mV": 9.197709260888587e-11,
     "worst": {
      "site": 4,
-     "t": 26.3
+     "t": 26.29999999999904
     },
     "spikesThis": [
      1,
@@ -10650,8 +10650,8 @@
      1,
      1
     ],
-    "maxDT_ms": 1.1830536550405668e-12,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 2.7000623958883807e-13,
+    "timeGridDiff_ms": 0,
     "cell": "R3",
     "amp_nA": 0.252
    },
@@ -10665,10 +10665,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 5.426770144367765e-11,
+    "maxDV_mV": 3.6408209780347534e-11,
     "worst": {
      "site": 4,
-     "t": 23.400000000000002
+     "t": 23.424999999999205
     },
     "spikesThis": [
      1,
@@ -10684,8 +10684,8 @@
      1,
      1
     ],
-    "maxDT_ms": 9.841016890277388e-13,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 1.1368683772161603e-13,
+    "timeGridDiff_ms": 0,
     "cell": "R3",
     "amp_nA": 0.42
    },
@@ -10699,10 +10699,10 @@
    "tier": "Tight",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 2.220076567027718e-9,
+    "maxDV_mV": 2.220019723608857e-9,
     "worst": {
      "site": 4,
-     "t": 60.025000000000006
+     "t": 60.025000000005086
     },
     "spikesThis": [
      1,
@@ -10718,8 +10718,8 @@
      1,
      1
     ],
-    "maxDT_ms": 9.130474154517287e-13,
-    "timeGridDiff_ms": 1.4168222151056398e-11,
+    "maxDT_ms": 1.4921397450962104e-13,
+    "timeGridDiff_ms": 0,
     "cell": "R3",
     "amp_nA": 0.42
    },
@@ -10746,17 +10746,17 @@
     ],
     "thisSimulator": {
      "errs": [
-      0.034799701900736224,
-      0.01714719141038934,
-      0.00845658527715365,
-      0.004213082422978687,
-      0.002101474574510931
+      0.03479970190053905,
+      0.017147191409927487,
+      0.008456585277928141,
+      0.004213082424822545,
+      0.0021014745714076355
      ],
      "ratios": [
-      2.029469495491336,
-      2.0276732095062378,
-      2.0072204690395705,
-      2.004821982659097
+      2.0294694955345,
+      2.02767320926592,
+      2.007220468344939,
+      2.004821986497075
      ],
      "judged": [
       true,
@@ -10846,7 +10846,7 @@
      1,
      1
     ],
-    "maxDT_ms": 2.913225216616411e-13
+    "maxDT_ms": 9.059419880941277e-14
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms (the Tight thresholds, applied for reference)",
    "note": ""
@@ -10904,7 +10904,7 @@
      1,
      1
     ],
-    "maxDT_ms": 4.298783551348606e-13
+    "maxDT_ms": 8.881784197001252e-14
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms (the Tight thresholds, applied for reference)",
    "note": ""
@@ -10926,11 +10926,11 @@
     "unmatchedSections": 0,
     "endPointClashes": 0,
     "sectionsWithDifferentCompartmentCount": 0,
-    "maxRelDiffSectionLength": 7.016025444037235e-8,
-    "maxRelDiffSectionArea": 7.016025446325141e-8,
-    "totalAreaThis_um2": 48050.01244397624,
+    "maxRelDiffSectionLength": 0,
+    "maxRelDiffSectionArea": 1.5779975959362383e-15,
+    "totalAreaThis_um2": 48050.01248470103,
     "totalAreaNeuron_um2": 48050.01248470103,
-    "relDiffTotalArea": 8.475501129207517e-10,
+    "relDiffTotalArea": 0,
     "ran": true,
     "run": "R3.3",
     "file": "import3d_R3.f64",
@@ -10947,7 +10947,7 @@
    "tier": "Added later",
    "verdict": "PASS",
    "measured": {
-    "maxDV_mV": 0.0000027930126957897983,
+    "maxDV_mV": 7.485212449864775e-11,
     "spikesThis": [
      1,
      1,
@@ -10962,7 +10962,7 @@
      1,
      1
     ],
-    "maxDT_ms": 9.458503313908295e-9
+    "maxDT_ms": 2.3803181647963356e-13
    },
    "threshold": "max |dV| <= 0.001 mV; spike counts equal; max |dt_spike| <= 0.001 ms (the Tight thresholds, applied for reference)",
    "note": ""
@@ -10998,14 +10998,14 @@
     "spikesNeuron": [
      4
     ],
-    "maxDT_ms": 0.028791516411452278,
+    "maxDT_ms": 0.028791516414109708,
     "maxDV_mV_notJudged": 5.346664430428958,
     "addedLater": {
      "somaSpikeTimeDiffs_ms": [
-      0.0006659292880808465,
-      0.009986202710155823,
-      0.01940292185530268,
-      0.028791516411452278
+      0.000665929287968936,
+      0.009986202709310277,
+      0.019402921855110833,
+      0.028791516414109708
      ],
      "neuronTablesOffAgainstTablesOn_maxDT_ms": 0.02879151641300126,
      "neuronTablesOffAgainstTablesOn_maxDV_mV": 5.346664430227981
@@ -11033,14 +11033,14 @@
      4,
      4
     ],
-    "maxDT_ms": 0.06757348879621361,
+    "maxDT_ms": 0.06757348880099556,
     "maxDV_mV_notJudged": 19.02118435203178,
     "addedLater": {
      "somaSpikeTimeDiffs_ms": [
-      0.0012066116990929743,
-      0.022387637822248507,
-      0.04492982258477696,
-      0.06752864405809333
+      0.0012066116989650766,
+      0.02238763782124309,
+      0.04492982258584988,
+      0.06752864406264791
      ],
      "neuronTablesOffAgainstTablesOn_maxDT_ms": 0.0675734887998729,
      "neuronTablesOffAgainstTablesOn_maxDV_mV": 19.021184351700985
@@ -11070,11 +11070,11 @@
      1,
      1
     ],
-    "maxDT_ms": 0.005078840828808495,
+    "maxDT_ms": 0.005078840828597109,
     "maxDV_mV_notJudged": 1.4088252151048248,
     "addedLater": {
      "somaSpikeTimeDiffs_ms": [
-      0.0045068857981522825
+      0.004506885797955107
      ],
      "neuronTablesOffAgainstTablesOn_maxDT_ms": 0.005078840828502962,
      "neuronTablesOffAgainstTablesOn_maxDV_mV": 1.4088252150774228
@@ -11097,7 +11097,7 @@
     "spikesNeuron": [
      4
     ],
-    "maxDT_ms": 0.0024394147734057015
+    "maxDT_ms": 0.0024394147707482716
    },
    "threshold": "the Tight test must fail (max |dV| > 0.001 mV, or spike counts differ, or max |dt_spike| > 0.001 ms)",
    "note": ""
@@ -11116,7 +11116,7 @@
     "spikesNeuron": [
      4
     ],
-    "maxDT_ms": 0.025003290098133846
+    "maxDT_ms": 0.025003290097284747
    },
    "threshold": "the Tight test must fail (max |dV| > 0.001 mV, or spike counts differ, or max |dt_spike| > 0.001 ms)",
    "note": ""
@@ -11141,7 +11141,7 @@
      4,
      4
     ],
-    "maxDT_ms": 0.003697016512731466
+    "maxDT_ms": 0.003697016508176887
    },
    "threshold": "the Tight test must fail (max |dV| > 0.001 mV, or spike counts differ, or max |dt_spike| > 0.001 ms)",
    "note": ""
@@ -11160,7 +11160,7 @@
     "spikesNeuron": [
      4
     ],
-    "maxDT_ms": 0.36885381543256557
+    "maxDT_ms": 0.3688538154299863
    },
    "threshold": "the Tight test must fail (max |dV| > 0.001 mV, or spike counts differ, or max |dt_spike| > 0.001 ms)",
    "note": ""

@@ -9,7 +9,7 @@
   "maxDV": 2.8535396268125623e-11,
   "where": {
    "site": 7,
-   "t": 12.775
+   "t": 12.774999999999809
   },
   "nan": false,
   "countsA": [
@@ -35,8 +35,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 2.788880237858393e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 9.414691248821327e-14,
+  "timeGridDiff": 0,
   "vmin": -75.72348522608188,
   "vmax": 38.85140423192046,
   "sectionsThis": 9,
@@ -258,7 +258,7 @@
   "maxDV": 2.3716761887726534e-10,
   "where": {
    "site": 23,
-   "t": 50.325
+   "t": 50.32500000000288
   },
   "nan": false,
   "countsA": [
@@ -330,8 +330,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 1.9468870959826745e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 9.379164112033322e-13,
+  "timeGridDiff": 0,
   "vmin": -76.03426797647481,
   "vmax": 41.060060645030454,
   "sectionsThis": 32,
@@ -1036,7 +1036,7 @@
   "maxDV": 2.7258195700596843e-10,
   "where": {
    "site": 4,
-   "t": 55.400000000000006
+   "t": 55.400000000004034
   },
   "nan": false,
   "countsA": [
@@ -1054,8 +1054,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 2.7853275241795927e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.2576606422953773e-12,
+  "timeGridDiff": 0,
   "vmin": -76.14174953845446,
   "vmax": 39.72832823698762,
   "sectionsThis": 5,
@@ -1193,7 +1193,7 @@
   "maxDV": 2.6061730551418805e-10,
   "where": {
    "site": 1,
-   "t": 59.325
+   "t": 59.32500000000493
   },
   "nan": false,
   "countsA": [
@@ -1205,8 +1205,8 @@
    5
   ],
   "countsEqual": true,
-  "maxDT": 3.517186542012496e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.3855583347321954e-12,
+  "timeGridDiff": 0,
   "vmin": -75.93033631245883,
   "vmax": 40.91301301877936,
   "sectionsThis": 2,
@@ -1283,7 +1283,7 @@
   "maxDV": 2.3808066629271707e-10,
   "where": {
    "site": 2,
-   "t": 51.35
+   "t": 51.350000000003114
   },
   "nan": false,
   "countsA": [
@@ -1297,8 +1297,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 4.291678123991005e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.2008172234345693e-12,
+  "timeGridDiff": 0,
   "vmin": -75.92570087131944,
   "vmax": 40.25748957576384,
   "sectionsThis": 3,
@@ -1394,7 +1394,7 @@
   "maxDV": 2.962767808867284e-10,
   "where": {
    "site": 1,
-   "t": 54.725
+   "t": 54.72500000000388
   },
   "nan": false,
   "countsA": [
@@ -1406,8 +1406,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 2.5153212845907547e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.4424017535930034e-12,
+  "timeGridDiff": 0,
   "vmin": -75.84378642954904,
   "vmax": 39.731683074700484,
   "sectionsThis": 2,
@@ -1481,41 +1481,41 @@
   "neuronRan": true,
   "neuronOutput": [],
   "neuronReaderErr": 1,
-  "maxDV": 87.39359756394062,
+  "maxDV": 2.581819202873703e-10,
   "where": {
-   "site": 0,
-   "t": 54.5
+   "site": 1,
+   "t": 52.35000000000334
   },
   "nan": false,
   "countsA": [
+   4,
    4
   ],
   "countsB": [
+   4,
    4
   ],
   "countsEqual": true,
-  "maxDT": 1.779467226846677,
-  "timeGridDiff": 7.347011887759436e-12,
-  "vmin": -74.17825723322755,
-  "vmax": 39.52754967353877,
+  "maxDT": 1.2008172234345693e-12,
+  "timeGridDiff": 0,
+  "vmin": -75.68483005148272,
+  "vmax": 39.992651614124604,
   "sectionsThis": 2,
   "sectionsNeuron": 2,
   "somaSectionsNeuron": 1,
-  "compartmentsThis": 10,
+  "compartmentsThis": 12,
   "compartmentsNeuron": 12,
   "unmatched": 0,
-  "areaRel": 0.11896213569500093,
+  "areaRel": 1.8776585701689002e-16,
   "lengthRel": 0,
-  "totalAreaThis": 2748.9002481205916,
+  "totalAreaThis": 2421.8852037916477,
   "totalAreaNeuron": 2421.885203791648,
   "neuriteLengthThis": 290,
   "neuriteLengthNeuron": 290,
   "somaAreaThis": 1256.6370614359173,
   "somaAreaNeuron": 1256.6370614359173,
-  "sitesCompared": 1,
-  "warnings": [
-   "1 points sat exactly on the point before them and were merged"
-  ],
+  "sitesCompared": 2,
+  "warnings": [],
   "neuron": [
    {
     "name": "soma[0]",
@@ -1560,7 +1560,7 @@
     ]
    }
   ],
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "S08",
@@ -1569,13 +1569,14 @@
   "neuronRan": true,
   "neuronOutput": [],
   "neuronReaderErr": 1,
-  "maxDV": 95.51596825716389,
+  "maxDV": 2.9529889644663854e-10,
   "where": {
-   "site": 2,
-   "t": 55.900000000000006
+   "site": 3,
+   "t": 55.625000000004086
   },
   "nan": false,
   "countsA": [
+   4,
    4,
    4,
    4
@@ -1583,31 +1584,30 @@
   "countsB": [
    4,
    4,
+   4,
    4
   ],
   "countsEqual": true,
-  "maxDT": 1.2168128285113085,
-  "timeGridDiff": 7.347011887759436e-12,
-  "vmin": -76.12861584710251,
-  "vmax": 40.317123312209084,
+  "maxDT": 1.2931877790833823e-12,
+  "timeGridDiff": 0,
+  "vmin": -76.11937549971142,
+  "vmax": 40.27440652198741,
   "sectionsThis": 4,
   "sectionsNeuron": 4,
   "somaSectionsNeuron": 1,
-  "compartmentsThis": 18,
+  "compartmentsThis": 20,
   "compartmentsNeuron": 20,
   "unmatched": 0,
-  "areaRel": 0.09247050469745485,
+  "areaRel": 0,
   "lengthRel": 0,
-  "totalAreaThis": 3536.425429912731,
+  "totalAreaThis": 3209.410385583787,
   "totalAreaNeuron": 3209.410385583787,
   "neuriteLengthThis": 490,
   "neuriteLengthNeuron": 490,
   "somaAreaThis": 1256.6370614359173,
   "somaAreaNeuron": 1256.6370614359173,
-  "sitesCompared": 3,
-  "warnings": [
-   "1 points sat exactly on the point before them and were merged"
-  ],
+  "sitesCompared": 4,
+  "warnings": [],
   "neuron": [
    {
     "name": "soma[0]",
@@ -1694,7 +1694,7 @@
     ]
    }
   ],
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "S09a",
@@ -1706,7 +1706,7 @@
   "maxDV": 1.5888499405036782e-9,
   "where": {
    "site": 3,
-   "t": 57.275000000000006
+   "t": 57.27500000000446
   },
   "nan": false,
   "countsA": [
@@ -1722,8 +1722,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 3.247180302423658e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 6.657785434072139e-12,
+  "timeGridDiff": 0,
   "vmin": -76.12060284256191,
   "vmax": 40.349480077139454,
   "sectionsThis": 4,
@@ -1840,7 +1840,7 @@
   "maxDV": 0.00001874003718427275,
   "where": {
    "site": 2,
-   "t": 16.1
+   "t": 16.09999999999962
   },
   "nan": false,
   "countsA": [
@@ -1856,8 +1856,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 6.906928007310853e-8,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 6.906890703817226e-8,
+  "timeGridDiff": 0,
   "vmin": -76.00293113859392,
   "vmax": 35.73106462440933,
   "sectionsThis": 4,
@@ -1974,7 +1974,7 @@
   "maxDV": 0.00001056548904898591,
   "where": {
    "site": 2,
-   "t": 18.400000000000002
+   "t": 18.39999999999949
   },
   "nan": false,
   "countsA": [
@@ -1995,7 +1995,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 7.347011887759436e-12,
+  "timeGridDiff": 0,
   "vmin": -65.57080381575147,
   "vmax": -62.89803950352415,
   "sectionsThis": 6,
@@ -2154,7 +2154,7 @@
   "maxDV": 0.000008360224427406138,
   "where": {
    "site": 2,
-   "t": 1.975
+   "t": 1.974999999999995
   },
   "nan": false,
   "countsA": [
@@ -2175,7 +2175,7 @@
   ],
   "countsEqual": true,
   "maxDT": 0,
-  "timeGridDiff": 7.347011887759436e-12,
+  "timeGridDiff": 0,
   "vmin": -65.00029376839584,
   "vmax": -64.73356039486684,
   "sectionsThis": 6,
@@ -2334,7 +2334,7 @@
   "maxDV": 3.561169137356046e-10,
   "where": {
    "site": 2,
-   "t": 57.1
+   "t": 57.10000000000442
   },
   "nan": false,
   "countsA": [
@@ -2350,8 +2350,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 2.8279600883251987e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.6697754290362354e-12,
+  "timeGridDiff": 0,
   "vmin": -75.90803551110695,
   "vmax": 39.79120357350216,
   "sectionsThis": 4,
@@ -2470,7 +2470,7 @@
   "maxDV": 2.3801849380333806e-10,
   "where": {
    "site": 2,
-   "t": 50.6
+   "t": 50.60000000000294
   },
   "nan": false,
   "countsA": [
@@ -2484,8 +2484,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 1.8616219676914625e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.0658141036401503e-12,
+  "timeGridDiff": 0,
   "vmin": -75.62724042781504,
   "vmax": 40.276409604936596,
   "sectionsThis": 3,
@@ -2583,7 +2583,7 @@
   "maxDV": 71.71969469570423,
   "where": {
    "site": 2,
-   "t": 56.875
+   "t": 56.87500000000437
   },
   "nan": false,
   "countsA": [
@@ -2597,8 +2597,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 0.4968915421072069,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 0.4968915421029081,
+  "timeGridDiff": 0,
   "vmin": -75.81348917299503,
   "vmax": 39.75644846998834,
   "sectionsThis": 3,
@@ -2694,7 +2694,7 @@
   "maxDV": 26.908886113778365,
   "where": {
    "site": 1,
-   "t": 44.975
+   "t": 44.975000000001664
   },
   "nan": false,
   "countsA": [
@@ -2710,8 +2710,8 @@
    3
   ],
   "countsEqual": true,
-  "maxDT": 0.1379593629811069,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 0.13795936297936606,
+  "timeGridDiff": 0,
   "vmin": -76.02106844303995,
   "vmax": 39.5069653247471,
   "sectionsThis": 4,
@@ -2828,7 +2828,7 @@
   "maxDV": 3.0589930588575953e-10,
   "where": {
    "site": 1,
-   "t": 57
+   "t": 57.0000000000044
   },
   "nan": false,
   "countsA": [
@@ -2844,8 +2844,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 3.105071755271638e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.3926637620897964e-12,
+  "timeGridDiff": 0,
   "vmin": -76.03751634273583,
   "vmax": 39.77957062787004,
   "sectionsThis": 4,
@@ -2955,350 +2955,41 @@
  {
   "id": "S15",
   "what": "three-sample soma whose two side samples have a smaller radius than the root",
-  "jsError": null,
-  "neuronRan": true,
-  "neuronOutput": [],
-  "neuronReaderErr": 0,
-  "maxDV": 83.20325454074262,
-  "where": {
-   "site": 1,
-   "t": 50.475
-  },
-  "nan": false,
-  "countsA": [
-   4,
-   4
+  "jsError": "SWC: the soma is a branched set of 3 samples, which is not supported (three soma samples that do not meet NeuroMorpho's sphere convention: equal radii, about one diameter long, no branches on the side samples)",
+  "neuronRan": false,
+  "neuronOutput": [
+   "no output file"
   ],
-  "countsB": [
-   4,
-   4
-  ],
-  "countsEqual": true,
-  "maxDT": 1.1557550026280552,
-  "timeGridDiff": 7.347011887759436e-12,
-  "vmin": -75.50470874342929,
-  "vmax": 40.1981677433258,
-  "sectionsThis": 2,
-  "sectionsNeuron": 3,
-  "somaSectionsNeuron": 2,
-  "compartmentsThis": 6,
-  "compartmentsNeuron": 7,
-  "unmatched": 0,
-  "areaRel": 0.07976432908546452,
-  "lengthRel": 0,
-  "totalAreaThis": 2217.964413434394,
-  "totalAreaNeuron": 2041.0499700613636,
-  "neuriteLengthThis": 191,
-  "neuriteLengthNeuron": 191,
-  "somaAreaThis": 1017.8760197630929,
-  "somaAreaNeuron": 840.9615763900626,
-  "sitesCompared": 2,
-  "warnings": [],
-  "neuron": [
-   {
-    "name": "soma[0]",
-    "L": 9,
-    "nseg": 1,
-    "n3d": 2,
-    "area": 420.4807881950313,
-    "parent": null,
-    "parentx": null,
-    "first": [
-     0,
-     0,
-     0,
-     18
-    ],
-    "last": [
-     0,
-     9,
-     0,
-     8
-    ]
-   },
-   {
-    "name": "soma[1]",
-    "L": 9,
-    "nseg": 1,
-    "n3d": 2,
-    "area": 420.4807881950313,
-    "parent": "soma[0]",
-    "parentx": 0,
-    "first": [
-     0,
-     0,
-     0,
-     18
-    ],
-    "last": [
-     0,
-     -9,
-     0,
-     8
-    ]
-   },
-   {
-    "name": "dend[0]",
-    "L": 191,
-    "nseg": 5,
-    "n3d": 2,
-    "area": 1200.088393671301,
-    "parent": "soma[0]",
-    "parentx": 0,
-    "first": [
-     9,
-     0,
-     0,
-     2
-    ],
-    "last": [
-     200,
-     0,
-     0,
-     2
-    ]
-   }
-  ],
-  "verdict": "FAIL"
+  "verdict": "NOT GIVEN TO NEURON",
+  "why": [
+   "the project's reader refuses it: SWC: the soma is a branched set of 3 samples, which is not supported (three soma samples that do not meet NeuroMorpho's sphere convention: equal radii, about one diameter long, no branches on the side samples)"
+  ]
  },
  {
   "id": "S16",
   "what": "three-sample soma with a dendrite hanging from a side sample",
-  "jsError": null,
-  "neuronRan": true,
-  "neuronOutput": [],
-  "neuronReaderErr": 0,
-  "maxDV": 13.541092889150967,
-  "where": {
-   "site": 1,
-   "t": 55.775000000000006
-  },
-  "nan": false,
-  "countsA": [
-   4,
-   4
+  "jsError": "SWC: the soma is a branched set of 3 samples, which is not supported (three soma samples that do not meet NeuroMorpho's sphere convention: equal radii, about one diameter long, no branches on the side samples)",
+  "neuronRan": false,
+  "neuronOutput": [
+   "no output file"
   ],
-  "countsB": [
-   4,
-   4
-  ],
-  "countsEqual": true,
-  "maxDT": 0.06419938897356303,
-  "timeGridDiff": 7.347011887759436e-12,
-  "vmin": -75.59244537169553,
-  "vmax": 39.83644253883018,
-  "sectionsThis": 3,
-  "sectionsNeuron": 4,
-  "somaSectionsNeuron": 2,
-  "compartmentsThis": 11,
-  "compartmentsNeuron": 14,
-  "unmatched": 0,
-  "areaRel": 0.004442563937578449,
-  "lengthRel": 0.008287292817679558,
-  "totalAreaThis": 2956.866992975277,
-  "totalAreaNeuron": 2970.06168189565,
-  "neuriteLengthThis": 359,
-  "neuriteLengthNeuron": 362,
-  "somaAreaThis": 1017.8760197630929,
-  "somaAreaNeuron": 1017.8760197630929,
-  "sitesCompared": 2,
-  "warnings": [],
-  "neuron": [
-   {
-    "name": "soma[0]",
-    "L": 9,
-    "nseg": 1,
-    "n3d": 2,
-    "area": 508.93800988154646,
-    "parent": null,
-    "parentx": null,
-    "first": [
-     0,
-     0,
-     0,
-     18
-    ],
-    "last": [
-     0,
-     9,
-     0,
-     18
-    ]
-   },
-   {
-    "name": "soma[1]",
-    "L": 9,
-    "nseg": 1,
-    "n3d": 2,
-    "area": 508.93800988154646,
-    "parent": "soma[0]",
-    "parentx": 0,
-    "first": [
-     0,
-     0,
-     0,
-     18
-    ],
-    "last": [
-     0,
-     -9,
-     0,
-     18
-    ]
-   },
-   {
-    "name": "dend[0]",
-    "L": 191,
-    "nseg": 5,
-    "n3d": 2,
-    "area": 1200.088393671301,
-    "parent": "soma[0]",
-    "parentx": 0,
-    "first": [
-     9,
-     0,
-     0,
-     2
-    ],
-    "last": [
-     200,
-     0,
-     0,
-     2
-    ]
-   },
-   {
-    "name": "dend[1]",
-    "L": 171,
-    "nseg": 7,
-    "n3d": 3,
-    "area": 752.0972684612561,
-    "parent": "soma[0]",
-    "parentx": 1,
-    "first": [
-     0,
-     9,
-     0,
-     1.399999976158142
-    ],
-    "last": [
-     0,
-     180,
-     0,
-     1.399999976158142
-    ]
-   }
-  ],
-  "verdict": "FAIL"
+  "verdict": "NOT GIVEN TO NEURON",
+  "why": [
+   "the project's reader refuses it: SWC: the soma is a branched set of 3 samples, which is not supported (three soma samples that do not meet NeuroMorpho's sphere convention: equal radii, about one diameter long, no branches on the side samples)"
+  ]
  },
  {
   "id": "S17",
   "what": "three-sample soma whose side samples are two radii away (soma length is twice its diameter)",
-  "jsError": null,
-  "neuronRan": true,
-  "neuronOutput": [],
-  "neuronReaderErr": 0,
-  "maxDV": 106.8106080771073,
-  "where": {
-   "site": 1,
-   "t": 27.6
-  },
-  "nan": false,
-  "countsA": [
-   4,
-   4
+  "jsError": "SWC: the soma is a branched set of 3 samples, which is not supported (three soma samples that do not meet NeuroMorpho's sphere convention: equal radii, about one diameter long, no branches on the side samples)",
+  "neuronRan": false,
+  "neuronOutput": [
+   "no output file"
   ],
-  "countsB": [
-   4,
-   4
-  ],
-  "countsEqual": true,
-  "maxDT": 6.063316307897374,
-  "timeGridDiff": 7.347011887759436e-12,
-  "vmin": -75.50470874342929,
-  "vmax": 40.1981677433258,
-  "sectionsThis": 2,
-  "sectionsNeuron": 3,
-  "somaSectionsNeuron": 2,
-  "compartmentsThis": 6,
-  "compartmentsNeuron": 7,
-  "unmatched": 0,
-  "areaRel": 0.31456310679611654,
-  "lengthRel": 0,
-  "totalAreaThis": 2217.964413434394,
-  "totalAreaNeuron": 3235.840433197487,
-  "neuriteLengthThis": 191,
-  "neuriteLengthNeuron": 191,
-  "somaAreaThis": 1017.8760197630929,
-  "somaAreaNeuron": 2035.7520395261859,
-  "sitesCompared": 2,
-  "warnings": [],
-  "neuron": [
-   {
-    "name": "soma[0]",
-    "L": 18,
-    "nseg": 1,
-    "n3d": 2,
-    "area": 1017.8760197630929,
-    "parent": null,
-    "parentx": null,
-    "first": [
-     0,
-     0,
-     0,
-     18
-    ],
-    "last": [
-     0,
-     18,
-     0,
-     18
-    ]
-   },
-   {
-    "name": "soma[1]",
-    "L": 18,
-    "nseg": 1,
-    "n3d": 2,
-    "area": 1017.8760197630929,
-    "parent": "soma[0]",
-    "parentx": 0,
-    "first": [
-     0,
-     0,
-     0,
-     18
-    ],
-    "last": [
-     0,
-     -18,
-     0,
-     18
-    ]
-   },
-   {
-    "name": "dend[0]",
-    "L": 191,
-    "nseg": 5,
-    "n3d": 2,
-    "area": 1200.088393671301,
-    "parent": "soma[0]",
-    "parentx": 0,
-    "first": [
-     9,
-     0,
-     0,
-     2
-    ],
-    "last": [
-     200,
-     0,
-     0,
-     2
-    ]
-   }
-  ],
-  "verdict": "FAIL"
+  "verdict": "NOT GIVEN TO NEURON",
+  "why": [
+   "the project's reader refuses it: SWC: the soma is a branched set of 3 samples, which is not supported (three soma samples that do not meet NeuroMorpho's sphere convention: equal radii, about one diameter long, no branches on the side samples)"
+  ]
  },
  {
   "id": "S18",
@@ -3310,7 +3001,7 @@
   "maxDV": 0.5867505357546605,
   "where": {
    "site": 2,
-   "t": 58.35
+   "t": 58.350000000004705
   },
   "nan": false,
   "countsA": [
@@ -3324,8 +3015,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 0.0026629808983145153,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 0.0026629808936320387,
+  "timeGridDiff": 0,
   "vmin": -76.13936289676681,
   "vmax": 39.88953629005273,
   "sectionsThis": 4,
@@ -3505,7 +3196,7 @@
   "maxDV": 0.09099334870677112,
   "where": {
    "site": 5,
-   "t": 49.025000000000006
+   "t": 49.025000000002585
   },
   "nan": false,
   "countsA": [
@@ -3529,8 +3220,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 0.0005228826621319627,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 0.0005228826595740088,
+  "timeGridDiff": 0,
   "vmin": -75.66623611199239,
   "vmax": 40.71759601254956,
   "sectionsThis": 8,
@@ -3869,10 +3560,10 @@
   "neuronRan": true,
   "neuronOutput": [],
   "neuronReaderErr": 1,
-  "maxDV": 26.92738353067916,
+  "maxDV": 3.483791033431771e-11,
   "where": {
-   "site": 2,
-   "t": 12.925
+   "site": 0,
+   "t": 12.724999999999811
   },
   "nan": false,
   "countsA": [
@@ -3894,19 +3585,19 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 0.10056044140040044,
-  "timeGridDiff": 7.347011887759436e-12,
-  "vmin": -76.0732458072873,
-  "vmax": 39.66307394622627,
+  "maxDT": 9.592326932761353e-14,
+  "timeGridDiff": 0,
+  "vmin": -76.07937405027096,
+  "vmax": 39.71388629745897,
   "sectionsThis": 7,
   "sectionsNeuron": 7,
   "somaSectionsNeuron": 2,
   "compartmentsThis": 27,
   "compartmentsNeuron": 27,
   "unmatched": 0,
-  "areaRel": 0.05076786638800496,
+  "areaRel": 0,
   "lengthRel": 0.12658227848101267,
-  "totalAreaThis": 6189.08003084768,
+  "totalAreaThis": 5874.873642776935,
   "totalAreaNeuron": 5874.873642776935,
   "neuriteLengthThis": 790,
   "neuriteLengthNeuron": 690,
@@ -4065,7 +3756,7 @@
     ]
    }
   ],
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "S21",
@@ -4077,7 +3768,7 @@
   "maxDV": 2.2746071692836267e-10,
   "where": {
    "site": 5,
-   "t": 50.800000000000004
+   "t": 50.80000000000299
   },
   "nan": false,
   "countsA": [
@@ -4099,8 +3790,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 2.0605739337042905e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.0160761121369433e-12,
+  "timeGridDiff": 0,
   "vmin": -76.05949899555256,
   "vmax": 40.56358822366621,
   "sectionsThis": 7,
@@ -4283,7 +3974,7 @@
   "maxDV": 2.7202329277997706e-10,
   "where": {
    "site": 1,
-   "t": 56.825
+   "t": 56.82500000000436
   },
   "nan": false,
   "countsA": [
@@ -4295,8 +3986,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 3.0482283364108298e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.2860823517257813e-12,
+  "timeGridDiff": 0,
   "vmin": -75.98098655121431,
   "vmax": 39.04134873737645,
   "sectionsThis": 2,
@@ -4384,7 +4075,7 @@
   "maxDV": 2.334497040124006e-10,
   "where": {
    "site": 2,
-   "t": 51.1
+   "t": 51.10000000000306
   },
   "nan": false,
   "countsA": [
@@ -4400,8 +4091,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 2.1245227799226996e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.0231815394945443e-12,
+  "timeGridDiff": 0,
   "vmin": -76.05804406683248,
   "vmax": 40.498703398312884,
   "sectionsThis": 4,
@@ -4518,7 +4209,7 @@
   "maxDV": 1.9047696753204946e-10,
   "where": {
    "site": 1,
-   "t": 50.425000000000004
+   "t": 50.4250000000029
   },
   "nan": false,
   "countsA": [
@@ -4530,8 +4221,8 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 1.8829382497642655e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.0018652574217413e-12,
+  "timeGridDiff": 0,
   "vmin": -76.00566295261412,
   "vmax": 40.11724881281315,
   "sectionsThis": 2,
@@ -4606,7 +4297,7 @@
   "maxDV": 56.896858500259924,
   "where": {
    "site": 1,
-   "t": 60.25
+   "t": 60.25000000000514
   },
   "nan": false,
   "countsA": [
@@ -4618,8 +4309,8 @@
    5
   ],
   "countsEqual": true,
-  "maxDT": 0.5077671692175016,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 0.507767169212471,
+  "timeGridDiff": 0,
   "vmin": -76.0277310270993,
   "vmax": 42.077647692493464,
   "sectionsThis": 2,
@@ -4694,7 +4385,7 @@
   "maxDV": 1.3853718172640583e-10,
   "where": {
    "site": 1,
-   "t": 53.075
+   "t": 53.075000000003506
   },
   "nan": false,
   "countsA": [
@@ -4706,8 +4397,8 @@
    5
   ],
   "countsEqual": true,
-  "maxDT": 2.4868995751603507e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 9.876544027065393e-13,
+  "timeGridDiff": 0,
   "vmin": -74.75500961198739,
   "vmax": 44.768435565914345,
   "sectionsThis": 2,
@@ -4779,10 +4470,10 @@
   "neuronRan": true,
   "neuronOutput": [],
   "neuronReaderErr": 1,
-  "maxDV": 0.00004858624950099255,
+  "maxDV": 1.886997225142295e-10,
   "where": {
    "site": 1,
-   "t": 51.6
+   "t": 51.60000000000317
   },
   "nan": false,
   "countsA": [
@@ -4794,23 +4485,23 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 2.5786107471503783e-7,
-  "timeGridDiff": 7.347011887759436e-12,
-  "vmin": -75.70421529806784,
-  "vmax": 39.59835479200222,
+  "maxDT": 1.0160761121369433e-12,
+  "timeGridDiff": 0,
+  "vmin": -75.70421531539813,
+  "vmax": 39.598354707417755,
   "sectionsThis": 2,
   "sectionsNeuron": 2,
   "somaSectionsNeuron": 1,
   "compartmentsThis": 10,
   "compartmentsNeuron": 10,
   "unmatched": 0,
-  "areaRel": 1.651847048104838e-8,
+  "areaRel": 1.8445104225603417e-16,
   "lengthRel": 0,
-  "totalAreaThis": 2465.4094539813136,
+  "totalAreaThis": 2465.409494706107,
   "totalAreaNeuron": 2465.4094947061076,
   "neuriteLengthThis": 300,
   "neuriteLengthNeuron": 300,
-  "somaAreaThis": 580.4538618274379,
+  "somaAreaThis": 580.4539025522314,
   "somaAreaNeuron": 580.4539025522314,
   "sitesCompared": 2,
   "warnings": [],
@@ -4867,10 +4558,10 @@
   "neuronRan": true,
   "neuronOutput": [],
   "neuronReaderErr": 0,
-  "maxDV": 0.017523120612845666,
+  "maxDV": 1.7981438560354945e-10,
   "where": {
    "site": 1,
-   "t": 50.075
+   "t": 50.10000000000283
   },
   "nan": false,
   "countsA": [
@@ -4882,23 +4573,23 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 0.00009295351816973607,
-  "timeGridDiff": 7.347011887759436e-12,
-  "vmin": -75.5737965687108,
-  "vmax": 39.71583083549166,
+  "maxDT": 9.379164112033322e-13,
+  "timeGridDiff": 0,
+  "vmin": -75.57380755347161,
+  "vmax": 39.715797521929154,
   "sectionsThis": 2,
   "sectionsNeuron": 2,
   "somaSectionsNeuron": 1,
   "compartmentsThis": 10,
   "compartmentsNeuron": 10,
   "unmatched": 0,
-  "areaRel": 0.0000070969117144415275,
+  "areaRel": 2.0532006000023376e-16,
   "lengthRel": 0,
-  "totalAreaThis": 2214.8061109282003,
+  "totalAreaThis": 2214.8218293231857,
   "totalAreaNeuron": 2214.821829323186,
   "neuriteLengthThis": 300,
   "neuriteLengthNeuron": 300,
-  "somaAreaThis": 329.8505187743244,
+  "somaAreaThis": 329.86623716931007,
   "somaAreaNeuron": 329.86623716931007,
   "sitesCompared": 2,
   "warnings": [],
@@ -4946,7 +4637,7 @@
     ]
    }
   ],
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "S29b",
@@ -4955,10 +4646,10 @@
   "neuronRan": true,
   "neuronOutput": [],
   "neuronReaderErr": 1,
-  "maxDV": 0.050006886687593344,
+  "maxDV": 1.729958398755116e-10,
   "where": {
    "site": 1,
-   "t": 53.025000000000006
+   "t": 53.025000000003494
   },
   "nan": false,
   "countsA": [
@@ -4970,23 +4661,23 @@
    4
   ],
   "countsEqual": true,
-  "maxDT": 0.00026232609391030337,
-  "timeGridDiff": 7.347011887759436e-12,
-  "vmin": -75.85107076373038,
-  "vmax": 39.169204034221075,
+  "maxDT": 9.094947017729282e-13,
+  "timeGridDiff": 0,
+  "vmin": -75.85105662974608,
+  "vmax": 39.169311976095145,
   "sectionsThis": 2,
   "sectionsNeuron": 2,
   "somaSectionsNeuron": 1,
   "compartmentsThis": 12,
   "compartmentsNeuron": 12,
   "unmatched": 0,
-  "areaRel": 0.000017560599358054755,
+  "areaRel": 0,
   "lengthRel": 0,
-  "totalAreaThis": 1057.6069363256668,
+  "totalAreaThis": 1057.5883641139797,
   "totalAreaNeuron": 1057.5883641139797,
   "neuriteLengthThis": 300,
   "neuriteLengthNeuron": 300,
-  "somaAreaThis": 115.12914024872887,
+  "somaAreaThis": 115.11056803704172,
   "somaAreaNeuron": 115.11056803704173,
   "sitesCompared": 2,
   "warnings": [],
@@ -5034,7 +4725,7 @@
     ]
    }
   ],
-  "verdict": "FAIL"
+  "verdict": "PASS"
  },
  {
   "id": "S30.0",
@@ -5046,7 +4737,7 @@
   "maxDV": 2.7291946480545448e-11,
   "where": {
    "site": 0,
-   "t": 10.575000000000001
+   "t": 10.574999999999934
   },
   "nan": false,
   "countsA": [
@@ -5062,8 +4753,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 9.059419880941277e-14,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 2.842170943040401e-14,
+  "timeGridDiff": 0,
   "vmin": -70.78745476415573,
   "vmax": 25.25218318808474,
   "sectionsThis": 4,
@@ -5180,7 +4871,7 @@
   "maxDV": 2.467341886358554e-10,
   "where": {
    "site": 4,
-   "t": 58.6
+   "t": 58.60000000000476
   },
   "nan": false,
   "countsA": [
@@ -5198,8 +4889,8 @@
    6
   ],
   "countsEqual": true,
-  "maxDT": 3.666400516522117e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.1581846592889633e-12,
+  "timeGridDiff": 0,
   "vmin": -76.21232276159922,
   "vmax": 42.97687742044499,
   "sectionsThis": 5,
@@ -5337,7 +5028,7 @@
   "maxDV": 4.108242634970338e-10,
   "where": {
    "site": 2,
-   "t": 57.725
+   "t": 57.72500000000456
   },
   "nan": false,
   "countsA": [
@@ -5353,8 +5044,8 @@
    9
   ],
   "countsEqual": true,
-  "maxDT": 3.0055957722652238e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.5845103007450234e-12,
+  "timeGridDiff": 0,
   "vmin": -75.66268952308661,
   "vmax": 38.17649784066431,
   "sectionsThis": 4,
@@ -5471,7 +5162,7 @@
   "maxDV": 2.2990320758253802e-10,
   "where": {
    "site": 3,
-   "t": 12.375
+   "t": 12.374999999999831
   },
   "nan": false,
   "countsA": [
@@ -5491,8 +5182,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 5.329070518200751e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.6415315207705135e-13,
+  "timeGridDiff": 0,
   "vmin": -72.97725077602382,
   "vmax": 10.971349826887863,
   "sectionsThis": 6,
@@ -5651,7 +5342,7 @@
   "maxDV": 8.928964234655723e-10,
   "where": {
    "site": 1,
-   "t": 60.825
+   "t": 60.82500000000527
   },
   "nan": false,
   "countsA": [
@@ -5663,8 +5354,8 @@
    12
   ],
   "countsEqual": true,
-  "maxDT": 2.6787461138155777e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.5560885913146194e-12,
+  "timeGridDiff": 0,
   "vmin": -74.46329898937894,
   "vmax": 42.64764351913082,
   "sectionsThis": 2,
@@ -5739,7 +5430,7 @@
   "maxDV": 8.883205282472773e-11,
   "where": {
    "site": 2,
-   "t": 26.85
+   "t": 26.84999999999901
   },
   "nan": false,
   "countsA": [
@@ -5757,8 +5448,8 @@
    2
   ],
   "countsEqual": true,
-  "maxDT": 7.922551503725117e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 4.3165471197426086e-13,
+  "timeGridDiff": 0,
   "vmin": -70.86950480994898,
   "vmax": 21.759105519158016,
   "sectionsThis": 5,
@@ -5896,7 +5587,7 @@
   "maxDV": 7.572964477731148e-11,
   "where": {
    "site": 1,
-   "t": 10.175
+   "t": 10.174999999999956
   },
   "nan": false,
   "countsA": [
@@ -5912,8 +5603,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 4.618527782440651e-14,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 8.881784197001252e-14,
+  "timeGridDiff": 0,
   "vmin": -71.41535475293085,
   "vmax": 49.45484678039522,
   "sectionsThis": 4,
@@ -6030,7 +5721,7 @@
   "maxDV": 3.5504932327512506e-11,
   "where": {
    "site": 5,
-   "t": 19.925
+   "t": 19.924999999999404
   },
   "nan": false,
   "countsA": [
@@ -6050,8 +5741,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 7.354117315117037e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.4210854715202004e-13,
+  "timeGridDiff": 0,
   "vmin": -76.09215412373587,
   "vmax": 52.591490255484636,
   "sectionsThis": 6,
@@ -6210,7 +5901,7 @@
   "maxDV": 5.204725539442734e-11,
   "where": {
    "site": 5,
-   "t": 16.425
+   "t": 16.424999999999603
   },
   "nan": false,
   "countsA": [
@@ -6244,8 +5935,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 7.034373084024992e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 3.765876499528531e-13,
+  "timeGridDiff": 0,
   "vmin": -73.18615998728343,
   "vmax": 19.411860288220193,
   "sectionsThis": 13,
@@ -6551,7 +6242,7 @@
   "maxDV": 5.052998020005361e-10,
   "where": {
    "site": 10,
-   "t": 57.225
+   "t": 57.22500000000445
   },
   "nan": false,
   "countsA": [
@@ -6587,8 +6278,8 @@
    9
   ],
   "countsEqual": true,
-  "maxDT": 5.4996007747831754e-12,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.6697754290362354e-12,
+  "timeGridDiff": 0,
   "vmin": -75.72157833970425,
   "vmax": 38.54989089637122,
   "sectionsThis": 14,
@@ -6915,7 +6606,7 @@
   "maxDV": 3.1867841698840493e-11,
   "where": {
    "site": 4,
-   "t": 11.75
+   "t": 11.749999999999867
   },
   "nan": false,
   "countsA": [
@@ -6937,8 +6628,8 @@
    0
   ],
   "countsEqual": true,
-  "maxDT": 1.9895196601282805e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 1.0125233984581428e-13,
+  "timeGridDiff": 0,
   "vmin": -67.15779175759107,
   "vmax": -12.288619058893815,
   "sectionsThis": 7,
@@ -7118,7 +6809,7 @@
   "maxDV": 2.2611246208725788e-11,
   "where": {
    "site": 1,
-   "t": 10.275
+   "t": 10.27499999999995
   },
   "nan": false,
   "countsA": [
@@ -7136,8 +6827,8 @@
    1
   ],
   "countsEqual": true,
-  "maxDT": 1.4566126083082054e-13,
-  "timeGridDiff": 7.347011887759436e-12,
+  "maxDT": 7.105427357601002e-14,
+  "timeGridDiff": 0,
   "vmin": -66.65790901130411,
   "vmax": 4.756761994234685,
   "sectionsThis": 5,

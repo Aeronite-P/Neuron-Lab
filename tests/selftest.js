@@ -44,11 +44,22 @@ test('SWC: a branch starts at the branch point, with the parent sample\'s diamet
   ok(s.pts[0][3] === 2 && s.pts[1][3] === 1, 'a cone from the trunk\'s 2 um to the branch\'s 2 x 0.5 um');
   close(s.L, Math.hypot(70, 70), 1e-12);
 });
-test('SWC: three-sample soma (NeuroMorpho convention), neurites on any soma sample', () => {
-  const m = NV.loadSWC('1 1 0 0 0 5 -1\n2 1 0 -5 0 5 1\n3 1 0 5 0 5 1\n4 3 0 6 0 1 3\n5 3 0 56 0 1 4\n6 2 6 0 0 0.5 1\n7 2 60 0 0 0.5 6');
-  ok(/three samples/.test(m.somaKind)); close(m.sections[0].L, 10, 1e-12); ok(m.sections[0].pts[0][3] === 10);
-  ok(m.sections.length === 3 && m.sections[1].parent === 0 && m.sections[2].parent === 0);
-  ok(m.sections.map(s => s.type).join() === '1,2,3' || m.sections.map(s => s.type).join() === '1,3,2');
+test('SWC: three-sample soma (NeuroMorpho convention) only under NEURON\'s conditions', () => {
+  const ok3 = NV.loadSWC('1 1 0 0 0 5 -1\n2 1 0 -5 0 5 1\n3 1 0 5 0 5 1\n4 3 0 6 0 1 1\n5 3 0 56 0 1 4\n6 2 6 0 0 0.5 1\n7 2 60 0 0 0.5 6');
+  ok(/three samples/.test(ok3.somaKind)); close(ok3.sections[0].L, 10, 1e-12); ok(ok3.sections[0].pts[0][3] === 10);
+  ok(ok3.sections.length === 3 && ok3.sections[1].parent === 0 && ok3.sections[2].parent === 0);
+  // a neurite on a side sample, unequal radii, or the wrong length: not a sphere, so refused
+  throws(() => NV.loadSWC('1 1 0 0 0 5 -1\n2 1 0 -5 0 5 1\n3 1 0 5 0 5 1\n4 3 0 6 0 1 3\n5 3 0 56 0 1 4'), /branched set of 3/);
+  throws(() => NV.loadSWC('1 1 0 0 0 5 -1\n2 1 0 -5 0 4 1\n3 1 0 5 0 4 1\n4 3 6 0 0 1 1\n5 3 56 0 0 1 4'), /branched set of 3/);
+  throws(() => NV.loadSWC('1 1 0 0 0 5 -1\n2 1 0 -10 0 5 1\n3 1 0 10 0 5 1\n4 3 6 0 0 1 1\n5 3 56 0 0 1 4'), /branched set of 3/);
+});
+test('SWC: a repeated point with a different diameter is kept as a step; an exact repeat is merged', () => {
+  const m = NV.loadSWC('1 1 0 0 0 5 -1\n2 3 6 0 0 1 1\n3 3 50 0 0 1 2\n4 3 50 0 0 0.5 3\n5 3 90 0 0 0.5 4\n6 3 90 0 0 0.5 5');
+  const p = m.sections[1].pts;
+  ok(p.length === 4, 'four points: the step is kept, the exact repeat at 90 um is merged');
+  ok(p[1][0] === 50 && p[2][0] === 50 && p[1][3] === 2 && p[2][3] === 1, 'the step in diameter at 50 um');
+  const g = NV.segmentGeometry(p, 1);
+  rel(g.area[0], Math.PI * 2 * 44 + Math.PI * (1 * 1 - 0.5 * 0.5) + Math.PI * 1 * 40, 1e-6, 'the ring of the step counts as membrane');
 });
 test('SWC: a chain of soma samples is kept as truncated cones', () => {
   const m = NV.loadSWC('1 1 0 0 0 4 -1\n2 1 5 0 0 6 1\n3 1 10 0 0 3 2\n4 3 12 0 0 1 3\n5 3 60 0 0 1 4');

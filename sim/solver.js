@@ -18,6 +18,9 @@
               = - I_ion,i(V now) + I_electrode,i + sum_j g_ij (V_j - V_i)
 
       The electrode is on if the middle of the step, t + dt/2, lies inside its on-time.
+      Time is kept the way NEURON keeps it: a running sum, adding dt/2 to reach the middle of a
+      step and dt/2 again to reach its end. Rounding in that sum decides which side of a tie the
+      electrode falls on when a switch time is exactly a step's middle, so it must match.
       Because the nodes form a tree numbered parent-first, the equations are solved exactly
       in two sweeps (tips to soma, then soma to tips). The cost grows in proportion to the
       number of nodes. This is Hines's method.
@@ -71,7 +74,7 @@
         d[i] += gna + gk;
       }
       // electrodes
-      const tMid = (this.k + 0.5) * dt;
+      const tMid = this.t + 0.5 * dt;
       for (const cl of this.clamps) if (tMid >= cl.delay && tMid < cl.delay + cl.dur) rhs[cl.node] += cl.amp;
       // current along the tree
       for (let i = 1; i < n; i++) {
@@ -95,7 +98,7 @@
         h[i] += (1 - Math.exp(-dt / r.htau)) * (r.hinf - h[i]);
         ng[i] += (1 - Math.exp(-dt / r.ntau)) * (r.ninf - ng[i]);
       }
-      this.k++; this.t = this.k * dt;
+      this.k++; this.t = tMid + 0.5 * dt;
     }
 
     // run to tstop (ms), recording the voltage of `nodes` after every step (and at t = 0)

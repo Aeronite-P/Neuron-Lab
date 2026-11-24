@@ -24,7 +24,9 @@ const nrn = (id) => L.readNeuron(caseOf(id));
 // ---------------------------------------------------------------- measures
 function maxAbsDiff(a, b) {
   if (a.length !== b.length) throw new Error(`traces have different lengths: ${a.length} and ${b.length}`);
-  let m = 0, at = 0; for (let i = 0; i < a.length; i++) { const d = Math.abs(a[i] - b[i]); if (d > m) { m = d; at = i; } }
+  // a value that is not a number (NaN) on either side counts as an infinite difference: a plain
+  // "d > m" is false for NaN, and the review showed that would score a broken run as a pass
+  let m = 0, at = 0; for (let i = 0; i < a.length; i++) { let d = Math.abs(a[i] - b[i]); if (d !== d) d = Infinity; if (d > m) { m = d; at = i; } }
   return { max: m, at };
 }
 const spikes = (r) => r.v.map(v => NV.spikeTimes(r.t, v, -20));

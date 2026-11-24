@@ -8,10 +8,12 @@ A fresh session can resume from this file. Newest entry first.
 part" in DISCLOSURE.md, choose a code licence, and decide whether and where to publish.**
 
 - `./validate.sh` regenerates VALIDATION.md: 110 planned tests pass, 2 fail (N2, N3, NEURON with
-  lookup tables on). Largest same-settings difference: 5.2e-9 mV, 4.2e-11 ms.
+  lookup tables on). Largest same-settings difference: 5.0e-9 mV, 3.4e-12 ms.
 - The page: double-click `index.html`. Checked by `node tools/page_test.js` (22 checks, offline).
-- The fresh-context review is in `review/` (see REVIEW.md there, and the last section of
-  VALIDATION.md).
+- The fresh-context review is in `review/` (REVIEW.md, as delivered). Its faults were fixed; what
+  remains is in VALIDATION.md, "The attempt to break it". `./review/run.sh` reruns it with every
+  NEURON process guarded (NEURON 9.0.2 segfaults on some unusual SWC files; never run the
+  importer on unscreened files).
 - Nothing has been pushed or published. No remote is configured.
 
 ### Phase 6 (review and documents), 22 Nov 2026

@@ -80,9 +80,10 @@ NeuroMorpho.Org (a public database of traced neuron shapes). `CELLS.md` gives th
 licence and the citations the database asks for.
 
 Reading such a file involves choices: how to treat the cell body, where each branch starts, what
-to do with a point whose radius is recorded as zero. The reader follows the same rules as
-NEURON's own importer, and a test confirms that NEURON, reading the same three files itself,
-builds the same cell.
+to do with a point whose radius is recorded as zero. The reader follows NEURON's own importer's
+rules for the common cases, and a test confirms that NEURON, reading the same three files
+itself, builds the same cell. For two unusual kinds of file (a cell body drawn as a chain of
+points, and files listed in an unusual order) the two readers still differ, and that is stated.
 
 ## How it was checked
 
@@ -124,7 +125,7 @@ table. The comparison with tables left on was done separately.
 
 ## What failed
 
-Two planned tests failed, and one failure was found and fixed.
+Two planned tests failed, one failure was found and fixed, and a separate review found more.
 
 - **Lookup tables on (tests N2 and N3).** Against NEURON as most people run it, spike times
   drift apart by 0.03 to 0.07 ms over a tenth of a second, more than the one time step the plan
@@ -135,6 +136,14 @@ Two planned tests failed, and one failure was found and fixed.
   parts in a hundred million, against a pass mark of one part in a billion. The cause was a
   difference in how the two programs round numbers when measuring lengths. It was fixed and
   everything was rerun. Both the failure and the fix are in the record.
+- **The attempt to break it.** A separate AI agent tried hundreds of unusual cases. It found a
+  difference in how the two programs add up time (which mattered only when a current switched
+  exactly halfway through a time step), a case where absurd currents gave "not a number" and
+  the judge would have let it pass, and four ways of reading cell files that differed from
+  NEURON's. Those were fixed. It also found settings where the cell itself magnifies the
+  smallest rounding difference until whole spikes differ. NEURON does the same against itself
+  there, so that is a limit of what any comparison can show, and it is now part of the stated
+  conditions.
 
 ## What can and cannot be said
 

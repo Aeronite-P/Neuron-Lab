@@ -22,9 +22,13 @@
       - Otherwise: the section starts at the parent sample, with the parent sample's position
         AND diameter, and attaches to the end of the parent's section. So the first piece of
         a branch is a cone from the parent's diameter to the branch's first diameter.
-      (Both cases are what NEURON's own SWC importer, Import3D, does: read_swc.hoc.)
+      (Both cases follow NEURON's own SWC importer, Import3D: read_swc.hoc. If the parent sample is
+      of soma type and the branch is not, the branch starts with its own first diameter, as there.
+      Known differences from Import3D: chain-shaped somas, and files not written depth-first.
+      See MODEL.md.)
    4. Radii below `minRadius` (default 0.01 µm) are raised to it and counted.
-   5. Consecutive points at the same position are merged.
+   5. A point that repeats the one before it (same position and diameter) is merged. One at the
+      same position with a different diameter is kept, as a step in diameter.
    6. Every coordinate and diameter is rounded to single precision (about 7 significant
       digits), because NEURON stores 3D points that way. SWC files carry fewer digits than
       that, so nothing measured is lost, and both simulators then hold the same numbers.
@@ -58,14 +62,18 @@
   // distance between two points, with the differences in single precision (see geometry.js)
   const dist = (a, b) => { const f = Math.fround, x = f(a[0] - b[0]), y = f(a[1] - b[1]), z = f(a[2] - b[2]); return Math.sqrt(x * x + y * y + z * z); };
 
-  // drop a point that sits on the one before it; returns the cleaned list and how many went
+  // drop a point that repeats the one before it (same position AND same diameter). A point at the
+  // same position with a different diameter is kept: it is a step in diameter, and NEURON keeps it
+  // too (a piece of zero length whose side is a flat ring). Returns the cleaned list and how many went.
   function mergeCoincident(pts) {
     const out = [pts[0]]; let merged = 0;
     for (let i = 1; i < pts.length; i++) {
-      if (dist(pts[i], out[out.length - 1]) < 1e-9) merged++; else out.push(pts[i]);
+      const prev = out[out.length - 1];
+      if (dist(pts[i], prev) < 1e-9 && pts[i][3] === prev[3]) merged++; else out.push(pts[i]);
     }
     return { pts: out, merged };
   }
+  const pathLength = (pts) => { let L = 0; for (let i = 1; i < pts.length; i++) L += dist(pts[i], pts[i - 1]); return L; };
 
   function buildMorphology(parsed, opts) {
     opts = opts || {};
@@ -102,13 +110,22 @@
     const P = i => [f32(S[i].x), f32(S[i].y), f32(S[i].z)];
     const D = i => f32(2 * R[i]);   // diameter of sample i
     let somaPts, somaKind;
-    const rr = R[root], c = [S[root].x, S[root].y, S[root].z], dSoma = D(root);
+    // a sphere is drawn as a cylinder along x with length = diameter. The ends are computed the way
+    // NEURON's importer computes them, in single precision: centre (rounded) -/+ diameter (rounded) / 2
+    const c = P(root), dSoma = D(root);
+    const sphere = () => [[f32(c[0] - dSoma / 2), c[1], c[2], dSoma], [f32(c[0] + dSoma / 2), c[1], c[2], dSoma]];
+    // NeuroMorpho's three-sample soma is a sphere only under NEURON's conditions (read_swc.hoc,
+    // neuromorph_3point_soma): two side samples on the root, with no children, the same radius as
+    // the root, and together about one diameter long (within 1 %).
+    const side = somaKids(root);
+    const threePoint = somaList.length === 3 && side.length === 2 && side.every(k => kids[k].length === 0 && S[k].r === S[root].r) &&
+      Math.abs(side.reduce((a, k) => a + Math.hypot(S[k].x - S[root].x, S[k].y - S[root].y, S[k].z - S[root].z), 0) / (2 * S[root].r) - 1) < 0.01;
     if (somaList.length === 1) {
       somaKind = 'one sample (sphere, drawn as a cylinder with length = diameter)';
-      somaPts = [[f32(c[0] - rr), f32(c[1]), f32(c[2]), dSoma], [f32(c[0] + rr), f32(c[1]), f32(c[2]), dSoma]];
-    } else if (somaList.length === 3 && somaKids(root).length === 2) {
+      somaPts = sphere();
+    } else if (threePoint) {
       somaKind = 'three samples (NeuroMorpho convention: a cylinder with length = diameter)';
-      somaPts = [[f32(c[0] - rr), f32(c[1]), f32(c[2]), dSoma], [f32(c[0] + rr), f32(c[1]), f32(c[2]), dSoma]];
+      somaPts = sphere();
     } else if (somaList.every(i => somaKids(i).length <= 1)) {
       somaKind = `chain of ${somaList.length} samples (truncated cones)`;
       somaPts = [];
@@ -116,7 +133,8 @@
       const m = mergeCoincident(somaPts); somaPts = m.pts;
       if (somaPts.length < 2) throw new Error('SWC: the soma samples all sit at one position');
     } else {
-      throw new Error(`SWC: the soma is a branched set of ${somaList.length} samples, which is not supported`);
+      throw new Error(`SWC: the soma is a branched set of ${somaList.length} samples, which is not supported` +
+        (somaList.length === 3 ? ' (three soma samples that do not meet NeuroMorpho\'s sphere convention: equal radii, about one diameter long, no branches on the side samples)' : ''));
     }
 
     const sections = [{ id: 0, type: 1, parent: -1, pts: somaPts, sampleIds: somaList.map(i => S[i].id), onSoma: false, fixedNseg: opts.rootIsCable ? 0 : 1 }];
@@ -135,7 +153,9 @@
       if (type === 1) strayType1++;
       let pts = [];
       const ids = [];
-      if (job.from >= 0) pts.push([...P(job.from), D(job.from)]);
+      // a branch starts at its parent sample, with the parent's diameter, unless the parent sample
+      // is of type 1 (soma) and the branch is not: then with its own first diameter (read_swc.hoc)
+      if (job.from >= 0) pts.push([...P(job.from), S[job.from].type === 1 && type !== 1 ? D(job.start) : D(job.from)]);
       let cur = job.start;
       for (;;) {
         pts.push([...P(cur), D(cur)]); ids.push(S[cur].id);
@@ -147,7 +167,7 @@
         pts.unshift([...P(ps), pts[0][3]]); padded++;
       }
       const m = mergeCoincident(pts); pts = m.pts; mergedPts += m.merged;
-      if (pts.length < 2) {   // no length at all: its children hang from where it would have been
+      if (pts.length < 2 || pathLength(pts) === 0) {   // no length at all: its children hang from where it would have been
         emptySections++;
         const list = kids[cur];
         for (let q = list.length - 1; q >= 0; q--) stack.push({ start: list[q], parentSec: job.parentSec, from: job.from < 0 ? -1 : cur });

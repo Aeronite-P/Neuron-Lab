@@ -61,7 +61,7 @@ P('## Summary', '',
   '',
   fig('fig1_all_comparisons.svg', 'Every same-settings comparison with NEURON as a dot on a logarithmic scale, far below the pass mark, with four deliberate-mistake controls far above it'),
   '',
-  'Not in the tally, because they were added after the plan (each is labelled "added later" where it appears): four controls that put a known mistake in (all four detected), and a check in which NEURON reads the SWC files with its own importer (all passed).');
+  'Not in the tally, because they were added after the plan (each is labelled "added later" where it appears): four controls that put a known mistake in (all four detected), and a check in which NEURON reads the three real cells\' SWC files with its own importer (same cell on all three). That check covers these three files only; on unusual files the readers can differ (last section).');
 
 // ---- the claim
 if (hasR) {
@@ -70,9 +70,10 @@ if (hasR) {
     `The plan fixed the wording in advance. With the measured numbers filled in: the simulator ${W1 ? 'runs entirely in the browser and ' : ''}agrees with NEURON 9.0.2 to within **${f(maxOf(cdr, 'maxDV_mV'))} mV** in voltage and **${f(maxOf(cdr, 'maxDT_ms'))} ms** in spike time on these cells under these conditions.`, '',
     '"These cells": one Hodgkin–Huxley compartment, a ball-and-stick cell, a fork with a tapering branch, and the three reconstructions in `CELLS.md` (319, 1,108 and 4,974 compartments).', '',
     '"These conditions": the same compartments in both simulators; NEURON\'s fixed-step first-order implicit method with the same time step (0.025 ms, and for two cases down to 0.0015625 ms); NEURON\'s rate lookup tables switched off; Hodgkin–Huxley sodium, potassium and leak channels with NEURON\'s default values, everywhere or on the soma and axon only; Ra = 100 Ω·cm, cm = 1 µF/cm²; one current step of 50 ms at the soma or at a far dendritic site, at the strengths listed; 6.3 °C, and 16.3 °C and 26.3 °C in some cases; sodium or potassium channels fully blocked in some cases; runs of 100 ms.', '',
+    'Two more conditions, learned from the attempt to break it (last section): the current must not be within about one part in a million of a firing threshold, and the run must not be one where the cell magnifies rounding. Some settings with a strong current held on at 16 to 23 °C for 300 ms are like that: NEURON differs from itself by whole spikes when its starting voltage is nudged by 10^−9 mV. No run in this file is of either kind.', '',
     'Nothing is claimed outside those conditions. In particular:', '',
     '- With NEURON\'s default lookup tables on, spike times differ by more (group N; two of those tests failed).',
-    '- Agreement with NEURON says the two programs solve the same equations the same way. How close either is to the exact solution of those equations is a separate question, answered by the formula tests (groups A and B) and by the time-step tables: at dt = 0.025 ms the spike times of both are off by ' + (() => { const e = ['C10', 'D10', 'R1\u00b712'].map(id => get(id).measured.thisSimulator.errs[0]); return `${f(Math.min(...e))} to ${f(Math.max(...e))}`; })() + ' ms.',
+    '- Agreement with NEURON shows the two programs compute the same discrete equations with the same arithmetic. How close either is to the exact solution of the continuous equations is a separate question, answered by the formula tests (groups A and B) and the time-step tables. In the three convergence tests here, spike times at dt = 0.025 ms are off by ' + (() => { const e = ['C10', 'D10', 'R1\u00b712'].map(id => get(id).measured.thisSimulator.errs[0]); return `${f(Math.min(...e))} to ${f(Math.max(...e))}`; })() + ' ms. The error is larger in warmer and longer runs: the review measured 0.55 ms for case C5 (16.3 °C), 1.45 ms for a 300 ms train, and 9.9 ms with one spike fewer for a 2,000 ms run.',
     '- It says nothing about whether the Hodgkin–Huxley squid-axon channels are a good model of these mammalian cells. They are not meant to be. See "What this does not model" in the README.');
 }
 
@@ -94,7 +95,9 @@ if (HIST) {
   P('### A failure that was found and fixed: geometry on the real cells (G2, G3)', '',
     `On their first run (22 November 2026, commit "Group R first run"), the geometry tests failed for all three real cells: ${g.length} FAIL verdicts. Compartment areas differed from NEURON's by up to ${f(worst(/^G2/))} and axial resistances by up to ${f(worst(/^G3/))} (relative), against a pass mark of 1 × 10^−9. The voltage tests passed in that same run (largest difference ${f(maxOf(rr, 'maxDV_mV'))} mV).`, '',
     'Cause: NEURON stores 3D points as single-precision numbers and subtracts them in single precision when it measures path length. This simulator subtracted the same numbers in double precision, so section lengths differed by a few parts in 10^8. The test cells of groups A to D have round coordinates, where the two agree exactly, which is why it showed only on real files.', '',
-    'This was a fault in matching NEURON\'s arithmetic, so under rule 3 of the plan it was fixed (`sim/geometry.js`, `arcLengths`) and every test was rerun. The results in this file are from after the fix. The failing results are kept in `validation/history/2026-11-22_before_arc_length_fix.json`, and both states are in the git history.');
+    'This was a fault in matching NEURON\'s arithmetic, so under rule 3 of the plan it was fixed (`sim/geometry.js`, `arcLengths`) and every test was rerun. The results in this file are from after the fix. The failing results are kept in `validation/history/2026-11-22_before_arc_length_fix.json`, and both states are in the git history.', '',
+    '### Faults found by the review and fixed', '',
+    'The attempt to break the validation (last section) found faults that none of the planned tests could reach: timekeeping at a step middle, NaN at absurd voltages (which the judge would have passed), and four SWC-reading rules. They were fixed and every test above was rerun. The planned tests\' results moved only in the last digits.');
 }
 
 // ---- G
@@ -199,7 +202,7 @@ if (group('I').length) {
       a.map(r => { const m = r.measured; return ['`' + m.cell + '`', `${m.sectionsThis} / ${m.sectionsNeuron}`, `${m.compartmentsThis} / ${m.compartmentsNeuron}`, m.unmatchedSections, f(m.maxRelDiffSectionLength), f(m.maxRelDiffSectionArea), r.verdict]; })), '',
     table(['Case, each simulator reading the file itself', 'Spikes (this / NEURON)', 'max \\|ΔV\\| (mV)', 'max \\|Δt_spike\\| (ms)', 'Verdict (Tight marks, for reference)'],
       b.map(r => [r.what.split(':')[0], r.measured.spikesThis ? `${r.measured.spikesThis.join(' ')} / ${r.measured.spikesNeuron.join(' ')}` : 'n/a', f(r.measured.maxDV_mV), f(r.measured.maxDT_ms), r.verdict])), '',
-    'The largest cell shows a section-length difference of a few parts in 10^8 in at least one section. It was not chased further; its effect on the voltage is the number in the second table.');
+    'Before the review, the largest cell showed a difference of a few parts in 10^8 here. The review traced it to the soma\'s end points, which this simulator rounded differently from NEURON. That rounding now matches, and the numbers above are after the change.');
 }
 // ---- K
 P('## Added later: would the tests notice a mistake?', '',

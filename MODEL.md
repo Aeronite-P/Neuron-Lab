@@ -45,10 +45,18 @@ Each conversion has a self-test that redoes it from SI units.
 3. **Where a section starts.** On the soma: at its own first sample, attached to the middle of the
    soma. Elsewhere: at its parent sample, with the parent sample's position and diameter, attached
    to the end of its parent section. So the first piece of a branch is a cone from the parent's
-   diameter to the branch's first diameter. Both rules are the ones in NEURON's own SWC importer
-   (`read_swc.hoc` in NEURON 9.0.2).
-4. **Repairs, always reported.** Radii under 0.01 µm are raised to 0.01 µm. Points at the same
-   position are merged. Samples not connected to the soma root are left out.
+   diameter to the branch's first diameter. Exception: if the parent sample is of soma type (1)
+   and the branch is not, the branch starts with its own first diameter. These rules follow
+   NEURON's own SWC importer (`read_swc.hoc` in NEURON 9.0.2). It does not follow that importer
+   everywhere; the differences are listed under "Not checked, or known to differ".
+   A three-sample soma counts as a sphere only under NeuroMorpho's convention as NEURON checks
+   it: two side samples on the root, with no children, the same radius as the root, together
+   one diameter long (within 1 %). Otherwise the file is refused as a branched soma. A sphere's
+   end points are rounded as NEURON rounds them.
+4. **Repairs, always reported.** Radii under 0.01 µm are raised to 0.01 µm. A point that repeats
+   the one before it (same position and diameter) is merged; one at the same position with a
+   different diameter is kept, as a step in diameter. Samples not connected to the soma root are
+   left out.
 5. **Single precision.** Every coordinate and diameter is rounded to single precision (about 7
    significant digits), because NEURON stores 3D points that way. SWC files carry fewer digits, so
    nothing measured is lost, and both simulators hold the same numbers. For the same reason the
@@ -88,6 +96,9 @@ leak term (defaults g 0.001 S/cm², e −70 mV).
 
 Temperature multiplies every gate rate by q10 = 3^((celsius − 6.3)/10). It changes nothing else.
 
+As in NEURON's model code, `exp` of an argument above 700 is taken as exp(700) and below −700 as
+0. This matters only at absurd voltages (beyond about −14,000 mV).
+
 Channel blocks multiply gNa or gK by (1 − fraction blocked).
 
 ## One time step
@@ -97,7 +108,8 @@ Channel blocks multiply gNa or gK by (1 − fraction blocked).
        (C_i/dt + G_i + Σ_j g_ij) dV_i − Σ_j g_ij dV_j = −I_ion,i(V) + I_electrode,i + Σ_j g_ij (V_j − V_i)
 
    for the changes dV, then V ← V + dV. An electrode counts as on if the middle of the step,
-   t + dt/2, is inside its on-time. The equations are solved exactly in two sweeps over the tree
+   t + dt/2, is inside its on-time. Time is a running sum of half-steps, as in NEURON, so that a
+   switch time that falls exactly on a step's middle lands on the same side in both. The equations are solved exactly in two sweeps over the tree
    (tips to soma, soma to tips), so the cost is proportional to the number of nodes.
 2. **Gates.** With the new voltage: x ← x + (1 − exp(−dt/tau_x)) (x_inf − x).
 
@@ -138,15 +150,21 @@ Measured (numbers in VALIDATION.md):
   ends, on the test cells and the three real cells (after the single-precision length fix).
 - NEURON's own d_lambda rule gives the same compartment count for every section tested.
 - With the same compartments, the same time step and NEURON's lookup tables off, voltages agree
-  to better than 10^-9 mV in every case run so far. That confirms the order of operations in a
+  to 5 × 10^-9 mV or better in every planned case. That confirms the order of operations in a
   step for these cases.
 
 Not checked, or known to differ:
 
 - **Chain somas.** For a soma given as a chain of samples, NEURON's importer joins a neurite on
-  the first or last soma sample to that end of the soma. This code joins every neurite to the
-  soma's middle. The two differ by half the soma's axial resistance (small, not zero). One-sample
-  and three-sample somas are handled the same way in both.
+  the first or last soma sample to that end of the soma, and starts it at that soma sample. This
+  code joins every neurite to the soma's middle and starts it at its own first sample. So the
+  neurite's length and area differ as well as the resistance to the soma: the review measured
+  up to 3.3 % in membrane area and 72 mV on small test cells. One-sample and conforming
+  three-sample somas are handled the same way in both.
+- **Files not written depth-first.** NEURON's importer ends a section wherever a child is not on
+  the next line, so a file written breadth-first gives it more, shorter sections, and the
+  d_lambda rule then picks different compartment counts. This code builds the same sections
+  whatever the line order. The shape is the same; the compartments are not.
 - **Other soma forms through NEURON's importer.** For the three real cells (all three-sample
   somas) NEURON's own importer was given the files and built the same sections and compartments
   (VALIDATION.md, "NEURON reads the SWC files itself"). One-sample somas, chain somas and other

@@ -4,7 +4,9 @@
 
 Everything in this folder up to the commit that adds this file was produced in one working
 session of **Claude Code** (Anthropic's coding agent, desktop app), running the model
-**Claude Fable 5.2** (model ID `claude-fable-5-2`), between 20 and 22 November 2026.
+**Claude Fable 5.2** (model ID `claude-fable-5-2`), between 20 and 22 November 2026. The last
+stage (the response to the review and the final documents) was done with **Claude Opus 5.5** in
+the same session.
 
 | What | Built by |
 |---|---|
@@ -14,8 +16,9 @@ session of **Claude Code** (Anthropic's coding agent, desktop app), running the 
 | NEURON reference scripts, judging, report and figures (`validation/`) | Claude Fable 5.2. |
 | Choice of the three cells (`CELLS.md`) | Claude Fable 5.2, by the criteria in the plan plus two added criteria stated in that file. |
 | The page (`index.html`, `app/`) | Claude Fable 5.2. |
-| The attempt to break the validation (`review/`) | A separate AI agent started from the same session with no knowledge of the conversation, given only the project folder and the instruction to find a disagreement. It is not a human reviewer and not independent of the tool. |
-| The written documents (`README.md`, `EXPLAINER.md`, `QUESTIONS.md`, `MODEL.md`, `DECISIONS.md`, `PROGRESS.md`, this file) | Claude Fable 5.2. |
+| The attempt to break the validation (`review/`) | A separate AI agent started from the same session with no knowledge of the conversation, given only the project folder and the instruction to find a disagreement. It is not a human reviewer and not independent of the tool. Its first run made NEURON crash seven times on deliberately unusual files, which showed on the owner's screen; it was stopped, then resumed with every file screened and every NEURON run guarded, and no crash followed. |
+| Fixes made in response to the review (`sim/`, `validation/judge.js`) | Claude Opus 5.5 (model ID `claude-opus-5-5`), in the same session after the owner switched models on 22–23 November 2026. |
+| The written documents (`README.md`, `EXPLAINER.md`, `QUESTIONS.md`, `MODEL.md`, `DECISIONS.md`, `PROGRESS.md`, this file) | Claude Fable 5.2, revised by Claude Opus 5.5 after the review. |
 
 Software the AI did not write and the results depend on: NEURON 9.0.2 (the reference), Node.js,
 Python and numpy, Google Chrome (for the browser check), and the three reconstructions from

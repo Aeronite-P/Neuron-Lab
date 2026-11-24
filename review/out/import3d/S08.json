@@ -95,20 +95,21 @@
   }
  ],
  "sectionsThis": 4,
- "compartmentsThis": 18,
- "totalAreaThis": 3536.425429912731,
+ "compartmentsThis": 20,
+ "totalAreaThis": 3209.410385583787,
  "neuriteLengthThis": 490.0,
  "somaAreaThis": 1256.6370614359173,
  "unmatchedSections": 0,
  "maxRelDiffMatchedLength": 0.0,
- "maxRelDiffMatchedArea": 0.5337999341396429,
+ "maxRelDiffMatchedArea": 0.0,
  "ran": true,
  "file": "S08.f64",
- "rows": 4,
+ "rows": 5,
  "n": 2801,
  "siteSections": [
   0,
   1,
+  2,
   3
  ],
  "output": []

@@ -1,6 +1,6 @@
 # Validation results
 
-**Status: partial.** Not yet run: the fresh-context attempt to break it.
+**Status: every test in `VALIDATION_PLAN.md` has a recorded result below.**
 
 Everything here is produced by one command, `./validate.sh`, which writes this file. Do not edit it by hand. The thresholds are those fixed in `VALIDATION_PLAN.md` before any comparison was run; none has been changed.
 
@@ -12,7 +12,7 @@ Everything here is produced by one command, `./validate.sh`, which writes this f
 | NEURON | NEURON -- VERSION 9.0.2 HEAD (ba57833) 2026-08-10 |
 | Python | 3.13.18, numpy 2.5.5 |
 | Machine | macOS-26.5.1-arm64-arm-64bit-Mach-O |
-| Browser (for W1) | Google Chrome 157.0.8103.79 (headless), page opened from disk (file://) |
+| Browser (for W1) | Google Chrome 158.0.8127.38 (headless), page opened from disk (file://) |
 
 ## Summary
 
@@ -29,24 +29,26 @@ Everything here is produced by one command, `./validate.sh`, which writes this f
 | N | NEURON with its lookup tables on | 2 | 2 |
 | W | The page's Web Worker in a real browser against Node | 3 | 0 |
 
-Across the 58 same-compartment, same-time-step comparisons with NEURON (lookup tables off), the largest voltage difference is **5.2 × 10^−9 mV** and the largest spike-time difference is **4.2 × 10^−11 ms**. Spike counts are equal at every site in every one. The pass marks were 0.001 mV and 0.001 ms.
+Across the 58 same-compartment, same-time-step comparisons with NEURON (lookup tables off), the largest voltage difference is **5.0 × 10^−9 mV** and the largest spike-time difference is **3.4 × 10^−12 ms**. Spike counts are equal at every site in every one. The pass marks were 0.001 mV and 0.001 ms.
 
 ![Every same-settings comparison with NEURON as a dot on a logarithmic scale, far below the pass mark, with four deliberate-mistake controls far above it](validation/plots/fig1_all_comparisons.svg)
 
-Not in the tally, because they were added after the plan (each is labelled "added later" where it appears): four controls that put a known mistake in (all four detected), and a check in which NEURON reads the SWC files with its own importer (all passed).
+Not in the tally, because they were added after the plan (each is labelled "added later" where it appears): four controls that put a known mistake in (all four detected), and a check in which NEURON reads the three real cells' SWC files with its own importer (same cell on all three). That check covers these three files only; on unusual files the readers can differ (last section).
 
 ## What can be claimed
 
-The plan fixed the wording in advance. With the measured numbers filled in: the simulator runs entirely in the browser and agrees with NEURON 9.0.2 to within **5.2 × 10^−9 mV** in voltage and **4.2 × 10^−11 ms** in spike time on these cells under these conditions.
+The plan fixed the wording in advance. With the measured numbers filled in: the simulator runs entirely in the browser and agrees with NEURON 9.0.2 to within **5.0 × 10^−9 mV** in voltage and **3.4 × 10^−12 ms** in spike time on these cells under these conditions.
 
 "These cells": one Hodgkin–Huxley compartment, a ball-and-stick cell, a fork with a tapering branch, and the three reconstructions in `CELLS.md` (319, 1,108 and 4,974 compartments).
 
 "These conditions": the same compartments in both simulators; NEURON's fixed-step first-order implicit method with the same time step (0.025 ms, and for two cases down to 0.0015625 ms); NEURON's rate lookup tables switched off; Hodgkin–Huxley sodium, potassium and leak channels with NEURON's default values, everywhere or on the soma and axon only; Ra = 100 Ω·cm, cm = 1 µF/cm²; one current step of 50 ms at the soma or at a far dendritic site, at the strengths listed; 6.3 °C, and 16.3 °C and 26.3 °C in some cases; sodium or potassium channels fully blocked in some cases; runs of 100 ms.
 
+Two more conditions, learned from the attempt to break it (last section): the current must not be within about one part in a million of a firing threshold, and the run must not be one where the cell magnifies rounding. Some settings with a strong current held on at 16 to 23 °C for 300 ms are like that: NEURON differs from itself by whole spikes when its starting voltage is nudged by 10^−9 mV. No run in this file is of either kind.
+
 Nothing is claimed outside those conditions. In particular:
 
 - With NEURON's default lookup tables on, spike times differ by more (group N; two of those tests failed).
-- Agreement with NEURON says the two programs solve the same equations the same way. How close either is to the exact solution of those equations is a separate question, answered by the formula tests (groups A and B) and by the time-step tables: at dt = 0.025 ms the spike times of both are off by 0.0348 to 0.254 ms.
+- Agreement with NEURON shows the two programs compute the same discrete equations with the same arithmetic. How close either is to the exact solution of the continuous equations is a separate question, answered by the formula tests (groups A and B) and the time-step tables. In the three convergence tests here, spike times at dt = 0.025 ms are off by 0.0348 to 0.254 ms. The error is larger in warmer and longer runs: the review measured 0.55 ms for case C5 (16.3 °C), 1.45 ms for a 300 ms train, and 9.9 ms with one spike fewer for a 2,000 ms run.
 - It says nothing about whether the Hodgkin–Huxley squid-axon channels are a good model of these mammalian cells. They are not meant to be. See "What this does not model" in the README.
 
 ## Failures
@@ -74,6 +76,10 @@ On their first run (22 November 2026, commit "Group R first run"), the geometry 
 Cause: NEURON stores 3D points as single-precision numbers and subtracts them in single precision when it measures path length. This simulator subtracted the same numbers in double precision, so section lengths differed by a few parts in 10^8. The test cells of groups A to D have round coordinates, where the two agree exactly, which is why it showed only on real files.
 
 This was a fault in matching NEURON's arithmetic, so under rule 3 of the plan it was fixed (`sim/geometry.js`, `arcLengths`) and every test was rerun. The results in this file are from after the fix. The failing results are kept in `validation/history/2026-11-22_before_arc_length_fix.json`, and both states are in the git history.
+
+### Faults found by the review and fixed
+
+The attempt to break the validation (last section) found faults that none of the planned tests could reach: timekeeping at a step middle, NaN at absurd voltages (which the judge would have passed), and four SWC-reading rules. They were fixed and every test above was rerun. The planned tests' results moved only in the last digits.
 
 ## Group G: geometry
 
@@ -133,11 +139,11 @@ Against NEURON with the same time step (0.025 ms unless stated) and lookup table
 | Test | Case | Spikes at each site (this simulator / NEURON) | max \|ΔV\| (mV) | max \|Δt_spike\| (ms) | Verdict |
 |---|---|---|---|---|---|
 | C1 | one Hodgkin-Huxley compartment, 0.02 nA | 0 / 0 | 9.9 × 10^−14 | 0 | PASS |
-| C2 | one Hodgkin-Huxley compartment, 0.05 nA | 1 / 1 | 2.3 × 10^−11 | 3.3 × 10^−13 | PASS |
-| C3 | one Hodgkin-Huxley compartment, 0.1 nA | 4 / 4 | 6.6 × 10^−10 | 1.9 × 10^−12 | PASS |
-| C4 | one Hodgkin-Huxley compartment, 0.2 nA | 4 / 4 | 2.1 × 10^−10 | 1.5 × 10^−12 | PASS |
-| C5 | one Hodgkin-Huxley compartment, 0.2 nA at 16.3 C | 10 / 10 | 5.5 × 10^−10 | 2.6 × 10^−12 | PASS |
-| C6 | one Hodgkin-Huxley compartment, 0.2 nA at 26.3 C | 1 / 1 | 7.2 × 10^−11 | 2.2 × 10^−13 | PASS |
+| C2 | one Hodgkin-Huxley compartment, 0.05 nA | 1 / 1 | 2.3 × 10^−11 | 9.6 × 10^−14 | PASS |
+| C3 | one Hodgkin-Huxley compartment, 0.1 nA | 4 / 4 | 6.6 × 10^−10 | 3.4 × 10^−12 | PASS |
+| C4 | one Hodgkin-Huxley compartment, 0.2 nA | 4 / 4 | 2.1 × 10^−10 | 1.1 × 10^−12 | PASS |
+| C5 | one Hodgkin-Huxley compartment, 0.2 nA at 16.3 C | 10 / 10 | 5.5 × 10^−10 | 1.9 × 10^−12 | PASS |
+| C6 | one Hodgkin-Huxley compartment, 0.2 nA at 26.3 C | 1 / 1 | 7.2 × 10^−11 | 1.2 × 10^−13 | PASS |
 | C7 | one Hodgkin-Huxley compartment, 0.2 nA, sodium blocked | 0 / 0 | 2.7 × 10^−13 | 0 | PASS |
 | C8 | one Hodgkin-Huxley compartment, 0.2 nA, potassium blocked | 1 / 1 | 1.5 × 10^−11 | 1.3 × 10^−14 | PASS |
 | C9 | one Hodgkin-Huxley compartment, no stimulus | 0 / 0 | 1.4 × 10^−14 | 0 | PASS |
@@ -159,11 +165,11 @@ Error = largest difference in spike time from the more exact answer, over all sp
 
 | Test | Case | Spikes at each site (this simulator / NEURON) | max \|ΔV\| (mV) | max \|Δt_spike\| (ms) | Verdict |
 |---|---|---|---|---|---|
-| C11 dt=0.025 | case C4 at dt = 0.025 ms | 4 / 4 | 2.1 × 10^−10 | 1.5 × 10^−12 | PASS |
-| C11 dt=0.0125 | case C4 at dt = 0.0125 ms | 4 / 4 | 9.1 × 10^−11 | 6.5 × 10^−12 | PASS |
-| C11 dt=0.00625 | case C4 at dt = 0.00625 ms | 4 / 4 | 4.7 × 10^−11 | 1.1 × 10^−11 | PASS |
-| C11 dt=0.003125 | case C4 at dt = 0.003125 ms | 4 / 4 | 1.2 × 10^−11 | 2.8 × 10^−11 | PASS |
-| C11 dt=0.0015625 | case C4 at dt = 0.0015625 ms | 4 / 4 | 7.3 × 10^−12 | 4.2 × 10^−11 | PASS |
+| C11 dt=0.025 | case C4 at dt = 0.025 ms | 4 / 4 | 2.1 × 10^−10 | 1.1 × 10^−12 | PASS |
+| C11 dt=0.0125 | case C4 at dt = 0.0125 ms | 4 / 4 | 9.1 × 10^−11 | 4.6 × 10^−13 | PASS |
+| C11 dt=0.00625 | case C4 at dt = 0.00625 ms | 4 / 4 | 4.7 × 10^−11 | 2.3 × 10^−13 | PASS |
+| C11 dt=0.003125 | case C4 at dt = 0.003125 ms | 4 / 4 | 1.2 × 10^−11 | 5.7 × 10^−14 | PASS |
+| C11 dt=0.0015625 | case C4 at dt = 0.0015625 ms | 4 / 4 | 7.3 × 10^−12 | 3.6 × 10^−14 | PASS |
 
 ## Group D: ball and stick, and a fork
 
@@ -171,15 +177,15 @@ Sites: ball and stick: soma, dendrite at 0.1, 0.5, 0.9. Fork: soma, trunk 0.5, t
 
 | Test | Case | Spikes at each site (this simulator / NEURON) | max \|ΔV\| (mV) | max \|Δt_spike\| (ms) | Verdict |
 |---|---|---|---|---|---|
-| D1 | ball and stick, all active, soma 0.1 nA | 1 1 1 1 / 1 1 1 1 | 4.7 × 10^−11 | 5.0 × 10^−13 | PASS |
-| D2 | ball and stick, all active, soma 0.3 nA | 4 4 4 4 / 4 4 4 4 | 3.4 × 10^−10 | 3.7 × 10^−12 | PASS |
-| D3 | ball and stick, all active, soma 1.0 nA | 6 6 6 6 / 6 6 6 6 | 3.9 × 10^−10 | 3.9 × 10^−12 | PASS |
-| D4 | ball and stick, all active, dendrite 0.9, 0.3 nA | 4 4 4 4 / 4 4 4 4 | 2.4 × 10^−10 | 3.0 × 10^−12 | PASS |
-| D5 | ball and stick, passive dendrite, soma 0.3 nA | 4 4 0 0 / 4 4 0 0 | 1.0 × 10^−10 | 3.0 × 10^−12 | PASS |
-| D6 | ball and stick, passive dendrite, dendrite 0.9, 0.3 nA | 3 3 3 3 / 3 3 3 3 | 1.4 × 10^−10 | 1.6 × 10^−12 | PASS |
-| D7 | fork, all active, soma 0.3 nA | 4 4 4 4 4 4 / 4 4 4 4 4 4 | 3.4 × 10^−10 | 3.6 × 10^−12 | PASS |
-| D8 | fork, passive dendrites, soma 0.3 nA | 4 4 0 0 0 0 / 4 4 0 0 0 0 | 9.8 × 10^−11 | 3.0 × 10^−12 | PASS |
-| D9 | fork, all active, tapering branch 0.9, 0.2 nA | 5 5 5 5 5 5 / 5 5 5 5 5 5 | 2.8 × 10^−10 | 3.6 × 10^−12 | PASS |
+| D1 | ball and stick, all active, soma 0.1 nA | 1 1 1 1 / 1 1 1 1 | 4.7 × 10^−11 | 1.6 × 10^−13 | PASS |
+| D2 | ball and stick, all active, soma 0.3 nA | 4 4 4 4 / 4 4 4 4 | 3.4 × 10^−10 | 1.2 × 10^−12 | PASS |
+| D3 | ball and stick, all active, soma 1.0 nA | 6 6 6 6 / 6 6 6 6 | 3.9 × 10^−10 | 1.8 × 10^−12 | PASS |
+| D4 | ball and stick, all active, dendrite 0.9, 0.3 nA | 4 4 4 4 / 4 4 4 4 | 2.4 × 10^−10 | 8.4 × 10^−13 | PASS |
+| D5 | ball and stick, passive dendrite, soma 0.3 nA | 4 4 0 0 / 4 4 0 0 | 1.0 × 10^−10 | 9.5 × 10^−13 | PASS |
+| D6 | ball and stick, passive dendrite, dendrite 0.9, 0.3 nA | 3 3 3 3 / 3 3 3 3 | 1.4 × 10^−10 | 1.4 × 10^−12 | PASS |
+| D7 | fork, all active, soma 0.3 nA | 4 4 4 4 4 4 / 4 4 4 4 4 4 | 3.4 × 10^−10 | 1.2 × 10^−12 | PASS |
+| D8 | fork, passive dendrites, soma 0.3 nA | 4 4 0 0 0 0 / 4 4 0 0 0 0 | 9.8 × 10^−11 | 9.7 × 10^−13 | PASS |
+| D9 | fork, all active, tapering branch 0.9, 0.2 nA | 5 5 5 5 5 5 / 5 5 5 5 5 5 | 2.8 × 10^−10 | 1.0 × 10^−12 | PASS |
 
 ### D10: the error shrinks as the time step is halved (case D2)
 
@@ -211,16 +217,16 @@ Recording sites, fixed by rule (distance along the dendrite from the soma to the
 | Test | Case | Spikes at each site (this simulator / NEURON) | max \|ΔV\| (mV) | max \|Δt_spike\| (ms) | Verdict |
 |---|---|---|---|---|---|
 | R1·1 | all active, soma, 0.5 x I_th = 0.095 nA | 0 0 0 0 0 / 0 0 0 0 0 | 8.5 × 10^−14 | 0 | PASS |
-| R1·2 | all active, soma, 1.2 x I_th = 0.228 nA | 1 1 1 1 1 / 1 1 1 1 1 | 5.3 × 10^−11 | 5.2 × 10^−13 | PASS |
-| R1·3 | all active, soma, 2 x I_th = 0.38 nA | 1 1 1 1 1 / 1 1 1 1 1 | 3.2 × 10^−11 | 3.1 × 10^−13 | PASS |
+| R1·2 | all active, soma, 1.2 x I_th = 0.228 nA | 1 1 1 1 1 / 1 1 1 1 1 | 5.3 × 10^−11 | 2.0 × 10^−13 | PASS |
+| R1·3 | all active, soma, 2 x I_th = 0.38 nA | 1 1 1 1 1 / 1 1 1 1 1 | 3.2 × 10^−11 | 9.4 × 10^−14 | PASS |
 | R1·4 | all active, soma, 2 x I_th = 0.38 nA, sodium blocked | 0 0 0 0 0 / 0 0 0 0 0 | 1.3 × 10^−13 | 0 | PASS |
 | R1·5 | all active, soma, 2 x I_th = 0.38 nA, potassium blocked | 1 1 1 1 1 / 1 1 1 1 1 | 1.7 × 10^−11 | 4.0 × 10^−14 | PASS |
-| R1·6 | all active, soma, 2 x I_th = 0.38 nA, 16.3 C | 1 1 1 1 1 / 1 1 1 1 1 | 1.7 × 10^−10 | 7.0 × 10^−13 | PASS |
-| R1·7 | all active, far site, 2 x I_th = 0.38 nA | 1 1 1 1 1 / 1 1 1 1 1 | 1.1 × 10^−11 | 1.9 × 10^−13 | PASS |
+| R1·6 | all active, soma, 2 x I_th = 0.38 nA, 16.3 C | 1 1 1 1 1 / 1 1 1 1 1 | 1.7 × 10^−10 | 4.7 × 10^−13 | PASS |
+| R1·7 | all active, far site, 2 x I_th = 0.38 nA | 1 1 1 1 1 / 1 1 1 1 1 | 1.1 × 10^−11 | 4.4 × 10^−14 | PASS |
 | R1·8 | passive dendrites, soma, 0.5 x I_th = 0.085 nA | 0 0 0 0 0 / 0 0 0 0 0 | 2.8 × 10^−14 | 0 | PASS |
-| R1·9 | passive dendrites, soma, 1.2 x I_th = 0.204 nA | 1 1 1 1 1 / 1 1 1 1 1 | 1.2 × 10^−11 | 6.9 × 10^−13 | PASS |
-| R1·10 | passive dendrites, soma, 2 x I_th = 0.34 nA | 1 1 1 1 1 / 1 1 1 1 1 | 7.2 × 10^−12 | 3.4 × 10^−13 | PASS |
-| R1·11 | passive dendrites, far site, 2 x I_th = 0.34 nA | 1 1 1 1 1 / 1 1 1 1 1 | 9.9 × 10^−12 | 4.4 × 10^−13 | PASS |
+| R1·9 | passive dendrites, soma, 1.2 x I_th = 0.204 nA | 1 1 1 1 1 / 1 1 1 1 1 | 1.2 × 10^−11 | 1.9 × 10^−13 | PASS |
+| R1·10 | passive dendrites, soma, 2 x I_th = 0.34 nA | 1 1 1 1 1 / 1 1 1 1 1 | 7.2 × 10^−12 | 5.3 × 10^−14 | PASS |
+| R1·11 | passive dendrites, far site, 2 x I_th = 0.34 nA | 1 1 1 1 1 / 1 1 1 1 1 | 9.9 × 10^−12 | 8.2 × 10^−14 | PASS |
 
 ![cnic_001: voltage at the soma and the far site from both simulators, and their difference](validation/plots/fig2_R1_traces.svg)
 
@@ -229,16 +235,16 @@ Recording sites, fixed by rule (distance along the dendrite from the soma to the
 | Test | Case | Spikes at each site (this simulator / NEURON) | max \|ΔV\| (mV) | max \|Δt_spike\| (ms) | Verdict |
 |---|---|---|---|---|---|
 | R2·1 | all active, soma, 0.5 x I_th = 0.115 nA | 0 0 0 0 0 / 0 0 0 0 0 | 5.7 × 10^−14 | 0 | PASS |
-| R2·2 | all active, soma, 1.2 x I_th = 0.276 nA | 1 1 1 1 1 / 1 1 1 1 1 | 4.4 × 10^−11 | 6.2 × 10^−13 | PASS |
-| R2·3 | all active, soma, 2 x I_th = 0.46 nA | 1 1 1 1 1 / 1 1 1 1 1 | 2.3 × 10^−11 | 3.9 × 10^−13 | PASS |
+| R2·2 | all active, soma, 1.2 x I_th = 0.276 nA | 1 1 1 1 1 / 1 1 1 1 1 | 4.4 × 10^−11 | 1.7 × 10^−13 | PASS |
+| R2·3 | all active, soma, 2 x I_th = 0.46 nA | 1 1 1 1 1 / 1 1 1 1 1 | 2.3 × 10^−11 | 8.0 × 10^−14 | PASS |
 | R2·4 | all active, soma, 2 x I_th = 0.46 nA, sodium blocked | 0 0 0 0 0 / 0 0 0 0 0 | 1.3 × 10^−13 | 0 | PASS |
 | R2·5 | all active, soma, 2 x I_th = 0.46 nA, potassium blocked | 1 1 1 1 1 / 1 1 1 1 1 | 1.3 × 10^−11 | 4.0 × 10^−14 | PASS |
-| R2·6 | all active, soma, 2 x I_th = 0.46 nA, 16.3 C | 1 1 1 1 1 / 1 1 1 1 1 | 6.5 × 10^−11 | 4.4 × 10^−13 | PASS |
-| R2·7 | all active, far site, 2 x I_th = 0.46 nA | 1 1 1 1 1 / 1 1 1 1 1 | 1.9 × 10^−11 | 4.0 × 10^−13 | PASS |
+| R2·6 | all active, soma, 2 x I_th = 0.46 nA, 16.3 C | 1 1 1 1 1 / 1 1 1 1 1 | 6.5 × 10^−11 | 1.6 × 10^−13 | PASS |
+| R2·7 | all active, far site, 2 x I_th = 0.46 nA | 1 1 1 1 1 / 1 1 1 1 1 | 1.9 × 10^−11 | 6.8 × 10^−14 | PASS |
 | R2·8 | passive dendrites, soma, 0.5 x I_th = 0.115 nA | 0 0 0 0 0 / 0 0 0 0 0 | 3.6 × 10^−14 | 0 | PASS |
-| R2·9 | passive dendrites, soma, 1.2 x I_th = 0.276 nA | 1 0 0 0 0 / 1 0 0 0 0 | 1.9 × 10^−11 | 4.8 × 10^−13 | PASS |
-| R2·10 | passive dendrites, soma, 2 x I_th = 0.46 nA | 1 0 0 0 0 / 1 0 0 0 0 | 1.2 × 10^−11 | 2.5 × 10^−13 | PASS |
-| R2·11 | passive dendrites, far site, 2 x I_th = 0.46 nA | 0 0 0 0 1 / 0 0 0 0 1 | 1.8 × 10^−11 | 3.6 × 10^−14 | PASS |
+| R2·9 | passive dendrites, soma, 1.2 x I_th = 0.276 nA | 1 0 0 0 0 / 1 0 0 0 0 | 1.9 × 10^−11 | 1.4 × 10^−13 | PASS |
+| R2·10 | passive dendrites, soma, 2 x I_th = 0.46 nA | 1 0 0 0 0 / 1 0 0 0 0 | 1.2 × 10^−11 | 6.2 × 10^−14 | PASS |
+| R2·11 | passive dendrites, far site, 2 x I_th = 0.46 nA | 0 0 0 0 1 / 0 0 0 0 1 | 1.8 × 10^−11 | 0 | PASS |
 
 ![c91662: voltage at the soma and the far site from both simulators, and their difference](validation/plots/fig2_R2_traces.svg)
 
@@ -246,17 +252,17 @@ Recording sites, fixed by rule (distance along the dendrite from the soma to the
 
 | Test | Case | Spikes at each site (this simulator / NEURON) | max \|ΔV\| (mV) | max \|Δt_spike\| (ms) | Verdict |
 |---|---|---|---|---|---|
-| R3·1 | all active, soma, 0.5 x I_th = 0.1 nA | 0 0 0 0 0 / 0 0 0 0 0 | 7.1 × 10^−14 | 0 | PASS |
-| R3·2 | all active, soma, 1.2 x I_th = 0.24 nA | 1 1 1 1 1 / 1 1 1 1 1 | 1.0 × 10^−10 | 1.2 × 10^−12 | PASS |
-| R3·3 | all active, soma, 2 x I_th = 0.4 nA | 1 1 1 1 1 / 1 1 1 1 1 | 6.6 × 10^−11 | 9.4 × 10^−13 | PASS |
+| R3·1 | all active, soma, 0.5 x I_th = 0.1 nA | 0 0 0 0 0 / 0 0 0 0 0 | 5.7 × 10^−14 | 0 | PASS |
+| R3·2 | all active, soma, 1.2 x I_th = 0.24 nA | 1 1 1 1 1 / 1 1 1 1 1 | 1.1 × 10^−10 | 3.4 × 10^−13 | PASS |
+| R3·3 | all active, soma, 2 x I_th = 0.4 nA | 1 1 1 1 1 / 1 1 1 1 1 | 5.4 × 10^−11 | 1.8 × 10^−13 | PASS |
 | R3·4 | all active, soma, 2 x I_th = 0.4 nA, sodium blocked | 0 0 0 0 0 / 0 0 0 0 0 | 1.3 × 10^−13 | 0 | PASS |
-| R3·5 | all active, soma, 2 x I_th = 0.4 nA, potassium blocked | 1 1 1 1 1 / 1 1 1 1 1 | 2.1 × 10^−11 | 3.4 × 10^−14 | PASS |
-| R3·6 | all active, soma, 2 x I_th = 0.4 nA, 16.3 C | 1 1 1 1 1 / 1 1 1 1 1 | 1.5 × 10^−10 | 8.7 × 10^−13 | PASS |
-| R3·7 | all active, far site, 2 x I_th = 0.4 nA | 1 1 1 1 1 / 1 1 1 1 1 | 5.2 × 10^−9 | 9.0 × 10^−13 | PASS |
+| R3·5 | all active, soma, 2 x I_th = 0.4 nA, potassium blocked | 1 1 1 1 1 / 1 1 1 1 1 | 2.0 × 10^−11 | 5.2 × 10^−14 | PASS |
+| R3·6 | all active, soma, 2 x I_th = 0.4 nA, 16.3 C | 1 1 1 1 1 / 1 1 1 1 1 | 1.9 × 10^−10 | 3.4 × 10^−13 | PASS |
+| R3·7 | all active, far site, 2 x I_th = 0.4 nA | 1 1 1 1 1 / 1 1 1 1 1 | 5.0 × 10^−9 | 1.2 × 10^−13 | PASS |
 | R3·8 | passive dendrites, soma, 0.5 x I_th = 0.105 nA | 0 0 0 0 0 / 0 0 0 0 0 | 2.8 × 10^−14 | 0 | PASS |
-| R3·9 | passive dendrites, soma, 1.2 x I_th = 0.252 nA | 1 1 1 1 1 / 1 1 1 1 1 | 7.5 × 10^−11 | 1.2 × 10^−12 | PASS |
-| R3·10 | passive dendrites, soma, 2 x I_th = 0.42 nA | 1 1 1 1 1 / 1 1 1 1 1 | 5.4 × 10^−11 | 9.8 × 10^−13 | PASS |
-| R3·11 | passive dendrites, far site, 2 x I_th = 0.42 nA | 1 1 1 1 1 / 1 1 1 1 1 | 2.2 × 10^−9 | 9.1 × 10^−13 | PASS |
+| R3·9 | passive dendrites, soma, 1.2 x I_th = 0.252 nA | 1 1 1 1 1 / 1 1 1 1 1 | 9.2 × 10^−11 | 2.7 × 10^−13 | PASS |
+| R3·10 | passive dendrites, soma, 2 x I_th = 0.42 nA | 1 1 1 1 1 / 1 1 1 1 1 | 3.6 × 10^−11 | 1.1 × 10^−13 | PASS |
+| R3·11 | passive dendrites, far site, 2 x I_th = 0.42 nA | 1 1 1 1 1 / 1 1 1 1 1 | 2.2 × 10^−9 | 1.5 × 10^−13 | PASS |
 
 ![MA349-dSAC: voltage at the soma and the far site from both simulators, and their difference](validation/plots/fig2_R3_traces.svg)
 
@@ -288,7 +294,7 @@ See "Failures" above for N2 and N3. The real cell (N4) fires one spike, so the d
 
 ## Group W: the browser gives the same numbers as Node
 
-The page's Web Worker code, run in Google Chrome 157.0.8103.79 (headless), page opened from disk (file://), against the Node run of the same case. Pass mark: 1 × 10^−9 mV.
+The page's Web Worker code, run in Google Chrome 158.0.8127.38 (headless), page opened from disk (file://), against the Node run of the same case. Pass mark: 1 × 10^−9 mV.
 
 | Case | Samples compared | max \|ΔV\| (mV) | Verdict |
 |---|---|---|---|
@@ -308,15 +314,15 @@ Not in the plan. In group R, NEURON builds each cell from sections this simulato
 |---|---|---|---|---|---|---|
 | `cnic_001` | 99 / 99 | 319 / 319 | 0 | 0 | 2.4 × 10^−16 | PASS |
 | `c91662` | 194 / 194 | 1108 / 1108 | 0 | 0 | 3.3 × 10^−16 | PASS |
-| `MA349-dSAC` | 3678 / 3678 | 4974 / 4974 | 0 | 7.0 × 10^−8 | 7.0 × 10^−8 | PASS |
+| `MA349-dSAC` | 3678 / 3678 | 4974 / 4974 | 0 | 0 | 1.6 × 10^−15 | PASS |
 
 | Case, each simulator reading the file itself | Spikes (this / NEURON) | max \|ΔV\| (mV) | max \|Δt_spike\| (ms) | Verdict (Tight marks, for reference) |
 |---|---|---|---|---|
-| cnic_001 | 1 1 1 1 1 / 1 1 1 1 1 | 2.6 × 10^−11 | 2.9 × 10^−13 | PASS |
-| c91662 | 1 1 1 1 1 / 1 1 1 1 1 | 2.8 × 10^−11 | 4.3 × 10^−13 | PASS |
-| MA349-dSAC | 1 1 1 1 1 / 1 1 1 1 1 | 2.8 × 10^−6 | 9.5 × 10^−9 | PASS |
+| cnic_001 | 1 1 1 1 1 / 1 1 1 1 1 | 2.6 × 10^−11 | 9.1 × 10^−14 | PASS |
+| c91662 | 1 1 1 1 1 / 1 1 1 1 1 | 2.8 × 10^−11 | 8.9 × 10^−14 | PASS |
+| MA349-dSAC | 1 1 1 1 1 / 1 1 1 1 1 | 7.5 × 10^−11 | 2.4 × 10^−13 | PASS |
 
-The largest cell shows a section-length difference of a few parts in 10^8 in at least one section. It was not chased further; its effect on the voltage is the number in the second table.
+Before the review, the largest cell showed a difference of a few parts in 10^8 here. The review traced it to the soma's end points, which this simulator rounded differently from NEURON. That rounding now matches, and the numbers above are after the change.
 
 ## Added later: would the tests notice a mistake?
 
@@ -331,4 +337,29 @@ These four controls are not in the plan. They were added after the first results
 
 ## The attempt to break it
 
-Not yet run.
+The brief asked for a fresh-context review that tries to find a case where the two simulators disagree. It was done by a separate AI agent, not a person (see `DISCLOSURE.md`). The agent was told to break the claim, could write only in `review/`, and was not told what the builder expected. Its full report is `review/REVIEW.md`, committed exactly as it delivered it. `./review/run.sh` reruns its cases.
+
+**What it found (22 November 2026, before any fix).** It ran 389 same-compartment cases in both programs and 44 SWC files through both readers. 103 runs disagreed by more than the Tight marks, and 13 files were read differently from NEURON's importer. Grouped by cause:
+
+1. **A current switching on or off exactly at the middle of a time step** (for example 0.2 nA from 10.0125 ms at dt 0.025 ms): up to 24 mV, every spike one step apart. Cause: this simulator worked out the middle of step k as (k + ½)·dt; NEURON keeps a running sum of half-steps, and the rounding of the two lands on opposite sides of such a tie. The validation never tested it, because all its switch times (10 and 60 ms) fall on step boundaries.
+2. **Settings that magnify rounding:** a strong current held on at 16 to 23 °C for 300 ms, on simple cells and on two of the real cells. Differences grow from 10⁻⁹ mV to whole spikes (up to 111 mV, one spike more or fewer). NEURON nudged by 10⁻⁹ mV differs from itself just as much, so neither program is wrong, but agreement to 0.001 mV is impossible there.
+3. **Currents within about one part in a billion of a firing threshold:** one program fires, the other does not (up to 0.29 mV). At one part in a million away, they agree.
+4. **Absurd currents (100 nA or more into one compartment):** this simulator's channel rates overflowed to NaN (not a number) below about −14,000 mV, and **the project's own judge would have scored a NaN trace as a pass**, because `d > m` is false for NaN.
+5. **Reading SWC files:** coincident points with different radii (a step in diameter) were merged; three-sample somas were accepted without NeuroMorpho's conditions; a dendrite after a stretch of soma-type samples took the wrong first diameter; soma end points were rounded differently (the cause of the "few parts in 10⁸" difference on the largest cell that this file previously left unexplained); chain-shaped somas and files written breadth-first are split into sections differently.
+6. **NEURON itself crashed** (segmentation fault) instead of reporting an error, on one well-formed file whose lines are not in tree order (case S19). Earlier attempts crashed it on similar files. These crashes showed on the owner's screen. Afterwards every file was screened before NEURON saw it, and every NEURON run was guarded so that the review would stop at the first new crash. None occurred.
+
+It also found sentences in this file and in `MODEL.md` that claimed more than the tests showed. They have been corrected.
+
+**What was changed in response** (all in git, after the review's report was committed unchanged):
+
+- **Time is now kept as NEURON keeps it**, as a running sum of half-steps (`sim/solver.js`). Finding 1 is gone: every case with a switch on a step middle now agrees.
+- **`exp` is capped as in NEURON's model code** (`sim/hh.js`). Absurd currents no longer produce NaN; up to 10,000 nA the programs now agree.
+- **The judge counts NaN as an infinite difference** (`validation/judge.js`).
+- **The reader follows NEURON's importer in four more places** (`sim/swc.js`): a repeated point with a different diameter is kept as a step; a three-sample soma is a sphere only under NeuroMorpho's conditions, and otherwise the file is refused; a branch on a soma-type sample takes its own first diameter; soma end points are rounded as NEURON rounds them.
+- **The claim's conditions now say what findings 2 and 3 showed** (see "What can be claimed").
+
+The fixes changed no result in groups A to D, R or N beyond the last digits. The largest same-settings difference went from 5.2 × 10⁻⁹ to 5.0 × 10⁻⁹ mV.
+
+**After the fixes, the same review cases** (`./review/run.sh`, 23 November 2026): 362 of 386 same-compartment runs pass and 24 fail. Every remaining failure is of kind 2, kind 3, or a current of 10 million nA, where the voltage reaches millions of millivolts and the difference is rounding in the last digit. On the reader: 36 of 41 files that both programs accept now agree. The 5 that do not are chain-shaped somas (3) and files written breadth-first (2). Both are known differences, listed in `MODEL.md` and the README. 9 files are refused by this simulator (6 malformed files, and 3 three-sample somas that break NeuroMorpho's convention). 2 were not given to NEURON because they could crash it.
+
+**What the review did not test:** NEURON with tables on (beyond group N) or its second-order method; recording or injecting exactly at a section's end or at a branch point; contour somas; other real cells; and the page itself in a browser. Group W and `tools/page_test.js` cover the browser.

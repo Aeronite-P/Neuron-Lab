@@ -203,4 +203,22 @@ Decisions made **after** the first results:
 - **No code licence was chosen.** Reason: that is the owner's decision. The cell files' licence
   (CC BY 4.0) and required citations are recorded.
 - **"My part" in DISCLOSURE.md is left empty.** Reason: the brief says so.
+- **The review's first run crashed NEURON seven times; it was stopped and resumed with a guard.**
+  Each crash opened a "Python quit unexpectedly" window on the owner's screen. The owner chose
+  "rerun, skip bad files". Every file is now screened before NEURON sees it, and the run stops at
+  the first new crash report. Reason: the crashes were in NEURON's error handling on unusual
+  files, and the user's machine comes first.
+- **The review's report was committed exactly as delivered, before any change in response.**
+  Reason: the record should show what it found, not what was left after fixing.
+- **Fixed after the review: timekeeping (running sum of half-steps), `exp` capped as NEURON caps
+  it, NaN counted as an infinite difference by the judge, and four SWC-reading rules.** Reason:
+  each was a difference from NEURON's arithmetic or rules, or a fault in the judge, the same kind
+  of fault rule 3 of the plan allows to be fixed. Thresholds unchanged.
+- **Not fixed: chain-shaped somas and breadth-first files are read differently from NEURON's
+  importer.** Reason: matching them means copying more of the importer's section-splitting
+  rules; it is stated in MODEL.md and the README instead. Three-sample somas that break
+  NeuroMorpho's convention are now refused rather than read differently.
+- **Rounding magnified by the cell, and currents tuned to a threshold, became conditions of the
+  claim.** Reason: NEURON disagrees with itself there, so no fix exists; the honest course is to
+  say where the claim stops.
 

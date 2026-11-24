@@ -10227,8 +10227,8 @@
     },
     {
      "sec": 1,
-     "seg": 4,
-     "nseg": 9
+     "seg": 5,
+     "nseg": 11
     }
    ]
   },
@@ -10265,8 +10265,8 @@
     },
     {
      "sec": 2,
-     "seg": 2,
-     "nseg": 5
+     "seg": 3,
+     "nseg": 7
     },
     {
      "sec": 3,
@@ -10669,110 +10669,6 @@
      "sec": 3,
      "seg": 7,
      "nseg": 15
-    }
-   ]
-  },
-  {
-   "id": "S15",
-   "file": "S15",
-   "cell": "S15",
-   "dt": 0.025,
-   "celsius": 6.3,
-   "vInit": -65,
-   "tstop": 70,
-   "blockNa": 0,
-   "blockK": 0,
-   "stims": [
-    {
-     "sec": 0,
-     "seg": 0,
-     "nseg": 1,
-     "delay": 10,
-     "dur": 50,
-     "amp": 0.3
-    }
-   ],
-   "record": [
-    {
-     "sec": 0,
-     "seg": 0,
-     "nseg": 1
-    },
-    {
-     "sec": 1,
-     "seg": 2,
-     "nseg": 5
-    }
-   ]
-  },
-  {
-   "id": "S16",
-   "file": "S16",
-   "cell": "S16",
-   "dt": 0.025,
-   "celsius": 6.3,
-   "vInit": -65,
-   "tstop": 70,
-   "blockNa": 0,
-   "blockK": 0,
-   "stims": [
-    {
-     "sec": 0,
-     "seg": 0,
-     "nseg": 1,
-     "delay": 10,
-     "dur": 50,
-     "amp": 0.3
-    }
-   ],
-   "record": [
-    {
-     "sec": 0,
-     "seg": 0,
-     "nseg": 1
-    },
-    {
-     "sec": 1,
-     "seg": 2,
-     "nseg": 5
-    },
-    {
-     "sec": 2,
-     "seg": 2,
-     "nseg": 5
-    }
-   ]
-  },
-  {
-   "id": "S17",
-   "file": "S17",
-   "cell": "S17",
-   "dt": 0.025,
-   "celsius": 6.3,
-   "vInit": -65,
-   "tstop": 70,
-   "blockNa": 0,
-   "blockK": 0,
-   "stims": [
-    {
-     "sec": 0,
-     "seg": 0,
-     "nseg": 1,
-     "delay": 10,
-     "dur": 50,
-     "amp": 0.3
-    }
-   ],
-   "record": [
-    {
-     "sec": 0,
-     "seg": 0,
-     "nseg": 1
-    },
-    {
-     "sec": 1,
-     "seg": 2,
-     "nseg": 5
     }
    ]
   },
