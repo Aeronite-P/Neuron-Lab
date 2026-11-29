@@ -1,4 +1,6 @@
-# Neuron Firing
+# Neuron Lab: Tracing a Spike
+
+**Try it in your browser: <https://aeronite-p.github.io/Neuron-Lab/>**
 
 An interactive 3D walkthrough of one action potential, from rest to the synapse, plus nine "what if" experiments. The visuals are driven by a Hodgkin–Huxley model running quietly in the background: the classic squid giant axon at 6.3 °C, slowed thousands of times (the app says so on screen, and the Math panel gives the mammalian values alongside).
 
@@ -150,9 +152,17 @@ This one opens the app offline (all network blocked) in Chrome, WebKit (Safari's
 cd tools && npm i playwright-core@1.48.2
 ```
 
+## Also in this repository: a simulator checked against NEURON
+
+[`simulator/`](simulator/) holds a separate, more technical companion: a neuron simulator that runs in the browser on real reconstructed neuron shapes (up to 4,974 compartments). You place an electrode, add recording points and block channels. Its numbers are compared with NEURON, the standard research simulator, and the comparison is published with every result, including two tests that failed.
+
+- Open it: <https://aeronite-p.github.io/Neuron-Lab/simulator/>, or double-click `simulator/index.html`
+- What it claims and what it leaves out: [`simulator/README.md`](simulator/README.md)
+- Every number: [`simulator/VALIDATION.md`](simulator/VALIDATION.md)
+
 ## License
 
-MIT, see [`LICENSE`](LICENSE). The bundled three.js ([`vendor/LICENSE-three.txt`](vendor/LICENSE-three.txt), MIT) and Inter font ([`vendor/fonts/LICENSE.txt`](vendor/fonts/LICENSE.txt)) keep their own licenses.
+MIT, see [`LICENSE`](LICENSE); it covers `simulator/` too. The three neuron shapes in `simulator/cells/` are from NeuroMorpho.Org under CC BY 4.0, with the citations listed in [`simulator/CELLS.md`](simulator/CELLS.md). The bundled three.js ([`vendor/LICENSE-three.txt`](vendor/LICENSE-three.txt), MIT) and Inter font ([`vendor/fonts/LICENSE.txt`](vendor/fonts/LICENSE.txt)) keep their own licenses.
 
 ---
 

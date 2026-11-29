@@ -1,5 +1,7 @@
 # A neuron simulator in the browser, checked against NEURON
 
+Part of [Neuron Lab: Tracing a Spike](../README.md).
+
 A teaching tool. It simulates the voltage in a real, branching neuron shape, entirely in the
 visitor's browser: no server, no account, no install, and it works with the network off. Its
 numbers have been compared with NEURON, the standard research simulator, and the comparison is
@@ -189,7 +191,7 @@ Other checks: `node tests/selftest.js` (arithmetic and bookkeeping), `node tools
 
 - The three cell shapes are from NeuroMorpho.Org (RRID:SCR_002145), shared under Creative Commons
   Attribution 4.0. The citations its terms require are in `CELLS.md` and shown on the page.
-- No licence has been chosen for the code yet. That is the owner's decision.
+- The code is under the MIT licence of the repository it sits in ([`../LICENSE`](../LICENSE)).
 
 ## Not medical advice
 
