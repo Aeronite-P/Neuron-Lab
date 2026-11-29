@@ -1,0 +1,72 @@
+{
+ "id": "S07",
+ "radiiRaised": 0,
+ "readerErr": 1,
+ "sectionsNeuron": 2,
+ "somaSectionsNeuron": 1,
+ "compartmentsNeuron": 12,
+ "totalAreaNeuron": 2421.885203791648,
+ "somaAreaNeuron": 1256.6370614359173,
+ "neuriteLengthNeuron": 290.0,
+ "neuron": [
+  {
+   "name": "soma[0]",
+   "L": 20.0,
+   "nseg": 1,
+   "n3d": 3,
+   "area": 1256.6370614359173,
+   "parent": null,
+   "parentx": null,
+   "first": [
+    -10.0,
+    0.0,
+    0.0,
+    20.0
+   ],
+   "last": [
+    10.0,
+    0.0,
+    0.0,
+    20.0
+   ]
+  },
+  {
+   "name": "dend[0]",
+   "L": 290.0,
+   "nseg": 11,
+   "n3d": 4,
+   "area": 1165.2481423557306,
+   "parent": "soma[0]",
+   "parentx": 0.5,
+   "first": [
+    10.0,
+    0.0,
+    0.0,
+    2.0
+   ],
+   "last": [
+    300.0,
+    0.0,
+    0.0,
+    0.6000000238418579
+   ]
+  }
+ ],
+ "sectionsThis": 2,
+ "compartmentsThis": 12,
+ "totalAreaThis": 2421.8852037916477,
+ "neuriteLengthThis": 290.0,
+ "somaAreaThis": 1256.6370614359173,
+ "unmatchedSections": 0,
+ "maxRelDiffMatchedLength": 0.0,
+ "maxRelDiffMatchedArea": 0.0,
+ "ran": true,
+ "file": "S07.f64",
+ "rows": 3,
+ "n": 2801,
+ "siteSections": [
+  0,
+  1
+ ],
+ "output": []
+}

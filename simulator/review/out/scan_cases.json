@@ -1,0 +1,896 @@
+[
+ {
+  "id": "K1.below",
+  "group": "K",
+  "what": "knife edge, one compartment: soma current 0.028305298456540066 nA, the lower of the two neighbouring numbers between which this simulator starts to fire",
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 50,
+    "amp": 0.028305298456540066
+   }
+  ],
+  "swc": [
+   "1 1 0 0 0 10 -1"
+  ],
+  "tstop": 100
+ },
+ {
+  "id": "K1.above",
+  "group": "K",
+  "what": "knife edge, one compartment: soma current 0.02830529845654007 nA, the upper of the two neighbouring numbers between which this simulator starts to fire",
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 50,
+    "amp": 0.02830529845654007
+   }
+  ],
+  "swc": [
+   "1 1 0 0 0 10 -1"
+  ],
+  "tstop": 100
+ },
+ {
+  "id": "K1.above+10^12",
+  "group": "K",
+  "what": "the same, current 1 part in 10^12 above the edge (0.028305298456568376 nA)",
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 50,
+    "amp": 0.028305298456568376
+   }
+  ],
+  "swc": [
+   "1 1 0 0 0 10 -1"
+  ],
+  "tstop": 100
+ },
+ {
+  "id": "K1.above+10^9",
+  "group": "K",
+  "what": "the same, current 1 part in 10^9 above the edge (0.02830529848484537 nA)",
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 50,
+    "amp": 0.02830529848484537
+   }
+  ],
+  "swc": [
+   "1 1 0 0 0 10 -1"
+  ],
+  "tstop": 100
+ },
+ {
+  "id": "K1.above+10^6",
+  "group": "K",
+  "what": "the same, current 1 part in 10^6 above the edge (0.028305326761838525 nA)",
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 50,
+    "amp": 0.028305326761838525
+   }
+  ],
+  "swc": [
+   "1 1 0 0 0 10 -1"
+  ],
+  "tstop": 100
+ },
+ {
+  "id": "K2.below",
+  "group": "K",
+  "what": "knife edge, ball and stick: soma current 0.08289877583782027 nA, the lower of the two neighbouring numbers between which this simulator starts to fire",
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 50,
+    "amp": 0.08289877583782027
+   }
+  ],
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 610 0 0 1 2"
+  ],
+  "tstop": 100
+ },
+ {
+  "id": "K2.above",
+  "group": "K",
+  "what": "knife edge, ball and stick: soma current 0.08289877583782028 nA, the upper of the two neighbouring numbers between which this simulator starts to fire",
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 50,
+    "amp": 0.08289877583782028
+   }
+  ],
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 610 0 0 1 2"
+  ],
+  "tstop": 100
+ },
+ {
+  "id": "K2.above+10^12",
+  "group": "K",
+  "what": "the same, current 1 part in 10^12 above the edge (0.08289877583790319 nA)",
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 50,
+    "amp": 0.08289877583790319
+   }
+  ],
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 610 0 0 1 2"
+  ],
+  "tstop": 100
+ },
+ {
+  "id": "K2.above+10^9",
+  "group": "K",
+  "what": "the same, current 1 part in 10^9 above the edge (0.08289877592071906 nA)",
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 50,
+    "amp": 0.08289877592071906
+   }
+  ],
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 610 0 0 1 2"
+  ],
+  "tstop": 100
+ },
+ {
+  "id": "K2.above+10^6",
+  "group": "K",
+  "what": "the same, current 1 part in 10^6 above the edge (0.08289885873659611 nA)",
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 50,
+    "amp": 0.08289885873659611
+   }
+  ],
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 610 0 0 1 2"
+  ],
+  "tstop": 100
+ },
+ {
+  "id": "K3.below",
+  "group": "K",
+  "what": "knife edge, fork at 16.3 C: soma current 0.14685545176207246 nA, the lower of the two neighbouring numbers between which this simulator starts to fire",
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 50,
+    "amp": 0.14685545176207246
+   }
+  ],
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 310 0 0 1 2",
+   "4 3 310 1 0 0.7 3",
+   "5 3 310 100 0 0.57 4",
+   "6 3 310 200 0 0.435 5",
+   "7 3 310 300 0 0.3 6",
+   "8 3 310 -1 0 0.5 3",
+   "9 3 310 -200 0 0.5 8"
+  ],
+  "tstop": 100,
+  "celsius": 16.3
+ },
+ {
+  "id": "K3.above",
+  "group": "K",
+  "what": "knife edge, fork at 16.3 C: soma current 0.1468554517620725 nA, the upper of the two neighbouring numbers between which this simulator starts to fire",
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 50,
+    "amp": 0.1468554517620725
+   }
+  ],
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 310 0 0 1 2",
+   "4 3 310 1 0 0.7 3",
+   "5 3 310 100 0 0.57 4",
+   "6 3 310 200 0 0.435 5",
+   "7 3 310 300 0 0.3 6",
+   "8 3 310 -1 0 0.5 3",
+   "9 3 310 -200 0 0.5 8"
+  ],
+  "tstop": 100,
+  "celsius": 16.3
+ },
+ {
+  "id": "K3.above+10^12",
+  "group": "K",
+  "what": "the same, current 1 part in 10^12 above the edge (0.14685545176221934 nA)",
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 50,
+    "amp": 0.14685545176221934
+   }
+  ],
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 310 0 0 1 2",
+   "4 3 310 1 0 0.7 3",
+   "5 3 310 100 0 0.57 4",
+   "6 3 310 200 0 0.435 5",
+   "7 3 310 300 0 0.3 6",
+   "8 3 310 -1 0 0.5 3",
+   "9 3 310 -200 0 0.5 8"
+  ],
+  "tstop": 100,
+  "celsius": 16.3
+ },
+ {
+  "id": "K3.above+10^9",
+  "group": "K",
+  "what": "the same, current 1 part in 10^9 above the edge (0.14685545190892796 nA)",
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 50,
+    "amp": 0.14685545190892796
+   }
+  ],
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 310 0 0 1 2",
+   "4 3 310 1 0 0.7 3",
+   "5 3 310 100 0 0.57 4",
+   "6 3 310 200 0 0.435 5",
+   "7 3 310 300 0 0.3 6",
+   "8 3 310 -1 0 0.5 3",
+   "9 3 310 -200 0 0.5 8"
+  ],
+  "tstop": 100,
+  "celsius": 16.3
+ },
+ {
+  "id": "K3.above+10^6",
+  "group": "K",
+  "what": "the same, current 1 part in 10^6 above the edge (0.14685559861752423 nA)",
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 50,
+    "amp": 0.14685559861752423
+   }
+  ],
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 310 0 0 1 2",
+   "4 3 310 1 0 0.7 3",
+   "5 3 310 100 0 0.57 4",
+   "6 3 310 200 0 0.435 5",
+   "7 3 310 300 0 0.3 6",
+   "8 3 310 -1 0 0.5 3",
+   "9 3 310 -200 0 0.5 8"
+  ],
+  "tstop": 100,
+  "celsius": 16.3
+ },
+ {
+  "id": "K4.below",
+  "group": "K",
+  "Ra": 147.6296839758831,
+  "what": "edge of the spike count, not of firing: ball and stick with a passive dendrite, Ra = 147.6296839758831 ohm cm, at which the spike's peak 0.3 along the dendrite is just above -20 mV in this simulator",
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 610 0 0 1 2"
+  ],
+  "tstop": 100,
+  "nseg": {
+   "rule": "fixed",
+   "n": 15
+  },
+  "membrane": {
+   "1": {
+    "mech": "hh"
+   },
+   "default": {
+    "mech": "pas",
+    "g": 0.0001,
+    "e": -65
+   }
+  },
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 50,
+    "amp": 0.3
+   }
+  ],
+  "record": [
+   {
+    "sec": 0,
+    "x": 0.5
+   },
+   {
+    "sec": 1,
+    "x": 0.3
+   }
+  ]
+ },
+ {
+  "id": "K4.above",
+  "group": "K",
+  "Ra": 147.62968397588313,
+  "what": "the same with Ra = 147.62968397588313 ohm cm (the next number up), at which that peak is just below -20 mV in this simulator",
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 610 0 0 1 2"
+  ],
+  "tstop": 100,
+  "nseg": {
+   "rule": "fixed",
+   "n": 15
+  },
+  "membrane": {
+   "1": {
+    "mech": "hh"
+   },
+   "default": {
+    "mech": "pas",
+    "g": 0.0001,
+    "e": -65
+   }
+  },
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 50,
+    "amp": 0.3
+   }
+  ],
+  "record": [
+   {
+    "sec": 0,
+    "x": 0.5
+   },
+   {
+    "sec": 1,
+    "x": 0.3
+   }
+  ]
+ },
+ {
+  "id": "Z01",
+  "group": "Z",
+  "what": "fork at 20 C, soma 1.4 nA held on, 300 ms, dt 0.025 (in this simulator alone a start 1e-9 mV higher ends up 3.1e+1 mV away)",
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 310 0 0 1 2",
+   "4 3 310 1 0 0.7 3",
+   "5 3 310 100 0 0.57 4",
+   "6 3 310 200 0 0.435 5",
+   "7 3 310 300 0 0.3 6",
+   "8 3 310 -1 0 0.5 3",
+   "9 3 310 -200 0 0.5 8"
+  ],
+  "celsius": 20,
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 1000000000,
+    "amp": 1.4
+   }
+  ],
+  "tstop": 300,
+  "grown": 31.46221963489254
+ },
+ {
+  "id": "Z02",
+  "group": "Z",
+  "what": "ball and stick at 20 C, soma 1.3 nA held on, 300 ms, dt 0.025 (in this simulator alone a start 1e-9 mV higher ends up 2.9e+1 mV away)",
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 610 0 0 1 2"
+  ],
+  "celsius": 20,
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 1000000000,
+    "amp": 1.3
+   }
+  ],
+  "tstop": 300,
+  "grown": 28.730356731209337
+ },
+ {
+  "id": "Z03",
+  "group": "Z",
+  "what": "fork at 18 C, soma 1.6 nA held on, 300 ms, dt 0.025 (in this simulator alone a start 1e-9 mV higher ends up 2.8e+1 mV away)",
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 310 0 0 1 2",
+   "4 3 310 1 0 0.7 3",
+   "5 3 310 100 0 0.57 4",
+   "6 3 310 200 0 0.435 5",
+   "7 3 310 300 0 0.3 6",
+   "8 3 310 -1 0 0.5 3",
+   "9 3 310 -200 0 0.5 8"
+  ],
+  "celsius": 18,
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 1000000000,
+    "amp": 1.6
+   }
+  ],
+  "tstop": 300,
+  "grown": 27.820881455303976
+ },
+ {
+  "id": "Z04",
+  "group": "Z",
+  "what": "fork at 20 C, soma 1.3 nA held on, 300 ms, dt 0.025 (in this simulator alone a start 1e-9 mV higher ends up 2.8e+1 mV away)",
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 310 0 0 1 2",
+   "4 3 310 1 0 0.7 3",
+   "5 3 310 100 0 0.57 4",
+   "6 3 310 200 0 0.435 5",
+   "7 3 310 300 0 0.3 6",
+   "8 3 310 -1 0 0.5 3",
+   "9 3 310 -200 0 0.5 8"
+  ],
+  "celsius": 20,
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 1000000000,
+    "amp": 1.3
+   }
+  ],
+  "tstop": 300,
+  "grown": 27.69038758370675
+ },
+ {
+  "id": "Z05",
+  "group": "Z",
+  "what": "ball and stick at 20 C, soma 1.4 nA held on, 300 ms, dt 0.025 (in this simulator alone a start 1e-9 mV higher ends up 2.7e+1 mV away)",
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 610 0 0 1 2"
+  ],
+  "celsius": 20,
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 1000000000,
+    "amp": 1.4
+   }
+  ],
+  "tstop": 300,
+  "grown": 27.237378674105837
+ },
+ {
+  "id": "Z06",
+  "group": "Z",
+  "what": "ball and stick at 16.3 C, soma 1.7 nA held on, 300 ms, dt 0.025 (in this simulator alone a start 1e-9 mV higher ends up 7.9e-2 mV away)",
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 610 0 0 1 2"
+  ],
+  "celsius": 16.3,
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 1000000000,
+    "amp": 1.7
+   }
+  ],
+  "tstop": 300,
+  "grown": 0.07878963354847457
+ },
+ {
+  "id": "Z07",
+  "group": "Z",
+  "what": "ball and stick at 18 C, soma 1.5 nA held on, 300 ms, dt 0.025 (in this simulator alone a start 1e-9 mV higher ends up 7.5e-2 mV away)",
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 610 0 0 1 2"
+  ],
+  "celsius": 18,
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 1000000000,
+    "amp": 1.5
+   }
+  ],
+  "tstop": 300,
+  "grown": 0.07537624113058428
+ },
+ {
+  "id": "Z08",
+  "group": "Z",
+  "what": "ball and stick at 16.3 C, soma 1 nA held on, 300 ms, dt 0.025 (in this simulator alone a start 1e-9 mV higher ends up 1.0e-9 mV away)",
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 610 0 0 1 2"
+  ],
+  "celsius": 16.3,
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 1000000000,
+    "amp": 1
+   }
+  ],
+  "tstop": 300,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "id": "Z09",
+  "group": "Z",
+  "what": "ball and stick at 16.3 C, soma 1.1 nA held on, 300 ms, dt 0.025 (in this simulator alone a start 1e-9 mV higher ends up 1.0e-9 mV away)",
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 610 0 0 1 2"
+  ],
+  "celsius": 16.3,
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 1000000000,
+    "amp": 1.1
+   }
+  ],
+  "tstop": 300,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "id": "Z10",
+  "group": "Z",
+  "what": "fork at 22 C, soma 1.7 nA held on, 300 ms, dt 0.025 (in this simulator alone a start 1e-9 mV higher ends up 1.0e-9 mV away)",
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 310 0 0 1 2",
+   "4 3 310 1 0 0.7 3",
+   "5 3 310 100 0 0.57 4",
+   "6 3 310 200 0 0.435 5",
+   "7 3 310 300 0 0.3 6",
+   "8 3 310 -1 0 0.5 3",
+   "9 3 310 -200 0 0.5 8"
+  ],
+  "celsius": 22,
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 1000000000,
+    "amp": 1.7
+   }
+  ],
+  "tstop": 300,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "id": "Z11",
+  "group": "Z",
+  "what": "fork at 22 C, soma 1.8 nA held on, 300 ms, dt 0.025 (in this simulator alone a start 1e-9 mV higher ends up 1.0e-9 mV away)",
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 310 0 0 1 2",
+   "4 3 310 1 0 0.7 3",
+   "5 3 310 100 0 0.57 4",
+   "6 3 310 200 0 0.435 5",
+   "7 3 310 300 0 0.3 6",
+   "8 3 310 -1 0 0.5 3",
+   "9 3 310 -200 0 0.5 8"
+  ],
+  "celsius": 22,
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 1000000000,
+    "amp": 1.8
+   }
+  ],
+  "tstop": 300,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "id": "Z01.nudged",
+  "group": "Z",
+  "nudgeOf": "Z01",
+  "what": "Z01 again with both simulators started 1e-9 mV higher (-64.999999999 mV)",
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 310 0 0 1 2",
+   "4 3 310 1 0 0.7 3",
+   "5 3 310 100 0 0.57 4",
+   "6 3 310 200 0 0.435 5",
+   "7 3 310 300 0 0.3 6",
+   "8 3 310 -1 0 0.5 3",
+   "9 3 310 -200 0 0.5 8"
+  ],
+  "celsius": 20,
+  "vInit": -64.999999999,
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 1000000000,
+    "amp": 1.4
+   }
+  ],
+  "tstop": 300
+ },
+ {
+  "id": "Z02.nudged",
+  "group": "Z",
+  "nudgeOf": "Z02",
+  "what": "Z02 again with both simulators started 1e-9 mV higher (-64.999999999 mV)",
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 610 0 0 1 2"
+  ],
+  "celsius": 20,
+  "vInit": -64.999999999,
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 1000000000,
+    "amp": 1.3
+   }
+  ],
+  "tstop": 300
+ },
+ {
+  "id": "Z20.dt0.0125",
+  "group": "Z",
+  "what": "the most sensitive setting (fork, 20 C, 1.4 nA) at dt 0.0125",
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 310 0 0 1 2",
+   "4 3 310 1 0 0.7 3",
+   "5 3 310 100 0 0.57 4",
+   "6 3 310 200 0 0.435 5",
+   "7 3 310 300 0 0.3 6",
+   "8 3 310 -1 0 0.5 3",
+   "9 3 310 -200 0 0.5 8"
+  ],
+  "celsius": 20,
+  "dt": 0.0125,
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 1000000000,
+    "amp": 1.4
+   }
+  ],
+  "tstop": 300
+ },
+ {
+  "id": "Z20.dt0.00625",
+  "group": "Z",
+  "what": "the most sensitive setting (fork, 20 C, 1.4 nA) at dt 0.00625",
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 310 0 0 1 2",
+   "4 3 310 1 0 0.7 3",
+   "5 3 310 100 0 0.57 4",
+   "6 3 310 200 0 0.435 5",
+   "7 3 310 300 0 0.3 6",
+   "8 3 310 -1 0 0.5 3",
+   "9 3 310 -200 0 0.5 8"
+  ],
+  "celsius": 20,
+  "dt": 0.00625,
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 1000000000,
+    "amp": 1.4
+   }
+  ],
+  "tstop": 300
+ },
+ {
+  "id": "Z21.100ms",
+  "group": "Z",
+  "what": "the most sensitive setting (fork, 20 C, 1.4 nA) with the validation's own timing: current 10 to 60 ms, run 100 ms",
+  "swc": [
+   "1 1 0 0 0 10 -1",
+   "2 3 10 0 0 1 1",
+   "3 3 310 0 0 1 2",
+   "4 3 310 1 0 0.7 3",
+   "5 3 310 100 0 0.57 4",
+   "6 3 310 200 0 0.435 5",
+   "7 3 310 300 0 0.3 6",
+   "8 3 310 -1 0 0.5 3",
+   "9 3 310 -200 0 0.5 8"
+  ],
+  "celsius": 20,
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 50,
+    "amp": 1.4
+   }
+  ],
+  "tstop": 100
+ },
+ {
+  "id": "Z30",
+  "group": "Z",
+  "file": "cells/c91662.CNG.swc",
+  "celsius": 19,
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 1000000000,
+    "amp": 2
+   }
+  ],
+  "tstop": 300,
+  "what": "real cell c91662 at 19 C, soma 2 nA held on, 300 ms, dt 0.025 (in this simulator alone a start 1e-9 mV higher ends up 1.1e+2 mV away)",
+  "grown": 110.18458150357466
+ },
+ {
+  "id": "Z31",
+  "group": "Z",
+  "file": "cells/c91662.CNG.swc",
+  "celsius": 20,
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 1000000000,
+    "amp": 1.7
+   }
+  ],
+  "tstop": 300,
+  "what": "real cell c91662 at 20 C, soma 1.7 nA held on, 300 ms, dt 0.025 (in this simulator alone a start 1e-9 mV higher ends up 2.0e+0 mV away)",
+  "grown": 2.008688536236736
+ },
+ {
+  "id": "Z32",
+  "group": "Z",
+  "file": "cells/cnic_001.CNG.swc",
+  "celsius": 23,
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 1000000000,
+    "amp": 2
+   }
+  ],
+  "tstop": 300,
+  "what": "real cell cnic_001 at 23 C, soma 2 nA held on, 300 ms, dt 0.025 (in this simulator alone a start 1e-9 mV higher ends up 4.5e+1 mV away)",
+  "grown": 44.76515719289356
+ },
+ {
+  "id": "Z33",
+  "group": "Z",
+  "file": "cells/c91662.CNG.swc",
+  "celsius": 19,
+  "stims": [
+   {
+    "sec": 0,
+    "x": 0.5,
+    "delay": 10,
+    "dur": 1000000000,
+    "amp": 1.5
+   }
+  ],
+  "tstop": 300,
+  "what": "real cell c91662 at 19 C, soma 1.5 nA held on, 300 ms, dt 0.025 (in this simulator alone a start 1e-9 mV higher ends up 1.0e-9 mV away)",
+  "grown": 1.0000036354540498e-9
+ }
+]

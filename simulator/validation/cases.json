@@ -1,0 +1,154 @@
+{
+  "about": "Every test case of VALIDATION_PLAN.md, groups A to D and N1 to N3. Both simulators read this file: this simulator directly (validation/lib.js), NEURON through validation/out/runs.json, which export.js writes from it. Units: lengths and radii in um, currents in nA, times in ms, potentials in mV, temperatures in degrees C, Ra in ohm cm, cm in uF/cm2, conductances in S/cm2.",
+
+  "defaults": { "Ra": 100, "cm": 1, "celsius": 6.3, "vInit": -65, "dt": 0.025, "tstop": 100, "blockNa": 0, "blockK": 0, "nseg": { "rule": "d_lambda", "dLambda": 0.1, "freq": 100 } },
+
+  "membranes": {
+    "passive": { "default": { "mech": "pas", "g": 0.0001, "e": -65 } },
+    "setA": { "default": { "mech": "hh" } },
+    "setB": { "1": { "mech": "hh" }, "2": { "mech": "hh" }, "default": { "mech": "pas", "g": 0.0001, "e": -65 } }
+  },
+
+  "cells": {
+    "comp20": {
+      "what": "one compartment, length = diameter = 20 um (a one-sample soma of radius 10 um)",
+      "swc": ["1 1 0 0 0 10 -1"]
+    },
+    "cylinder": {
+      "what": "one unbranched cylinder, 1000 um long, 1 um in diameter, both ends sealed",
+      "rootIsCable": true,
+      "swc": ["1 1 0 0 0 0.5 -1", "2 1 1000 0 0 0.5 1"]
+    },
+    "ballstick": {
+      "what": "soma (radius 10 um) and one dendrite 600 um long, 2 um in diameter. Sections: 0 soma, 1 dendrite",
+      "swc": ["1 1 0 0 0 10 -1", "2 3 10 0 0 1 1", "3 3 610 0 0 1 2"]
+    },
+    "cnic_001": { "what": "R1: monkey neocortical pyramidal cell, NeuroMorpho.Org ID 1 (see CELLS.md)", "file": "cells/cnic_001.CNG.swc" },
+    "c91662": { "what": "R2: rat CA1 pyramidal cell, NeuroMorpho.Org ID 227 (see CELLS.md)", "file": "cells/c91662.CNG.swc" },
+    "MA349-dSAC": { "what": "R3: rat olfactory bulb deep short-axon cell, NeuroMorpho.Org ID 6222 (see CELLS.md)", "file": "cells/MA349-dSAC.CNG.swc" },
+    "fork": {
+      "what": "soma (radius 10 um); trunk 300 um x 2 um; branch 300 um long tapering 1.4 to 0.6 um over four samples; branch 200 um x 1 um. Each branch's first sample is 1 um from the branch point, so its first 1 um is a cone from the trunk's 2 um (the importer rule). Sections: 0 soma, 1 trunk, 2 tapering branch, 3 other branch",
+      "swc": ["1 1 0 0 0 10 -1", "2 3 10 0 0 1 1", "3 3 310 0 0 1 2",
+              "4 3 310 1 0 0.7 3", "5 3 310 100 0 0.57 4", "6 3 310 200 0 0.435 5", "7 3 310 300 0 0.3 6",
+              "8 3 310 -1 0 0.5 3", "9 3 310 -200 0 0.5 8"]
+    }
+  },
+
+  "realCells": {
+    "about": "Group R. The three cells of CELLS.md. Each gets the eleven conditions below. 'times' multiplies that cell's threshold current for that membrane set, found by validation/threshold.js and kept in validation/thresholds.json. Electrode 'far' is the far site. Recording sites are fixed by the rule in the plan: the soma, then the non-soma sections at the 25th, 50th, 75th and 100th percentile of path distance from the soma (nearest rank), each at its middle compartment; the last is the far site.",
+    "cells": [ { "id": "R1", "cell": "cnic_001" }, { "id": "R2", "cell": "c91662" }, { "id": "R3", "cell": "MA349-dSAC" } ],
+    "stim": { "delay": 10, "dur": 50 },
+    "conditions": [
+      { "n": 1, "membrane": "setA", "electrode": "soma", "times": 0.5 },
+      { "n": 2, "membrane": "setA", "electrode": "soma", "times": 1.2 },
+      { "n": 3, "membrane": "setA", "electrode": "soma", "times": 2 },
+      { "n": 4, "membrane": "setA", "electrode": "soma", "times": 2, "blockNa": 1 },
+      { "n": 5, "membrane": "setA", "electrode": "soma", "times": 2, "blockK": 1 },
+      { "n": 6, "membrane": "setA", "electrode": "soma", "times": 2, "celsius": 16.3 },
+      { "n": 7, "membrane": "setA", "electrode": "far", "times": 2 },
+      { "n": 8, "membrane": "setB", "electrode": "soma", "times": 0.5 },
+      { "n": 9, "membrane": "setB", "electrode": "soma", "times": 1.2 },
+      { "n": 10, "membrane": "setB", "electrode": "soma", "times": 2 },
+      { "n": 11, "membrane": "setB", "electrode": "far", "times": 2 }
+    ],
+    "extra": [
+      { "id": "R1.3@dt0.0125", "of": "R1.3", "dt": 0.0125 },
+      { "id": "R1.3@dt0.00625", "of": "R1.3", "dt": 0.00625 },
+      { "id": "R1.3@dt0.003125", "of": "R1.3", "dt": 0.003125 },
+      { "id": "R1.3@dt0.0015625", "of": "R1.3", "dt": 0.0015625 },
+      { "id": "R1.3@cvode1e-10", "of": "R1.3", "method": "cvode", "atol": 1e-10, "recordDt": 0.001, "neuronOnly": true },
+      { "id": "R1.3@cvode1e-8", "of": "R1.3", "method": "cvode", "atol": 1e-8, "recordDt": 0.001, "neuronOnly": true },
+      { "id": "R1.3@tables", "of": "R1.3", "tables": true, "neuronOnly": true }
+    ]
+  },
+
+  "cases": {
+    "A":  { "cell": "comp20", "membrane": "passive", "stim": { "sec": 0, "x": 0.5, "delay": 10, "dur": 50, "amp": 0.01 }, "record": [{ "sec": 0, "x": 0.5, "name": "the compartment" }] },
+
+    "B":  { "cell": "cylinder", "membrane": "passive", "nseg": { "rule": "fixed", "n": 135 },
+            "stim": { "sec": 0, "x": 0.1, "delay": 10, "dur": 50, "amp": 0.01 },
+            "record": [{ "sec": 0, "x": 0.1, "name": "0.1 of the length" }, { "sec": 0, "x": 0.5, "name": "0.5" }, { "sec": 0, "x": 0.9, "name": "0.9" }] },
+
+    "C1": { "cell": "comp20", "membrane": "setA", "stim": { "sec": 0, "x": 0.5, "delay": 10, "dur": 50, "amp": 0.02 }, "record": [{ "sec": 0, "x": 0.5, "name": "the compartment" }] },
+    "C2": { "cell": "comp20", "membrane": "setA", "stim": { "sec": 0, "x": 0.5, "delay": 10, "dur": 50, "amp": 0.05 }, "record": [{ "sec": 0, "x": 0.5, "name": "the compartment" }] },
+    "C3": { "cell": "comp20", "membrane": "setA", "stim": { "sec": 0, "x": 0.5, "delay": 10, "dur": 50, "amp": 0.1 }, "record": [{ "sec": 0, "x": 0.5, "name": "the compartment" }] },
+    "C4": { "cell": "comp20", "membrane": "setA", "stim": { "sec": 0, "x": 0.5, "delay": 10, "dur": 50, "amp": 0.2 }, "record": [{ "sec": 0, "x": 0.5, "name": "the compartment" }] },
+    "C5": { "cell": "comp20", "membrane": "setA", "celsius": 16.3, "stim": { "sec": 0, "x": 0.5, "delay": 10, "dur": 50, "amp": 0.2 }, "record": [{ "sec": 0, "x": 0.5, "name": "the compartment" }] },
+    "C6": { "cell": "comp20", "membrane": "setA", "celsius": 26.3, "stim": { "sec": 0, "x": 0.5, "delay": 10, "dur": 50, "amp": 0.2 }, "record": [{ "sec": 0, "x": 0.5, "name": "the compartment" }] },
+    "C7": { "cell": "comp20", "membrane": "setA", "blockNa": 1, "stim": { "sec": 0, "x": 0.5, "delay": 10, "dur": 50, "amp": 0.2 }, "record": [{ "sec": 0, "x": 0.5, "name": "the compartment" }] },
+    "C8": { "cell": "comp20", "membrane": "setA", "blockK": 1, "stim": { "sec": 0, "x": 0.5, "delay": 10, "dur": 50, "amp": 0.2 }, "record": [{ "sec": 0, "x": 0.5, "name": "the compartment" }] },
+    "C9": { "cell": "comp20", "membrane": "setA", "stim": null, "record": [{ "sec": 0, "x": 0.5, "name": "the compartment" }] },
+
+    "D1": { "cell": "ballstick", "membrane": "setA", "stim": { "sec": 0, "x": 0.5, "delay": 10, "dur": 50, "amp": 0.1 }, "record": "ballstick" },
+    "D2": { "cell": "ballstick", "membrane": "setA", "stim": { "sec": 0, "x": 0.5, "delay": 10, "dur": 50, "amp": 0.3 }, "record": "ballstick" },
+    "D3": { "cell": "ballstick", "membrane": "setA", "stim": { "sec": 0, "x": 0.5, "delay": 10, "dur": 50, "amp": 1.0 }, "record": "ballstick" },
+    "D4": { "cell": "ballstick", "membrane": "setA", "stim": { "sec": 1, "x": 0.9, "delay": 10, "dur": 50, "amp": 0.3 }, "record": "ballstick" },
+    "D5": { "cell": "ballstick", "membrane": "setB", "stim": { "sec": 0, "x": 0.5, "delay": 10, "dur": 50, "amp": 0.3 }, "record": "ballstick" },
+    "D6": { "cell": "ballstick", "membrane": "setB", "stim": { "sec": 1, "x": 0.9, "delay": 10, "dur": 50, "amp": 0.3 }, "record": "ballstick" },
+    "D7": { "cell": "fork", "membrane": "setA", "stim": { "sec": 0, "x": 0.5, "delay": 10, "dur": 50, "amp": 0.3 }, "record": "fork" },
+    "D8": { "cell": "fork", "membrane": "setB", "stim": { "sec": 0, "x": 0.5, "delay": 10, "dur": 50, "amp": 0.3 }, "record": "fork" },
+    "D9": { "cell": "fork", "membrane": "setA", "stim": { "sec": 2, "x": 0.9, "delay": 10, "dur": 50, "amp": 0.2 }, "record": "fork" }
+  },
+
+  "recordSets": {
+    "ballstick": [{ "sec": 0, "x": 0.5, "name": "soma" }, { "sec": 1, "x": 0.1, "name": "dendrite 0.1" }, { "sec": 1, "x": 0.5, "name": "dendrite 0.5" }, { "sec": 1, "x": 0.9, "name": "dendrite 0.9" }],
+    "fork": [{ "sec": 0, "x": 0.5, "name": "soma" }, { "sec": 1, "x": 0.5, "name": "trunk 0.5" }, { "sec": 2, "x": 0.5, "name": "tapering branch 0.5" }, { "sec": 2, "x": 0.9, "name": "tapering branch 0.9" }, { "sec": 3, "x": 0.5, "name": "other branch 0.5" }, { "sec": 3, "x": 0.9, "name": "other branch 0.9" }]
+  },
+
+  "runs": {
+    "about": "One entry per simulation. 'neuron: true' means NEURON runs it too. A run takes its case and may override dt, the compartment count, the stimulus length, the run length, NEURON's lookup tables, or the method. method 'cvode' is NEURON's variable-step method, used only as the more exact answer in convergence tests; it is recorded every recordDt ms.",
+    "list": [
+      { "id": "A", "case": "A", "neuron": true },
+      { "id": "A@dt0.1", "case": "A", "dt": 0.1 },
+      { "id": "A@dt0.05", "case": "A", "dt": 0.05 },
+      { "id": "A@dt0.0125", "case": "A", "dt": 0.0125 },
+      { "id": "A@dt0.00625", "case": "A", "dt": 0.00625 },
+
+      { "id": "B", "case": "B", "neuron": true },
+      { "id": "B@n5,on", "case": "B", "nseg": { "rule": "fixed", "n": 5 }, "stimDur": 1e9, "tstop": 200 },
+      { "id": "B@n15,on", "case": "B", "nseg": { "rule": "fixed", "n": 15 }, "stimDur": 1e9, "tstop": 200 },
+      { "id": "B@n45,on", "case": "B", "nseg": { "rule": "fixed", "n": 45 }, "stimDur": 1e9, "tstop": 200 },
+      { "id": "B@n135,on", "case": "B", "nseg": { "rule": "fixed", "n": 135 }, "stimDur": 1e9, "tstop": 200 },
+      { "id": "B@n405,dt0.05", "case": "B", "nseg": { "rule": "fixed", "n": 405 }, "dt": 0.05 },
+      { "id": "B@n405,dt0.025", "case": "B", "nseg": { "rule": "fixed", "n": 405 }, "dt": 0.025 },
+      { "id": "B@n405,dt0.0125", "case": "B", "nseg": { "rule": "fixed", "n": 405 }, "dt": 0.0125 },
+      { "id": "B@n405,dt0.00625", "case": "B", "nseg": { "rule": "fixed", "n": 405 }, "dt": 0.00625 },
+
+      { "id": "C1", "case": "C1", "neuron": true },
+      { "id": "C2", "case": "C2", "neuron": true },
+      { "id": "C3", "case": "C3", "neuron": true },
+      { "id": "C4", "case": "C4", "neuron": true },
+      { "id": "C5", "case": "C5", "neuron": true },
+      { "id": "C6", "case": "C6", "neuron": true },
+      { "id": "C7", "case": "C7", "neuron": true },
+      { "id": "C8", "case": "C8", "neuron": true },
+      { "id": "C9", "case": "C9", "neuron": true },
+      { "id": "C4@dt0.0125", "case": "C4", "dt": 0.0125, "neuron": true },
+      { "id": "C4@dt0.00625", "case": "C4", "dt": 0.00625, "neuron": true },
+      { "id": "C4@dt0.003125", "case": "C4", "dt": 0.003125, "neuron": true },
+      { "id": "C4@dt0.0015625", "case": "C4", "dt": 0.0015625, "neuron": true },
+      { "id": "C4@cvode1e-10", "case": "C4", "method": "cvode", "atol": 1e-10, "recordDt": 0.001, "neuron": true, "neuronOnly": true },
+      { "id": "C4@cvode1e-8", "case": "C4", "method": "cvode", "atol": 1e-8, "recordDt": 0.001, "neuron": true, "neuronOnly": true },
+
+      { "id": "D1", "case": "D1", "neuron": true },
+      { "id": "D2", "case": "D2", "neuron": true },
+      { "id": "D3", "case": "D3", "neuron": true },
+      { "id": "D4", "case": "D4", "neuron": true },
+      { "id": "D5", "case": "D5", "neuron": true },
+      { "id": "D6", "case": "D6", "neuron": true },
+      { "id": "D7", "case": "D7", "neuron": true },
+      { "id": "D8", "case": "D8", "neuron": true },
+      { "id": "D9", "case": "D9", "neuron": true },
+      { "id": "D2@dt0.0125", "case": "D2", "dt": 0.0125, "neuron": true },
+      { "id": "D2@dt0.00625", "case": "D2", "dt": 0.00625, "neuron": true },
+      { "id": "D2@dt0.003125", "case": "D2", "dt": 0.003125, "neuron": true },
+      { "id": "D2@dt0.0015625", "case": "D2", "dt": 0.0015625, "neuron": true },
+      { "id": "D2@cvode1e-10", "case": "D2", "method": "cvode", "atol": 1e-10, "recordDt": 0.001, "neuron": true, "neuronOnly": true },
+      { "id": "D2@cvode1e-8", "case": "D2", "method": "cvode", "atol": 1e-8, "recordDt": 0.001, "neuron": true, "neuronOnly": true },
+
+      { "id": "C1@tables", "case": "C1", "tables": true, "neuron": true, "neuronOnly": true },
+      { "id": "C4@tables", "case": "C4", "tables": true, "neuron": true, "neuronOnly": true },
+      { "id": "D2@tables", "case": "D2", "tables": true, "neuron": true, "neuronOnly": true }
+    ]
+  }
+}

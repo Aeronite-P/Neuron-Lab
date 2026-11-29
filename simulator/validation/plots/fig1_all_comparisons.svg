@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Every same-settings comparison with NEURON, and the four controls">
+<rect width="760" height="400" fill="#fcfcfb"/>
+<text x="24" y="28" font-size="14" font-weight="600" fill="#0b0b0b">Every same-settings comparison with NEURON, and the four controls</text>
+<text x="24" y="46" font-size="11" fill="#52514e">One dot per test: the largest voltage difference over all recorded sites and times. 58 tests, lookup tables off.</text>
+<line x1="70" x2="730" y1="340" y2="340" stroke="#e4e3de" stroke-width="1"/>
+<text x="62" y="344" text-anchor="end" font-size="11" fill="#52514e">10⁻¹⁵</text>
+<line x1="70" x2="730" y1="299.41" y2="299.41" stroke="#e4e3de" stroke-width="1"/>
+<text x="62" y="303.41" text-anchor="end" font-size="11" fill="#52514e">10⁻¹²</text>
+<line x1="70" x2="730" y1="258.82" y2="258.82" stroke="#e4e3de" stroke-width="1"/>
+<text x="62" y="262.82" text-anchor="end" font-size="11" fill="#52514e">10⁻⁹</text>
+<line x1="70" x2="730" y1="218.24" y2="218.24" stroke="#e4e3de" stroke-width="1"/>
+<text x="62" y="222.24" text-anchor="end" font-size="11" fill="#52514e">10⁻⁶</text>
+<line x1="70" x2="730" y1="177.65" y2="177.65" stroke="#e4e3de" stroke-width="1"/>
+<text x="62" y="181.65" text-anchor="end" font-size="11" fill="#52514e">10⁻³</text>
+<line x1="70" x2="730" y1="137.06" y2="137.06" stroke="#e4e3de" stroke-width="1"/>
+<text x="62" y="141.06" text-anchor="end" font-size="11" fill="#52514e">10⁰</text>
+<line x1="70" x2="730" y1="340" y2="340" stroke="#b9b8b1" stroke-width="1"/>
+<text x="70" y="100" font-size="11" fill="#52514e">largest voltage difference from NEURON, mV (logarithmic scale)</text>
+<line x1="70" x2="730" y1="177.65" y2="177.65" stroke="#52514e" stroke-width="1"/>
+<text x="730" y="171.65" text-anchor="end" font-size="11" fill="#0b0b0b">pass mark, 0.001 mV</text>
+<circle cx="83.03" cy="322.02" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="91.71" cy="324.41" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="87.37" y="358" text-anchor="middle" font-size="11" fill="#52514e">A, B</text>
+<text x="87.37" y="372" text-anchor="middle" font-size="10" fill="#52514e">2 tests</text>
+<circle cx="117.76" cy="312.97" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="126.45" cy="280.91" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="135.13" cy="261.26" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="143.82" cy="268.13" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="152.5" cy="262.33" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="161.18" cy="274.29" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="169.87" cy="307.1" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="178.55" cy="283.38" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="187.24" cy="324.41" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="195.92" cy="268.13" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="204.61" cy="272.91" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="213.29" cy="276.82" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="221.97" cy="284.85" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="230.66" cy="287.7" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="174.21" y="358" text-anchor="middle" font-size="11" fill="#52514e">C</text>
+<text x="174.21" y="372" text-anchor="middle" font-size="10" fill="#52514e">14 tests</text>
+<circle cx="256.71" cy="276.81" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="265.39" cy="265.15" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="274.08" cy="264.4" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="282.76" cy="267.31" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="291.45" cy="272.36" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="300.13" cy="270.45" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="308.82" cy="265.11" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="317.5" cy="272.5" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="326.18" cy="266.37" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="291.45" y="358" text-anchor="middle" font-size="11" fill="#52514e">D</text>
+<text x="291.45" y="372" text-anchor="middle" font-size="10" fill="#52514e">9 tests</text>
+<circle cx="352.24" cy="313.88" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="360.92" cy="276.03" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="369.61" cy="278.97" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="378.29" cy="311.5" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="386.97" cy="282.75" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="395.66" cy="269.4" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="404.34" cy="285.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="413.03" cy="320.33" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="421.71" cy="284.72" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="430.39" cy="287.81" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="439.08" cy="285.96" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="395.66" y="358" text-anchor="middle" font-size="11" fill="#52514e">R1</text>
+<text x="395.66" y="372" text-anchor="middle" font-size="10" fill="#52514e">11 tests</text>
+<circle cx="465.13" cy="316.26" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="473.82" cy="277.12" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="482.5" cy="280.95" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="491.18" cy="311.5" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="499.87" cy="284.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="508.55" cy="274.89" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="517.24" cy="282.07" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="525.92" cy="319.02" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="534.61" cy="282.02" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="543.29" cy="284.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="551.97" cy="282.59" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="508.55" y="358" text-anchor="middle" font-size="11" fill="#52514e">R2</text>
+<text x="508.55" y="372" text-anchor="middle" font-size="10" fill="#52514e">11 tests</text>
+<circle cx="578.03" cy="316.26" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="586.71" cy="271.56" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="595.39" cy="276.02" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="604.08" cy="311.5" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="612.76" cy="281.85" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="621.45" cy="268.53" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="630.13" cy="249.4" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="638.82" cy="320.33" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="647.5" cy="272.84" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="656.18" cy="278.29" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="664.87" cy="254.14" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<text x="621.45" y="358" text-anchor="middle" font-size="11" fill="#52514e">R3</text>
+<text x="621.45" y="372" text-anchor="middle" font-size="10" fill="#52514e">11 tests</text>
+<circle cx="690.92" cy="141.68" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="699.61" cy="125.44" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="708.29" cy="137.33" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<circle cx="716.97" cy="113.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<text x="703.95" y="358" text-anchor="middle" font-size="11" fill="#52514e">controls</text>
+<text x="703.95" y="372" text-anchor="middle" font-size="10" fill="#52514e">4 runs</text>
+<circle cx="79" cy="70" r="4" fill="#2a78d6"/><text x="94" y="74" font-size="11" fill="#0b0b0b">same settings in both simulators</text><circle cx="316.2" cy="70" r="4" fill="#eb6834"/><text x="331.2" y="74" font-size="11" fill="#0b0b0b">control: one small mistake put in on purpose</text>
+</svg>

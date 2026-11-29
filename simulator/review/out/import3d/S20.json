@@ -1,0 +1,182 @@
+{
+ "id": "S20",
+ "radiiRaised": 0,
+ "readerErr": 1,
+ "sectionsNeuron": 7,
+ "somaSectionsNeuron": 2,
+ "compartmentsNeuron": 27,
+ "totalAreaNeuron": 5874.873642776935,
+ "somaAreaNeuron": 2356.288728549059,
+ "neuriteLengthNeuron": 690.0,
+ "neuron": [
+  {
+   "name": "dend_0[0]",
+   "L": 100.0,
+   "nseg": 3,
+   "n3d": 2,
+   "area": 628.3185307179588,
+   "parent": "soma[0]",
+   "parentx": 0.5,
+   "first": [
+    10.0,
+    50.0,
+    0.0,
+    2.0
+   ],
+   "last": [
+    10.0,
+    150.0,
+    0.0,
+    2.0
+   ]
+  },
+  {
+   "name": "soma[0]",
+   "L": 20.0,
+   "nseg": 1,
+   "n3d": 3,
+   "area": 1256.6370614359173,
+   "parent": null,
+   "parentx": null,
+   "first": [
+    -10.0,
+    0.0,
+    0.0,
+    20.0
+   ],
+   "last": [
+    10.0,
+    0.0,
+    0.0,
+    20.0
+   ]
+  },
+  {
+   "name": "soma[1]",
+   "L": 100.0,
+   "nseg": 3,
+   "n3d": 3,
+   "area": 1099.6516671131421,
+   "parent": "dend[0]",
+   "parentx": 1.0,
+   "first": [
+    100.0,
+    0.0,
+    0.0,
+    2.0
+   ],
+   "last": [
+    200.0,
+    0.0,
+    0.0,
+    4.0
+   ]
+  },
+  {
+   "name": "dend[0]",
+   "L": 90.0,
+   "nseg": 3,
+   "n3d": 2,
+   "area": 565.4866776461627,
+   "parent": "soma[0]",
+   "parentx": 0.5,
+   "first": [
+    10.0,
+    0.0,
+    0.0,
+    2.0
+   ],
+   "last": [
+    100.0,
+    0.0,
+    0.0,
+    2.0
+   ]
+  },
+  {
+   "name": "dend[1]",
+   "L": 100.0,
+   "nseg": 3,
+   "n3d": 2,
+   "area": 628.3185307179588,
+   "parent": "soma[1]",
+   "parentx": 1.0,
+   "first": [
+    200.0,
+    0.0,
+    0.0,
+    2.0
+   ],
+   "last": [
+    300.0,
+    0.0,
+    0.0,
+    2.0
+   ]
+  },
+  {
+   "name": "dend_5[0]",
+   "L": 200.0,
+   "nseg": 7,
+   "n3d": 3,
+   "area": 1068.1426444278375,
+   "parent": "dend_0[0]",
+   "parentx": 1.0,
+   "first": [
+    10.0,
+    150.0,
+    0.0,
+    2.0
+   ],
+   "last": [
+    10.0,
+    350.0,
+    0.0,
+    1.600000023841858
+   ]
+  },
+  {
+   "name": "dend_7[0]",
+   "L": 200.0,
+   "nseg": 7,
+   "n3d": 2,
+   "area": 628.3185307179587,
+   "parent": "soma[0]",
+   "parentx": 0.5,
+   "first": [
+    -10.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "last": [
+    -210.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  }
+ ],
+ "sectionsThis": 7,
+ "compartmentsThis": 27,
+ "totalAreaThis": 5874.873642776935,
+ "neuriteLengthThis": 790.0,
+ "somaAreaThis": 1256.6370614359173,
+ "unmatchedSections": 0,
+ "maxRelDiffMatchedLength": 0.0,
+ "maxRelDiffMatchedArea": 2.0676881802047755e-16,
+ "ran": true,
+ "file": "S20.f64",
+ "rows": 8,
+ "n": 2801,
+ "siteSections": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "output": []
+}

@@ -1,0 +1,160 @@
+{
+ "id": "S09c",
+ "radiiRaised": 0,
+ "readerErr": 1,
+ "sectionsNeuron": 6,
+ "somaSectionsNeuron": 1,
+ "compartmentsNeuron": 12,
+ "totalAreaNeuron": 38914.353133392164,
+ "somaAreaNeuron": 1256.6370614359173,
+ "neuriteLengthNeuron": 550.000000004,
+ "neuron": [
+  {
+   "name": "soma[0]",
+   "L": 20.0,
+   "nseg": 1,
+   "n3d": 3,
+   "area": 1256.6370614359173,
+   "parent": null,
+   "parentx": null,
+   "first": [
+    -220.0,
+    0.0,
+    0.0,
+    20.0
+   ],
+   "last": [
+    -200.0,
+    0.0,
+    0.0,
+    20.0
+   ]
+  },
+  {
+   "name": "dend[0]",
+   "L": 200.0,
+   "nseg": 3,
+   "n3d": 2,
+   "area": 16453.482612770313,
+   "parent": "soma[0]",
+   "parentx": 0.5,
+   "first": [
+    -200.0,
+    0.0,
+    0.0,
+    2.0
+   ],
+   "last": [
+    0.0,
+    0.0,
+    0.0,
+    50.0
+   ]
+  },
+  {
+   "name": "dend[1]",
+   "L": 200.0,
+   "nseg": 5,
+   "n3d": 3,
+   "area": 9028.408579916397,
+   "parent": "apic[0]",
+   "parentx": 1.0,
+   "first": [
+    1.999999943436137e-09,
+    0.0,
+    0.0,
+    50.0
+   ],
+   "last": [
+    200.0,
+    0.0,
+    0.0,
+    2.0
+   ]
+  },
+  {
+   "name": "dend[2]",
+   "L": 150.0,
+   "nseg": 1,
+   "n3d": 2,
+   "area": 12175.824878641217,
+   "parent": "apic[1]",
+   "parentx": 1.0,
+   "first": [
+    0.0,
+    1.999999943436137e-09,
+    0.0,
+    50.0
+   ],
+   "last": [
+    0.0,
+    150.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "apic[0]",
+   "L": 1.999999943436137e-09,
+   "nseg": 1,
+   "n3d": 2,
+   "area": 3.141592564739485e-07,
+   "parent": "dend[0]",
+   "parentx": 1.0,
+   "first": [
+    0.0,
+    0.0,
+    0.0,
+    50.0
+   ],
+   "last": [
+    1.999999943436137e-09,
+    0.0,
+    0.0,
+    50.0
+   ]
+  },
+  {
+   "name": "apic[1]",
+   "L": 1.999999943436137e-09,
+   "nseg": 1,
+   "n3d": 2,
+   "area": 3.141592564739485e-07,
+   "parent": "dend[0]",
+   "parentx": 1.0,
+   "first": [
+    0.0,
+    0.0,
+    0.0,
+    50.0
+   ],
+   "last": [
+    0.0,
+    1.999999943436137e-09,
+    0.0,
+    50.0
+   ]
+  }
+ ],
+ "sectionsThis": 6,
+ "compartmentsThis": 12,
+ "totalAreaThis": 38914.35313339216,
+ "neuriteLengthThis": 550.000000004,
+ "somaAreaThis": 1256.6370614359173,
+ "unmatchedSections": 0,
+ "maxRelDiffMatchedLength": 0.0,
+ "maxRelDiffMatchedArea": 4.422138331088773e-16,
+ "ran": true,
+ "file": "S09c.f64",
+ "rows": 7,
+ "n": 2801,
+ "siteSections": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "output": []
+}

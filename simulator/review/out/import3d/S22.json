@@ -1,0 +1,75 @@
+{
+ "id": "S22",
+ "radiiRaised": 0,
+ "readerErr": 1,
+ "sectionsNeuron": 2,
+ "somaSectionsNeuron": 1,
+ "compartmentsNeuron": 12,
+ "totalAreaNeuron": 3612.8374420776727,
+ "somaAreaNeuron": 1256.6370614359173,
+ "neuriteLengthNeuron": 400.0,
+ "neuron": [
+  {
+   "name": "soma[0]",
+   "L": 20.0,
+   "nseg": 1,
+   "n3d": 3,
+   "area": 1256.6370614359173,
+   "parent": null,
+   "parentx": null,
+   "first": [
+    -10.0,
+    0.0,
+    0.0,
+    20.0
+   ],
+   "last": [
+    10.0,
+    0.0,
+    0.0,
+    20.0
+   ]
+  },
+  {
+   "name": "dend[0]",
+   "L": 400.0,
+   "nseg": 11,
+   "n3d": 3,
+   "area": 2356.2003806417556,
+   "parent": "soma[0]",
+   "parentx": 0.5,
+   "first": [
+    10.0,
+    0.0,
+    0.0,
+    2.0
+   ],
+   "last": [
+    310.0,
+    100.0,
+    0.0,
+    1.0
+   ]
+  }
+ ],
+ "sectionsThis": 2,
+ "compartmentsThis": 12,
+ "totalAreaThis": 3612.8374420776727,
+ "neuriteLengthThis": 400.0,
+ "somaAreaThis": 1256.6370614359173,
+ "unmatchedSections": 0,
+ "maxRelDiffMatchedLength": 0.0,
+ "maxRelDiffMatchedArea": 0.0,
+ "ran": true,
+ "file": "S22.f64",
+ "rows": 3,
+ "n": 2801,
+ "siteSections": [
+  0,
+  1
+ ],
+ "output": [
+  "error /Users/aeronite/Personal Projects/neuron-validated/review/out/import3d/S22.repaired.swc line 3: could not parse: ",
+  "error /Users/aeronite/Personal Projects/neuron-validated/review/out/import3d/S22.repaired.swc line 8: could not parse: "
+ ]
+}

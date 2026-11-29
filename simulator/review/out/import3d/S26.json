@@ -1,0 +1,72 @@
+{
+ "id": "S26",
+ "radiiRaised": 0,
+ "readerErr": 0,
+ "sectionsNeuron": 2,
+ "somaSectionsNeuron": 1,
+ "compartmentsNeuron": 10,
+ "totalAreaNeuron": 1885.012138283969,
+ "somaAreaNeuron": 0.06283185605614874,
+ "neuriteLengthNeuron": 299.9989995956421,
+ "neuron": [
+  {
+   "name": "soma[0]",
+   "L": 0.0010000000474974513,
+   "nseg": 1,
+   "n3d": 2,
+   "area": 0.06283185605614874,
+   "parent": null,
+   "parentx": null,
+   "first": [
+    0.0,
+    0.0,
+    0.0,
+    20.0
+   ],
+   "last": [
+    0.0010000000474974513,
+    0.0,
+    0.0,
+    20.0
+   ]
+  },
+  {
+   "name": "dend[0]",
+   "L": 299.9989995956421,
+   "nseg": 9,
+   "n3d": 3,
+   "area": 1884.949306427913,
+   "parent": "soma[0]",
+   "parentx": 1.0,
+   "first": [
+    0.0010000000474974513,
+    0.0,
+    0.0,
+    2.0
+   ],
+   "last": [
+    300.0,
+    0.0,
+    0.0,
+    2.0
+   ]
+  }
+ ],
+ "sectionsThis": 2,
+ "compartmentsThis": 10,
+ "totalAreaThis": 1822.186570938136,
+ "neuriteLengthThis": 290.0,
+ "somaAreaThis": 0.06283185605614874,
+ "unmatchedSections": 0,
+ "maxRelDiffMatchedLength": 0.033330109797430604,
+ "maxRelDiffMatchedArea": 0.033330109797430695,
+ "ran": true,
+ "file": "S26.f64",
+ "rows": 3,
+ "n": 2801,
+ "siteSections": [
+  0,
+  1
+ ],
+ "output": []
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A neuron, compartment by compartment</title>
+<link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+<header>
+  <h1>A neuron, compartment by compartment</h1>
+  <p class="lede">A real cell shape, cut into small compartments. Push current in through an electrode and watch the voltage spread. Everything is computed here, in this browser tab.</p>
+</header>
+
+<main>
+  <section id="stage" aria-label="The cell">
+    <canvas id="view" aria-label="The cell in 3D, coloured by membrane voltage"></canvas>
+    <div id="marks"></div>
+    <div id="clock"><span id="time">0.00</span> ms</div>
+    <div id="scalebar"><span id="scaleline"></span><span id="scaletext">100 µm</span></div>
+    <div id="ramp" aria-hidden="true"><span>−85 mV</span><i></i><span>rest −65</span><i class="hot"></i><span>+20 mV</span></div>
+    <p id="hint">Drag to turn · scroll to zoom · Shift-drag to slide · click the cell to place the electrode</p>
+    <p id="message" role="status"></p>
+  </section>
+
+  <aside id="panel">
+    <fieldset>
+      <legend>Cell</legend>
+      <select id="cell" aria-label="Which cell"></select>
+      <label class="file">or open an SWC file from this computer <input id="file" type="file" accept=".swc,text/plain"></label>
+      <p id="cellinfo" class="small"></p>
+      <details><summary>Where this shape comes from</summary><p id="source" class="quiet"></p></details>
+    </fieldset>
+
+    <fieldset>
+      <legend>Run</legend>
+      <div class="row">
+        <button id="run" class="primary">Run</button>
+        <button id="reset">Start over</button>
+      </div>
+      <label>Speed <output id="speedOut"></output>
+        <input id="speed" type="range" min="0" max="100" value="45" aria-label="Playback speed">
+      </label>
+      <label class="inline">Length of the run <input id="tstop" type="number" min="10" max="2000" step="10" value="100"> ms</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Channels</legend>
+      <label class="switch"><input id="blockNa" type="checkbox"> Block sodium channels</label>
+      <label class="switch"><input id="blockK" type="checkbox"> Block potassium channels</label>
+      <label class="switch"><input id="passive" type="checkbox"> Passive dendrites (channels on soma and axon only)</label>
+      <label class="inline">Temperature <input id="celsius" type="number" min="0" max="40" step="0.1" value="6.3"> °C</label>
+    </fieldset>
+    <fieldset>
+      <legend>Electrode (current injected)</legend>
+      <label>Current <output id="ampOut"></output>
+        <input id="amp" type="range" min="0" max="2" step="0.01" value="0.3" aria-label="Electrode current in nanoamps">
+      </label>
+      <label class="inline">On from <input id="delay" type="number" min="0" max="2000" step="1" value="10"> ms for <input id="dur" type="number" min="0" max="2000" step="1" value="50"> ms</label>
+      <p class="small">A click on the cell:</p>
+      <label class="choice"><input type="radio" name="mode" value="electrode" checked> moves the electrode there</label>
+      <label class="choice"><input type="radio" name="mode" value="record"> adds a recording point there</label>
+    </fieldset>
+
+  </aside>
+
+  <section id="traces" aria-label="Recorded voltage">
+    <div class="traceshead">
+      <h2>Voltage at the recording points</h2>
+      <ul id="reclist"></ul>
+    </div>
+    <canvas id="plot" aria-label="Voltage against time at each recording point"></canvas>
+  </section>
+</main>
+
+<footer>
+  <p><strong>What this is.</strong> A teaching tool. It solves the cable equation with Hodgkin–Huxley sodium, potassium and leak channels (the squid-axon channels, at 6.3 °C by default) on the cell's real shape. It is not a model of any person's neurons and nothing here is medical advice.</p>
+  <p><strong>How far to trust it.</strong> The same code was checked against the research simulator NEURON and against exact formulas. The numbers, including two tests that failed, are in <a href="VALIDATION.md">VALIDATION.md</a>. What it leaves out is listed in <a href="README.md">README.md</a>. Cell shapes: <a href="CELLS.md">CELLS.md</a>.</p>
+  <p class="quiet">Time step 0.025 ms · axial resistivity 100 Ω·cm · membrane capacitance 1 µF/cm² · compartments by the d_lambda rule (0.1 at 100 Hz) · works offline, nothing is sent anywhere.</p>
+</footer>
+
+<script src="sim/swc.js"></script>
+<script src="sim/geometry.js"></script>
+<script src="sim/hh.js"></script>
+<script src="sim/cell.js"></script>
+<script src="sim/solver.js"></script>
+<script src="app/sim.bundle.js"></script>
+<script src="app/cells.js"></script>
+<script src="app/view.js"></script>
+<script src="app/app.js"></script>
+</body>
+</html>

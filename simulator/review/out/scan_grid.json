@@ -1,0 +1,434 @@
+[
+ {
+  "shape": "fork",
+  "T": 20,
+  "amp": 1.4,
+  "grown": 31.46221963489254
+ },
+ {
+  "shape": "ball and stick",
+  "T": 20,
+  "amp": 1.3,
+  "grown": 28.730356731209337
+ },
+ {
+  "shape": "fork",
+  "T": 18,
+  "amp": 1.6,
+  "grown": 27.820881455303976
+ },
+ {
+  "shape": "fork",
+  "T": 20,
+  "amp": 1.3,
+  "grown": 27.69038758370675
+ },
+ {
+  "shape": "ball and stick",
+  "T": 20,
+  "amp": 1.4,
+  "grown": 27.237378674105837
+ },
+ {
+  "shape": "ball and stick",
+  "T": 16.3,
+  "amp": 1.7,
+  "grown": 0.07878963354847457
+ },
+ {
+  "shape": "ball and stick",
+  "T": 18,
+  "amp": 1.5,
+  "grown": 0.07537624113058428
+ },
+ {
+  "shape": "ball and stick",
+  "T": 16.3,
+  "amp": 1.6,
+  "grown": 0.000388456062957232
+ },
+ {
+  "shape": "ball and stick",
+  "T": 22,
+  "amp": 1.1,
+  "grown": 0.000020855939510511234
+ },
+ {
+  "shape": "ball and stick",
+  "T": 18,
+  "amp": 1.4,
+  "grown": 0.000011986674145703091
+ },
+ {
+  "shape": "ball and stick",
+  "T": 18,
+  "amp": 1.6,
+  "grown": 0.0000016396811091112795
+ },
+ {
+  "shape": "fork",
+  "T": 18,
+  "amp": 1.5,
+  "grown": 4.2896901675248955e-7
+ },
+ {
+  "shape": "ball and stick",
+  "T": 18,
+  "amp": 1.8,
+  "grown": 3.4372843771279804e-7
+ },
+ {
+  "shape": "ball and stick",
+  "T": 16.3,
+  "amp": 1,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 16.3,
+  "amp": 1.1,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 16.3,
+  "amp": 1.2,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 16.3,
+  "amp": 1.3,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 16.3,
+  "amp": 1.4,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 16.3,
+  "amp": 1.5,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 16.3,
+  "amp": 1.8,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 18,
+  "amp": 1,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 18,
+  "amp": 1.1,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 18,
+  "amp": 1.2,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 18,
+  "amp": 1.3,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 18,
+  "amp": 1.7,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 20,
+  "amp": 1,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 20,
+  "amp": 1.1,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 20,
+  "amp": 1.2,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 20,
+  "amp": 1.5,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 20,
+  "amp": 1.6,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 20,
+  "amp": 1.7,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 20,
+  "amp": 1.8,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 22,
+  "amp": 1,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 22,
+  "amp": 1.2,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 22,
+  "amp": 1.3,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 22,
+  "amp": 1.4,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 22,
+  "amp": 1.5,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 22,
+  "amp": 1.6,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 22,
+  "amp": 1.7,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "ball and stick",
+  "T": 22,
+  "amp": 1.8,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 16.3,
+  "amp": 1,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 16.3,
+  "amp": 1.1,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 16.3,
+  "amp": 1.2,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 16.3,
+  "amp": 1.3,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 16.3,
+  "amp": 1.4,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 16.3,
+  "amp": 1.5,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 16.3,
+  "amp": 1.6,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 16.3,
+  "amp": 1.7,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 16.3,
+  "amp": 1.8,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 18,
+  "amp": 1,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 18,
+  "amp": 1.1,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 18,
+  "amp": 1.2,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 18,
+  "amp": 1.3,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 18,
+  "amp": 1.4,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 18,
+  "amp": 1.7,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 18,
+  "amp": 1.8,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 20,
+  "amp": 1,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 20,
+  "amp": 1.1,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 20,
+  "amp": 1.2,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 20,
+  "amp": 1.5,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 20,
+  "amp": 1.6,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 20,
+  "amp": 1.7,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 20,
+  "amp": 1.8,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 22,
+  "amp": 1,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 22,
+  "amp": 1.1,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 22,
+  "amp": 1.2,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 22,
+  "amp": 1.3,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 22,
+  "amp": 1.4,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 22,
+  "amp": 1.5,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 22,
+  "amp": 1.6,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 22,
+  "amp": 1.7,
+  "grown": 1.0000036354540498e-9
+ },
+ {
+  "shape": "fork",
+  "T": 22,
+  "amp": 1.8,
+  "grown": 1.0000036354540498e-9
+ }
+]
